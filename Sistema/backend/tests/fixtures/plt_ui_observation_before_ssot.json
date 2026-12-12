@@ -1,0 +1,1966 @@
+{
+  "source_sha256": "9a4ddcf3ac18cc6313d97bed2ea32ed557e223c8225a9bc5865cdc33989a8795",
+  "cases": [
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": null
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": ""
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": " "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": "-1"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": -1
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": "-"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": "NONE"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": 0
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": false
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55,
+          "observaciones": "ok"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": null
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": ""
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": " "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": "-1"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": -1
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": "-"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": "NONE"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": 0
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": false
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60,
+          "observaciones": "ok"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": null
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 60.001 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 60.001 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": " "
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 60.001 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": "-1"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 60.001 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": -1
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 60.001 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": "-"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": "NONE"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": 0
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": false
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.001,
+          "observaciones": "ok"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.001,
+            "display": "60.001"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": null
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": " "
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": "-1"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": -1
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": "-"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": "NONE"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": 0
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": false
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65,
+          "observaciones": "ok"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": null
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": " "
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": "-1"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": -1
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": "-"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": "NONE"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": 0
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": false
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x41",
+          "observaciones": "ok"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": null
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": ""
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": " "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": "-1"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": -1
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": "-"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": "NONE"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": 0
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": false
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD",
+          "observaciones": "ok"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": null
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": ""
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": " "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": "-1"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": -1
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": true
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": "-"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": "NONE"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": 0
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": false
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null,
+          "observaciones": "ok"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          },
+          "observation_blank": false
+        }
+      ]
+    },
+    {
+      "rows": [],
+      "expected": [],
+      "projected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65
+        },
+        {
+          "fuerza_p": 65,
+          "observaciones": "ok"
+        },
+        {
+          "fuerza_p": 61,
+          "observaciones": "-1"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-observaciones-0",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 1): Fuerza P = 65 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        },
+        {
+          "fieldId": "plt-observaciones-2",
+          "type": "VACIO",
+          "message": "PLT Irregulares (Fila 3): Fuerza P = 61 kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.",
+          "ruleId": "CAMPO_OBLIGATORIO_VACIO",
+          "section": "ENSAYOS PLT IRREGULARES"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": true
+        },
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          },
+          "observation_blank": false
+        },
+        {
+          "fuerza_p": {
+            "value": 61,
+            "display": "61"
+          },
+          "observation_blank": true
+        }
+      ]
+    }
+  ],
+  "blank_probes": [
+    {
+      "tag": "NaN",
+      "expected": true
+    },
+    {
+      "tag": "Infinity",
+      "expected": false
+    },
+    {
+      "tag": "-Infinity",
+      "expected": false
+    },
+    {
+      "tag": "undefined",
+      "expected": true
+    }
+  ]
+}

@@ -1,0 +1,3290 @@
+{
+  "source_sha256": "5b99558059ae049468e44349cfa1ff98726614867ac86b85ab1d1d8f77a7902c",
+  "metadata": [
+    {
+      "id": "PLT_MUESTRA_INVALIDA",
+      "severity": "CRITICA",
+      "description": "Letra de muestra debe pertenecer a las 4 opciones (A, B, C o D)."
+    },
+    {
+      "id": "PLT_CODIGO_MUESTRA_SIN_GUION",
+      "severity": "CRITICA",
+      "description": "El código de muestra debe generarse como {celda}{muestra} sin guiones ni separadores (ej. AG57A)."
+    }
+  ],
+  "cases": [
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": null,
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": null,
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": null,
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": null,
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "cella"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": null,
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": null,
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": null,
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": null,
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "",
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "",
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "",
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "cella"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "",
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "",
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "",
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " ",
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " ",
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " ",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " ",
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "cella"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " ",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " ",
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " ",
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " ",
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": "cella"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "a",
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "a",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "a",
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "a",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "a",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "a",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "a",
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "a",
+          "code": "cella"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "a",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "a",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "a",
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "a",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "a",
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "a",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "a",
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "a",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " D ",
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "D",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " D ",
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "D",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " D ",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "D",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CELLD')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " D ",
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "D",
+          "code": "cella"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'cella' debe concatenar celda + muestra sin separadores ('CELLD')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " D ",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "D",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELLD')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " D ",
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "D",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELLD')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " D ",
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "D",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELLD')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": " D ",
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "D",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELLD')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "E",
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "E",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'E' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "E",
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "E",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'E' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "E",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "E",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'E' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CELLE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "E",
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "E",
+          "code": "cella"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'E' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'cella' debe concatenar celda + muestra sin separadores ('CELLE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "E",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "E",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'E' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELLE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "E",
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "E",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'E' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELLE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "E",
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "E",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'E' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELLE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "E",
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "E",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'E' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELLE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "F",
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "F",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'F' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "F",
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "F",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'F' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "F",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "F",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'F' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CELLF')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "F",
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "F",
+          "code": "cella"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'F' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'cella' debe concatenar celda + muestra sin separadores ('CELLF')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "F",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "F",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'F' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELLF')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "F",
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "F",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'F' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELLF')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "F",
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "F",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'F' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELLF')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "F",
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "F",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'F' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELLF')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "AA",
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "AA",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'AA' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "AA",
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "AA",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'AA' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "AA",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "AA",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'AA' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CELLAA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "AA",
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "AA",
+          "code": "cella"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'AA' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'cella' debe concatenar celda + muestra sin separadores ('CELLAA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "AA",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "AA",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'AA' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELLAA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "AA",
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "AA",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'AA' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELLAA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "AA",
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "AA",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'AA' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELLAA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "AA",
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "AA",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'AA' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELLAA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "á",
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "á",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'á' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "á",
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "á",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'á' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "á",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "á",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'á' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CELLÁ')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "á",
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "á",
+          "code": "cella"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'á' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'cella' debe concatenar celda + muestra sin separadores ('CELLÁ')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "á",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "á",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'á' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELLÁ')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "á",
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "á",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'á' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELLÁ')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "á",
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "á",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'á' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELLÁ')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "á",
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "á",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'á' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELLÁ')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "-1",
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "-1",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '-1' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "-1",
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "-1",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '-1' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "-1",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "-1",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '-1' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CELL-1')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "-1",
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "-1",
+          "code": "cella"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '-1' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'cella' debe concatenar celda + muestra sin separadores ('CELL-1')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "-1",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "-1",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '-1' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELL-1')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "-1",
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "-1",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '-1' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELL-1')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "-1",
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "-1",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '-1' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELL-1')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "-1",
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "-1",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '-1' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELL-1')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": 0,
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "0",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '0' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": 0,
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "0",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '0' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": 0,
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "0",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '0' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CELL0')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": 0,
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "0",
+          "code": "cella"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '0' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'cella' debe concatenar celda + muestra sin separadores ('CELL0')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": 0,
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "0",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '0' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELL0')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": 0,
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "0",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '0' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELL0')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": 0,
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "0",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '0' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELL0')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": 0,
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "0",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '0' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELL0')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": false,
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "false",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'false' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": false,
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "false",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'false' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": false,
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "false",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'false' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CELLFALSE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": false,
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "false",
+          "code": "cella"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'false' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'cella' debe concatenar celda + muestra sin separadores ('CELLFALSE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": false,
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "false",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'false' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELLFALSE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": false,
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "false",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'false' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELLFALSE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": false,
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "false",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'false' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELLFALSE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": false,
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "false",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'false' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELLFALSE')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": [],
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": [],
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": [],
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": [],
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "cella"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": [],
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": [],
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": [],
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "CELL A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": [],
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": {},
+          "codigo_muestra": null
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "[object Object]",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '[object Object]' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": {},
+          "codigo_muestra": ""
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "[object Object]",
+          "code": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '[object Object]' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": {},
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "[object Object]",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '[object Object]' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CELL[OBJECT OBJECT]')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": {},
+          "codigo_muestra": " cella "
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "[object Object]",
+          "code": "cella"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '[object Object]' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'cella' debe concatenar celda + muestra sin separadores ('CELL[OBJECT OBJECT]')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": {},
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "[object Object]",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '[object Object]' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELL[OBJECT OBJECT]')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": {},
+          "codigo_muestra": "CELL_A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "[object Object]",
+          "code": "CELL_A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '[object Object]' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL_A' debe concatenar celda + muestra sin separadores ('CELL[OBJECT OBJECT]')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": {},
+          "codigo_muestra": "CELL A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "[object Object]",
+          "code": "CELL A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '[object Object]' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELL A' debe concatenar celda + muestra sin separadores ('CELL[OBJECT OBJECT]')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": {},
+          "codigo_muestra": "OTHER-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "[object Object]",
+          "code": "OTHER-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra '[object Object]' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER-A' debe concatenar celda + muestra sin separadores ('CELL[OBJECT OBJECT]')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": null,
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "",
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": " CELL ",
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CE-LL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CE-LL",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CE-LLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "C_E_LL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "C_E_LL",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('C_E_LLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": 0,
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": false,
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": [],
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": {},
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "[object Object]",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('[OBJECT OBJECT]A')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'CELLA' debe concatenar celda + muestra sin separadores ('CELLA')."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "﻿CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": "CELLA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [],
+      "projected": [],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "E",
+          "codigo_muestra": "OTHER"
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELL-A"
+        }
+      ],
+      "projected": [
+        {
+          "cell": "CELL",
+          "sample": "E",
+          "code": "OTHER"
+        },
+        {
+          "cell": "CELL",
+          "sample": "A",
+          "code": "CELL-A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Muestra 'E' inválida. Solo se permiten las 4 opciones A, B, C o D."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Código de muestra 'OTHER' debe concatenar celda + muestra sin separadores ('CELLE')."
+        },
+        {
+          "fieldId": "plt-codigo_muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_CODIGO_MUESTRA_SIN_GUION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2: Código de muestra 'CELL-A' debe concatenar celda + muestra sin separadores ('CELLA')."
+        }
+      ]
+    }
+  ]
+}

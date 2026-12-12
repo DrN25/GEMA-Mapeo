@@ -1,0 +1,6658 @@
+{
+  "source_sha256": "8092dc0c8b03c88f320262ab3ef1efb071877b114168f54cebfb5405fcadf266",
+  "metadata": [
+    {
+      "id": "PLT_MUESTRA_DUPLICADA",
+      "severity": "CRITICA",
+      "description": "Muestra duplicada (A/B/C/D) dentro de la misma celda de mapeo."
+    },
+    {
+      "id": "PLT_MUESTRAS_CANTIDAD_ABCD",
+      "severity": "CRITICA",
+      "description": "Cada celda con ensayos PLT debe registrar obligatoriamente las 4 muestras A, B, C y D."
+    },
+    {
+      "id": "PLT_MUESTRAS_ORDEN_ABCD",
+      "severity": "ADVERTENCIA",
+      "description": "Orden recomendado A, B, C, D dentro de la celda de mapeo."
+    }
+  ],
+  "cases": [
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: A-B-D-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: A-B-D-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: A-C-B-D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: A-C-B-D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: C, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: A-C-D-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: A-C-D-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: A-D-B-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: A-D-B-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: C, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: A-D-C-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: A-D-C-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-A-C-D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-A-C-D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-A-D-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-A-D-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-C-A-D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-C-A-D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: C, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-C-D-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-C-D-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-D-A-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-D-A-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: C, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-D-C-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: B-D-C-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-A-B-D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-A-B-D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-A-D-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-A-D-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-B-A-D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-B-A-D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-B-D-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-B-D-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-D-A-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-D-A-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-D-B-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: C-D-B-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-A-B-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-A-B-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-A-C-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-A-C-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-B-A-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-B-A-C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-B-C-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-B-C-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-C-A-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-C-A-B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-C-B-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_MUESTRAS_ORDEN_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Se recomienda ordenar las 4 muestras en secuencia A, B, C, D (actual: D-C-B-A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "C"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "B"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        }
+      ]
+    },
+    {
+      "rows": [],
+      "projected": [],
+      "expected": []
+    },
+    {
+      "rows": [],
+      "projected": [],
+      "expected": []
+    },
+    {
+      "rows": [],
+      "projected": [],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 1; faltan: B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 1; faltan: B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 1; faltan: B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 1; faltan: B, C, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 1; faltan: A, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 3; faltan: D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 3; faltan: D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 1; faltan: A, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "E",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "E"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Posee 5 registros; solo se permiten exactamente 4 muestras obligatorias (A, B, C y D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "E",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "E"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Posee 5 registros; solo se permiten exactamente 4 muestras obligatorias (A, B, C y D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "E",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "E"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 3; faltan: B, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-4",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 5 (CELL001): La muestra 'A' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Posee 5 registros; solo se permiten exactamente 4 muestras obligatorias (A, B, C y D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-4",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 5 (CELL001): La muestra 'A' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Posee 5 registros; solo se permiten exactamente 4 muestras obligatorias (A, B, C y D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-4",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 5 (ONE): La muestra 'A' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 3; faltan: B, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL001): La muestra 'A' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL001): La muestra 'A' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: B)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "A"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL001): La muestra 'D' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-2",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 3 (CELL001): La muestra 'D' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-3",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 4 (CELL001): La muestra 'D' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: A, B, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL001): La muestra 'D' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-2",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 3 (CELL001): La muestra 'D' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-3",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 4 (CELL001): La muestra 'D' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: A, B, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "D"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-2",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 3 (ONE): La muestra 'D' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B, C)."
+        },
+        {
+          "fieldId": "plt-muestra-3",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 4 (TWO): La muestra 'D' está duplicada (ya existe en la fila 2)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "X"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "X"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "X"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "X"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: A, B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "X"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "X"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "X"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "X"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: A, B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "X"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "X"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "X"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "X"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B, C, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "X"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "X"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "A",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "X",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "A"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "X"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": ""
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": ""
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": ""
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: A, B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": ""
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": ""
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": ""
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: A, B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": ""
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": ""
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": ""
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": ""
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B, C, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": null,
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": ""
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": null,
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": ""
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "B"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "C"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: A)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": null,
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "B",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "C",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": ""
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "B"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "C"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "a",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": " b ",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "c",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "a"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "b"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "c"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "D"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "a",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": " b ",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": "c",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "a"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "b"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "c"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "D"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "a",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": " b ",
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": "c",
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": "D",
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "a"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "b"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "c"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "D"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, C)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": 0,
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": false,
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": [],
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": {},
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "0"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "false"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": ""
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "[object Object]"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: A, B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": 0,
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": false,
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "CELL001",
+          "muestra": [],
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "CELL1",
+          "muestra": {},
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": "0"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "false"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL001",
+          "sample": ""
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL1",
+          "sample": "[object Object]"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL001: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: A, B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "ONE",
+          "muestra": 0,
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": false,
+          "fecha_ensayo": "2026-01-01"
+        },
+        {
+          "celda_mapeo": "ONE",
+          "muestra": [],
+          "fecha_ensayo": "2026-01-02"
+        },
+        {
+          "celda_mapeo": "TWO",
+          "muestra": {},
+          "fecha_ensayo": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": "0"
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "false"
+        },
+        {
+          "group_key": "ONE",
+          "display_cell": "ONE",
+          "sample": ""
+        },
+        {
+          "group_key": "TWO",
+          "display_cell": "TWO",
+          "sample": "[object Object]"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda ONE: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B, C, D)."
+        },
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda TWO: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: A, B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": null,
+          "muestra": "A"
+        },
+        {
+          "celda_mapeo": null,
+          "muestra": "A"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "",
+          "display_cell": "",
+          "sample": "A"
+        },
+        {
+          "group_key": "",
+          "display_cell": "",
+          "sample": "A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "",
+          "muestra": "A"
+        },
+        {
+          "celda_mapeo": "",
+          "muestra": "A"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "",
+          "display_cell": "",
+          "sample": "A"
+        },
+        {
+          "group_key": "",
+          "display_cell": "",
+          "sample": "A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": 0,
+          "muestra": "A"
+        },
+        {
+          "celda_mapeo": 0,
+          "muestra": "A"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "",
+          "display_cell": "",
+          "sample": "A"
+        },
+        {
+          "group_key": "",
+          "display_cell": "",
+          "sample": "A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": false,
+          "muestra": "A"
+        },
+        {
+          "celda_mapeo": false,
+          "muestra": "A"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "",
+          "display_cell": "",
+          "sample": "A"
+        },
+        {
+          "group_key": "",
+          "display_cell": "",
+          "sample": "A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": [],
+          "muestra": "A"
+        },
+        {
+          "celda_mapeo": [],
+          "muestra": "A"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "",
+          "display_cell": "",
+          "sample": "A"
+        },
+        {
+          "group_key": "",
+          "display_cell": "",
+          "sample": "A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": {},
+          "muestra": "A"
+        },
+        {
+          "celda_mapeo": {},
+          "muestra": "A"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "OBJECTOBJECT",
+          "display_cell": "[OBJECT OBJECT]",
+          "sample": "A"
+        },
+        {
+          "group_key": "OBJECTOBJECT",
+          "display_cell": "[OBJECT OBJECT]",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 ([OBJECT OBJECT]): La muestra 'A' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda [OBJECT OBJECT]: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "0012",
+          "muestra": "A"
+        },
+        {
+          "celda_mapeo": "0012",
+          "muestra": "A"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "12",
+          "display_cell": "0012",
+          "sample": "A"
+        },
+        {
+          "group_key": "12",
+          "display_cell": "0012",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (0012): La muestra 'A' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda 0012: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL000000000000000000000000000000001",
+          "muestra": "A"
+        },
+        {
+          "celda_mapeo": "CELL000000000000000000000000000000001",
+          "muestra": "A"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL000000000000000000000000000000001",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1",
+          "display_cell": "CELL000000000000000000000000000000001",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL000000000000000000000000000000001): La muestra 'A' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL000000000000000000000000000000001: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL9007199254740993",
+          "muestra": "A"
+        },
+        {
+          "celda_mapeo": "CELL9007199254740993",
+          "muestra": "A"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL9007199254740992",
+          "display_cell": "CELL9007199254740993",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL9007199254740992",
+          "display_cell": "CELL9007199254740993",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL9007199254740993): La muestra 'A' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL9007199254740993: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C, D)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "celda_mapeo": "CELL1000000000000000000000",
+          "muestra": "A"
+        },
+        {
+          "celda_mapeo": "CELL1000000000000000000000",
+          "muestra": "A"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL1e+21",
+          "display_cell": "CELL1000000000000000000000",
+          "sample": "A"
+        },
+        {
+          "group_key": "CELL1e+21",
+          "display_cell": "CELL1000000000000000000000",
+          "sample": "A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-muestra-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRA_DUPLICADA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL1000000000000000000000): La muestra 'A' está duplicada (ya existe en la fila 1)."
+        },
+        {
+          "fieldId": "plt-muestra-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_MUESTRAS_CANTIDAD_ABCD",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "Celda CELL1000000000000000000000: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: 2; faltan: B, C, D)."
+        }
+      ]
+    }
+  ]
+}

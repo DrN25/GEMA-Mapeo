@@ -1,0 +1,4342 @@
+{
+  "source_hashes": {
+    "app\\validation\\excel.py": "6009de39bda08a0e836d5d7488c63f7a0eaa9b0cd58e079ad8bc5473f8f6033c",
+    "app\\validation\\registry.py": "c23484a4fa3747700fcea7baa18bacc8cfb7ed03846ae56099852a40b69019d7"
+  },
+  "scenarios": [
+    {
+      "name": "same-block",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 3,
+        "total_celdas_evaluadas": 231,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 3,
+          "total_ok": 3,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 3,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "reopened",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791100,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791110,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 3,
+        "total_celdas_evaluadas": 231,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 3,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 4,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "CELDA",
+            "valor_actual": null,
+            "rule_code": "ERR_CODIGO_CELDA_DUPLICADO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "El código de celda 'A' está repetido en el archivo (aparece primero en la fila 2).",
+            "mensaje_no_admin": "El código de celda 'A' está repetido en el archivo (aparece primero en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "three-reopens",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791100,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791110,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791100,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791110,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 5,
+        "total_celdas_evaluadas": 385,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 5,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 3,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 4,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "CELDA",
+            "valor_actual": null,
+            "rule_code": "ERR_CODIGO_CELDA_DUPLICADO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "El código de celda 'A' está repetido en el archivo (aparece primero en la fila 2).",
+            "mensaje_no_admin": "El código de celda 'A' está repetido en el archivo (aparece primero en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 5,
+            "celda_padre": "B",
+            "celda_hija": "B-1",
+            "columna": "CELDA",
+            "valor_actual": null,
+            "rule_code": "ERR_CODIGO_CELDA_DUPLICADO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "El código de celda 'B' está repetido en el archivo (aparece primero en la fila 3).",
+            "mensaje_no_admin": "El código de celda 'B' está repetido en el archivo (aparece primero en la fila 3).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 6,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "CELDA",
+            "valor_actual": null,
+            "rule_code": "ERR_CODIGO_CELDA_DUPLICADO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "El código de celda 'A' está repetido en el archivo (aparece primero en la fila 2).",
+            "mensaje_no_admin": "El código de celda 'A' está repetido en el archivo (aparece primero en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 3,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "case-sensitive",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "a",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "a",
+            "celda_hija": "a-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 791000,
+            "rule_code": "ERR_COORDENADAS_CELDA_DUPLICADAS",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La celda 'a' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "mensaje_no_admin": "La celda 'a' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "a": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "changed-campaign",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50,
+          "Campana": 2021
+        },
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50,
+          "Campana": 2022
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "explicit-block",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50,
+          "CELDA_DUPLICADA_IGNORE": "A"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "CELDA",
+            "valor_actual": null,
+            "rule_code": "ERR_CODIGO_CELDA_DUPLICADO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "El código de celda 'A' está repetido en el archivo (aparece primero en la fila 2).",
+            "mensaje_no_admin": "El código de celda 'A' está repetido en el archivo (aparece primero en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "first-reference",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "C",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 3,
+        "total_celdas_evaluadas": 231,
+        "metricas_globales": {
+          "total_celdas_padre": 3,
+          "total_celdas_hija_procesadas": 3,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "B",
+            "celda_hija": "B-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 791000,
+            "rule_code": "ERR_COORDENADAS_CELDA_DUPLICADAS",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La celda 'B' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "mensaje_no_admin": "La celda 'B' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 4,
+            "celda_padre": "C",
+            "celda_hija": "C-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 791000,
+            "rule_code": "ERR_COORDENADAS_CELDA_DUPLICADAS",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La celda 'C' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "mensaje_no_admin": "La celda 'C' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "C": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "swapped-endpoints",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791010,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791000,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 2
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "missing-coordinates",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": null,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": null,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 2,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "COTA_FROM",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'COTA_FROM'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'COTA_FROM'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 3,
+            "celda_padre": "B",
+            "celda_hija": "B-1",
+            "columna": "COTA_FROM",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'COTA_FROM'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'COTA_FROM'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "invalid-origin",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 0,
+          "NORTE_FROM": 0,
+          "COTA_FROM": 0,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 0,
+          "NORTE_FROM": 0,
+          "COTA_FROM": 0,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 4,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 0,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada ESTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada ESTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "NORTE_FROM",
+            "valor_actual": 0,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada NORTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada NORTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 3,
+            "celda_padre": "B",
+            "celda_hija": "B-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 0,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada ESTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada ESTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 3,
+            "celda_padre": "B",
+            "celda_hija": "B-1",
+            "columna": "NORTE_FROM",
+            "valor_actual": 0,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada NORTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada NORTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "coordinate-key-0",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "B",
+            "celda_hija": "B-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 791000,
+            "rule_code": "ERR_COORDENADAS_CELDA_DUPLICADAS",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La celda 'B' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "mensaje_no_admin": "La celda 'B' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "coordinate-key-0.001",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000.001,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010.001,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "B",
+            "celda_hija": "B-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 791000.0,
+            "rule_code": "ERR_COORDENADAS_CELDA_DUPLICADAS",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La celda 'B' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "mensaje_no_admin": "La celda 'B' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "coordinate-key-0.004",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000.004,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010.004,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "B",
+            "celda_hija": "B-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 791000.0,
+            "rule_code": "ERR_COORDENADAS_CELDA_DUPLICADAS",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La celda 'B' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "mensaje_no_admin": "La celda 'B' tiene las mismas coordenadas FROM-TO que la celda 'A' (registrada en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "coordinate-key-0.005",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000.005,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010.005,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 2
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "coordinate-key-0.006",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000.006,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010.006,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 2
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "coordinate-key-0.009",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000.009,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010.009,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 2
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "coordinate-key-0.01",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000.01,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010.01,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 2
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "coordinate-key-0.049",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000.049,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010.049,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 2
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "coordinate-key-0.05",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791000.05,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010.05,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 2
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-None-None",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": null
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": null,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "DIP_TALUD",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-None--52",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": null
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -52,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "DIP_TALUD",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-None--50",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": null
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -50,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "DIP_TALUD",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-None--1",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": null
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -1,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "DIP_TALUD",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-None-0",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": null
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 0,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "DIP_TALUD",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-None-48",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": null
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 48,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "DIP_TALUD",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-None-52",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": null
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 52,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "DIP_TALUD",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-None-52.001",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": null
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 52.001,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "A",
+            "celda_hija": "A-1",
+            "columna": "DIP_TALUD",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--50-None",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": null,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--50--52",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -52,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--50--50",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -50,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--50--1",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -1,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--50-0",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 0,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 0,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 0.0°) difiere del valor esperado (-50.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 0.0°) difiere del valor esperado (-50.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--50-48",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 48,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--50-52",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 52,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--50-52.001",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 52.001,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 52.0,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 52.001°) difiere del valor esperado (-50.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 52.001°) difiere del valor esperado (-50.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--1-None",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -1
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": null,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--1--52",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -1
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -52,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": -52,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: -52.0°) difiere del valor esperado (-1.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: -52.0°) difiere del valor esperado (-1.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--1--50",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -1
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -50,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": -50,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: -50.0°) difiere del valor esperado (-1.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: -50.0°) difiere del valor esperado (-1.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--1--1",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -1
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -1,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--1-0",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -1
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 0,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--1-48",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -1
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 48,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 48,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 48.0°) difiere del valor esperado (-1.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 48.0°) difiere del valor esperado (-1.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--1-52",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -1
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 52,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 52,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 52.0°) difiere del valor esperado (-1.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 52.0°) difiere del valor esperado (-1.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip--1-52.001",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": -1
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 52.001,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 52.0,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 52.001°) difiere del valor esperado (-1.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 52.001°) difiere del valor esperado (-1.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-0-None",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 0
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": null,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-0--52",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 0
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -52,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": -52,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: -52.0°) difiere del valor esperado (0.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: -52.0°) difiere del valor esperado (0.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-0--50",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 0
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -50,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": -50,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: -50.0°) difiere del valor esperado (0.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: -50.0°) difiere del valor esperado (0.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-0--1",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 0
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -1,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-0-0",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 0
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 0,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-0-48",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 0
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 48,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 48,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 48.0°) difiere del valor esperado (0.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 48.0°) difiere del valor esperado (0.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-0-52",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 0
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 52,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 52,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 52.0°) difiere del valor esperado (0.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 52.0°) difiere del valor esperado (0.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-0-52.001",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 0
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 52.001,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 52.0,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 52.001°) difiere del valor esperado (0.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 52.001°) difiere del valor esperado (0.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-50-None",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": null,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-50--52",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -52,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-50--50",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -50,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-50--1",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": -1,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-50-0",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 0,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 0,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 0.0°) difiere del valor esperado (50.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 0.0°) difiere del valor esperado (50.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-50-48",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 48,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-50-52",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 52,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "dip-50-52.001",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 52.001,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 2,
+        "total_celdas_evaluadas": 154,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 2,
+          "total_ok": 2,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 52.0,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 52.001°) difiere del valor esperado (50.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 52.001°) difiere del valor esperado (50.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "name": "new-parent-dip",
+      "rows": [
+        {
+          "CELDA": "A",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "A",
+          "DIP_TALUD": 53,
+          "TIPO": "-1"
+        },
+        {
+          "CELDA": "B",
+          "ESTE_FROM": 791100,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791110,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "TIPO": "-1",
+          "DIP_TALUD": 50
+        },
+        {
+          "CELDA": "B",
+          "DIP_TALUD": -50,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 4,
+        "total_celdas_evaluadas": 308,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 4,
+          "total_ok": 4,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 2
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "A",
+            "celda_hija": "A-2",
+            "columna": "DIP_TALUD",
+            "valor_actual": 53,
+            "rule_code": "WRN_DIP_TALUD_DISCREPANCIA",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La inclinación del talud (DIP_TALUD: 53.0°) difiere del valor esperado (50.0°). Supera la tolerancia de 2°.",
+            "mensaje_no_admin": "La inclinación del talud (DIP_TALUD: 53.0°) difiere del valor esperado (50.0°). Supera la tolerancia de 2°.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "A": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "B": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "ERR_CODIGO_CELDA_DUPLICADO": {
+      "code": "ERR_CODIGO_CELDA_DUPLICADO",
+      "category_code": "CAT_DUPLICADOS_CELDA",
+      "columns": [
+        "CELDA"
+      ],
+      "message_template": "El código de celda '{codigo}' está repetido en el archivo (aparece primero en la fila {fila_orig}).",
+      "observation_template": "El código de celda '{codigo}' está repetido en el archivo (aparece primero en la fila {fila_orig}).",
+      "recommendation_template": "",
+      "description": "Revisa que el código de la celda no se repita en filas separadas del archivo.",
+      "technical_formula": "Código de celda único en el archivo",
+      "example_ok": "Celda 'FW-101' registrada en un solo bloque continuo de filas",
+      "example_error": "Celda 'FW-101' reaparece en la fila 450 después de haber cerrado en la fila 35",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "enabled": true,
+      "scope": [
+        "backend"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "severity": "ALERTA"
+    },
+    "ERR_COORDENADAS_CELDA_DUPLICADAS": {
+      "code": "ERR_COORDENADAS_CELDA_DUPLICADAS",
+      "category_code": "CAT_DUPLICADOS_GEOMETRIA",
+      "columns": [
+        "ESTE_FROM",
+        "NORTE_FROM",
+        "COTA_FROM",
+        "ESTE_TO",
+        "NORTE_TO",
+        "COTA_TO"
+      ],
+      "message_template": "La celda '{codigo}' tiene las mismas coordenadas FROM-TO que la celda '{otro_codigo}' (registrada en la fila {fila_orig}).",
+      "observation_template": "La celda '{codigo}' tiene las mismas coordenadas FROM-TO que la celda '{otro_codigo}' (registrada en la fila {fila_orig}).",
+      "recommendation_template": "",
+      "description": "Revisa que dos celdas con distinto nombre no tengan las mismas coordenadas de inicio y fin.",
+      "technical_formula": "‖FROM_A - FROM_B‖ ≤ 0.05 m ∧ ‖TO_A - TO_B‖ ≤ 0.05 m",
+      "example_ok": "Celda A en [FROM1 -> TO1] y Celda B en [FROM2 -> TO2]",
+      "example_error": "Celda A y Celda B tienen exactamente las mismas coordenadas UTM de inicio y fin",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "enabled": true,
+      "scope": [
+        "backend"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "severity": "ALERTA"
+    },
+    "WRN_DIP_TALUD_DISCREPANCIA": {
+      "code": "WRN_DIP_TALUD_DISCREPANCIA",
+      "category_code": "CAT_DIP_TALUD_DISCREPANCIA",
+      "columns": [
+        "DIP_TALUD"
+      ],
+      "message_template": "La inclinación del talud (DIP_TALUD: {actual}°) difiere del valor esperado ({expected}°). Supera la tolerancia de 2°.",
+      "observation_template": "La inclinación del talud (DIP_TALUD: {actual}°) difiere del valor esperado ({expected}°). Supera la tolerancia de 2°.",
+      "recommendation_template": "",
+      "description": "",
+      "technical_formula": "",
+      "example_ok": "",
+      "example_error": "",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "enabled": true,
+      "scope": [
+        "backend"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "severity": "ADVERTENCIA"
+    }
+  },
+  "categories": {
+    "CAT_DUPLICADOS_CELDA": {
+      "code": "CAT_DUPLICADOS_CELDA",
+      "name": "Código de celda repetido en el archivo.",
+      "observation_name": "Código de celda repetido en el archivo.",
+      "severity": "ALERTA"
+    },
+    "CAT_DUPLICADOS_GEOMETRIA": {
+      "code": "CAT_DUPLICADOS_GEOMETRIA",
+      "name": "Coordenadas FROM-TO repetidas en otra celda.",
+      "observation_name": "Coordenadas FROM-TO repetidas en otra celda.",
+      "severity": "ALERTA"
+    },
+    "CAT_DIP_TALUD_DISCREPANCIA": {
+      "code": "CAT_DIP_TALUD_DISCREPANCIA",
+      "name": "Diferencia entre DIP_TALUD y el valor esperado de la celda.",
+      "observation_name": "Diferencia entre DIP_TALUD y el valor esperado de la celda.",
+      "severity": "ADVERTENCIA"
+    }
+  },
+  "registry_order": [
+    "ERR_DIP_TALUD_RANGO",
+    "ERR_AGUA_76_CODIGO_INVALIDO",
+    "ERR_AGUA_89_CODIGO_INVALIDO",
+    "ERR_AGUA_76_LIMITE_EXCEDIDO",
+    "ERR_AGUA_89_LIMITE_EXCEDIDO",
+    "ERR_AGUA_76_INCONGRUENTE",
+    "ERR_AGUA_89_INCONGRUENTE",
+    "WRN_AGUA_76_VALOR_MEDIO",
+    "WRN_AGUA_89_VALOR_MEDIO",
+    "ERR_DUREZA_76_INVALIDA",
+    "ERR_DUREZA_89_INVALIDA",
+    "ERR_RESISTENCIA_76_LIMITE_EXCEDIDO",
+    "ERR_RESISTENCIA_89_LIMITE_EXCEDIDO",
+    "ERR_RESISTENCIA_76_INCONGRUENTE",
+    "ERR_RESISTENCIA_89_INCONGRUENTE",
+    "WRN_RESISTENCIA_76_VALOR_ALEJADO",
+    "WRN_RESISTENCIA_89_VALOR_ALEJADO",
+    "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+    "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+    "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+    "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+    "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+    "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+    "WRN_RQD_VAL_76_VALOR_ALEJADO",
+    "WRN_RQD_VAL_89_VALOR_ALEJADO",
+    "ERR_RQD_76_SUPERIOR_100",
+    "ERR_RQD_89_SUPERIOR_100",
+    "ERR_RQD_76_INCONGRUENTE",
+    "ERR_RQD_89_INCONGRUENTE",
+    "ERR_ESPACIAMIENTO_PROMEDIO_76_NEGATIVO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_89_NEGATIVO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_76_CERO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_89_CERO",
+    "ERR_ESPACIAMIENTO_VALOR_76_RANGO",
+    "ERR_ESPACIAMIENTO_VALOR_89_RANGO",
+    "WRN_ESPACIAMIENTO_VALOR_76_VALOR_MEDIO",
+    "WRN_ESPACIAMIENTO_VALOR_89_VALOR_MEDIO",
+    "ERR_ESPACIAMIENTO_VALOR_76_NO_ALINEADO",
+    "ERR_ESPACIAMIENTO_VALOR_89_NO_ALINEADO",
+    "WRN_TIPO_ESTRUCTURA_J",
+    "ERR_TIPO_ESTRUCTURA_INVALIDO",
+    "ERR_RELLENO_1_INVALIDO",
+    "ERR_RELLENO_2_INVALIDO",
+    "ERR_JRC_RANGO",
+    "ERR_RUGOSIDAD_RANGO",
+    "ERR_FORMA_ESTRUCTURA_INVALIDA",
+    "ERR_ALTERACION_INVALIDA",
+    "ERR_ESPESOR_NEGATIVO",
+    "ERR_ABERTURA_NEGATIVO",
+    "ERR_ESPESOR_SUPERIOR_ABERTURA",
+    "ERR_ABERTURA_EXCEDE_CELDA",
+    "ERR_CONTINUIDAD_NEGATIVA",
+    "ERR_ESPACIAMIENTO_NEGATIVO",
+    "ERR_DIP_ESTRUC_RANGO",
+    "ERR_NUMERO_ESTRUCTURAS_DECIMAL",
+    "ERR_LITOLOGIA_COMBINACION_INVALIDA",
+    "ERR_UNIDAD_LITOLOGICA_INCONGRUENTE",
+    "ERR_UCS_DIVERGENTE_IS50",
+    "WRN_UCS_VS_IS50_K_DIVERGENTE",
+    "ERR_CELDA_PADRE_MISSING",
+    "ERR_CAMPO_OBLIGATORIO_VACIO",
+    "ERR_RMR_76_CERO",
+    "ERR_RMR_89_CERO",
+    "WRN_DIP_TALUD_DISCREPANCIA",
+    "WRN_DIP_DISCREPANCIA_COORD",
+    "WRN_AZ_HOLE_DISCREPANCIA",
+    "WRN_DIP_DIR_TALUD_DISCREPANCIA",
+    "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+    "GEOM_ERR_SEGMENTO_DEGENERADO",
+    "GEOM_WRN_COTA_VS_NIVEL",
+    "ERR_CODIGO_CELDA_DUPLICADO",
+    "ERR_COORDENADAS_CELDA_DUPLICADAS",
+    "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+    "ERR_DISTANCIA_ESTRUCTURA_EXCEDE_CELDA",
+    "ERR_COORD_ESTRUCTURA_FUERA_DE_CELDA",
+    "ERR_COORD_ESTRUCTURA_DISCREPANCIA_CALCULO",
+    "LARGO_CERO",
+    "LARGO_NEGATIVO",
+    "LARGO_MAXIMO",
+    "ALTURA_CERO",
+    "ALTURA_NEGATIVA",
+    "ALTURA_MAXIMA",
+    "DIP_HW_RANGO",
+    "DIPDIR_TALUD_RANGO",
+    "AZ_HW_RANGO",
+    "DIP_DIR_RANGO",
+    "FASE_CERO",
+    "FASE_NEGATIVA",
+    "NIVEL_CERO",
+    "NIVEL_NEGATIVO",
+    "N_ESTRUCTURAS_CERO",
+    "N_ESTRUCTURAS_NEGATIVO",
+    "DIP_ESTRUCTURA_ENTERO",
+    "DIP_DIR_ENTERO",
+    "JRC_ENTERO",
+    "RUGOSIDAD_ENTERO",
+    "GSI_VISUAL_ENTERO",
+    "DISTANCIA_CERO",
+    "ABERTURA_CERO_CON_ESPESOR",
+    "ESPESOR_SUPERA_LARGO",
+    "ESPESOR_NO_CERO_RELLENO_LIMPIO",
+    "ESPACIAMIENTO_EXCEDE_LARGO",
+    "FECHA_CAMPANA_ANIO",
+    "JRC_RUGOSIDAD_CATALOGO",
+    "GSI_VISUAL_NEGATIVO",
+    "GSI_VISUAL_RANGO",
+    "ERR_VALOR_NUMERICO_INVALIDO"
+  ]
+}

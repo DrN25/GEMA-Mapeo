@@ -283,8 +283,6 @@ export interface PltColumnConfig {
 }
 
 export const CAT_TIPO_LITOLOGICO = ["INTRUSIVOS", "SEDIMENTARIOS", "METAMORFICAS", "BRECHAS", "ENDOSKARN"];
-export const CAT_TIPO_FRACTURA = ["M", "E", "C"];
-export const CAT_DIRECCION_ROTURA = ["Pa", "Pe", "NA"];
 
 export const ISRM_TABLE = [
     { indice: "R0", minUcs: 0.25, maxUcs: 1, denominacion: "Extremadamente débil" },
@@ -325,8 +323,8 @@ export const PLT_COLUMN_DEFS: PltColumnConfig[] = [
     { key: "muestra_valida_ancho", label: COLUMN_LABELS.muestra_valida_ancho, type: "text", width: 115, group: 4, computed: true },
 
     { key: "fuerza_p", label: COLUMN_LABELS.fuerza_p, type: "decimal", width: 90, group: 5, synonyms: ["fuerza p", "fuerzap", "fuerza p (kn)", "fuerzap(kn)", "fuerza\np\n(kn)", "fuerza p (kn)"] },
-    { key: "direccion_rotura", label: COLUMN_LABELS.direccion_rotura, type: "select", width: 110, group: 5, options: CAT_DIRECCION_ROTURA, synonyms: ["direccion rotura", "dirección rotura", "dirección de ruptura", "direccion_rotura"] },
-    { key: "tipo_fractura", label: COLUMN_LABELS.tipo_fractura, type: "select", width: 110, group: 5, options: CAT_TIPO_FRACTURA, synonyms: ["tipo fractura", "tipo de fractura", "tipo_fractura"] },
+    { key: "direccion_rotura", label: COLUMN_LABELS.direccion_rotura, type: "select", width: 110, group: 5, options: [], synonyms: ["direccion rotura", "dirección rotura", "dirección de ruptura", "direccion_rotura"] },
+    { key: "tipo_fractura", label: COLUMN_LABELS.tipo_fractura, type: "select", width: 110, group: 5, options: [], synonyms: ["tipo fractura", "tipo de fractura", "tipo_fractura"] },
 
     { key: "diametro_equivalente", label: COLUMN_LABELS.diametro_equivalente, type: "decimal", width: 120, group: 6, computed: true, synonyms: ["diametro equivalente (cm)", "diametro equivalente", "diámetro equivalente (cm)", "diámetro equivalente", "diametro equivalente (mm)", "diámetro equivalente (mm)", "diam equiv", "diam equiv de", "de (cm)", "de (mm)"] },
     { key: "f", label: COLUMN_LABELS.f, type: "decimal", width: 85, group: 6, computed: true },

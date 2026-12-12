@@ -1,3 +1,4 @@
+import { formatNumericDisplay } from '../../utils/numericDisplay';
 import React, { useState, useRef, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 
@@ -237,7 +238,7 @@ export const FORMULA_DEFS: Record<string, FormulaDef> = {
             if (!params) return "";
             const { ucs, discreto, continuo, val } = params;
             if (ucs !== undefined && ucs > 0) {
-                return `UCS: ${ucs.toFixed(1)} MPa ➔ (Discreto: ${discreto ?? '—'} + Continuo: ${continuo !== undefined ? continuo.toFixed(2) : '—'}) / 2 = ${val !== undefined ? val.toFixed(2) : '—'}`;
+                return `UCS: ${formatNumericDisplay(ucs, 1)} MPa ➔ (Discreto: ${discreto ?? '—'} + Continuo: ${continuo !== undefined ? continuo.toFixed(2) : '—'}) / 2 = ${val !== undefined ? val.toFixed(2) : '—'}`;
             }
             return `Grado: "${params?.code || '—'}" ➔ Rating: ${params?.val ?? '—'}`;
         }

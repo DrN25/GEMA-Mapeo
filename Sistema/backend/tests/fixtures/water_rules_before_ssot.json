@@ -1,0 +1,5271 @@
+{
+  "scenarios": [
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          -2,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          1,
+          "WRN_AGUA_76_VALOR_MEDIO",
+          {
+            "value": 1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_AGUA_76_VALOR_MEDIO",
+          "El valor de agua '76 (1) no es un valor estándar del catálogo. Opciones: [10, 7, 4, 0].",
+          "El valor de agua '76 (1) no es un valor estándar del catálogo.",
+          "Opciones: [10, 7, 4, 0]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": 7
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": 10
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          15,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          16,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": 7.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": null,
+        "CONDICION DE AGUA VALOR  '76": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          -2,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          1,
+          "WRN_AGUA_76_VALOR_MEDIO",
+          {
+            "value": 1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_AGUA_76_VALOR_MEDIO",
+          "El valor de agua '76 (1) no es un valor estándar del catálogo. Opciones: [10, 7, 4, 0].",
+          "El valor de agua '76 (1) no es un valor estándar del catálogo.",
+          "Opciones: [10, 7, 4, 0]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": 7
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": 10
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          15,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          16,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": 7.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "",
+        "CONDICION DE AGUA VALOR  '76": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          -2,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          1,
+          "WRN_AGUA_76_VALOR_MEDIO",
+          {
+            "value": 1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_AGUA_76_VALOR_MEDIO",
+          "El valor de agua '76 (1) no es un valor estándar del catálogo. Opciones: [10, 7, 4, 0].",
+          "El valor de agua '76 (1) no es un valor estándar del catálogo.",
+          "Opciones: [10, 7, 4, 0]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": 7
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": 10
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          15,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          16,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": 7.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "-1",
+        "CONDICION DE AGUA VALOR  '76": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          -2,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          0,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 0,
+            "code_val": "c",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (0) no coincide con el código 'c'. Debe ser 10.",
+          "El valor de agua '76 (0) no coincide con el código 'c'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          1,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 1,
+            "code_val": "c",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (1) no coincide con el código 'c'. Debe ser 10.",
+          "El valor de agua '76 (1) no coincide con el código 'c'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          4,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 4,
+            "code_val": "c",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (4) no coincide con el código 'c'. Debe ser 10.",
+          "El valor de agua '76 (4) no coincide con el código 'c'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          7,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "c",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (7) no coincide con el código 'c'. Debe ser 10.",
+          "El valor de agua '76 (7) no coincide con el código 'c'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": 10
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          15,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          16,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          7,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "c",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (7) no coincide con el código 'c'. Debe ser 10.",
+          "El valor de agua '76 (7) no coincide con el código 'c'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "c",
+        "CONDICION DE AGUA VALOR  '76": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          -2,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          0,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 0,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (0) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '76 (0) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          1,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 1,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (1) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '76 (1) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          4,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 4,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (4) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '76 (4) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          7,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (7) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '76 (7) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": 10
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          15,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          16,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          7,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (7) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '76 (7) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": " H ",
+        "CONDICION DE AGUA VALOR  '76": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          -2,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          0,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 0,
+            "code_val": "M",
+            "expected": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (0) no coincide con el código 'M'. Debe ser 7.",
+          "El valor de agua '76 (0) no coincide con el código 'M'.",
+          "Debe ser 7."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          1,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 1,
+            "code_val": "M",
+            "expected": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (1) no coincide con el código 'M'. Debe ser 7.",
+          "El valor de agua '76 (1) no coincide con el código 'M'.",
+          "Debe ser 7."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          4,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 4,
+            "code_val": "M",
+            "expected": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (4) no coincide con el código 'M'. Debe ser 7.",
+          "El valor de agua '76 (4) no coincide con el código 'M'.",
+          "Debe ser 7."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": 7
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          10,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 10,
+            "code_val": "M",
+            "expected": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (10) no coincide con el código 'M'. Debe ser 7.",
+          "El valor de agua '76 (10) no coincide con el código 'M'.",
+          "Debe ser 7."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          15,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          16,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": 7.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "M",
+        "CONDICION DE AGUA VALOR  '76": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          -2,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          0,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 0,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (0) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '76 (0) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          1,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 1,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (1) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '76 (1) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          7,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (7) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '76 (7) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          10,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 10,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (10) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '76 (10) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          15,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          16,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          7,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (7) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '76 (7) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "E",
+        "CONDICION DE AGUA VALOR  '76": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          -2,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          1,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 1,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (1) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '76 (1) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          4,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 4,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (4) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '76 (4) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          7,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (7) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '76 (7) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          10,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 10,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (10) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '76 (10) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          15,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          16,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          7,
+          "ERR_AGUA_76_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_INCONGRUENTE",
+          "El valor de agua '76 (7) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '76 (7) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "F",
+        "CONDICION DE AGUA VALOR  '76": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": null
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": ""
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": "-1"
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          -2,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          1,
+          "WRN_AGUA_76_VALOR_MEDIO",
+          {
+            "value": 1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "WRN_AGUA_76_VALOR_MEDIO",
+          "El valor de agua '76 (1) no es un valor estándar del catálogo. Opciones: [10, 7, 4, 0].",
+          "El valor de agua '76 (1) no es un valor estándar del catálogo.",
+          "Opciones: [10, 7, 4, 0]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          15,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          16,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA VALOR  '76": "bad"
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": null
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": ""
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": "-1"
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          -2,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (-2) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          1,
+          "WRN_AGUA_76_VALOR_MEDIO",
+          {
+            "value": 1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "WRN_AGUA_76_VALOR_MEDIO",
+          "El valor de agua '76 (1) no es un valor estándar del catálogo. Opciones: [10, 7, 4, 0].",
+          "El valor de agua '76 (1) no es un valor estándar del catálogo.",
+          "Opciones: [10, 7, 4, 0]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          15,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (15) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          16,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (16) está fuera de la escala [0, 10].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": 0,
+        "CONDICION DE AGUA VALOR  '76": "bad"
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "0",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          -2,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          1,
+          "WRN_AGUA_89_VALOR_MEDIO",
+          {
+            "value": 1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_AGUA_89_VALOR_MEDIO",
+          "El valor de agua '89 (1) no es un valor estándar del catálogo. Opciones: [15, 10, 7, 4, 0].",
+          "El valor de agua '89 (1) no es un valor estándar del catálogo.",
+          "Opciones: [15, 10, 7, 4, 0]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": 7
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": 10
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": 15
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": 7.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": null,
+        "CONDICION DE AGUA VALOR '89": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          -2,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          1,
+          "WRN_AGUA_89_VALOR_MEDIO",
+          {
+            "value": 1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_AGUA_89_VALOR_MEDIO",
+          "El valor de agua '89 (1) no es un valor estándar del catálogo. Opciones: [15, 10, 7, 4, 0].",
+          "El valor de agua '89 (1) no es un valor estándar del catálogo.",
+          "Opciones: [15, 10, 7, 4, 0]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": 7
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": 10
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": 15
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": 7.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "",
+        "CONDICION DE AGUA VALOR '89": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          -2,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          1,
+          "WRN_AGUA_89_VALOR_MEDIO",
+          {
+            "value": 1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_AGUA_89_VALOR_MEDIO",
+          "El valor de agua '89 (1) no es un valor estándar del catálogo. Opciones: [15, 10, 7, 4, 0].",
+          "El valor de agua '89 (1) no es un valor estándar del catálogo.",
+          "Opciones: [15, 10, 7, 4, 0]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": 7
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": 10
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": 15
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": 7.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "-1",
+        "CONDICION DE AGUA VALOR '89": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          -2,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          0,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 0,
+            "code_val": "c",
+            "expected": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (0) no coincide con el código 'c'. Debe ser 15.",
+          "El valor de agua '89 (0) no coincide con el código 'c'.",
+          "Debe ser 15."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          1,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 1,
+            "code_val": "c",
+            "expected": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (1) no coincide con el código 'c'. Debe ser 15.",
+          "El valor de agua '89 (1) no coincide con el código 'c'.",
+          "Debe ser 15."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          4,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 4,
+            "code_val": "c",
+            "expected": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (4) no coincide con el código 'c'. Debe ser 15.",
+          "El valor de agua '89 (4) no coincide con el código 'c'.",
+          "Debe ser 15."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          7,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "c",
+            "expected": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (7) no coincide con el código 'c'. Debe ser 15.",
+          "El valor de agua '89 (7) no coincide con el código 'c'.",
+          "Debe ser 15."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          10,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 10,
+            "code_val": "c",
+            "expected": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (10) no coincide con el código 'c'. Debe ser 15.",
+          "El valor de agua '89 (10) no coincide con el código 'c'.",
+          "Debe ser 15."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": 15
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          7,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "c",
+            "expected": 15
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (7) no coincide con el código 'c'. Debe ser 15.",
+          "El valor de agua '89 (7) no coincide con el código 'c'.",
+          "Debe ser 15."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "c",
+        "CONDICION DE AGUA VALOR '89": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          -2,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          0,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 0,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (0) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '89 (0) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          1,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 1,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (1) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '89 (1) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          4,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 4,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (4) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '89 (4) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          7,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (7) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '89 (7) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": 10
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          15,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 15,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (15) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '89 (15) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          7,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "H",
+            "expected": 10
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (7) no coincide con el código 'H'. Debe ser 10.",
+          "El valor de agua '89 (7) no coincide con el código 'H'.",
+          "Debe ser 10."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": " H ",
+        "CONDICION DE AGUA VALOR '89": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          -2,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          0,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 0,
+            "code_val": "M",
+            "expected": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (0) no coincide con el código 'M'. Debe ser 7.",
+          "El valor de agua '89 (0) no coincide con el código 'M'.",
+          "Debe ser 7."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          1,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 1,
+            "code_val": "M",
+            "expected": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (1) no coincide con el código 'M'. Debe ser 7.",
+          "El valor de agua '89 (1) no coincide con el código 'M'.",
+          "Debe ser 7."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          4,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 4,
+            "code_val": "M",
+            "expected": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (4) no coincide con el código 'M'. Debe ser 7.",
+          "El valor de agua '89 (4) no coincide con el código 'M'.",
+          "Debe ser 7."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": 7
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          10,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 10,
+            "code_val": "M",
+            "expected": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (10) no coincide con el código 'M'. Debe ser 7.",
+          "El valor de agua '89 (10) no coincide con el código 'M'.",
+          "Debe ser 7."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          15,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 15,
+            "code_val": "M",
+            "expected": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (15) no coincide con el código 'M'. Debe ser 7.",
+          "El valor de agua '89 (15) no coincide con el código 'M'.",
+          "Debe ser 7."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": 7.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "M",
+        "CONDICION DE AGUA VALOR '89": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          -2,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          0,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 0,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (0) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '89 (0) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          1,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 1,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (1) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '89 (1) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          7,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (7) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '89 (7) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          10,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 10,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (10) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '89 (10) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          15,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 15,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (15) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '89 (15) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          7,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "E",
+            "expected": 4
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (7) no coincide con el código 'E'. Debe ser 4.",
+          "El valor de agua '89 (7) no coincide con el código 'E'.",
+          "Debe ser 4."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "E",
+        "CONDICION DE AGUA VALOR '89": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          -2,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          1,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 1,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (1) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '89 (1) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          4,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 4,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (4) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '89 (4) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          7,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (7) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '89 (7) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          10,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 10,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (10) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '89 (10) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          15,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 15,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (15) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '89 (15) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA VALOR '89",
+          7,
+          "ERR_AGUA_89_INCONGRUENTE",
+          {
+            "value": 7,
+            "code_val": "F",
+            "expected": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_INCONGRUENTE",
+          "El valor de agua '89 (7) no coincide con el código 'F'. Debe ser 0.",
+          "El valor de agua '89 (7) no coincide con el código 'F'.",
+          "Debe ser 0."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "F",
+        "CONDICION DE AGUA VALOR '89": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": null
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": ""
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": "-1"
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR '89",
+          -2,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR '89",
+          1,
+          "WRN_AGUA_89_VALOR_MEDIO",
+          {
+            "value": 1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "WRN_AGUA_89_VALOR_MEDIO",
+          "El valor de agua '89 (1) no es un valor estándar del catálogo. Opciones: [15, 10, 7, 4, 0].",
+          "El valor de agua '89 (1) no es un valor estándar del catálogo.",
+          "Opciones: [15, 10, 7, 4, 0]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR '89": "bad"
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": null
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": ""
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": "-1"
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": -2
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR '89",
+          -2,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (-2) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": 0
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": 1
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR '89",
+          1,
+          "WRN_AGUA_89_VALOR_MEDIO",
+          {
+            "value": 1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "WRN_AGUA_89_VALOR_MEDIO",
+          "El valor de agua '89 (1) no es un valor estándar del catálogo. Opciones: [15, 10, 7, 4, 0].",
+          "El valor de agua '89 (1) no es un valor estándar del catálogo.",
+          "Opciones: [15, 10, 7, 4, 0]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": 4
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": 7
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": 10
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": 15
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": 7.9
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '89": 0,
+        "CONDICION DE AGUA VALOR '89": "bad"
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '89",
+          "0",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "0",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: '0'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: '0'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONDICION DE AGUA  '76.": "bad",
+        "CONDICION DE AGUA  '89": "bad",
+        "CONDICION DE AGUA VALOR  '76": 11,
+        "CONDICION DE AGUA VALOR '89": 16
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA  '89",
+          "bad",
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR  '76",
+          11,
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          {
+            "value": 11
+          }
+        ],
+        [
+          "CONDICION DE AGUA VALOR '89",
+          16,
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          {
+            "value": 16
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_89_CODIGO_INVALIDO",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '89 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_AGUA_76_LIMITE_EXCEDIDO",
+          "El valor de agua '76 (11) está fuera de la escala [0, 10].",
+          "El valor de agua '76 (11) está fuera de la escala [0, 10].",
+          ""
+        ],
+        [
+          "ERR_AGUA_89_LIMITE_EXCEDIDO",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          "El valor de agua '89 (16) está fuera de la escala [0, 15].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "condicion_de_agua76": "h",
+        "condicion_de_agua_valor76": 1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {},
+      "expected": [],
+      "formatted": []
+    }
+  ],
+  "registry_order": [
+    "ERR_AGUA_76_CODIGO_INVALIDO",
+    "ERR_AGUA_89_CODIGO_INVALIDO",
+    "ERR_AGUA_76_LIMITE_EXCEDIDO",
+    "ERR_AGUA_89_LIMITE_EXCEDIDO",
+    "ERR_AGUA_76_INCONGRUENTE",
+    "ERR_AGUA_89_INCONGRUENTE",
+    "WRN_AGUA_76_VALOR_MEDIO",
+    "WRN_AGUA_89_VALOR_MEDIO"
+  ]
+}

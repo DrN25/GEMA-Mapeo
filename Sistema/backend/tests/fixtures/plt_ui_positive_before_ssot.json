@@ -1,0 +1,4144 @@
+{
+  "source_sha256": "56325c2ffe773286c99fdd6d9f28fe01f11561636bd6dd96b03f811717866f9d",
+  "metadata": [
+    {
+      "id": "PLT_DIMENSION_NO_POSITIVA",
+      "severity": "CRITICA",
+      "description": "Dimensiones geométricas (D, L, W1, W2) deben ser positivas (> 0)."
+    },
+    {
+      "id": "PLT_FUERZA_P_NO_POSITIVA",
+      "severity": "CRITICA",
+      "description": "La fuerza aplicada P (kN) debe ser positiva (> 0)."
+    }
+  ],
+  "cases": [
+    {
+      "rows": [],
+      "expected": [],
+      "projected": []
+    },
+    {
+      "rows": [
+        {}
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": null
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": ""
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": " "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": 0
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-espesor_d-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Espesor D (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": 0,
+            "display": "0"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": -1
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": -0.001
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-espesor_d-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Espesor D (-0.001) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": -0.001,
+            "display": "-0.001"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": 0.001
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": 0.001,
+            "display": "0.001"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": "BAD"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": "-1"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": " -1 "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": "-01"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-espesor_d-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Espesor D (-1) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": -1,
+            "display": "-1"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": "0x10"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": 16,
+            "display": "16"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": "0b10"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": 2,
+            "display": "2"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": "1e2"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": 100,
+            "display": "100"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": "1,2"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": false
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-espesor_d-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Espesor D (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": 0,
+            "display": "0"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": 1,
+            "display": "1"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": [
+            0
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-espesor_d-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Espesor D (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": 0,
+            "display": "0"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": -1e+21
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-espesor_d-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Espesor D (-1e+21) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": -1e+21,
+            "display": "-1e+21"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": -1e-7
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-espesor_d-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Espesor D (-1e-7) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": -1e-7,
+            "display": "-1e-7"
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": null
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": ""
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": " "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": 0
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-longitud_l-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Longitud L (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": 0,
+            "display": "0"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": -1
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": -0.001
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-longitud_l-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Longitud L (-0.001) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": -0.001,
+            "display": "-0.001"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": 0.001
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": 0.001,
+            "display": "0.001"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": "BAD"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": "-1"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": " -1 "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": "-01"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-longitud_l-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Longitud L (-1) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": -1,
+            "display": "-1"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": "0x10"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": 16,
+            "display": "16"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": "0b10"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": 2,
+            "display": "2"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": "1e2"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": 100,
+            "display": "100"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": "1,2"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": false
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-longitud_l-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Longitud L (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": 0,
+            "display": "0"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": 1,
+            "display": "1"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": [
+            0
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-longitud_l-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Longitud L (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": 0,
+            "display": "0"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": -1e+21
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-longitud_l-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Longitud L (-1e+21) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": -1e+21,
+            "display": "-1e+21"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "longitud_l": -1e-7
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-longitud_l-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Longitud L (-1e-7) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": -1e-7,
+            "display": "-1e-7"
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": null
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": ""
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": " "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": 0
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w1-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W1 (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": 0,
+            "display": "0"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": -1
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": -0.001
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w1-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W1 (-0.001) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": -0.001,
+            "display": "-0.001"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": 0.001
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": 0.001,
+            "display": "0.001"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": "BAD"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": "-1"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": " -1 "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": "-01"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w1-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W1 (-1) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": -1,
+            "display": "-1"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": "0x10"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": 16,
+            "display": "16"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": "0b10"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": 2,
+            "display": "2"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": "1e2"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": 100,
+            "display": "100"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": "1,2"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": false
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w1-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W1 (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": 0,
+            "display": "0"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": 1,
+            "display": "1"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": [
+            0
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w1-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W1 (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": 0,
+            "display": "0"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": -1e+21
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w1-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W1 (-1e+21) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": -1e+21,
+            "display": "-1e+21"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w1": -1e-7
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w1-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W1 (-1e-7) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": -1e-7,
+            "display": "-1e-7"
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": null
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": ""
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": " "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": 0
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w2-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W2 (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": 0,
+            "display": "0"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": -1
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": -0.001
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w2-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W2 (-0.001) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": -0.001,
+            "display": "-0.001"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": 0.001
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": 0.001,
+            "display": "0.001"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": "BAD"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": "-1"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": " -1 "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": "-01"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w2-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W2 (-1) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": -1,
+            "display": "-1"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": "0x10"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": 16,
+            "display": "16"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": "0b10"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": 2,
+            "display": "2"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": "1e2"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": 100,
+            "display": "100"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": "1,2"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": false
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w2-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W2 (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": 0,
+            "display": "0"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": 1,
+            "display": "1"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": [
+            0
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w2-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W2 (0) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": 0,
+            "display": "0"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": -1e+21
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w2-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W2 (-1e+21) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": -1e+21,
+            "display": "-1e+21"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ancho_w2": -1e-7
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-ancho_w2-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W2 (-1e-7) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": -1e-7,
+            "display": "-1e-7"
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": ""
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": " "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 0
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_FUERZA_P_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P (0 kN) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": 0,
+            "display": "0"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": -1
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": -0.001
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_FUERZA_P_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P (-0.001 kN) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": -0.001,
+            "display": "-0.001"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 0.001
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": 0.001,
+            "display": "0.001"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "N/A"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "-1"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": " -1 "
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "-01"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_FUERZA_P_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P (-1 kN) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": -1,
+            "display": "-1"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x10"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": 16,
+            "display": "16"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0b10"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": 2,
+            "display": "2"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "1e2"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": 100,
+            "display": "100"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "1,2"
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": false
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_FUERZA_P_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P (0 kN) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": 0,
+            "display": "0"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": true
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": 1,
+            "display": "1"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": []
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": [
+            0
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_FUERZA_P_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P (0 kN) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": 0,
+            "display": "0"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": {}
+        }
+      ],
+      "expected": [],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": -1e+21
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_FUERZA_P_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P (-1e+21 kN) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": -1e+21,
+            "display": "-1e+21"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": -1e-7
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_FUERZA_P_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P (-1e-7 kN) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": null,
+            "display": ""
+          },
+          "longitud_l": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w1": {
+            "value": null,
+            "display": ""
+          },
+          "ancho_w2": {
+            "value": null,
+            "display": ""
+          },
+          "fuerza_p": {
+            "value": -1e-7,
+            "display": "-1e-7"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "espesor_d": 0,
+          "longitud_l": 0,
+          "ancho_w1": 0,
+          "ancho_w2": 0,
+          "fuerza_p": 0
+        },
+        {
+          "espesor_d": -2,
+          "longitud_l": 2,
+          "ancho_w1": -3,
+          "ancho_w2": 4,
+          "fuerza_p": -4
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-espesor_d-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Espesor D (0) debe ser mayor a 0."
+        },
+        {
+          "fieldId": "plt-longitud_l-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Longitud L (0) debe ser mayor a 0."
+        },
+        {
+          "fieldId": "plt-ancho_w1-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W1 (0) debe ser mayor a 0."
+        },
+        {
+          "fieldId": "plt-ancho_w2-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Ancho W2 (0) debe ser mayor a 0."
+        },
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_FUERZA_P_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P (0 kN) debe ser mayor a 0."
+        },
+        {
+          "fieldId": "plt-espesor_d-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2: Espesor D (-2) debe ser mayor a 0."
+        },
+        {
+          "fieldId": "plt-ancho_w1-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIMENSION_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2: Ancho W1 (-3) debe ser mayor a 0."
+        },
+        {
+          "fieldId": "plt-fuerza_p-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_FUERZA_P_NO_POSITIVA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2: Fuerza P (-4 kN) debe ser mayor a 0."
+        }
+      ],
+      "projected": [
+        {
+          "espesor_d": {
+            "value": 0,
+            "display": "0"
+          },
+          "longitud_l": {
+            "value": 0,
+            "display": "0"
+          },
+          "ancho_w1": {
+            "value": 0,
+            "display": "0"
+          },
+          "ancho_w2": {
+            "value": 0,
+            "display": "0"
+          },
+          "fuerza_p": {
+            "value": 0,
+            "display": "0"
+          }
+        },
+        {
+          "espesor_d": {
+            "value": -2,
+            "display": "-2"
+          },
+          "longitud_l": {
+            "value": 2,
+            "display": "2"
+          },
+          "ancho_w1": {
+            "value": -3,
+            "display": "-3"
+          },
+          "ancho_w2": {
+            "value": 4,
+            "display": "4"
+          },
+          "fuerza_p": {
+            "value": -4,
+            "display": "-4"
+          }
+        }
+      ]
+    }
+  ]
+}

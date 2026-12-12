@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { usePltCatalogOptions } from '../../hooks/usePltCatalogOptions';
 import * as XLSX from 'xlsx';
 import {
   FileSpreadsheet,
@@ -25,8 +26,6 @@ import type { WindowHeader } from '../../utils/rmrCalculator';
 import type { QaQcAlert } from '../../utils/qaQcRules';
 import {
   PLT_COLUMN_DEFS as COLS,
-  CAT_DIRECCION_ROTURA,
-  CAT_TIPO_FRACTURA,
   CAT_TIPO_LITOLOGICO,
   ISRM_TABLE,
   applyLitoCascade,
@@ -42,6 +41,7 @@ import {
 } from '../../utils/geomecColumns';
 
 interface PltEnsayosViewProps {
+  apiBase: string;
   pltEnsayos: any[];
   onChange: (rows: any[]) => void;
   activeWindowCelda: string | null;
@@ -86,6 +86,7 @@ const INITIAL_FILTERS: PltFilterState = {
 };
 
 export default function PltEnsayosView({
+  apiBase,
   pltEnsayos,
   onChange,
   activeWindowCelda,
@@ -95,6 +96,7 @@ export default function PltEnsayosView({
   knownCells = [],
   onImportToCell
 }: PltEnsayosViewProps) {
+  const catalogOptions = usePltCatalogOptions(apiBase);
   const [filterActiveCell, setFilterActiveCell] = useState(true);
 
   // ── Filtros avanzados (Borrador vs Aplicado) ──
@@ -853,8 +855,17 @@ export default function PltEnsayosView({
         </div>
       </details>
 
+      {!catalogOptions.data && (
+        <div role="status" className="rounded-xl border border-amber-500/30 p-3 text-sm text-amber-300">
+          {catalogOptions.error || 'Cargando opciones de dirección y fractura desde el servidor…'}
+          {' '}Los valores existentes se conservan; estos selectores estarán disponibles al cargar el catálogo.
+          {catalogOptions.error && <button type="button" onClick={catalogOptions.retry} className="ml-3 underline">Reintentar opciones PLT</button>}
+        </div>
+      )}
+
       {/* Grid Virtualizada Moderna con Editor Flotante, Navegación de Teclado y Paginación (50/100/250) */}
       <VirtualizedGrid
+        catalogOptions={catalogOptions.options}
         initialRecords={computedRows}
         rowKey="id"
         height="650px"

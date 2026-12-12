@@ -1,3 +1,20 @@
+from .definitions.dormant_rules import DORMANT_RULES_BY_CODE
+from .definitions.numeric import NUMERIC_RULE
+from .definitions.boundary import BOUNDARY_RULES, BOUNDARY_RULES_BY_CODE
+from .definitions.workbook import WORKBOOK_RULES, WORKBOOK_RULES_BY_CODE
+from .definitions.cell_geometry import CELL_GEOMETRY_RULES, CELL_GEOMETRY_RULES_BY_CODE
+from .definitions.cell_geometry_policy import CELL_THRESHOLDS
+from .definitions.geology import GEOLOGY_RULES, GEOLOGY_RULES_BY_CODE
+from .definitions.header_checks import HEADER_CHECK_RULES, HEADER_CHECK_RULES_BY_CODE, HEADER_CATEGORY_NAMES
+from .definitions.resistance import RESISTANCE_RULES, RESISTANCE_RULES_BY_CODE
+from .definitions.spacing import SPACING_RULES, SPACING_RULES_BY_CODE
+from .definitions.rqd import RQD_RULES, RQD_RULES_BY_CODE, RQD_CATEGORY_NAMES
+from .definitions.structure_geometry import STRUCTURE_GEOMETRY_RULES, STRUCTURE_GEOMETRY_RULES_BY_CODE
+from .definitions.structure_relations import STRUCTURE_RELATION_RULES, STRUCTURE_RELATION_RULES_BY_CODE, DIP_CATEGORY_NAME
+from .thresholds import STRUCTURE_DISTANCE_TOLERANCE, STRUCTURE_COORD_TOLERANCE
+from .definitions.structure_catalogs import STRUCTURE_CATALOG_RULES, STRUCTURE_CATALOG_RULES_BY_CODE, STRUCTURE_CATEGORY_NAMES
+from .definitions.control_blast import CONTROL_BLAST_RULES, CONTROL_BLAST_CATEGORY_NAMES
+from .definitions.water import WATER_RULES, WATER_RULES_BY_CODE
 # Canonical mapping rule metadata. Compatibility exports live in core/rules.py.
 
 class RuleCategory:
@@ -47,12 +64,26 @@ class ErrorRule:
             return template
 
 
+def _dormant_rule(code):
+    descriptor = DORMANT_RULES_BY_CODE[code]
+    return ErrorRule(descriptor.code, descriptor.category_code, list(descriptor.columns), descriptor.message_template)
+
+
+def _report_rule(definition):
+    return ErrorRule(definition.code,definition.category_code,list(definition.columns),definition.message,
+                     observation_template=definition.observation_template,
+                     recommendation_template=definition.recommendation_template,
+                     description=definition.description,technical_formula=definition.technical_formula,
+                     example_ok=definition.example_ok,example_error=definition.example_error,
+                     tipo_mapeo=definition.tipo_mapeo)
+
+
 # 1. CATEGORÍAS MAESTRAS (Reemplaza la lista estática y desordenada anterior)
 CATEGORIES_REGISTRY = {
     # Alertas (Física, Rangos y Catálogos obligatorios)
     "CAT_DIP_TALUD_RANGO": RuleCategory(
         "CAT_DIP_TALUD_RANGO", 
-        "Ángulo del talud fuera del rango [-90, 90] grados.", 
+        HEADER_CATEGORY_NAMES['CAT_DIP_TALUD_RANGO'],
         "ALERTA"
     ),
     "CAT_AGUA_CODIGO_INVALIDO": RuleCategory(
@@ -87,22 +118,22 @@ CATEGORIES_REGISTRY = {
     ),
     "CAT_CONTROL_ESTRUCTURAL_FUERA_LIMITES": RuleCategory(
         "CAT_CONTROL_ESTRUCTURAL_FUERA_LIMITES", 
-        "Control estructural '76 / '89 fuera de límites permitidos [1, 5].", 
+        CONTROL_BLAST_CATEGORY_NAMES['CAT_CONTROL_ESTRUCTURAL_FUERA_LIMITES'],
         "ALERTA"
     ),
     "CAT_EFECTOS_VOLADURA_EXCEDE_ESCALA": RuleCategory(
         "CAT_EFECTOS_VOLADURA_EXCEDE_ESCALA", 
-        "Efecto de voladura '76 / '89 fuera de la escala [1, 6].", 
+        CONTROL_BLAST_CATEGORY_NAMES['CAT_EFECTOS_VOLADURA_EXCEDE_ESCALA'],
         "ALERTA"
     ),
     "CAT_RQD_SUPERIOR_100": RuleCategory(
         "CAT_RQD_SUPERIOR_100", 
-        "Porcentaje de RQD '76 / '89 no puede ser superior al 100%.", 
+        RQD_CATEGORY_NAMES['CAT_RQD_SUPERIOR_100'],
         "ALERTA"
     ),
     "CAT_RQD_INCONGRUENTE": RuleCategory(
         "CAT_RQD_INCONGRUENTE", 
-        "El puntaje de RQD '76 / '89 no coincide con el porcentaje.", 
+        RQD_CATEGORY_NAMES['CAT_RQD_INCONGRUENTE'],
         "ALERTA"
     ),
     "CAT_ESPACIAMIENTO_PROMEDIO_CERO": RuleCategory(
@@ -137,17 +168,17 @@ CATEGORIES_REGISTRY = {
     ),
     "CAT_JRC_RANGO": RuleCategory(
         "CAT_JRC_RANGO", 
-        "Valor JRC fuera de rango permitido [0, 20].", 
+        STRUCTURE_CATEGORY_NAMES['CAT_JRC_RANGO'],
         "ALERTA"
     ),
     "CAT_RUGOSIDAD_RANGO": RuleCategory(
         "CAT_RUGOSIDAD_RANGO", 
-        "Clase de rugosidad de junta fuera de límites [1, 9].", 
+        STRUCTURE_CATEGORY_NAMES['CAT_RUGOSIDAD_RANGO'],
         "ALERTA"
     ),
     "CAT_FORMA_ESTRUCTURA_INVALIDA": RuleCategory(
         "CAT_FORMA_ESTRUCTURA_INVALIDA", 
-        "Forma de estructura inválida. Debe ser P, C, O, E o I.", 
+        STRUCTURE_CATEGORY_NAMES['CAT_FORMA_ESTRUCTURA_INVALIDA'],
         "ALERTA"
     ),
     "CAT_ALTERACION_INVALIDA": RuleCategory(
@@ -182,7 +213,7 @@ CATEGORIES_REGISTRY = {
     ),
     "CAT_DIP_ESTRUC_RANGO": RuleCategory(
         "CAT_DIP_ESTRUC_RANGO", 
-        "Valor de inclinación (Dip) fuera de rango permitido [0, 90] grados.", 
+        DIP_CATEGORY_NAME,
         "ALERTA"
     ),
 
@@ -230,12 +261,12 @@ CATEGORIES_REGISTRY = {
     ),
     "CAT_EFECTOS_VOLADURA_VALOR_MEDIO": RuleCategory(
         "CAT_EFECTOS_VOLADURA_VALOR_MEDIO", 
-        "El puntaje de efectos de voladura '76 / '89 no es un valor estándar del catálogo.", 
+        CONTROL_BLAST_CATEGORY_NAMES['CAT_EFECTOS_VOLADURA_VALOR_MEDIO'],
         "ADVERTENCIA"
     ),
     "CAT_RQD_VAL_VALOR_ALEJADO": RuleCategory(
         "CAT_RQD_VAL_VALOR_ALEJADO", 
-        "El puntaje de RQD '76 / '89 no coincide con el catálogo.", 
+        RQD_CATEGORY_NAMES['CAT_RQD_VAL_VALOR_ALEJADO'],
         "ADVERTENCIA"
     ),
     "CAT_ESPACIAMIENTO_VALOR_MEDIO": RuleCategory(
@@ -245,7 +276,7 @@ CATEGORIES_REGISTRY = {
     ),
     "CAT_TIPO_ESTRUCTURA_J": RuleCategory(
         "CAT_TIPO_ESTRUCTURA_J", 
-        "Tipo de estructura geológica 'J' debe normalizarse a 'JN'.", 
+        STRUCTURE_CATEGORY_NAMES['CAT_TIPO_ESTRUCTURA_J'],
         "ADVERTENCIA"
     ),
     "CAT_UCS_VS_IS50_K_DIVERGENTE": RuleCategory(
@@ -257,7 +288,7 @@ CATEGORIES_REGISTRY = {
     # RMR y Consistencia Geométrica de Dips y Coordenadas
     "CAT_RMR_CERO": RuleCategory(
         "CAT_RMR_CERO",
-        "El valor de RMR '76 / '89 no puede ser 0.",
+        HEADER_CATEGORY_NAMES['CAT_RMR_CERO'],
         "ALERTA"
     ),
     "CAT_DIP_TALUD_DISCREPANCIA": RuleCategory(
@@ -337,598 +368,153 @@ CATEGORIES_REGISTRY = {
 # Edita aquí los límites y tolerancias para que se sincronicen automáticamente
 # tanto en el motor de validación del Excel como en el Diccionario de Reglas.
 GEOMECHANICAL_THRESHOLDS = {
-    # Coordenadas UTM y Elevaciones del tajo del proyecto
-    "COORD_ESTE_MIN": 790000.0,
-    "COORD_ESTE_MAX": 795000.0,
-    "COORD_NORTE_MIN": 8400000.0,
-    "COORD_NORTE_MAX": 8450000.0,
-    "COORD_COTA_MIN": 3400.0,  # Límite inferior de cota (actualizado a 3400)
-    "COORD_COTA_MAX": 4500.0,
-
-    # Coherencia Cota promedio vs Nivel declarado (bancos separados 15 m)
-    "COTA_VS_NIVEL_MAX_DIFF": 20.0,
-
-    # Coherencia Distancia Euclidiana 3D vs Dist.Celda declarada
-    "DISTANCIA_CELDA_MAX_DIFF": 0.30,
-
-    # Tolerancia longitud estructura vs ventana (+0.03 m = 3 cm)
-    "ESTRUCTURA_DISTANCIA_TOLERANCIA": 0.03,
-
-    # Tolerancia ortogonal y angular de estructura (+0.30 m = 30 cm)
-    "ESTRUCTURA_COORD_TOLERANCIA": 0.30,
+    **CELL_THRESHOLDS,
+    'ESTRUCTURA_DISTANCIA_TOLERANCIA': STRUCTURE_DISTANCE_TOLERANCE,
+    'ESTRUCTURA_COORD_TOLERANCIA': STRUCTURE_COORD_TOLERANCE,
 }
 
 
 # 2. REGLAS ESPECÍFICAS DE ERROR
 RULES_REGISTRY = {
     # DIP_TALUD
-    "ERR_DIP_TALUD_RANGO": ErrorRule(
-        "ERR_DIP_TALUD_RANGO",
-        "CAT_DIP_TALUD_RANGO",
-        ["DIP_TALUD"],
-        "Ángulo del talud fuera del rango [-90, 90] grados. Valor actual de DIP_TALUD: {value}°."
-    ),
+    "ERR_DIP_TALUD_RANGO": _report_rule(HEADER_CHECK_RULES_BY_CODE['ERR_DIP_TALUD_RANGO']),
 
     # CONDICION DE AGUA
-    "ERR_AGUA_76_CODIGO_INVALIDO": ErrorRule(
-        "ERR_AGUA_76_CODIGO_INVALIDO",
-        "CAT_AGUA_CODIGO_INVALIDO",
-        ["CONDICION DE AGUA  '76."],
-        "Código de agua '76 no admitido. Valor ingresado: '{value}'. Debe ser uno de {allowed_codes} (C, H, M, E, F)."
-    ),
-    "ERR_AGUA_89_CODIGO_INVALIDO": ErrorRule(
-        "ERR_AGUA_89_CODIGO_INVALIDO",
-        "CAT_AGUA_CODIGO_INVALIDO",
-        ["CONDICION DE AGUA  '89"],
-        "Código de agua '89 no admitido. Valor ingresado: '{value}'. Debe ser uno de {allowed_codes} (C, H, M, E, F)."
-    ),
-    "ERR_AGUA_76_LIMITE_EXCEDIDO": ErrorRule(
-        "ERR_AGUA_76_LIMITE_EXCEDIDO",
-        "CAT_AGUA_LIMITE_EXCEDIDO",
-        ["CONDICION DE AGUA VALOR  '76"],
-        "El valor de agua '76 ({value}) está fuera de la escala [0, 10]."
-    ),
-    "ERR_AGUA_89_LIMITE_EXCEDIDO": ErrorRule(
-        "ERR_AGUA_89_LIMITE_EXCEDIDO",
-        "CAT_AGUA_LIMITE_EXCEDIDO",
-        ["CONDICION DE AGUA VALOR '89"],
-        "El valor de agua '89 ({value}) está fuera de la escala [0, 15]."
-    ),
-    "ERR_AGUA_76_INCONGRUENTE": ErrorRule(
-        "ERR_AGUA_76_INCONGRUENTE",
-        "CAT_AGUA_INCONGRUENTE",
-        ["CONDICION DE AGUA VALOR  '76", "CONDICION DE AGUA  '76."],
-        "El valor de agua '76 ({value}) no coincide con el código '{code_val}'. Debe ser {expected}."
-    ),
-    "ERR_AGUA_89_INCONGRUENTE": ErrorRule(
-        "ERR_AGUA_89_INCONGRUENTE",
-        "CAT_AGUA_INCONGRUENTE",
-        ["CONDICION DE AGUA VALOR '89", "CONDICION DE AGUA  '89"],
-        "El valor de agua '89 ({value}) no coincide con el código '{code_val}'. Debe ser {expected}."
-    ),
-    "WRN_AGUA_76_VALOR_MEDIO": ErrorRule(
-        "WRN_AGUA_76_VALOR_MEDIO",
-        "CAT_AGUA_VALOR_MEDIO",
-        ["CONDICION DE AGUA VALOR  '76"],
-        "El valor de agua '76 ({value}) no es un valor estándar del catálogo. Opciones: [10, 7, 4, 0]."
-    ),
-    "WRN_AGUA_89_VALOR_MEDIO": ErrorRule(
-        "WRN_AGUA_89_VALOR_MEDIO",
-        "CAT_AGUA_VALOR_MEDIO",
-        ["CONDICION DE AGUA VALOR '89"],
-        "El valor de agua '89 ({value}) no es un valor estándar del catálogo. Opciones: [15, 10, 7, 4, 0]."
-    ),
+    **{rule.code: ErrorRule(rule.code, rule.category_code, list(rule.columns), rule.message,
+                          observation_template=rule.observation_template,
+                          recommendation_template=rule.recommendation_template)
+       for rule in WATER_RULES},
 
     # DUREZA & RESISTENCIA
-    "ERR_DUREZA_76_INVALIDA": ErrorRule(
-        "ERR_DUREZA_76_INVALIDA",
-        "CAT_DUREZA_INVALIDA",
-        ["DUREZA  '76"],
-        "Dureza '76 '{value}' no admitida. Debe ser R0 a R6."
-    ),
-    "ERR_DUREZA_89_INVALIDA": ErrorRule(
-        "ERR_DUREZA_89_INVALIDA",
-        "CAT_DUREZA_INVALIDA",
-        ["DUREZA '89"],
-        "Dureza '89 '{value}' no admitida. Debe ser R0 a R6."
-    ),
-    "ERR_RESISTENCIA_76_LIMITE_EXCEDIDO": ErrorRule(
-        "ERR_RESISTENCIA_76_LIMITE_EXCEDIDO",
-        "CAT_RESISTENCIA_LIMITE_EXCEDIDO",
-        ["RESISTENCIA ESTIMADA VALOR  '76"],
-        "El puntaje de resistencia '76 ({value}) está fuera de la escala [0, 15]."
-    ),
-    "ERR_RESISTENCIA_89_LIMITE_EXCEDIDO": ErrorRule(
-        "ERR_RESISTENCIA_89_LIMITE_EXCEDIDO",
-        "CAT_RESISTENCIA_LIMITE_EXCEDIDO",
-        ["RESISTENCIA ESTIMADA VALOR '89"],
-        "El puntaje de resistencia '89 ({value}) está fuera de la escala [0, 15]."
-    ),
-    "ERR_RESISTENCIA_76_INCONGRUENTE": ErrorRule(
-        "ERR_RESISTENCIA_76_INCONGRUENTE",
-        "CAT_RESISTENCIA_INCONGRUENTE",
-        ["RESISTENCIA ESTIMADA VALOR  '76", "DUREZA  '76"],
-        "El puntaje de resistencia '76 ({value}) no coincide con la dureza '{dureza_val}'. Debe ser {expected} (tolerancia ±0.2)."
-    ),
-    "ERR_RESISTENCIA_89_INCONGRUENTE": ErrorRule(
-        "ERR_RESISTENCIA_89_INCONGRUENTE",
-        "CAT_RESISTENCIA_INCONGRUENTE",
-        ["RESISTENCIA ESTIMADA VALOR '89", "DUREZA '89"],
-        "El puntaje de resistencia '89 ({value}) no coincide con la dureza '{dureza_val}'. Debe estar en el rango {expected}."
-    ),
-    "WRN_RESISTENCIA_76_VALOR_ALEJADO": ErrorRule(
-        "WRN_RESISTENCIA_76_VALOR_ALEJADO",
-        "CAT_RESISTENCIA_VALOR_ALEJADO",
-        ["RESISTENCIA ESTIMADA VALOR  '76"],
-        "El puntaje de resistencia '76 ({value}) no coincide con los valores del catálogo: [0, 1, 2, 4, 7, 12, 15]."
-    ),
-    "WRN_RESISTENCIA_89_VALOR_ALEJADO": ErrorRule(
-        "WRN_RESISTENCIA_89_VALOR_ALEJADO",
-        "CAT_RESISTENCIA_VALOR_ALEJADO",
-        ["RESISTENCIA ESTIMADA VALOR '89"],
-        "El puntaje de resistencia '89 ({value}) está fuera de los límites del catálogo. Rangos válidos: R0 (0.0), R1 (1.5) o R2-R6 (1.5 a 15.0)."
-    ),
+    "ERR_DUREZA_76_INVALIDA": _report_rule(RESISTANCE_RULES_BY_CODE['ERR_DUREZA_76_INVALIDA']),
+    "ERR_DUREZA_89_INVALIDA": _report_rule(RESISTANCE_RULES_BY_CODE['ERR_DUREZA_89_INVALIDA']),
+    "ERR_RESISTENCIA_76_LIMITE_EXCEDIDO": _report_rule(RESISTANCE_RULES_BY_CODE['ERR_RESISTENCIA_76_LIMITE_EXCEDIDO']),
+    "ERR_RESISTENCIA_89_LIMITE_EXCEDIDO": _report_rule(RESISTANCE_RULES_BY_CODE['ERR_RESISTENCIA_89_LIMITE_EXCEDIDO']),
+    "ERR_RESISTENCIA_76_INCONGRUENTE": _report_rule(RESISTANCE_RULES_BY_CODE['ERR_RESISTENCIA_76_INCONGRUENTE']),
+    "ERR_RESISTENCIA_89_INCONGRUENTE": _report_rule(RESISTANCE_RULES_BY_CODE['ERR_RESISTENCIA_89_INCONGRUENTE']),
+    "WRN_RESISTENCIA_76_VALOR_ALEJADO": _report_rule(RESISTANCE_RULES_BY_CODE['WRN_RESISTENCIA_76_VALOR_ALEJADO']),
+    "WRN_RESISTENCIA_89_VALOR_ALEJADO": _dormant_rule("WRN_RESISTENCIA_89_VALOR_ALEJADO"),
 
     # CONTROL ESTRUCTURAL
-    "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES": ErrorRule(
-        "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
-        "CAT_CONTROL_ESTRUCTURAL_FUERA_LIMITES",
-        ["CONTROL ESTRUCTURAL  '76"],
-        "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: {value}."
-    ),
-    "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES": ErrorRule(
-        "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
-        "CAT_CONTROL_ESTRUCTURAL_FUERA_LIMITES",
-        ["CONTROL ESTRUCTURAL '89"],
-        "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: {value}."
-    ),
+    **{rule.code: ErrorRule(rule.code, rule.category_code, list(rule.columns), rule.message,
+                          observation_template=rule.observation_template,
+                          recommendation_template=rule.recommendation_template)
+       for rule in CONTROL_BLAST_RULES if rule.code.startswith('ERR_CONTROL_')},
 
     # EFECTOS DE VOLADURA
-    "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA": ErrorRule(
-        "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
-        "CAT_EFECTOS_VOLADURA_EXCEDE_ESCALA",
-        ["EFECTOS DE VOLADURA  '76"],
-        "El efecto de voladura '76 ({value}) está fuera de la escala [1, 6]."
-    ),
-    "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA": ErrorRule(
-        "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
-        "CAT_EFECTOS_VOLADURA_EXCEDE_ESCALA",
-        ["EFECTOS DE VOLADURA '89"],
-        "El efecto de voladura '89 ({value}) está fuera de la escala [1, 6]."
-    ),
-    "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO": ErrorRule(
-        "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
-        "CAT_EFECTOS_VOLADURA_VALOR_MEDIO",
-        ["EFECTOS DE VOLADURA  '76"],
-        "El valor de efectos de voladura '76 ({value}) no es un valor estándar del catálogo: {allowed_values}."
-    ),
-    "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO": ErrorRule(
-        "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
-        "CAT_EFECTOS_VOLADURA_VALOR_MEDIO",
-        ["EFECTOS DE VOLADURA '89"],
-        "El valor de efectos de voladura '89 ({value}) no es un valor estándar del catálogo: {allowed_values}."
-    ),
+    **{rule.code: ErrorRule(rule.code, rule.category_code, list(rule.columns), rule.message,
+                          observation_template=rule.observation_template,
+                          recommendation_template=rule.recommendation_template)
+       for rule in CONTROL_BLAST_RULES if rule.code.startswith(('ERR_EFECTOS_', 'WRN_EFECTOS_'))},
 
     # RQD
-    "WRN_RQD_VAL_76_VALOR_ALEJADO": ErrorRule(
-        "WRN_RQD_VAL_76_VALOR_ALEJADO",
-        "CAT_RQD_VAL_VALOR_ALEJADO",
-        ["RQD - VALOR  '76"],
-        "El puntaje de RQD '76 ({value}) no coincide con los valores del catálogo: [3, 8, 13, 17, 20]."
-    ),
-    "WRN_RQD_VAL_89_VALOR_ALEJADO": ErrorRule(
-        "WRN_RQD_VAL_89_VALOR_ALEJADO",
-        "CAT_RQD_VAL_VALOR_ALEJADO",
-        ["RQD - VALOR '89"],
-        "El puntaje de RQD '89 ({value}) está fuera de la escala [3.0, 20.0]."
-    ),
-    "ERR_RQD_76_SUPERIOR_100": ErrorRule(
-        "ERR_RQD_76_SUPERIOR_100",
-        "CAT_RQD_SUPERIOR_100",
-        ["RQD  '76"],
-        "El porcentaje de RQD '76 ({value}%) no puede ser superior a 100%."
-    ),
-    "ERR_RQD_89_SUPERIOR_100": ErrorRule(
-        "ERR_RQD_89_SUPERIOR_100",
-        "CAT_RQD_SUPERIOR_100",
-        ["RQD '89"],
-        "El porcentaje de RQD '89 ({value}%) no puede ser superior a 100%."
-    ),
-    "ERR_RQD_76_INCONGRUENTE": ErrorRule(
-        "ERR_RQD_76_INCONGRUENTE",
-        "CAT_RQD_INCONGRUENTE",
-        ["RQD - VALOR  '76", "RQD  '76"],
-        "El puntaje de RQD '76 ({value}) no coincide con el porcentaje ({pct}%). Debe ser {expected} (tolerancia ±0.2)."
-    ),
-    "ERR_RQD_89_INCONGRUENTE": ErrorRule(
-        "ERR_RQD_89_INCONGRUENTE",
-        "CAT_RQD_INCONGRUENTE",
-        ["RQD - VALOR '89", "RQD '89"],
-        "El puntaje de RQD '89 ({value}) no coincide con el porcentaje ({pct}%). Debe estar en el rango {expected}."
-    ),
+    'WRN_RQD_VAL_76_VALOR_ALEJADO': _report_rule(RQD_RULES_BY_CODE['WRN_RQD_VAL_76_VALOR_ALEJADO']),
+    'WRN_RQD_VAL_89_VALOR_ALEJADO': _report_rule(RQD_RULES_BY_CODE['WRN_RQD_VAL_89_VALOR_ALEJADO']),
+    'ERR_RQD_76_SUPERIOR_100': _report_rule(RQD_RULES_BY_CODE['ERR_RQD_76_SUPERIOR_100']),
+    'ERR_RQD_89_SUPERIOR_100': _report_rule(RQD_RULES_BY_CODE['ERR_RQD_89_SUPERIOR_100']),
+    'ERR_RQD_76_INCONGRUENTE': _report_rule(RQD_RULES_BY_CODE['ERR_RQD_76_INCONGRUENTE']),
+    'ERR_RQD_89_INCONGRUENTE': _report_rule(RQD_RULES_BY_CODE['ERR_RQD_89_INCONGRUENTE']),
 
     # ESPACIAMIENTO
-    "ERR_ESPACIAMIENTO_PROMEDIO_76_NEGATIVO": ErrorRule(
-        "ERR_ESPACIAMIENTO_PROMEDIO_76_NEGATIVO",
-        "CAT_ESPACIAMIENTO_PROMEDIO_NEGATIVO",
-        ["ESPACIAMIENTO PROMEDIO   '76"],
-        "El espaciamiento promedio '76 no puede ser negativo ({value} m)."
-    ),
-    "ERR_ESPACIAMIENTO_PROMEDIO_89_NEGATIVO": ErrorRule(
-        "ERR_ESPACIAMIENTO_PROMEDIO_89_NEGATIVO",
-        "CAT_ESPACIAMIENTO_PROMEDIO_NEGATIVO",
-        ["ESPACIAMIENTO PROMEDIO '89"],
-        "El espaciamiento promedio '89 no puede ser negativo ({value} m)."
-    ),
-    "ERR_ESPACIAMIENTO_PROMEDIO_76_CERO": ErrorRule(
-        "ERR_ESPACIAMIENTO_PROMEDIO_76_CERO",
-        "CAT_ESPACIAMIENTO_PROMEDIO_CERO",
-        ["ESPACIAMIENTO PROMEDIO   '76"],
-        "El espaciamiento promedio '76 no puede ser 0.0 m (debe ser mayor a cero)."
-    ),
-    "ERR_ESPACIAMIENTO_PROMEDIO_89_CERO": ErrorRule(
-        "ERR_ESPACIAMIENTO_PROMEDIO_89_CERO",
-        "CAT_ESPACIAMIENTO_PROMEDIO_CERO",
-        ["ESPACIAMIENTO PROMEDIO '89"],
-        "El espaciamiento promedio '89 no puede ser 0.0 m (debe ser mayor a cero)."
-    ),
-    "ERR_ESPACIAMIENTO_VALOR_76_RANGO": ErrorRule(
-        "ERR_ESPACIAMIENTO_VALOR_76_RANGO",
-        "CAT_ESPACIAMIENTO_RATING_RANGO",
-        ["ESPACIAMIENTO - VALOR    '76"],
-        "El puntaje de espaciamiento '76 ({value}) está fuera del rango [5, 30]."
-    ),
-    "ERR_ESPACIAMIENTO_VALOR_89_RANGO": ErrorRule(
-        "ERR_ESPACIAMIENTO_VALOR_89_RANGO",
-        "CAT_ESPACIAMIENTO_RATING_RANGO",
-        ["ESPACIAMIENTO - VALOR '89"],
-        "El puntaje de espaciamiento '89 ({value}) está fuera del rango [5, 20]."
-    ),
-    "WRN_ESPACIAMIENTO_VALOR_76_VALOR_MEDIO": ErrorRule(
-        "WRN_ESPACIAMIENTO_VALOR_76_VALOR_MEDIO",
-        "CAT_ESPACIAMIENTO_VALOR_MEDIO",
-        ["ESPACIAMIENTO - VALOR    '76"],
-        "El puntaje de espaciamiento '76 ({value}) no coincide con los valores del catálogo: [5, 10, 20, 25, 30]."
-    ),
-    "WRN_ESPACIAMIENTO_VALOR_89_VALOR_MEDIO": ErrorRule(
-        "WRN_ESPACIAMIENTO_VALOR_89_VALOR_MEDIO",
-        "CAT_ESPACIAMIENTO_VALOR_MEDIO",
-        ["ESPACIAMIENTO - VALOR '89"],
-        "El puntaje de espaciamiento '89 ({value}) no coincide con los valores del catálogo: [5, 8, 10, 15, 20]."
-    ),
-    "ERR_ESPACIAMIENTO_VALOR_76_NO_ALINEADO": ErrorRule(
-        "ERR_ESPACIAMIENTO_VALOR_76_NO_ALINEADO",
-        "CAT_ESPACIAMIENTO_NO_ALINEADO",
-        ["ESPACIAMIENTO - VALOR    '76", "ESPACIAMIENTO PROMEDIO   '76"],
-        "El puntaje de espaciamiento '76 ({value}) no coincide con el promedio ({promedio} m). Debe ser {expected}."
-    ),
-    "ERR_ESPACIAMIENTO_VALOR_89_NO_ALINEADO": ErrorRule(
-        "ERR_ESPACIAMIENTO_VALOR_89_NO_ALINEADO",
-        "CAT_ESPACIAMIENTO_NO_ALINEADO",
-        ["ESPACIAMIENTO - VALOR '89", "ESPACIAMIENTO PROMEDIO '89"],
-        "El puntaje de espaciamiento '89 ({value}) no coincide con el promedio ({promedio} m). Debe ser {expected}."
-    ),
+    "ERR_ESPACIAMIENTO_PROMEDIO_76_NEGATIVO": _report_rule(SPACING_RULES_BY_CODE['ERR_ESPACIAMIENTO_PROMEDIO_76_NEGATIVO']),
+    "ERR_ESPACIAMIENTO_PROMEDIO_89_NEGATIVO": _report_rule(SPACING_RULES_BY_CODE['ERR_ESPACIAMIENTO_PROMEDIO_89_NEGATIVO']),
+    "ERR_ESPACIAMIENTO_PROMEDIO_76_CERO": _report_rule(SPACING_RULES_BY_CODE['ERR_ESPACIAMIENTO_PROMEDIO_76_CERO']),
+    "ERR_ESPACIAMIENTO_PROMEDIO_89_CERO": _report_rule(SPACING_RULES_BY_CODE['ERR_ESPACIAMIENTO_PROMEDIO_89_CERO']),
+    "ERR_ESPACIAMIENTO_VALOR_76_RANGO": _report_rule(SPACING_RULES_BY_CODE['ERR_ESPACIAMIENTO_VALOR_76_RANGO']),
+    "ERR_ESPACIAMIENTO_VALOR_89_RANGO": _report_rule(SPACING_RULES_BY_CODE['ERR_ESPACIAMIENTO_VALOR_89_RANGO']),
+    "WRN_ESPACIAMIENTO_VALOR_76_VALOR_MEDIO": _report_rule(SPACING_RULES_BY_CODE['WRN_ESPACIAMIENTO_VALOR_76_VALOR_MEDIO']),
+    "WRN_ESPACIAMIENTO_VALOR_89_VALOR_MEDIO": _report_rule(SPACING_RULES_BY_CODE['WRN_ESPACIAMIENTO_VALOR_89_VALOR_MEDIO']),
+    "ERR_ESPACIAMIENTO_VALOR_76_NO_ALINEADO": _report_rule(SPACING_RULES_BY_CODE['ERR_ESPACIAMIENTO_VALOR_76_NO_ALINEADO']),
+    "ERR_ESPACIAMIENTO_VALOR_89_NO_ALINEADO": _report_rule(SPACING_RULES_BY_CODE['ERR_ESPACIAMIENTO_VALOR_89_NO_ALINEADO']),
 
     # TIPO DE ESTRUCTURA
-    "WRN_TIPO_ESTRUCTURA_J": ErrorRule(
-        "WRN_TIPO_ESTRUCTURA_J",
-        "CAT_TIPO_ESTRUCTURA_J",
-        ["TIPO"],
-        "El código de estructura 'J' debe registrarse como 'JN' según el catálogo."
-    ),
-    "ERR_TIPO_ESTRUCTURA_INVALIDO": ErrorRule(
-        "ERR_TIPO_ESTRUCTURA_INVALIDO",
-        "CAT_TIPO_ESTRUCTURA_INVALIDO",
-        ["TIPO"],
-        "Tipo de estructura geológica no permitida: '{value}'. Debe ser uno de {allowed_types}."
-    ),
+    'WRN_TIPO_ESTRUCTURA_J': _report_rule(STRUCTURE_CATALOG_RULES_BY_CODE['WRN_TIPO_ESTRUCTURA_J']),
+    'ERR_TIPO_ESTRUCTURA_INVALIDO': _report_rule(STRUCTURE_CATALOG_RULES_BY_CODE['ERR_TIPO_ESTRUCTURA_INVALIDO']),
 
     # RELLENOS
-    "ERR_RELLENO_1_INVALIDO": ErrorRule(
-        "ERR_RELLENO_1_INVALIDO",
-        "CAT_RELLENO_INVALIDO",
-        ["TIPO DE  RELLENO 1"],
-        "El tipo de relleno 1 ('{value}') no pertenece al catálogo: {allowed_fill_types}."
-    ),
-    "ERR_RELLENO_2_INVALIDO": ErrorRule(
-        "ERR_RELLENO_2_INVALIDO",
-        "CAT_RELLENO_INVALIDO",
-        ["TIPO DE  RELLENO 2"],
-        "El tipo de relleno 2 ('{value}') no pertenece al catálogo: {allowed_fill_types}."
-    ),
+    'ERR_RELLENO_1_INVALIDO': _report_rule(STRUCTURE_CATALOG_RULES_BY_CODE['ERR_RELLENO_1_INVALIDO']),
+    'ERR_RELLENO_2_INVALIDO': _report_rule(STRUCTURE_CATALOG_RULES_BY_CODE['ERR_RELLENO_2_INVALIDO']),
 
     # JRC
-    "ERR_JRC_RANGO": ErrorRule(
-        "ERR_JRC_RANGO",
-        "CAT_JRC_RANGO",
-        ["JRC"],
-        "El valor JRC ({value}) está fuera del rango permitido [0, 20]."
-    ),
+    'ERR_JRC_RANGO': _report_rule(STRUCTURE_CATALOG_RULES_BY_CODE['ERR_JRC_RANGO']),
 
     # RUGOSIDAD
-    "ERR_RUGOSIDAD_RANGO": ErrorRule(
-        "ERR_RUGOSIDAD_RANGO",
-        "CAT_RUGOSIDAD_RANGO",
-        ["RUGOSIDAD DE ESTRUCTURAS"],
-        "La rugosidad de junta ({value}) está fuera del rango [1, 9]."
-    ),
+    'ERR_RUGOSIDAD_RANGO': _report_rule(STRUCTURE_CATALOG_RULES_BY_CODE['ERR_RUGOSIDAD_RANGO']),
 
     # FORMA
-    "ERR_FORMA_ESTRUCTURA_INVALIDA": ErrorRule(
-        "ERR_FORMA_ESTRUCTURA_INVALIDA",
-        "CAT_FORMA_ESTRUCTURA_INVALIDA",
-        ["FORMA DE ESTRUCTURA"],
-        "Forma de estructura inválida: '{value}'. Debe ser P, C, O, E o I."
-    ),
+    'ERR_FORMA_ESTRUCTURA_INVALIDA': _report_rule(STRUCTURE_CATALOG_RULES_BY_CODE['ERR_FORMA_ESTRUCTURA_INVALIDA']),
 
     # ALTERACIÓN
-    "ERR_ALTERACION_INVALIDA": ErrorRule(
-        "ERR_ALTERACION_INVALIDA",
-        "CAT_ALTERACION_INVALIDA",
-        ["ALTERACION"],
-        "Código de alteración inválido: '{value}'. Debe ser uno de {allowed_alteration_types}."
-    ),
+    'ERR_ALTERACION_INVALIDA': _report_rule(STRUCTURE_CATALOG_RULES_BY_CODE['ERR_ALTERACION_INVALIDA']),
 
     # ESPESOR & ABERTURA
-    "ERR_ESPESOR_NEGATIVO": ErrorRule(
-        "ERR_ESPESOR_NEGATIVO",
-        "CAT_ESPESOR_NEGATIVO",
-        ["ESPESOR mm."],
-        "El espesor del relleno no puede ser negativo ({value} mm)."
-    ),
-    "ERR_ABERTURA_NEGATIVO": ErrorRule(
-        "ERR_ABERTURA_NEGATIVO",
-        "CAT_ABERTURA_NEGATIVO",
-        ["ABERTURA mm."],
-        "La abertura total no puede ser negativa ({value} mm)."
-    ),
-    "ERR_ESPESOR_SUPERIOR_ABERTURA": ErrorRule(
-        "ERR_ESPESOR_SUPERIOR_ABERTURA",
-        "CAT_ESPESOR_SUPERIOR_ABERTURA",
-        ["ESPESOR mm.", "ABERTURA mm."],
-        "El espesor del relleno ({thickness} mm) es mayor a la abertura ({aperture} mm) para la estructura '{struct_type}'."
-    ),
-    "ERR_ABERTURA_EXCEDE_CELDA": ErrorRule(
-        "ERR_ABERTURA_EXCEDE_CELDA",
-        "CAT_ABERTURA_EXCEDE_CELDA",
-        ["ABERTURA mm."],
-        "La abertura ({aperture} mm) supera la longitud de la celda ({cell_len} m) para la estructura '{struct_type}'."
-    ),
+    'ERR_ESPESOR_NEGATIVO': _report_rule(STRUCTURE_RELATION_RULES_BY_CODE['ERR_ESPESOR_NEGATIVO']),
+    'ERR_ABERTURA_NEGATIVO': _report_rule(STRUCTURE_RELATION_RULES_BY_CODE['ERR_ABERTURA_NEGATIVO']),
+    'ERR_ESPESOR_SUPERIOR_ABERTURA': _report_rule(STRUCTURE_RELATION_RULES_BY_CODE['ERR_ESPESOR_SUPERIOR_ABERTURA']),
+    'ERR_ABERTURA_EXCEDE_CELDA': _report_rule(STRUCTURE_RELATION_RULES_BY_CODE['ERR_ABERTURA_EXCEDE_CELDA']),
 
     # CONTINUIDAD & ESPACIAMIENTO STRUCT
-    "ERR_CONTINUIDAD_NEGATIVA": ErrorRule(
-        "ERR_CONTINUIDAD_NEGATIVA",
-        "CAT_CONTINUIDAD_NEGATIVA",
-        ["CONTINUIDAD m."],
-        "La continuidad no puede ser negativa ({value} m)."
-    ),
-    "ERR_ESPACIAMIENTO_NEGATIVO": ErrorRule(
-        "ERR_ESPACIAMIENTO_NEGATIVO",
-        "CAT_ESPACIAMIENTO_NEGATIVO",
-        ["ESPACIAMIENTO m."],
-        "El espaciamiento no puede ser negativo ({value} m)."
-    ),
+    'ERR_CONTINUIDAD_NEGATIVA': _report_rule(STRUCTURE_RELATION_RULES_BY_CODE['ERR_CONTINUIDAD_NEGATIVA']),
+    'ERR_ESPACIAMIENTO_NEGATIVO': _report_rule(STRUCTURE_RELATION_RULES_BY_CODE['ERR_ESPACIAMIENTO_NEGATIVO']),
 
     # DIP & DIP DIR
-    "ERR_DIP_ESTRUC_RANGO": ErrorRule(
-        "ERR_DIP_ESTRUC_RANGO",
-        "CAT_DIP_ESTRUC_RANGO",
-        ["DIP"],
-        "El valor de buzamiento (DIP: {value}°) está fuera del rango permitido [0, 90]."
-    ),
+    'ERR_DIP_ESTRUC_RANGO': _report_rule(STRUCTURE_RELATION_RULES_BY_CODE['ERR_DIP_ESTRUC_RANGO']),
 
     # NÚMERO DE ESTRUCTURAS
-    "ERR_NUMERO_ESTRUCTURAS_DECIMAL": ErrorRule(
-        "ERR_NUMERO_ESTRUCTURAS_DECIMAL",
-        "CAT_NUMERO_ESTRUCTURAS_DECIMAL",
-        ["NUMERO DE ESTRUCTURAS"],
-        "El número de estructuras debe ser un número entero (se ingresó: {value})."
-    ),
+    'ERR_NUMERO_ESTRUCTURAS_DECIMAL': _report_rule(STRUCTURE_RELATION_RULES_BY_CODE['ERR_NUMERO_ESTRUCTURAS_DECIMAL']),
 
     # LITOLOGÍA & UCS
-    "ERR_LITOLOGIA_COMBINACION_INVALIDA": ErrorRule(
-        "ERR_LITOLOGIA_COMBINACION_INVALIDA",
-        "CAT_LITOLOGIA_COMBINACION_INVALIDA",
-        ["Lito 1", "Lito 2", "Lito 3"],
-        "Combinación litológica (Lito 1: '{l1}', Lito 2: '{l2}', Lito 3: '{l3}') no válida según el catálogo."
-    ),
-    "ERR_UNIDAD_LITOLOGICA_INCONGRUENTE": ErrorRule(
-        "ERR_UNIDAD_LITOLOGICA_INCONGRUENTE",
-        "CAT_UNIDAD_LITOLOGICA_INCONGRUENTE",
-        ["Unidad Litologica"],
-        "La unidad litológica '{value}' no coincide con la litología registrada. Se esperaba '{expected_group}'."
-    ),
-    "ERR_UCS_DIVERGENTE_IS50": ErrorRule(
-        "ERR_UCS_DIVERGENTE_IS50",
-        "CAT_UCS_DIVERGENTE_IS50",
-        ["( UCS )  (Mpa)", "is50 (Mpa)"],
-        "Los valores de UCS ({ucs_val} MPa) e Is50 ({is50_val} MPa) no guardan relación física válida."
-    ),
-    "WRN_UCS_VS_IS50_K_DIVERGENTE": ErrorRule(
-        "WRN_UCS_VS_IS50_K_DIVERGENTE",
-        "CAT_UCS_VS_IS50_K_DIVERGENTE",
-        ["( UCS )  (Mpa)", "is50 (Mpa)"],
-        "El valor de UCS ({ucs_val} MPa) difiere del producto Is50 * K ({is50_val} * {factor_k} = {expected_ucs:.2f} MPa)."
-    ),
+    "ERR_LITOLOGIA_COMBINACION_INVALIDA": _report_rule(GEOLOGY_RULES_BY_CODE['ERR_LITOLOGIA_COMBINACION_INVALIDA']),
+    "ERR_UNIDAD_LITOLOGICA_INCONGRUENTE": _report_rule(GEOLOGY_RULES_BY_CODE['ERR_UNIDAD_LITOLOGICA_INCONGRUENTE']),
+    "ERR_UCS_DIVERGENTE_IS50": _report_rule(GEOLOGY_RULES_BY_CODE['ERR_UCS_DIVERGENTE_IS50']),
+    "WRN_UCS_VS_IS50_K_DIVERGENTE": _report_rule(GEOLOGY_RULES_BY_CODE['WRN_UCS_VS_IS50_K_DIVERGENTE']),
 
     # CELDA PADRE MISSING
-    "ERR_CELDA_PADRE_MISSING": ErrorRule(
-        "ERR_CELDA_PADRE_MISSING",
-        "CAT_CELDA_PADRE_MISSING",
-        ["CELDA_PADRE"],
-        "La fila no tiene una celda de mapeo asociada en CELDA."
-    ),
+    "ERR_CELDA_PADRE_MISSING": _report_rule(BOUNDARY_RULES_BY_CODE['ERR_CELDA_PADRE_MISSING']),
 
     # CAMPO OBLIGATORIO VACÍO
-    "ERR_CAMPO_OBLIGATORIO_VACIO": ErrorRule(
-        "ERR_CAMPO_OBLIGATORIO_VACIO",
-        "CAT_CAMPO_OBLIGATORIO_VACIO",
-        [],
-        "Campo obligatorio vacío: '{col_key}'."
-    ),
+    "ERR_CAMPO_OBLIGATORIO_VACIO": _report_rule(BOUNDARY_RULES_BY_CODE['ERR_CAMPO_OBLIGATORIO_VACIO']),
 
     # RMR CERO
-    "ERR_RMR_76_CERO": ErrorRule(
-        "ERR_RMR_76_CERO",
-        "CAT_RMR_CERO",
-        ["RMR  '76"],
-        "El valor de RMR '76 no puede ser 0."
-    ),
-    "ERR_RMR_89_CERO": ErrorRule(
-        "ERR_RMR_89_CERO",
-        "CAT_RMR_CERO",
-        ["RMR '89"],
-        "El valor de RMR '89 no puede ser 0."
-    ),
+    "ERR_RMR_76_CERO": _report_rule(HEADER_CHECK_RULES_BY_CODE['ERR_RMR_76_CERO']),
+    "ERR_RMR_89_CERO": _report_rule(HEADER_CHECK_RULES_BY_CODE['ERR_RMR_89_CERO']),
 
     # CONSISTENCIA GEOMÉTRICA DE DIPS Y COORDENADAS (Tolerancia: 2 grados)
-    "WRN_DIP_TALUD_DISCREPANCIA": ErrorRule(
-        "WRN_DIP_TALUD_DISCREPANCIA",
-        "CAT_DIP_TALUD_DISCREPANCIA",
-        ["DIP_TALUD"],
-        "La inclinación del talud (DIP_TALUD: {actual}°) difiere del valor esperado ({expected}°). Supera la tolerancia de 2°."
-    ),
-    "WRN_DIP_DISCREPANCIA_COORD": ErrorRule(
-        "WRN_DIP_DISCREPANCIA_COORD",
-        "CAT_DIP_DISCREPANCIA_COORD",
-        ["DIP"],
-        "El valor de DIP ({actual}°) difiere del calculado por coordenadas ({expected}°). Supera la tolerancia de 2°."
-    ),
-    "WRN_AZ_HOLE_DISCREPANCIA": ErrorRule(
-        "WRN_AZ_HOLE_DISCREPANCIA",
-        "CAT_AZ_HOLE_DISCREPANCIA",
-        ["AZ_HOLE"],
-        "El valor de AZ_HOLE ({actual}°) difiere del calculado por coordenadas ({expected}°). Supera la tolerancia de 2°."
-    ),
-    "WRN_DIP_DIR_TALUD_DISCREPANCIA": ErrorRule(
-        "WRN_DIP_DIR_TALUD_DISCREPANCIA",
-        "CAT_AZ_HOLE_DISCREPANCIA",
-        ["DIP_DIR_TALUD"],
-        "El valor de DIP_DIR_TALUD ({actual}°) difiere del esperado ({expected}° según AZ_HOLE + 90°). Supera la tolerancia de 2°."
-    ),
+    "WRN_DIP_TALUD_DISCREPANCIA": _report_rule(WORKBOOK_RULES_BY_CODE['WRN_DIP_TALUD_DISCREPANCIA']),
+    "WRN_DIP_DISCREPANCIA_COORD": _dormant_rule("WRN_DIP_DISCREPANCIA_COORD"),
+    "WRN_AZ_HOLE_DISCREPANCIA": _dormant_rule("WRN_AZ_HOLE_DISCREPANCIA"),
+    "WRN_DIP_DIR_TALUD_DISCREPANCIA": _dormant_rule("WRN_DIP_DIR_TALUD_DISCREPANCIA"),
 
     # =========================================================================
     # NUEVAS REGLAS DE REVISIÓN (Spec SDD Noviembre 2026)
     # =========================================================================
 
     # 1. Coordenadas fuera de rango de proyecto
-    "GEOM_ERR_COORD_FUERA_DE_PROYECTO": ErrorRule(
-        "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
-        "CAT_GEOM_COORDENADAS",
-        ["ESTE_FROM", "NORTE_FROM", "COTA_FROM", "ESTE_TO", "NORTE_TO", "COTA_TO"],
-        f"La coordenada {{columna}} con valor '{{valor}}' está fuera del rango del proyecto [Este: {int(GEOMECHANICAL_THRESHOLDS['COORD_ESTE_MIN']):,} - {int(GEOMECHANICAL_THRESHOLDS['COORD_ESTE_MAX']):,}, Norte: {int(GEOMECHANICAL_THRESHOLDS['COORD_NORTE_MIN']):,} - {int(GEOMECHANICAL_THRESHOLDS['COORD_NORTE_MAX']):,}, Cota: {int(GEOMECHANICAL_THRESHOLDS['COORD_COTA_MIN'])}-{int(GEOMECHANICAL_THRESHOLDS['COORD_COTA_MAX'])}].".replace(",", " "),
-        description="Revisa que las coordenadas Este, Norte y Cota estén dentro de los límites del proyecto minero.",
-        technical_formula=f"Este ∈ [{int(GEOMECHANICAL_THRESHOLDS['COORD_ESTE_MIN'])}, {int(GEOMECHANICAL_THRESHOLDS['COORD_ESTE_MAX'])}] ∧ Norte ∈ [{int(GEOMECHANICAL_THRESHOLDS['COORD_NORTE_MIN'])}, {int(GEOMECHANICAL_THRESHOLDS['COORD_NORTE_MAX'])}] ∧ Cota ∈ [{int(GEOMECHANICAL_THRESHOLDS['COORD_COTA_MIN'])}, {int(GEOMECHANICAL_THRESHOLDS['COORD_COTA_MAX'])}]",
-        example_ok="ESTE_FROM: 792533.9 m, NORTE_FROM: 8441076.2 m, COTA: 4260.0 msnm",
-        example_error="ESTE_FROM: 79253.9 m (falta un dígito) o ESTE_FROM: 0.0",
-        tipo_mapeo="Mapeo de Celdas"
-    ),
+    "GEOM_ERR_COORD_FUERA_DE_PROYECTO": _report_rule(CELL_GEOMETRY_RULES_BY_CODE['GEOM_ERR_COORD_FUERA_DE_PROYECTO']),
 
     # 2. Segmento de celda con distancia cero
-    "GEOM_ERR_SEGMENTO_DEGENERADO": ErrorRule(
-        "GEOM_ERR_SEGMENTO_DEGENERADO",
-        "CAT_GEOM_LONGITUD",
-        ["ESTE_FROM", "NORTE_FROM", "COTA_FROM", "ESTE_TO", "NORTE_TO", "COTA_TO"],
-        "Las coordenadas FROM y TO son iguales. La celda tiene distancia cero.",
-        description="Revisa que la celda tenga longitud física real y no tenga las mismas coordenadas de inicio y fin.",
-        technical_formula="√(ΔX² + ΔY² + ΔZ²) < 0.01 m",
-        example_ok="FROM=(792533.9, 8441076.2, 4260.0), TO=(792539.1, 8441090.3, 4260.0)",
-        example_error="FROM=(792533.9, 8441076.2, 4260.0), TO=(792533.9, 8441076.2, 4260.0)",
-        tipo_mapeo="Mapeo de Celdas"
-    ),
+    "GEOM_ERR_SEGMENTO_DEGENERADO": _report_rule(CELL_GEOMETRY_RULES_BY_CODE['GEOM_ERR_SEGMENTO_DEGENERADO']),
 
     # 3. Cota promedio vs Nivel
-    "GEOM_WRN_COTA_VS_NIVEL": ErrorRule(
-        "GEOM_WRN_COTA_VS_NIVEL",
-        "CAT_GEOM_NIVEL",
-        ["Nivel", "COTA_FROM", "COTA_TO"],
-        "La cota promedio ({cota_prom} m) no coincide con el Nivel ({nivel}). Diferencia de {diff} m (tolerancia: 20 m).",
-        description="Revisa que la cota promedio entre FROM y TO no se aleje más de 20 m del valor en la columna Nivel.",
-        technical_formula="|((Cota_FROM + Cota_TO)/2) - Nivel| > 20.0 m",
-        example_ok="Nivel: 4260, Cota_FROM: 4260.0 m, Cota_TO: 4260.5 m (Diferencia: 0.25 m)",
-        example_error="Nivel: 3960, Cota_FROM: 4260.0 m, Cota_TO: 4260.0 m (Diferencia: 300 m)",
-        tipo_mapeo="Mapeo de Celdas"
-    ),
+    "GEOM_WRN_COTA_VS_NIVEL": _report_rule(CELL_GEOMETRY_RULES_BY_CODE['GEOM_WRN_COTA_VS_NIVEL']),
 
     # 4. Código de celda repetido en el libro Excel
-    "ERR_CODIGO_CELDA_DUPLICADO": ErrorRule(
-        "ERR_CODIGO_CELDA_DUPLICADO",
-        "CAT_DUPLICADOS_CELDA",
-        ["CELDA"],
-        "El código de celda '{codigo}' está repetido en el archivo (aparece primero en la fila {fila_orig}).",
-        description="Revisa que el código de la celda no se repita en filas separadas del archivo.",
-        technical_formula="Código de celda único en el archivo",
-        example_ok="Celda 'FW-101' registrada en un solo bloque continuo de filas",
-        example_error="Celda 'FW-101' reaparece en la fila 450 después de haber cerrado en la fila 35",
-        tipo_mapeo="Mapeo de Celdas"
-    ),
+    "ERR_CODIGO_CELDA_DUPLICADO": _report_rule(WORKBOOK_RULES_BY_CODE['ERR_CODIGO_CELDA_DUPLICADO']),
 
     # 5. Coordenadas de celda repetidas en otra celda
-    "ERR_COORDENADAS_CELDA_DUPLICADAS": ErrorRule(
-        "ERR_COORDENADAS_CELDA_DUPLICADAS",
-        "CAT_DUPLICADOS_GEOMETRIA",
-        ["ESTE_FROM", "NORTE_FROM", "COTA_FROM", "ESTE_TO", "NORTE_TO", "COTA_TO"],
-        "La celda '{codigo}' tiene las mismas coordenadas FROM-TO que la celda '{otro_codigo}' (registrada en la fila {fila_orig}).",
-        description="Revisa que dos celdas con distinto nombre no tengan las mismas coordenadas de inicio y fin.",
-        technical_formula="‖FROM_A - FROM_B‖ ≤ 0.05 m ∧ ‖TO_A - TO_B‖ ≤ 0.05 m",
-        example_ok="Celda A en [FROM1 -> TO1] y Celda B en [FROM2 -> TO2]",
-        example_error="Celda A y Celda B tienen exactamente las mismas coordenadas UTM de inicio y fin",
-        tipo_mapeo="Mapeo de Celdas"
-    ),
+    "ERR_COORDENADAS_CELDA_DUPLICADAS": _report_rule(WORKBOOK_RULES_BY_CODE['ERR_COORDENADAS_CELDA_DUPLICADAS']),
 
     # 6. Distancia euclidiana 3D vs Distancia declarada (> 0.30 m)
-    "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD": ErrorRule(
-        "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
-        "CAT_DISTANCIA_CELDA",
-        ["Dist.Celda", "ESTE_FROM", "NORTE_FROM", "COTA_FROM", "ESTE_TO", "NORTE_TO", "COTA_TO"],
-        "La distancia declarada en Dist.Celda ({decl} m) difiere de la calculada por coordenadas ({calc} m) en {diff} m (tolerancia: 0.30 m).",
-        description="Compara la columna Dist.Celda contra la distancia real calculada entre FROM y TO.",
-        technical_formula="|D_3D - Dist.Celda| > 0.30 m, donde D_3D = √(ΔX² + ΔY² + ΔZ²)",
-        example_ok="Dist.Celda: 15.0 m, Coordenadas calculan: 15.02 m (Diferencia: 0.02 m)",
-        example_error="Dist.Celda: 15.0 m, Coordenadas calculan: 15.40 m (Diferencia: 0.40 m)",
-        tipo_mapeo="Mapeo de Celdas"
-    ),
+    "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD": _report_rule(CELL_GEOMETRY_RULES_BY_CODE['ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD']),
 
     # 7. Distancia de estructura excede celda
-    "ERR_DISTANCIA_ESTRUCTURA_EXCEDE_CELDA": ErrorRule(
-        "ERR_DISTANCIA_ESTRUCTURA_EXCEDE_CELDA",
-        "CAT_ESTRUCTURA_LIMITES",
-        ["Dist. de estr.", "Dist.Celda"],
-        "La columna Dist. de estr. ({dest} m) supera la longitud de la celda ({largo} m).",
-        description="Revisa que la distancia de la estructura no sobrepase la longitud de la celda (Dist.Celda).",
-        technical_formula="d_est ≠ -1 ∧ (d_est < 0 ∨ d_est > Dist.Celda + 0.03 m)",
-        example_ok="Dist.Celda: 15.0 m, Dist. de estr.: 8.5 m (o -1 si no hay registro)",
-        example_error="Dist.Celda: 15.0 m, Dist. de estr.: 22.0 m",
-        tipo_mapeo="Mapeo de Estructuras"
-    ),
+    'ERR_DISTANCIA_ESTRUCTURA_EXCEDE_CELDA': _report_rule(STRUCTURE_RELATION_RULES_BY_CODE['ERR_DISTANCIA_ESTRUCTURA_EXCEDE_CELDA']),
 
     # 8. Coordenadas de estructura fuera de la línea de la celda
-    "ERR_COORD_ESTRUCTURA_FUERA_DE_CELDA": ErrorRule(
-        "ERR_COORD_ESTRUCTURA_FUERA_DE_CELDA",
-        "CAT_ESTRUCTURA_GEOMETRIA",
-        ["x", "y", "z"],
-        "Las coordenadas de la estructura (x={x}, y={y}, z={z}) se desvían {desv} m de la línea entre FROM y TO (tolerancia: 0.30 m).",
-        description="Revisa que las coordenadas (x, y, z) de la estructura estén sobre la línea recta entre FROM y TO.",
-        technical_formula="d_perp = ‖w - t*v‖ > 0.30 m",
-        example_ok="Estructura sobre la línea entre FROM y TO con desviación < 0.03 m",
-        example_error="Estructura desviada a 1.2 m de la línea entre FROM y TO",
-        tipo_mapeo="Mapeo de Estructuras"
-    ),
+    'ERR_COORD_ESTRUCTURA_FUERA_DE_CELDA': _report_rule(STRUCTURE_GEOMETRY_RULES_BY_CODE['ERR_COORD_ESTRUCTURA_FUERA_DE_CELDA']),
 
     # 9. Coordenadas calculadas vs declaradas de estructura (Advertencia fila por fila)
-    "ERR_COORD_ESTRUCTURA_DISCREPANCIA_CALCULO": ErrorRule(
-        "ERR_COORD_ESTRUCTURA_DISCREPANCIA_CALCULO",
-        "CAT_ESTRUCTURA_CALCULO",
-        ["x", "y", "z"],
-        "Las coordenadas declaradas ({decl_x}, {decl_y}, {decl_z}) difieren en {diff} m del cálculo analítico ({calc_x}, {calc_y}, {calc_z}). "
-        "Fórmula: P = FROM + (Dist.estr / L_celda) * (TO - FROM). "
-        "Reemplazo: FROM=({ef}, {nf}, {cf}), TO=({et}, {nt}, {ct}), Dist.estr={dest} m, L_celda={l_scan} m (tolerancia: 0.30 m).",
-        description="Calcula la posición analítica (x, y, z) a lo largo de la celda a partir de Dist. de estr. y la compara con los valores ingresados.",
-        technical_formula="P_calc = FROM + (Dist.estr / L_scan) * (TO - FROM); diff = ‖P_decl - P_calc‖ > 0.30 m",
-        example_ok="Coordenadas declaradas coinciden con el cálculo (diferencia ≤ 0.30 m)",
-        example_error="Las coordenadas declaradas (792533.96, 8441076.22, 4260.01) difieren en 4.04 m del cálculo analítico (792535.34, 8441080.02, 4260.01)",
-        tipo_mapeo="Mapeo de Estructuras"
-    )
+    'ERR_COORD_ESTRUCTURA_DISCREPANCIA_CALCULO': _report_rule(STRUCTURE_GEOMETRY_RULES_BY_CODE['ERR_COORD_ESTRUCTURA_DISCREPANCIA_CALCULO']),
 }
 
 # 3. REGISTRO DE OBSERVACIONES Y RECOMENDACIONES NATIVAS (CONTROL RBAC)
@@ -944,121 +530,9 @@ CATEGORY_OBSERVATIONS_REGISTRY: dict[str, str] = {
 }
 
 RULE_RECOMMENDATIONS_REGISTRY: dict[str, tuple[str, str]] = {
-    "ERR_AGUA_76_CODIGO_INVALIDO": (
-        "Código de agua '76 no admitido. Valor ingresado: '{value}'.",
-        "Debe ser uno de {allowed_codes} (C, H, M, E, F)."
-    ),
-    "ERR_AGUA_76_INCONGRUENTE": (
-        "El valor de agua '76 ({value}) no coincide con el código '{code_val}'.",
-        "Debe ser {expected}."
-    ),
-    "ERR_AGUA_89_CODIGO_INVALIDO": (
-        "Código de agua '89 no admitido. Valor ingresado: '{value}'.",
-        "Debe ser uno de {allowed_codes} (C, H, M, E, F)."
-    ),
-    "ERR_AGUA_89_INCONGRUENTE": (
-        "El valor de agua '89 ({value}) no coincide con el código '{code_val}'.",
-        "Debe ser {expected}."
-    ),
-    "ERR_ALTERACION_INVALIDA": (
-        "Código de alteración inválido: '{value}'.",
-        "Debe ser uno de {allowed_alteration_types}."
-    ),
-    "ERR_DUREZA_76_INVALIDA": (
-        "Dureza '76 '{value}' no admitida.",
-        "Debe ser R0 a R6."
-    ),
-    "ERR_DUREZA_89_INVALIDA": (
-        "Dureza '89 '{value}' no admitida.",
-        "Debe ser R0 a R6."
-    ),
-    "ERR_ESPACIAMIENTO_PROMEDIO_76_CERO": (
-        "El espaciamiento promedio '76 no puede ser 0.0 m.",
-        "Debe ser mayor a cero."
-    ),
-    "ERR_ESPACIAMIENTO_PROMEDIO_89_CERO": (
-        "El espaciamiento promedio '89 no puede ser 0.0 m.",
-        "Debe ser mayor a cero."
-    ),
-    "ERR_ESPACIAMIENTO_VALOR_76_NO_ALINEADO": (
-        "El puntaje de espaciamiento '76 ({value}) no coincide con el promedio ({promedio} m).",
-        "Debe ser {expected}."
-    ),
-    "ERR_ESPACIAMIENTO_VALOR_89_NO_ALINEADO": (
-        "El puntaje de espaciamiento '89 ({value}) no coincide con el promedio ({promedio} m).",
-        "Debe ser {expected}."
-    ),
-    "ERR_FORMA_ESTRUCTURA_INVALIDA": (
-        "Forma de estructura inválida: '{value}'.",
-        "Debe ser P, C, O, E o I."
-    ),
-    "ERR_RELLENO_1_INVALIDO": (
-        "El tipo de relleno 1 ('{value}') no pertenece al catálogo.",
-        "Catálogo: {allowed_fill_types}."
-    ),
-    "ERR_RELLENO_2_INVALIDO": (
-        "El tipo de relleno 2 ('{value}') no pertenece al catálogo.",
-        "Catálogo: {allowed_fill_types}."
-    ),
-    "ERR_RESISTENCIA_76_INCONGRUENTE": (
-        "El puntaje de resistencia '76 ({value}) no coincide con la dureza '{dureza_val}'.",
-        "Debe ser {expected} (tolerancia ±0.2)."
-    ),
-    "ERR_RESISTENCIA_89_INCONGRUENTE": (
-        "El puntaje de resistencia '89 ({value}) no coincide con la dureza '{dureza_val}'.",
-        "Debe estar en el rango {expected}."
-    ),
-    "ERR_RQD_76_INCONGRUENTE": (
-        "El puntaje de RQD '76 ({value}) no coincide con el porcentaje ({pct}%).",
-        "Debe ser {expected} (tolerancia ±0.2)."
-    ),
-    "ERR_RQD_89_INCONGRUENTE": (
-        "El puntaje de RQD '89 ({value}) no coincide con el porcentaje ({pct}%).",
-        "Debe estar en el rango {expected}."
-    ),
-    "ERR_TIPO_ESTRUCTURA_INVALIDO": (
-        "Tipo de estructura geológica no permitida: '{value}'.",
-        "Debe ser uno de {allowed_types}."
-    ),
-    "ERR_UNIDAD_LITOLOGICA_INCONGRUENTE": (
-        "La unidad litológica '{value}' no coincide con la litología registrada.",
-        "Se esperaba '{expected_group}'."
-    ),
-    "WRN_AGUA_76_VALOR_MEDIO": (
-        "El valor de agua '76 ({value}) no es un valor estándar del catálogo.",
-        "Opciones: [10, 7, 4, 0]."
-    ),
-    "WRN_AGUA_89_VALOR_MEDIO": (
-        "El valor de agua '89 ({value}) no es un valor estándar del catálogo.",
-        "Opciones: [15, 10, 7, 4, 0]."
-    ),
-    "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO": (
-        "El valor de efectos de voladura '76 ({value}) no es un valor estándar del catálogo.",
-        "Valores del catálogo: {allowed_values}."
-    ),
-    "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO": (
-        "El valor de efectos de voladura '89 ({value}) no es un valor estándar del catálogo.",
-        "Valores del catálogo: {allowed_values}."
-    ),
-    "WRN_ESPACIAMIENTO_VALOR_76_VALOR_MEDIO": (
-        "El puntaje de espaciamiento '76 ({value}) no coincide con los valores del catálogo.",
-        "Valores del catálogo: [5, 10, 20, 25, 30]."
-    ),
-    "WRN_ESPACIAMIENTO_VALOR_89_VALOR_MEDIO": (
-        "El puntaje de espaciamiento '89 ({value}) no coincide con los valores del catálogo.",
-        "Valores del catálogo: [5, 8, 10, 15, 20]."
-    ),
-    "WRN_RESISTENCIA_76_VALOR_ALEJADO": (
-        "El puntaje de resistencia '76 ({value}) no coincide con los valores del catálogo.",
-        "Valores del catálogo: [0, 1, 2, 4, 7, 12, 15]."
-    ),
     "WRN_RESISTENCIA_89_VALOR_ALEJADO": (
-        "El puntaje de resistencia '89 ({value}) está fuera de los límites del catálogo.",
-        "Rangos válidos: R0 (0.0), R1 (1.5) o R2-R6 (1.5 a 15.0)."
-    ),
-    "WRN_RQD_VAL_76_VALOR_ALEJADO": (
-        "El puntaje de RQD '76 ({value}) no coincide con los valores del catálogo.",
-        "Valores del catálogo: [3, 8, 13, 17, 20]."
+        DORMANT_RULES_BY_CODE["WRN_RESISTENCIA_89_VALOR_ALEJADO"].observation_template,
+        DORMANT_RULES_BY_CODE["WRN_RESISTENCIA_89_VALOR_ALEJADO"].recommendation_template,
     ),
 }
 
@@ -1068,6 +542,12 @@ for _cat_code, _obs_name in CATEGORY_OBSERVATIONS_REGISTRY.items():
         CATEGORIES_REGISTRY[_cat_code].observation_name = _obs_name
 
 # Inicializar observaciones y recomendaciones nativas en reglas
+# Compatibility export generated from migrated definitions, never hand-maintained.
+RULE_RECOMMENDATIONS_REGISTRY.update({
+    rule.code: (rule.observation_template, rule.recommendation_template)
+    for rule in (*WATER_RULES, *CONTROL_BLAST_RULES, *STRUCTURE_CATALOG_RULES, *STRUCTURE_RELATION_RULES, *STRUCTURE_GEOMETRY_RULES, *RQD_RULES, *SPACING_RULES, *RESISTANCE_RULES, *GEOLOGY_RULES) if rule.recommendation_template
+})
+
 for _rule_code, (_obs_tmpl, _rec_tmpl) in RULE_RECOMMENDATIONS_REGISTRY.items():
     if _rule_code in RULES_REGISTRY:
         RULES_REGISTRY[_rule_code].observation_template = _obs_tmpl
@@ -1136,12 +616,7 @@ for _extension in WINDOW_RULES:
         observation_template=_obs_tmpl,
         recommendation_template=_rec_tmpl)
 
-RULES_REGISTRY['ERR_VALOR_NUMERICO_INVALIDO'] = ErrorRule(
-    'ERR_VALOR_NUMERICO_INVALIDO', 'CAT_WINDOW_CRITICA', ['numeric'],
-    'El campo debe ser un número finito.',
-    observation_template='Valor no numérico o no finito.',
-    recommendation_template='El campo debe ser un número finito.')
-GEOMECHANICAL_THRESHOLDS['MIN_SEGMENT_LENGTH'] = 0.01
+RULES_REGISTRY['ERR_VALOR_NUMERICO_INVALIDO'] = _report_rule(NUMERIC_RULE)
 
 
 INACTIVE = frozenset(('WRN_RESISTENCIA_89_VALOR_ALEJADO','WRN_DIP_DISCREPANCIA_COORD','WRN_AZ_HOLE_DISCREPANCIA','WRN_DIP_DIR_TALUD_DISCREPANCIA'))
@@ -1155,16 +630,32 @@ ALIASES = {
  'CELDA_OBLIGATORIA':'ERR_CAMPO_OBLIGATORIO_VACIO','COORDS_FROM_TO_IDENTICAS':'GEOM_ERR_SEGMENTO_DEGENERADO',
 }
 
+from .engine import validate_definitions
+
+MIGRATED_RULES = tuple(WINDOW_RULES) + tuple(WATER_RULES) + tuple(CONTROL_BLAST_RULES) + tuple(STRUCTURE_CATALOG_RULES) + tuple(STRUCTURE_RELATION_RULES) + tuple(STRUCTURE_GEOMETRY_RULES) + tuple(RQD_RULES) + tuple(SPACING_RULES) + tuple(RESISTANCE_RULES) + tuple(HEADER_CHECK_RULES) + tuple(GEOLOGY_RULES) + tuple(CELL_GEOMETRY_RULES) + tuple(WORKBOOK_RULES) + tuple(BOUNDARY_RULES) + (NUMERIC_RULE,)
+validate_definitions(MIGRATED_RULES)
+MIGRATED_RULES_BY_CODE = {rule.code:rule for rule in MIGRATED_RULES}
+
 shared=set(ALIASES.values())|{'ERR_VALOR_NUMERICO_INVALIDO','ERR_AGUA_76_CODIGO_INVALIDO','ERR_AGUA_89_CODIGO_INVALIDO','ERR_DUREZA_76_INVALIDA','ERR_DUREZA_89_INVALIDA','ERR_RELLENO_1_INVALIDO','ERR_RELLENO_2_INVALIDO','ERR_TIPO_ESTRUCTURA_INVALIDO','ERR_FORMA_ESTRUCTURA_INVALIDA','ERR_ALTERACION_INVALIDA','ERR_UNIDAD_LITOLOGICA_INCONGRUENTE','ERR_UCS_DIVERGENTE_IS50','WRN_UCS_VS_IS50_K_DIVERGENTE','WRN_TIPO_ESTRUCTURA_J','ERR_ABERTURA_EXCEDE_CELDA'}
 shared.update(c for c in RULES_REGISTRY if c.startswith(('ERR_CONTROL_ESTRUCTURAL_','ERR_EFECTOS_VOLADURA_','WRN_EFECTOS_VOLADURA_')))
 
 for _code, _rule in RULES_REGISTRY.items():
     _ext = next((r for r in WINDOW_RULES if r.code == _code), None)
     _both = _ext is not None or _code in shared
-    _rule.enabled = _code not in INACTIVE and (_ext.enabled if _ext else True)
-    _rule.scope = _ext.scope if _ext else ('frontend', 'backend') if _both else ('backend',)
-    _rule.operations = _ext.operations if _ext else ('window_preview','window_save','import_save','excel_review') if _both else ('excel_review',)
+    _definition = MIGRATED_RULES_BY_CODE.get(_code)
+    _rule.enabled = _code not in INACTIVE and (_definition.enabled if _definition else True)
+    _rule.scope = _definition.scope if _definition else ('frontend', 'backend') if _both else ('backend',)
+    _rule.operations = _definition.operations if _definition else ('window_preview','window_save','import_save','excel_review') if _both else ('excel_review',)
     _rule.views = ('mapeo_ventana','carga_revision') if _both else ('carga_revision',)
+
+
+def get_rule_severity(rule):
+    """Legacy report labels, projected from migrated policy when available."""
+    definition = MIGRATED_RULES_BY_CODE.get(rule.code)
+    if definition is not None:
+        return 'ALERTA' if definition.severity == 'CRITICA' else definition.severity
+    category = CATEGORIES_REGISTRY.get(rule.category_code)
+    return category.severity if category else 'ALERTA'
 
 
 def get_rules_catalog_data():
@@ -1175,7 +666,7 @@ def get_rules_catalog_data():
     catalog = []
     for code, rule in RULES_REGISTRY.items():
         cat = CATEGORIES_REGISTRY.get(rule.category_code)
-        severity = cat.severity if cat else "ALERTA"
+        severity = get_rule_severity(rule)
         category_name = cat.name if cat else rule.category_code
         
         catalog.append({

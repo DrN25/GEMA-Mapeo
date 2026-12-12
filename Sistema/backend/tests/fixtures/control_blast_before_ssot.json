@@ -1,0 +1,2499 @@
+{
+  "origin": "Pre-stage-3 working tree; control/blast code unchanged from audited commit",
+  "predicates_sha256": "2ac425587960dfda60e415274071ccfe193f19f29818dc77356d983cad0de424",
+  "registry_order": [
+    "ERR_DIP_TALUD_RANGO",
+    "ERR_AGUA_76_CODIGO_INVALIDO",
+    "ERR_AGUA_89_CODIGO_INVALIDO",
+    "ERR_AGUA_76_LIMITE_EXCEDIDO",
+    "ERR_AGUA_89_LIMITE_EXCEDIDO",
+    "ERR_AGUA_76_INCONGRUENTE",
+    "ERR_AGUA_89_INCONGRUENTE",
+    "WRN_AGUA_76_VALOR_MEDIO",
+    "WRN_AGUA_89_VALOR_MEDIO",
+    "ERR_DUREZA_76_INVALIDA",
+    "ERR_DUREZA_89_INVALIDA",
+    "ERR_RESISTENCIA_76_LIMITE_EXCEDIDO",
+    "ERR_RESISTENCIA_89_LIMITE_EXCEDIDO",
+    "ERR_RESISTENCIA_76_INCONGRUENTE",
+    "ERR_RESISTENCIA_89_INCONGRUENTE",
+    "WRN_RESISTENCIA_76_VALOR_ALEJADO",
+    "WRN_RESISTENCIA_89_VALOR_ALEJADO",
+    "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+    "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+    "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+    "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+    "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+    "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+    "WRN_RQD_VAL_76_VALOR_ALEJADO",
+    "WRN_RQD_VAL_89_VALOR_ALEJADO",
+    "ERR_RQD_76_SUPERIOR_100",
+    "ERR_RQD_89_SUPERIOR_100",
+    "ERR_RQD_76_INCONGRUENTE",
+    "ERR_RQD_89_INCONGRUENTE",
+    "ERR_ESPACIAMIENTO_PROMEDIO_76_NEGATIVO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_89_NEGATIVO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_76_CERO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_89_CERO",
+    "ERR_ESPACIAMIENTO_VALOR_76_RANGO",
+    "ERR_ESPACIAMIENTO_VALOR_89_RANGO",
+    "WRN_ESPACIAMIENTO_VALOR_76_VALOR_MEDIO",
+    "WRN_ESPACIAMIENTO_VALOR_89_VALOR_MEDIO",
+    "ERR_ESPACIAMIENTO_VALOR_76_NO_ALINEADO",
+    "ERR_ESPACIAMIENTO_VALOR_89_NO_ALINEADO",
+    "WRN_TIPO_ESTRUCTURA_J",
+    "ERR_TIPO_ESTRUCTURA_INVALIDO",
+    "ERR_RELLENO_1_INVALIDO",
+    "ERR_RELLENO_2_INVALIDO",
+    "ERR_JRC_RANGO",
+    "ERR_RUGOSIDAD_RANGO",
+    "ERR_FORMA_ESTRUCTURA_INVALIDA",
+    "ERR_ALTERACION_INVALIDA",
+    "ERR_ESPESOR_NEGATIVO",
+    "ERR_ABERTURA_NEGATIVO",
+    "ERR_ESPESOR_SUPERIOR_ABERTURA",
+    "ERR_ABERTURA_EXCEDE_CELDA",
+    "ERR_CONTINUIDAD_NEGATIVA",
+    "ERR_ESPACIAMIENTO_NEGATIVO",
+    "ERR_DIP_ESTRUC_RANGO",
+    "ERR_NUMERO_ESTRUCTURAS_DECIMAL",
+    "ERR_LITOLOGIA_COMBINACION_INVALIDA",
+    "ERR_UNIDAD_LITOLOGICA_INCONGRUENTE",
+    "ERR_UCS_DIVERGENTE_IS50",
+    "WRN_UCS_VS_IS50_K_DIVERGENTE",
+    "ERR_CELDA_PADRE_MISSING",
+    "ERR_CAMPO_OBLIGATORIO_VACIO",
+    "ERR_RMR_76_CERO",
+    "ERR_RMR_89_CERO",
+    "WRN_DIP_TALUD_DISCREPANCIA",
+    "WRN_DIP_DISCREPANCIA_COORD",
+    "WRN_AZ_HOLE_DISCREPANCIA",
+    "WRN_DIP_DIR_TALUD_DISCREPANCIA",
+    "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+    "GEOM_ERR_SEGMENTO_DEGENERADO",
+    "GEOM_WRN_COTA_VS_NIVEL",
+    "ERR_CODIGO_CELDA_DUPLICADO",
+    "ERR_COORDENADAS_CELDA_DUPLICADAS",
+    "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+    "ERR_DISTANCIA_ESTRUCTURA_EXCEDE_CELDA",
+    "ERR_COORD_ESTRUCTURA_FUERA_DE_CELDA",
+    "ERR_COORD_ESTRUCTURA_DISCREPANCIA_CALCULO",
+    "LARGO_CERO",
+    "LARGO_NEGATIVO",
+    "LARGO_MAXIMO",
+    "ALTURA_CERO",
+    "ALTURA_NEGATIVA",
+    "ALTURA_MAXIMA",
+    "DIP_HW_RANGO",
+    "DIPDIR_TALUD_RANGO",
+    "AZ_HW_RANGO",
+    "DIP_DIR_RANGO",
+    "FASE_CERO",
+    "FASE_NEGATIVA",
+    "NIVEL_CERO",
+    "NIVEL_NEGATIVO",
+    "N_ESTRUCTURAS_CERO",
+    "N_ESTRUCTURAS_NEGATIVO",
+    "DIP_ESTRUCTURA_ENTERO",
+    "DIP_DIR_ENTERO",
+    "JRC_ENTERO",
+    "RUGOSIDAD_ENTERO",
+    "GSI_VISUAL_ENTERO",
+    "DISTANCIA_CERO",
+    "ABERTURA_CERO_CON_ESPESOR",
+    "ESPESOR_SUPERA_LARGO",
+    "ESPESOR_NO_CERO_RELLENO_LIMPIO",
+    "ESPACIAMIENTO_EXCEDE_LARGO",
+    "FECHA_CAMPANA_ANIO",
+    "JRC_RUGOSIDAD_CATALOGO",
+    "GSI_VISUAL_NEGATIVO",
+    "GSI_VISUAL_RANGO",
+    "ERR_VALOR_NUMERICO_INVALIDO"
+  ],
+  "scenarios": [
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": "NULL"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": "NaN"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": "1,5"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": -2
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 0.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 1.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 2
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 3
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 4.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 5
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 6
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 6.9
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 7
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          7,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 7.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 7.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": true
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": false
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": "Infinity"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": " 4 "
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": "NULL"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": "NaN"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": "1,5"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": -2
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL '89",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 0.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 1.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 2
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 3
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 4.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 5
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 6
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL '89",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 6.9
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL '89",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": 7
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL '89",
+          7,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 7.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 7.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": true
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": false
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": "Infinity"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL '89": " 4 "
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": "NULL"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": "NaN"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": "1,5"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": -2
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          -2,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 0.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 1.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 2
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 3
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 4
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          4,
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 4.9
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          4,
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 5
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 6
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 6.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": 7
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          7,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": true
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": false
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": "Infinity"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA  '76": " 4 "
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          4,
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": "NULL"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": "NaN"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": "1,5"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": -2
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA '89",
+          -2,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 0.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 1.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 2
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 3
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 4
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA '89",
+          4,
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 4.9
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA '89",
+          4,
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 5
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 6
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 6.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": 7
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA '89",
+          7,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": true
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": false
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": "Infinity"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "EFECTOS DE VOLADURA '89": " 4 "
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA '89",
+          4,
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": -2,
+        "CONTROL ESTRUCTURAL '89": -2,
+        "EFECTOS DE VOLADURA  '76": -2,
+        "EFECTOS DE VOLADURA '89": -2
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA  '76",
+          -2,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          -2,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": -2,
+        "CONTROL ESTRUCTURAL '89": -2,
+        "EFECTOS DE VOLADURA  '76": 0,
+        "EFECTOS DE VOLADURA '89": 0
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": -2,
+        "CONTROL ESTRUCTURAL '89": -2,
+        "EFECTOS DE VOLADURA  '76": 1,
+        "EFECTOS DE VOLADURA '89": 1
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": -2,
+        "CONTROL ESTRUCTURAL '89": -2,
+        "EFECTOS DE VOLADURA  '76": 4,
+        "EFECTOS DE VOLADURA '89": 4
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA  '76",
+          4,
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          4,
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ],
+        [
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ],
+        [
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": -2,
+        "CONTROL ESTRUCTURAL '89": -2,
+        "EFECTOS DE VOLADURA  '76": 6,
+        "EFECTOS DE VOLADURA '89": 6
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": -2,
+        "CONTROL ESTRUCTURAL '89": -2,
+        "EFECTOS DE VOLADURA  '76": 7,
+        "EFECTOS DE VOLADURA '89": 7
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          -2,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA  '76",
+          7,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          7,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: -2.",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 0,
+        "CONTROL ESTRUCTURAL '89": 0,
+        "EFECTOS DE VOLADURA  '76": -2,
+        "EFECTOS DE VOLADURA '89": -2
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          -2,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          -2,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 0,
+        "CONTROL ESTRUCTURAL '89": 0,
+        "EFECTOS DE VOLADURA  '76": 0,
+        "EFECTOS DE VOLADURA '89": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 0,
+        "CONTROL ESTRUCTURAL '89": 0,
+        "EFECTOS DE VOLADURA  '76": 1,
+        "EFECTOS DE VOLADURA '89": 1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 0,
+        "CONTROL ESTRUCTURAL '89": 0,
+        "EFECTOS DE VOLADURA  '76": 4,
+        "EFECTOS DE VOLADURA '89": 4
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          4,
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          4,
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ],
+        [
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 0,
+        "CONTROL ESTRUCTURAL '89": 0,
+        "EFECTOS DE VOLADURA  '76": 6,
+        "EFECTOS DE VOLADURA '89": 6
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 0,
+        "CONTROL ESTRUCTURAL '89": 0,
+        "EFECTOS DE VOLADURA  '76": 7,
+        "EFECTOS DE VOLADURA '89": 7
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          7,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          7,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 1,
+        "CONTROL ESTRUCTURAL '89": 1,
+        "EFECTOS DE VOLADURA  '76": -2,
+        "EFECTOS DE VOLADURA '89": -2
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          -2,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          -2,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 1,
+        "CONTROL ESTRUCTURAL '89": 1,
+        "EFECTOS DE VOLADURA  '76": 0,
+        "EFECTOS DE VOLADURA '89": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 1,
+        "CONTROL ESTRUCTURAL '89": 1,
+        "EFECTOS DE VOLADURA  '76": 1,
+        "EFECTOS DE VOLADURA '89": 1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 1,
+        "CONTROL ESTRUCTURAL '89": 1,
+        "EFECTOS DE VOLADURA  '76": 4,
+        "EFECTOS DE VOLADURA '89": 4
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          4,
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          4,
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ],
+        [
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 1,
+        "CONTROL ESTRUCTURAL '89": 1,
+        "EFECTOS DE VOLADURA  '76": 6,
+        "EFECTOS DE VOLADURA '89": 6
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 1,
+        "CONTROL ESTRUCTURAL '89": 1,
+        "EFECTOS DE VOLADURA  '76": 7,
+        "EFECTOS DE VOLADURA '89": 7
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          7,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          7,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 5,
+        "CONTROL ESTRUCTURAL '89": 5,
+        "EFECTOS DE VOLADURA  '76": -2,
+        "EFECTOS DE VOLADURA '89": -2
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          -2,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          -2,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 5,
+        "CONTROL ESTRUCTURAL '89": 5,
+        "EFECTOS DE VOLADURA  '76": 0,
+        "EFECTOS DE VOLADURA '89": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 5,
+        "CONTROL ESTRUCTURAL '89": 5,
+        "EFECTOS DE VOLADURA  '76": 1,
+        "EFECTOS DE VOLADURA '89": 1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 5,
+        "CONTROL ESTRUCTURAL '89": 5,
+        "EFECTOS DE VOLADURA  '76": 4,
+        "EFECTOS DE VOLADURA '89": 4
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          4,
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          4,
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ],
+        [
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 5,
+        "CONTROL ESTRUCTURAL '89": 5,
+        "EFECTOS DE VOLADURA  '76": 6,
+        "EFECTOS DE VOLADURA '89": 6
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 5,
+        "CONTROL ESTRUCTURAL '89": 5,
+        "EFECTOS DE VOLADURA  '76": 7,
+        "EFECTOS DE VOLADURA '89": 7
+      },
+      "expected": [
+        [
+          "EFECTOS DE VOLADURA  '76",
+          7,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          7,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 6,
+        "CONTROL ESTRUCTURAL '89": 6,
+        "EFECTOS DE VOLADURA  '76": -2,
+        "EFECTOS DE VOLADURA '89": -2
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA  '76",
+          -2,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          -2,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (-2) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (-2) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 6,
+        "CONTROL ESTRUCTURAL '89": 6,
+        "EFECTOS DE VOLADURA  '76": 0,
+        "EFECTOS DE VOLADURA '89": 0
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 6,
+        "CONTROL ESTRUCTURAL '89": 6,
+        "EFECTOS DE VOLADURA  '76": 1,
+        "EFECTOS DE VOLADURA '89": 1
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 6,
+        "CONTROL ESTRUCTURAL '89": 6,
+        "EFECTOS DE VOLADURA  '76": 4,
+        "EFECTOS DE VOLADURA '89": 4
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA  '76",
+          4,
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          4,
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '76 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ],
+        [
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 6,
+        "CONTROL ESTRUCTURAL '89": 6,
+        "EFECTOS DE VOLADURA  '76": 6,
+        "EFECTOS DE VOLADURA '89": 6
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 6,
+        "CONTROL ESTRUCTURAL '89": 6,
+        "EFECTOS DE VOLADURA  '76": 7,
+        "EFECTOS DE VOLADURA '89": 7
+      },
+      "expected": [
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA  '76",
+          7,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          7,
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '89 (7) está fuera de la escala [1, 6].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "control_estructural76": 6,
+        "efectos_de_voladura89": 4
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "CONTROL ESTRUCTURAL  '76": 6,
+        "CONTROL ESTRUCTURAL '89": 6,
+        "EFECTOS DE VOLADURA  '76": 7,
+        "EFECTOS DE VOLADURA '89": 4,
+        "CONDICION DE AGUA  '76.": "bad",
+        "DUREZA '89": "R9"
+      },
+      "expected": [
+        [
+          "CONDICION DE AGUA  '76.",
+          "bad",
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_codes": [
+              "C",
+              "H",
+              "M",
+              "E",
+              "F"
+            ]
+          }
+        ],
+        [
+          "DUREZA '89",
+          "R9",
+          "ERR_DUREZA_89_INVALIDA",
+          {
+            "value": "R9"
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL  '76",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "CONTROL ESTRUCTURAL '89",
+          6,
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          {
+            "value": 6
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA  '76",
+          7,
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          {
+            "value": 7
+          }
+        ],
+        [
+          "EFECTOS DE VOLADURA '89",
+          4,
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          {
+            "value": 4,
+            "allowed_values": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_AGUA_76_CODIGO_INVALIDO",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'. Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F).",
+          "Código de agua '76 no admitido. Valor ingresado: 'bad'.",
+          "Debe ser uno de ['C', 'H', 'M', 'E', 'F'] (C, H, M, E, F)."
+        ],
+        [
+          "ERR_DUREZA_89_INVALIDA",
+          "Dureza '89 'R9' no admitida. Debe ser R0 a R6.",
+          "Dureza '89 'R9' no admitida.",
+          "Debe ser R0 a R6."
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '76 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          "Control estructural '89 fuera de límites permitidos [1, 5]. Valor ingresado: 6.",
+          ""
+        ],
+        [
+          "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          "El efecto de voladura '76 (7) está fuera de la escala [1, 6].",
+          ""
+        ],
+        [
+          "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo: [1, 2, 3, 5, 6].",
+          "El valor de efectos de voladura '89 (4) no es un valor estándar del catálogo.",
+          "Valores del catálogo: [1, 2, 3, 5, 6]."
+        ]
+      ]
+    },
+    {
+      "row": {},
+      "expected": [],
+      "formatted": []
+    }
+  ],
+  "category_names": {
+    "CAT_CONTROL_ESTRUCTURAL_FUERA_LIMITES": "Control estructural '76 / '89 fuera de límites permitidos [1, 5].",
+    "CAT_EFECTOS_VOLADURA_EXCEDE_ESCALA": "Efecto de voladura '76 / '89 fuera de la escala [1, 6].",
+    "CAT_EFECTOS_VOLADURA_VALOR_MEDIO": "El puntaje de efectos de voladura '76 / '89 no es un valor estándar del catálogo."
+  }
+}

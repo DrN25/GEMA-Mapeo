@@ -1,3 +1,6 @@
+from .evaluators.numeric import numeric_fields, invalid_numeric_fields, numeric_updates, numeric_window_message, register_excel_numeric
+from .evaluators.boundary import window_missing_fields, window_required_message, window_required_fields, window_joint_vacant
+from .evaluators.cell_geometry import window_segment_check, window_segment_message
 """Shared mapping validation service. This module has no database dependency."""
 import hashlib
 from pathlib import Path
@@ -16,16 +19,16 @@ ALIASES = registry.ALIASES
 @lru_cache(maxsize=1)
 def ruleset_version():
     # Includes conditions, normalization, adapters, derived inputs and static catalogs.
-    paths = sorted(Path(__file__).parent.glob('*.py')) + [Path(__file__).parents[1]/'core/catalogs.py',Path(__file__).parents[1]/'utils/interpolation.py']
+    paths = sorted([*Path(__file__).parent.rglob('*.py'), *Path(__file__).parent.rglob('*.json')]) + [Path(__file__).parents[1]/'core/catalogs.py',Path(__file__).parents[1]/'utils/interpolation.py']
     digest=hashlib.sha256()
     for path in paths:
-        digest.update(path.name.encode())
+        digest.update(path.relative_to(Path(__file__).parents[1]).as_posix().encode())
         digest.update(path.read_text(encoding='utf-8-sig').encode('utf-8'))
     return 'mapeo-v1.'+digest.hexdigest()[:16]
 
 
 def section(field):
-    return 'ANÁLISIS RMR & GSI' if field in REQUIRED['rmrGsi'] or field in ('gsi_visual','ucs_mpa','is50_mpa') else 'DATOS DE REGISTRO'
+    return 'ANÁLISIS RMR & GSI' if field in window_required_fields()['rmrGsi'] or field in ('gsi_visual','ucs_mpa','is50_mpa') else 'DATOS DE REGISTRO'
 
 
 def evaluate_window(window, *, operation='window_preview', project='ferrobamba', campaign_year=None):
@@ -61,34 +64,35 @@ def evaluate_window(window, *, operation='window_preview', project='ferrobamba',
             'path':f'joints[{entity_id}].{field}' if idx is not None else f'header.{field}',
             'entity_id':entity_id,'row_index':idx,'section':'DISCONTINUIDADES' if idx is not None else section(field),
             'message':message,'observed_value':value})
+    required_severity = registry.get_rule_severity(registry.RULES_REGISTRY['ERR_CAMPO_OBLIGATORIO_VACIO'])
+    required_severity = 'CRITICA' if required_severity == 'ALERTA' else required_severity
     for group in ('header','rmrGsi'):
-        for key in REQUIRED[group]:
-            if blank(header.get(key)):emit('ERR_CAMPO_OBLIGATORIO_VACIO',key,f"El campo '{LABELS.get(key,key)}' es obligatorio.",'VACIO')
-    numeric_header=('este_from','norte_from','cota_from','este_to','norte_to','cota_to','largo','altura','dip_talud','dipdir_talud','dip_hw','az_hw','fase','ucs_mpa','is50_mpa','control_estructural','efectos_voladura')
-    def types(row,fields,idx=None):
-        for key in fields:
-            if not blank(row.get(key)) and number(row.get(key)) is None:
-                emit('ERR_VALOR_NUMERICO_INVALIDO',key,f"'{LABELS.get(key,key)}' debe ser un número finito.",idx=idx,value=str(row.get(key)))
-    types(header,numeric_header)
-    for key in numeric_header:
-        if not blank(header.get(key)):
-            header[key]=number(header[key],sentinel=False)
+        for key in window_missing_fields(header, group):
+            emit('ERR_CAMPO_OBLIGATORIO_VACIO', key, window_required_message(LABELS.get(key,key)), required_severity)
+    numeric_severity = registry.get_rule_severity(registry.RULES_REGISTRY['ERR_VALOR_NUMERICO_INVALIDO'])
+    numeric_severity = 'CRITICA' if numeric_severity == 'ALERTA' else numeric_severity
+    def types(row, group, idx=None):
+        for key in invalid_numeric_fields(row, group):
+            emit('ERR_VALOR_NUMERICO_INVALIDO', key, numeric_window_message(LABELS.get(key,key)),
+                 numeric_severity, idx, value=str(row.get(key)))
+    types(header, 'window_header_fields')
+    header.update(numeric_updates(header, 'window_header_coercion_fields'))
     length=number(header.get('largo'))
     coords=[number(header.get(stem+'_'+end),sentinel=False) for end in ('from','to') for stem in ('este','norte','cota')]
-    if all(x is not None for x in coords):
-        import math
-        norm=math.dist(coords[:3],coords[3:])
-        if norm < registry.GEOMECHANICAL_THRESHOLDS['MIN_SEGMENT_LENGTH']:
-            emit('GEOM_ERR_SEGMENTO_DEGENERADO','este_to','La longitud física de la celda debe ser al menos 0.01 m.')
+    if window_segment_check(coords):
+        severity = registry.get_rule_severity(registry.RULES_REGISTRY['GEOM_ERR_SEGMENTO_DEGENERADO'])
+        emit('GEOM_ERR_SEGMENTO_DEGENERADO','este_to',window_segment_message(),
+             'CRITICA' if severity == 'ALERTA' else severity)
     def callback(idx=None):
         mapping=JOINT_COLUMNS if idx is not None else HEADER_COLUMNS
         reverse={v:k for k,v in mapping.items()}
         def register(col,val,code,**kwargs):
-            rule=registry.RULES_REGISTRY[code];category=registry.CATEGORIES_REGISTRY[rule.category_code]
+            rule=registry.RULES_REGISTRY[code]
             field=reverse.get(col)
             if field is None:
                 field='condicion_agua' if 'AGUA' in col else 'resistencia_ucs' if 'DUREZA' in col else 'control_estructural' if 'CONTROL' in col else 'efectos_voladura' if 'VOLADURA' in col else 'celda'
-            severity='CRITICA' if category.severity=='ALERTA' else category.severity
+            effective_severity=registry.get_rule_severity(rule)
+            severity='CRITICA' if effective_severity=='ALERTA' else effective_severity
             # User-facing observation, never admin-only recommendations.
             emit(code,field,rule.format_message(es_admin=False,**kwargs),severity,idx,val)
             evaluated.add(code)
@@ -100,13 +104,13 @@ def evaluate_window(window, *, operation='window_preview', project='ferrobamba',
     active_indices=set()
     for idx,row in enumerate(joints):
         # Same vacant-row policy as the previous required-field evaluator.
-        vacant=all(blank(row.get(k)) for k in REQUIRED['discontinuities'] if k not in ('familia','alteracion')) and blank(row.get('relleno2'))
+        vacant=window_joint_vacant(row)
         if vacant:continue
         active_indices.add(idx)
-        for key in REQUIRED['discontinuities']:
-            if blank(row.get(key)):emit('ERR_CAMPO_OBLIGATORIO_VACIO',key,f"El campo '{LABELS.get(key,key)}' es obligatorio.",'VACIO',idx)
-        types(row,('familia','distancia','dip','dip_dir','n_estructuras','abertura','espesor','continuidad','espaciamiento','extremos_visibles','terminacion','jrc','rugosidad'),idx)
-        row = {**row, **{k:number(row[k],sentinel=False) for k in ('distancia','dip','dip_dir','n_estructuras','abertura','espesor','continuidad','espaciamiento','jrc','rugosidad') if not blank(row.get(k))}}
+        for key in window_missing_fields(row, 'discontinuities'):
+            emit('ERR_CAMPO_OBLIGATORIO_VACIO', key, window_required_message(LABELS.get(key,key)), required_severity, idx)
+        types(row, 'window_joint_fields', idx)
+        row = {**row, **numeric_updates(row, 'window_joint_coercion_fields')}
         # Original values already have type diagnostics; retain legacy numerical semantics.
         validate_structural_row(joint_row(row),length,callback(idx))
     derived=effective_gsi(joints)
@@ -128,11 +132,9 @@ def evaluate_window(window, *, operation='window_preview', project='ferrobamba',
             'coverage':{'evaluated_extension_rule_ids':sorted(evaluated),'context':operation}}
 
 
-_NUMERIC_HEADER_KEYS = (
-    'largo', 'altura', 'este_from', 'norte_from', 'cota_from', 'este_to', 'norte_to', 'cota_to',
-    'dip_talud', 'dip_hw', 'az_hw', 'dipdir_talud', 'ucs_mpa', 'is50_mpa', 'gsi_visual',
-)
-_NUMERIC_JOINT_KEYS = tuple(JOINT_FIELDS)
+# Compatibility exports; active checks use the definition's field groups.
+_NUMERIC_HEADER_KEYS = tuple(numeric_fields('excel_header_fields'))
+_NUMERIC_JOINT_KEYS = tuple(numeric_fields('excel_joint_fields'))
 _EXCEL_RULE_SPECS = tuple(
     (
         rule,
@@ -169,16 +171,7 @@ def evaluate_excel_extensions(
     header = window['header']
     joint = window['joints'][0]
 
-    if is_parent:
-        for key in _NUMERIC_HEADER_KEYS:
-            raw = header.get(key)
-            if raw is not None and not blank(raw) and number(raw) is None:
-                register(HEADER_COLUMNS.get(key, key), raw, 'ERR_VALOR_NUMERICO_INVALIDO')
-
-    for key in _NUMERIC_JOINT_KEYS:
-        raw = joint.get(key)
-        if raw is not None and not blank(raw) and number(raw) is None:
-            register(JOINT_COLUMNS.get(key, key), raw, 'ERR_VALOR_NUMERICO_INVALIDO')
+    register_excel_numeric(header, joint, register, is_parent)
 
     is_tipo_sin_reg = str(joint.get('tipo_estructura')).strip() in ('-1', '-1.0')
     length_num = number(length)
@@ -206,7 +199,7 @@ def evaluate_excel_extensions(
 
 def catalog_data():
     legacy=registry.get_rules_catalog_data()
-    extension={r.code:r for r in WINDOW_RULES}
+    extension=registry.MIGRATED_RULES_BY_CODE
     result=[]
     for item in legacy:
         code=item['code'];ext=extension.get(code);spec=registry.RULES_REGISTRY[code]
@@ -218,4 +211,4 @@ def catalog_data():
             'operations':list(spec.operations),
             'module':'DISCONTINUIDADES' if ext and ext.field in JOINT_FIELDS else item['tipo_mapeo'],
             'fields':item['columns'],'parameters':ext.parameters if ext else {},'legacy_ids':[a for a,b in ALIASES.items() if b==code]})
-    return {'schema_version':'1','ruleset_version':ruleset_version(),'required_fields':REQUIRED,'field_labels':LABELS,'rules':result}
+    return {'schema_version':'1','ruleset_version':ruleset_version(),'required_fields':window_required_fields(),'field_labels':LABELS,'rules':result}

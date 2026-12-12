@@ -1,0 +1,381 @@
+{
+  "schema_version": "1",
+  "ruleset_version": "mapeo-v1.54a02689c486ce82",
+  "required_fields": {
+    "header": [
+      "celda",
+      "este_from",
+      "norte_from",
+      "cota_from",
+      "este_to",
+      "norte_to",
+      "cota_to",
+      "altura",
+      "fecha",
+      "largo",
+      "dip_talud",
+      "dipdir_talud",
+      "dip_hw",
+      "az_hw",
+      "lito_1",
+      "lito_2",
+      "unidad_litologica",
+      "sect_geot",
+      "intemperia",
+      "campana",
+      "nivel",
+      "mapeador"
+    ],
+    "discontinuities": [
+      "familia",
+      "distancia",
+      "dip",
+      "dip_dir",
+      "tipo_estructura",
+      "n_estructuras",
+      "abertura",
+      "espesor",
+      "continuidad",
+      "espaciamiento",
+      "extremos_visibles",
+      "terminacion",
+      "relleno1",
+      "jrc",
+      "rugosidad",
+      "forma",
+      "alteracion"
+    ],
+    "rmrGsi": [
+      "condicion_agua",
+      "gsi_superficie",
+      "gsi_estructura",
+      "control_estructural",
+      "efectos_voladura"
+    ]
+  },
+  "field_labels": {
+    "celda": "Código Celda",
+    "este_from": "Este Inicio",
+    "norte_from": "Norte Inicio",
+    "cota_from": "Cota Inicio",
+    "este_to": "Este Fin",
+    "norte_to": "Norte Fin",
+    "cota_to": "Cota Fin",
+    "altura": "Altura Ventana",
+    "fecha": "Fecha de Mapeo",
+    "largo": "Distancia de Celda",
+    "dip_talud": "Dip Talud",
+    "dipdir_talud": "DipDir Talud",
+    "dip_hw": "Dip HW / Perforación",
+    "az_hw": "Azimut HW / Perforación",
+    "lito_1": "Litología 1",
+    "lito_2": "Litología 2",
+    "lito_3": "Litología 3",
+    "unidad_litologica": "Unidad Litológica",
+    "sect_geot": "Sector Geotécnico",
+    "intemperia": "Intemperismo / Meteorización",
+    "campana": "Campaña",
+    "nivel": "Nivel",
+    "mapeador": "Geólogo Mapeador",
+    "alt_mapeo": "Alteración",
+    "alteracion": "Alteración / Intemperismo Pared",
+    "fase": "Fase",
+    "comentario": "Comentarios",
+    "familia": "Familia",
+    "distancia": "Distancia Estructura",
+    "dip": "Dip (Buzamiento)",
+    "dip_dir": "DipDir (Dirección Buzamiento)",
+    "tipo_estructura": "Tipo de Estructura",
+    "n_estructuras": "N° de Estructuras",
+    "abertura": "Abertura",
+    "espesor": "Espesor de Relleno",
+    "continuidad": "Continuidad / Persistencia",
+    "espaciamiento": "Espaciamiento",
+    "extremos_visibles": "Extremos Visibles",
+    "terminacion": "Terminación",
+    "relleno1": "Tipo de Relleno 1",
+    "relleno2": "Tipo de Relleno 2",
+    "jrc": "JRC",
+    "rugosidad": "Rugosidad de Estructura",
+    "forma": "Forma de Estructura",
+    "condicion_agua": "Condición de Agua",
+    "resistencia_ucs": "Dureza / Resistencia UCS",
+    "is50_mpa": "Is50 (MPa)",
+    "gsi_superficie": "Condición de la Superficie (GSI)",
+    "gsi_visual": "GSI Visual",
+    "gsi_estructura": "Estructura (GSI)",
+    "control_estructural": "Control Estructural",
+    "efectos_voladura": "Efectos de Voladura"
+  },
+  "rules": [
+    {
+      "code": "ERR_RESISTENCIA_76_LIMITE_EXCEDIDO",
+      "category_code": "CAT_RESISTENCIA_LIMITE_EXCEDIDO",
+      "category_name": "Puntaje de resistencia '76 / '89 fuera del rango permitido.",
+      "severity": "CRITICA",
+      "columns": [
+        "RESISTENCIA ESTIMADA VALOR  '76"
+      ],
+      "message_template": "El puntaje de resistencia '76 ({value}) está fuera de la escala [0, 15].",
+      "description": "Puntaje de resistencia '76 / '89 fuera del rango permitido.",
+      "technical_formula": "",
+      "example_ok": "",
+      "example_error": "",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "ERR_RESISTENCIA_76_LIMITE_EXCEDIDO",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "RESISTENCIA ESTIMADA VALOR  '76"
+      ],
+      "parameters": {
+        "edition": "76",
+        "ratings": {
+          "R6": 15,
+          "R5": 12,
+          "R4": 7,
+          "R3": 4,
+          "R2": 2,
+          "R1": 1,
+          "R0": 0
+        },
+        "min": 0,
+        "max": 15,
+        "tolerance": 0.2,
+        "continuous_campaigns": [
+          2021,
+          2022,
+          2023
+        ],
+        "rating_decimals": 2
+      },
+      "legacy_ids": []
+    },
+    {
+      "code": "ERR_RESISTENCIA_89_LIMITE_EXCEDIDO",
+      "category_code": "CAT_RESISTENCIA_LIMITE_EXCEDIDO",
+      "category_name": "Puntaje de resistencia '76 / '89 fuera del rango permitido.",
+      "severity": "CRITICA",
+      "columns": [
+        "RESISTENCIA ESTIMADA VALOR '89"
+      ],
+      "message_template": "El puntaje de resistencia '89 ({value}) está fuera de la escala [0, 15].",
+      "description": "Puntaje de resistencia '76 / '89 fuera del rango permitido.",
+      "technical_formula": "",
+      "example_ok": "",
+      "example_error": "",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "ERR_RESISTENCIA_89_LIMITE_EXCEDIDO",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "RESISTENCIA ESTIMADA VALOR '89"
+      ],
+      "parameters": {
+        "edition": "89",
+        "ratings": {
+          "R6": 15,
+          "R5": 12,
+          "R4": 7,
+          "R3": 4,
+          "R2": 2,
+          "R1": 1,
+          "R0": 0
+        },
+        "min": 0,
+        "max": 15,
+        "tolerance": 0.2,
+        "continuous_campaigns": [
+          2021,
+          2022,
+          2023
+        ],
+        "rating_decimals": 2
+      },
+      "legacy_ids": []
+    },
+    {
+      "code": "ERR_RESISTENCIA_76_INCONGRUENTE",
+      "category_code": "CAT_RESISTENCIA_INCONGRUENTE",
+      "category_name": "El puntaje de resistencia '76 / '89 no coincide con la dureza.",
+      "severity": "CRITICA",
+      "columns": [
+        "RESISTENCIA ESTIMADA VALOR  '76",
+        "DUREZA  '76"
+      ],
+      "message_template": "El puntaje de resistencia '76 ({value}) no coincide con la dureza '{dureza_val}'.",
+      "description": "El puntaje de resistencia '76 / '89 no coincide con la dureza.",
+      "technical_formula": "",
+      "example_ok": "",
+      "example_error": "",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "ERR_RESISTENCIA_76_INCONGRUENTE",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "RESISTENCIA ESTIMADA VALOR  '76",
+        "DUREZA  '76"
+      ],
+      "parameters": {
+        "edition": "76",
+        "ratings": {
+          "R6": 15,
+          "R5": 12,
+          "R4": 7,
+          "R3": 4,
+          "R2": 2,
+          "R1": 1,
+          "R0": 0
+        },
+        "min": 0,
+        "max": 15,
+        "tolerance": 0.2,
+        "continuous_campaigns": [
+          2021,
+          2022,
+          2023
+        ],
+        "rating_decimals": 2
+      },
+      "legacy_ids": []
+    },
+    {
+      "code": "ERR_RESISTENCIA_89_INCONGRUENTE",
+      "category_code": "CAT_RESISTENCIA_INCONGRUENTE",
+      "category_name": "El puntaje de resistencia '76 / '89 no coincide con la dureza.",
+      "severity": "CRITICA",
+      "columns": [
+        "RESISTENCIA ESTIMADA VALOR '89",
+        "DUREZA '89"
+      ],
+      "message_template": "El puntaje de resistencia '89 ({value}) no coincide con la dureza '{dureza_val}'.",
+      "description": "El puntaje de resistencia '76 / '89 no coincide con la dureza.",
+      "technical_formula": "",
+      "example_ok": "",
+      "example_error": "",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "ERR_RESISTENCIA_89_INCONGRUENTE",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "RESISTENCIA ESTIMADA VALOR '89",
+        "DUREZA '89"
+      ],
+      "parameters": {
+        "edition": "89",
+        "ratings": {
+          "R6": 15,
+          "R5": 12,
+          "R4": 7,
+          "R3": 4,
+          "R2": 2,
+          "R1": 1,
+          "R0": 0
+        },
+        "min": 0,
+        "max": 15,
+        "tolerance": 0.2,
+        "continuous_campaigns": [
+          2021,
+          2022,
+          2023
+        ],
+        "rating_decimals": 2
+      },
+      "legacy_ids": []
+    },
+    {
+      "code": "WRN_RESISTENCIA_76_VALOR_ALEJADO",
+      "category_code": "CAT_RESISTENCIA_VALOR_ALEJADO",
+      "category_name": "El puntaje de resistencia '76 / '89 no coincide con el catálogo.",
+      "severity": "ADVERTENCIA",
+      "columns": [
+        "RESISTENCIA ESTIMADA VALOR  '76"
+      ],
+      "message_template": "El puntaje de resistencia '76 ({value}) no coincide con los valores del catálogo.",
+      "description": "El puntaje de resistencia '76 / '89 no coincide con el catálogo.",
+      "technical_formula": "",
+      "example_ok": "",
+      "example_error": "",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "WRN_RESISTENCIA_76_VALOR_ALEJADO",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "RESISTENCIA ESTIMADA VALOR  '76"
+      ],
+      "parameters": {
+        "edition": "76",
+        "ratings": {
+          "R6": 15,
+          "R5": 12,
+          "R4": 7,
+          "R3": 4,
+          "R2": 2,
+          "R1": 1,
+          "R0": 0
+        },
+        "min": 0,
+        "max": 15,
+        "tolerance": 0.2,
+        "continuous_campaigns": [
+          2021,
+          2022,
+          2023
+        ],
+        "rating_decimals": 2
+      },
+      "legacy_ids": []
+    }
+  ]
+}

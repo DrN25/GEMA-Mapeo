@@ -126,7 +126,8 @@ def test_every_active_rule_has_a_concrete_emission_site():
     import ast
     from pathlib import Path
     root=Path(__file__).parents[1]/'app/validation'
-    emitted={r.code for r in WINDOW_RULES}
+    from app.validation.registry import MIGRATED_RULES_BY_CODE
+    emitted=set(MIGRATED_RULES_BY_CODE)
     for name in ('predicates.py','excel.py','service.py'):
         for node in ast.walk(ast.parse((root/name).read_text(encoding='utf-8'))):
             if isinstance(node,ast.Call) and isinstance(node.func,ast.Name):

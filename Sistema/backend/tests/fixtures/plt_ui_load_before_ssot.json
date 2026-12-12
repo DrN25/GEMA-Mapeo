@@ -1,0 +1,630 @@
+{
+  "source_sha256": "d54634d6fe95c75e69f8a6ec9169291bd94efc629fc0e447f14c590d8ef571ec",
+  "metadata": [
+    {
+      "id": "PLT_CARGA_P_PRECAUCION",
+      "severity": "ADVERTENCIA",
+      "description": "La carga aplicada P supera 55 kN (precaución entre 55 y 60 kN)."
+    },
+    {
+      "id": "PLT_CARGA_P_VERIFICACION",
+      "severity": "ADVERTENCIA",
+      "description": "Carga aplicada P > 60 kN: alerta de verificación del registro (comentario obligatorio en Observaciones)."
+    }
+  ],
+  "cases": [
+    {
+      "rows": [],
+      "projected": [],
+      "expected": []
+    },
+    {
+      "rows": [
+        {}
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": null
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": ""
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": " "
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 0
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 0,
+            "display": "0"
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": -1
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": -2
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": -2,
+            "display": "-2"
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 54.9999
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 54.9999,
+            "display": "54.9999"
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55,
+            "display": "55"
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55.0001
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55.0001,
+            "display": "55.0001"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_PRECAUCION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P = 55.0001 kN supera el límite recomendado de 55 kN (precaución 55–60 kN)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 59.9999
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 59.9999,
+            "display": "59.9999"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_PRECAUCION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P = 59.9999 kN supera el límite recomendado de 55 kN (precaución 55–60 kN)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_PRECAUCION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P = 60 kN supera el límite recomendado de 55 kN (precaución 55–60 kN)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 60.0001
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 60.0001,
+            "display": "60.0001"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_VERIFICACION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Alerta de verificación de registro — Fuerza P = 60.0001 kN (> 60 kN). Verifique la carga y consigne motivo en Observaciones."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 61
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 61,
+            "display": "61"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_VERIFICACION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Alerta de verificación de registro — Fuerza P = 61 kN (> 60 kN). Verifique la carga y consigne motivo en Observaciones."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 65
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_VERIFICACION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Alerta de verificación de registro — Fuerza P = 65 kN (> 60 kN). Verifique la carga y consigne motivo en Observaciones."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "61"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 61,
+            "display": "61"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_VERIFICACION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Alerta de verificación de registro — Fuerza P = 61 kN (> 60 kN). Verifique la carga y consigne motivo en Observaciones."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "0x40"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 64,
+            "display": "64"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_VERIFICACION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Alerta de verificación de registro — Fuerza P = 64 kN (> 60 kN). Verifique la carga y consigne motivo en Observaciones."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "1e2"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 100,
+            "display": "100"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_VERIFICACION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Alerta de verificación de registro — Fuerza P = 100 kN (> 60 kN). Verifique la carga y consigne motivo en Observaciones."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "BAD"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "-1"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": false
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 0,
+            "display": "0"
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": true
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 1,
+            "display": "1"
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": []
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": [
+            65
+          ]
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 65,
+            "display": "65"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_VERIFICACION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Alerta de verificación de registro — Fuerza P = 65 kN (> 60 kN). Verifique la carga y consigne motivo en Observaciones."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": {}
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "1,2"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 1e+21
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 1e+21,
+            "display": "1e+21"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_VERIFICACION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Alerta de verificación de registro — Fuerza P = 1e+21 kN (> 60 kN). Verifique la carga y consigne motivo en Observaciones."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 1e-7
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 1e-7,
+            "display": "1e-7"
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": "Infinity"
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": null,
+            "display": ""
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "fuerza_p": 55.1
+        },
+        {
+          "fuerza_p": 61
+        },
+        {
+          "fuerza_p": 60
+        }
+      ],
+      "projected": [
+        {
+          "fuerza_p": {
+            "value": 55.1,
+            "display": "55.1"
+          }
+        },
+        {
+          "fuerza_p": {
+            "value": 61,
+            "display": "61"
+          }
+        },
+        {
+          "fuerza_p": {
+            "value": 60,
+            "display": "60"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-fuerza_p-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_PRECAUCION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Fuerza P = 55.1 kN supera el límite recomendado de 55 kN (precaución 55–60 kN)."
+        },
+        {
+          "fieldId": "plt-fuerza_p-1",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_VERIFICACION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2: Alerta de verificación de registro — Fuerza P = 61 kN (> 60 kN). Verifique la carga y consigne motivo en Observaciones."
+        },
+        {
+          "fieldId": "plt-fuerza_p-2",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_CARGA_P_PRECAUCION",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 3: Fuerza P = 60 kN supera el límite recomendado de 55 kN (precaución 55–60 kN)."
+        }
+      ]
+    }
+  ]
+}

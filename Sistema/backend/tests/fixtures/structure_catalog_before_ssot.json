@@ -1,0 +1,5166 @@
+{
+  "predicates_sha256": "fde1ca214839a720e00042406962364d894a4e3633185b1718e4b2c2708ff279",
+  "registry_order": [
+    "ERR_DIP_TALUD_RANGO",
+    "ERR_AGUA_76_CODIGO_INVALIDO",
+    "ERR_AGUA_89_CODIGO_INVALIDO",
+    "ERR_AGUA_76_LIMITE_EXCEDIDO",
+    "ERR_AGUA_89_LIMITE_EXCEDIDO",
+    "ERR_AGUA_76_INCONGRUENTE",
+    "ERR_AGUA_89_INCONGRUENTE",
+    "WRN_AGUA_76_VALOR_MEDIO",
+    "WRN_AGUA_89_VALOR_MEDIO",
+    "ERR_DUREZA_76_INVALIDA",
+    "ERR_DUREZA_89_INVALIDA",
+    "ERR_RESISTENCIA_76_LIMITE_EXCEDIDO",
+    "ERR_RESISTENCIA_89_LIMITE_EXCEDIDO",
+    "ERR_RESISTENCIA_76_INCONGRUENTE",
+    "ERR_RESISTENCIA_89_INCONGRUENTE",
+    "WRN_RESISTENCIA_76_VALOR_ALEJADO",
+    "WRN_RESISTENCIA_89_VALOR_ALEJADO",
+    "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+    "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+    "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+    "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+    "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+    "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+    "WRN_RQD_VAL_76_VALOR_ALEJADO",
+    "WRN_RQD_VAL_89_VALOR_ALEJADO",
+    "ERR_RQD_76_SUPERIOR_100",
+    "ERR_RQD_89_SUPERIOR_100",
+    "ERR_RQD_76_INCONGRUENTE",
+    "ERR_RQD_89_INCONGRUENTE",
+    "ERR_ESPACIAMIENTO_PROMEDIO_76_NEGATIVO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_89_NEGATIVO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_76_CERO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_89_CERO",
+    "ERR_ESPACIAMIENTO_VALOR_76_RANGO",
+    "ERR_ESPACIAMIENTO_VALOR_89_RANGO",
+    "WRN_ESPACIAMIENTO_VALOR_76_VALOR_MEDIO",
+    "WRN_ESPACIAMIENTO_VALOR_89_VALOR_MEDIO",
+    "ERR_ESPACIAMIENTO_VALOR_76_NO_ALINEADO",
+    "ERR_ESPACIAMIENTO_VALOR_89_NO_ALINEADO",
+    "WRN_TIPO_ESTRUCTURA_J",
+    "ERR_TIPO_ESTRUCTURA_INVALIDO",
+    "ERR_RELLENO_1_INVALIDO",
+    "ERR_RELLENO_2_INVALIDO",
+    "ERR_JRC_RANGO",
+    "ERR_RUGOSIDAD_RANGO",
+    "ERR_FORMA_ESTRUCTURA_INVALIDA",
+    "ERR_ALTERACION_INVALIDA",
+    "ERR_ESPESOR_NEGATIVO",
+    "ERR_ABERTURA_NEGATIVO",
+    "ERR_ESPESOR_SUPERIOR_ABERTURA",
+    "ERR_ABERTURA_EXCEDE_CELDA",
+    "ERR_CONTINUIDAD_NEGATIVA",
+    "ERR_ESPACIAMIENTO_NEGATIVO",
+    "ERR_DIP_ESTRUC_RANGO",
+    "ERR_NUMERO_ESTRUCTURAS_DECIMAL",
+    "ERR_LITOLOGIA_COMBINACION_INVALIDA",
+    "ERR_UNIDAD_LITOLOGICA_INCONGRUENTE",
+    "ERR_UCS_DIVERGENTE_IS50",
+    "WRN_UCS_VS_IS50_K_DIVERGENTE",
+    "ERR_CELDA_PADRE_MISSING",
+    "ERR_CAMPO_OBLIGATORIO_VACIO",
+    "ERR_RMR_76_CERO",
+    "ERR_RMR_89_CERO",
+    "WRN_DIP_TALUD_DISCREPANCIA",
+    "WRN_DIP_DISCREPANCIA_COORD",
+    "WRN_AZ_HOLE_DISCREPANCIA",
+    "WRN_DIP_DIR_TALUD_DISCREPANCIA",
+    "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+    "GEOM_ERR_SEGMENTO_DEGENERADO",
+    "GEOM_WRN_COTA_VS_NIVEL",
+    "ERR_CODIGO_CELDA_DUPLICADO",
+    "ERR_COORDENADAS_CELDA_DUPLICADAS",
+    "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+    "ERR_DISTANCIA_ESTRUCTURA_EXCEDE_CELDA",
+    "ERR_COORD_ESTRUCTURA_FUERA_DE_CELDA",
+    "ERR_COORD_ESTRUCTURA_DISCREPANCIA_CALCULO",
+    "LARGO_CERO",
+    "LARGO_NEGATIVO",
+    "LARGO_MAXIMO",
+    "ALTURA_CERO",
+    "ALTURA_NEGATIVA",
+    "ALTURA_MAXIMA",
+    "DIP_HW_RANGO",
+    "DIPDIR_TALUD_RANGO",
+    "AZ_HW_RANGO",
+    "DIP_DIR_RANGO",
+    "FASE_CERO",
+    "FASE_NEGATIVA",
+    "NIVEL_CERO",
+    "NIVEL_NEGATIVO",
+    "N_ESTRUCTURAS_CERO",
+    "N_ESTRUCTURAS_NEGATIVO",
+    "DIP_ESTRUCTURA_ENTERO",
+    "DIP_DIR_ENTERO",
+    "JRC_ENTERO",
+    "RUGOSIDAD_ENTERO",
+    "GSI_VISUAL_ENTERO",
+    "DISTANCIA_CERO",
+    "ABERTURA_CERO_CON_ESPESOR",
+    "ESPESOR_SUPERA_LARGO",
+    "ESPESOR_NO_CERO_RELLENO_LIMPIO",
+    "ESPACIAMIENTO_EXCEDE_LARGO",
+    "FECHA_CAMPANA_ANIO",
+    "JRC_RUGOSIDAD_CATALOGO",
+    "GSI_VISUAL_NEGATIVO",
+    "GSI_VISUAL_RANGO",
+    "ERR_VALOR_NUMERICO_INVALIDO"
+  ],
+  "scenarios": [
+    {
+      "row": {
+        "TIPO": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": "bad"
+      },
+      "expected": [
+        [
+          "TIPO",
+          "bad",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: 'bad'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: 'bad'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": -2
+      },
+      "expected": [
+        [
+          "TIPO",
+          "-2",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "-2",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: '-2'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: '-2'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": -1.5
+      },
+      "expected": [
+        [
+          "TIPO",
+          "-1.5",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "-1.5",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: '-1.5'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: '-1.5'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": 1
+      },
+      "expected": [
+        [
+          "TIPO",
+          "1",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "1",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: '1'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: '1'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": 1.9
+      },
+      "expected": [
+        [
+          "TIPO",
+          "1.9",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "1.9",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: '1.9'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: '1.9'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": 2.5
+      },
+      "expected": [
+        [
+          "TIPO",
+          "2.5",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "2.5",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: '2.5'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: '2.5'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": 9
+      },
+      "expected": [
+        [
+          "TIPO",
+          "9",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "9",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: '9'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: '9'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": 9.9
+      },
+      "expected": [
+        [
+          "TIPO",
+          "9.9",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "9.9",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: '9.9'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: '9.9'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": 20
+      },
+      "expected": [
+        [
+          "TIPO",
+          "20",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "20",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: '20'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: '20'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": 20.99
+      },
+      "expected": [
+        [
+          "TIPO",
+          "20.99",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "20.99",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: '20.99'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: '20.99'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": 21
+      },
+      "expected": [
+        [
+          "TIPO",
+          "21",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "21",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: '21'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: '21'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "J"
+      },
+      "expected": [
+        [
+          "TIPO",
+          "J",
+          "WRN_TIPO_ESTRUCTURA_J",
+          {}
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_TIPO_ESTRUCTURA_J",
+          "El código de estructura 'J' debe registrarse como 'JN' según el catálogo.",
+          "El código de estructura 'J' debe registrarse como 'JN' según el catálogo.",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "JN"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": "CWF"
+      },
+      "expected": [
+        [
+          "TIPO",
+          "CWF",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "CWF",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: 'CWF'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: 'CWF'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "P"
+      },
+      "expected": [
+        [
+          "TIPO",
+          "P",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "P",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: 'P'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: 'P'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "f"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": "F"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": true
+      },
+      "expected": [
+        [
+          "TIPO",
+          "True",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "True",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: 'True'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: 'True'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "Infinity"
+      },
+      "expected": [
+        [
+          "TIPO",
+          "Infinity",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "Infinity",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: 'Infinity'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: 'Infinity'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "bad"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "bad",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": -2
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "-2",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "-2",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('-2') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('-2') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": -1.5
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "-1.5",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "-1.5",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('-1.5') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('-1.5') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": 0
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "0",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "0",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('0') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('0') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": 1
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "1",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "1",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('1') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('1') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": 1.9
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "1.9",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "1.9",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('1.9') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('1.9') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": 2.5
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "2.5",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "2.5",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('2.5') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('2.5') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": 9
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "9",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "9",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('9') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('9') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": 9.9
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "9.9",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "9.9",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('9.9') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('9.9') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": 20
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "20",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "20",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('20') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('20') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": 20.99
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "20.99",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "20.99",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('20.99') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('20.99') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": 21
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "21",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "21",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('21') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('21') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "J"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "J",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "J",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('J') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('J') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "JN"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "JN",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "JN",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('JN') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('JN') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "CWF"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "P"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "P",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "P",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('P') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('P') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "f"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "f",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "f",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('f') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('f') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "F"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "F",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "F",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('F') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('F') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": true
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "True",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "True",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('True') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('True') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 1": "Infinity"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "Infinity",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "Infinity",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('Infinity') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('Infinity') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "bad"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "bad",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": -2
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "-2",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "-2",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('-2') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('-2') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": -1.5
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "-1.5",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "-1.5",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('-1.5') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('-1.5') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": 0
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "0",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "0",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('0') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('0') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": 1
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "1",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "1",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('1') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('1') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": 1.9
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "1.9",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "1.9",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('1.9') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('1.9') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": 2.5
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "2.5",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "2.5",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('2.5') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('2.5') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": 9
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "9",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "9",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('9') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('9') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": 9.9
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "9.9",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "9.9",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('9.9') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('9.9') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": 20
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "20",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "20",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('20') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('20') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": 20.99
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "20.99",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "20.99",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('20.99') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('20.99') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": 21
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "21",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "21",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('21') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('21') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "J"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "J",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "J",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('J') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('J') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "JN"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "JN",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "JN",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('JN') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('JN') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "CWF"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "P"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "P",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "P",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('P') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('P') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "f"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "f",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "f",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('f') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('f') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "F"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "F",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "F",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('F') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('F') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": true
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "True",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "True",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('True') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('True') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO DE  RELLENO 2": "Infinity"
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 2",
+          "Infinity",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "Infinity",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('Infinity') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('Infinity') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "JRC": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": -2
+      },
+      "expected": [
+        [
+          "JRC",
+          -2,
+          "ERR_JRC_RANGO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (-2) está fuera del rango permitido [0, 20].",
+          "El valor JRC (-2) está fuera del rango permitido [0, 20].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "JRC": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": -1.5
+      },
+      "expected": [
+        [
+          "JRC",
+          -1,
+          "ERR_JRC_RANGO",
+          {
+            "value": -1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (-1) está fuera del rango permitido [0, 20].",
+          "El valor JRC (-1) está fuera del rango permitido [0, 20].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "JRC": 0
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": 1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": 1.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": 2.5
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": 9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": 9.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": 20
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": 20.99
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": 21
+      },
+      "expected": [
+        [
+          "JRC",
+          21,
+          "ERR_JRC_RANGO",
+          {
+            "value": 21
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "JRC": "J"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": "JN"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": "CWF"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": "P"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": "f"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": "F"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": true
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "JRC": "Infinity"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "bad"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": -2
+      },
+      "expected": [
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          -2,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": -2
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (-2) está fuera del rango [1, 9].",
+          "La rugosidad de junta (-2) está fuera del rango [1, 9].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": -1.5
+      },
+      "expected": [
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          -1,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": -1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (-1) está fuera del rango [1, 9].",
+          "La rugosidad de junta (-1) está fuera del rango [1, 9].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": 0
+      },
+      "expected": [
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          0,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (0) está fuera del rango [1, 9].",
+          "La rugosidad de junta (0) está fuera del rango [1, 9].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": 1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": 1.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": 2.5
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": 9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": 9.9
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": 20
+      },
+      "expected": [
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          20,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 20
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (20) está fuera del rango [1, 9].",
+          "La rugosidad de junta (20) está fuera del rango [1, 9].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": 20.99
+      },
+      "expected": [
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          20,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 20
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (20) está fuera del rango [1, 9].",
+          "La rugosidad de junta (20) está fuera del rango [1, 9].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": 21
+      },
+      "expected": [
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          21,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 21
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (21) está fuera del rango [1, 9].",
+          "La rugosidad de junta (21) está fuera del rango [1, 9].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "J"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "JN"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "CWF"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "P"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "f"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "F"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": true
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "RUGOSIDAD DE ESTRUCTURAS": "Infinity"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "bad"
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "bad",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "bad"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'bad'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'bad'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": -2
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "-2",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "-2"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '-2'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '-2'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": -1.5
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "-1.5",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "-1.5"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '-1.5'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '-1.5'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": 0
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "0",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "0"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '0'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '0'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": 1
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "1",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '1'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '1'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": 1.9
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "1.9",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "1.9"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '1.9'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '1.9'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": 2.5
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "2.5",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "2.5"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '2.5'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '2.5'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": 9
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "9",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "9"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '9'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '9'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": 9.9
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "9.9",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "9.9"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '9.9'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '9.9'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": 20
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "20",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "20"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '20'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '20'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": 20.99
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "20.99",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "20.99"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '20.99'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '20.99'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": 21
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "21",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "21"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: '21'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: '21'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "J"
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "J",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "J"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'J'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'J'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "JN"
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "JN",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "JN"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'JN'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'JN'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "CWF"
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "CWF",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "CWF"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'CWF'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'CWF'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "P"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "f"
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "f",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "f"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'f'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'f'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "F"
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "F",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "F"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'F'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'F'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": true
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "True",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "True"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'True'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'True'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "FORMA DE ESTRUCTURA": "Infinity"
+      },
+      "expected": [
+        [
+          "FORMA DE ESTRUCTURA",
+          "Infinity",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "Infinity"
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'Infinity'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'Infinity'.",
+          "Debe ser P, C, O, E o I."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": null
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "ALTERACION": ""
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "ALTERACION": "-1"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "ALTERACION": "-1.0"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "ALTERACION": "N/A"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "ALTERACION": "bad"
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "bad",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "bad",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'bad'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'bad'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": -2
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "-2",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "-2",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '-2'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '-2'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": -1
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "ALTERACION": -1.5
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "-1.5",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "-1.5",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '-1.5'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '-1.5'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": 0
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "0",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "0",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '0'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '0'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": 1
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "1",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "1",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '1'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '1'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": 1.9
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "1.9",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "1.9",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '1.9'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '1.9'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": 2.5
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "2.5",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "2.5",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '2.5'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '2.5'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": 9
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "9",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "9",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '9'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '9'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": 9.9
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "9.9",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "9.9",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '9.9'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '9.9'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": 20
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "20",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "20",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '20'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '20'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": 20.99
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "20.99",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "20.99",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '20.99'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '20.99'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": 21
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "21",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "21",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: '21'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: '21'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": "J"
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "J",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "J",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'J'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'J'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": "JN"
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "JN",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "JN",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'JN'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'JN'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": "CWF"
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "CWF",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "CWF",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'CWF'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'CWF'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": "P"
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "P",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "P",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'P'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'P'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": "f"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "ALTERACION": "F"
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "ALTERACION": true
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "True",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "True",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'True'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'True'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "ALTERACION": "Infinity"
+      },
+      "expected": [
+        [
+          "ALTERACION",
+          "Infinity",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "Infinity",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'Infinity'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'Infinity'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "JN",
+        "TIPO DE  RELLENO 1": "bad",
+        "TIPO DE  RELLENO 2": "bad",
+        "JRC": 21,
+        "RUGOSIDAD DE ESTRUCTURAS": 10,
+        "FORMA DE ESTRUCTURA": "bad",
+        "ALTERACION": "bad",
+        "ESPESOR mm.": -2
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "bad",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "TIPO DE  RELLENO 2",
+          "bad",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "JRC",
+          21,
+          "ERR_JRC_RANGO",
+          {
+            "value": 21
+          }
+        ],
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          10,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 10
+          }
+        ],
+        [
+          "FORMA DE ESTRUCTURA",
+          "bad",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "bad"
+          }
+        ],
+        [
+          "ALTERACION",
+          "bad",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "bad",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "ESPESOR mm.",
+          -2.0,
+          "ERR_ESPESOR_NEGATIVO",
+          {
+            "value": -2.0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          ""
+        ],
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          ""
+        ],
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'bad'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'bad'.",
+          "Debe ser P, C, O, E o I."
+        ],
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'bad'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'bad'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ],
+        [
+          "ERR_ESPESOR_NEGATIVO",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "J",
+        "TIPO DE  RELLENO 1": "bad",
+        "TIPO DE  RELLENO 2": "bad",
+        "JRC": 21,
+        "RUGOSIDAD DE ESTRUCTURAS": 10,
+        "FORMA DE ESTRUCTURA": "bad",
+        "ALTERACION": "bad",
+        "ESPESOR mm.": -2
+      },
+      "expected": [
+        [
+          "TIPO",
+          "J",
+          "WRN_TIPO_ESTRUCTURA_J",
+          {}
+        ],
+        [
+          "TIPO DE  RELLENO 1",
+          "bad",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "TIPO DE  RELLENO 2",
+          "bad",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "JRC",
+          21,
+          "ERR_JRC_RANGO",
+          {
+            "value": 21
+          }
+        ],
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          10,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 10
+          }
+        ],
+        [
+          "FORMA DE ESTRUCTURA",
+          "bad",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "bad"
+          }
+        ],
+        [
+          "ALTERACION",
+          "bad",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "bad",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "ESPESOR mm.",
+          -2.0,
+          "ERR_ESPESOR_NEGATIVO",
+          {
+            "value": -2.0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_TIPO_ESTRUCTURA_J",
+          "El código de estructura 'J' debe registrarse como 'JN' según el catálogo.",
+          "El código de estructura 'J' debe registrarse como 'JN' según el catálogo.",
+          ""
+        ],
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          ""
+        ],
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          ""
+        ],
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'bad'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'bad'.",
+          "Debe ser P, C, O, E o I."
+        ],
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'bad'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'bad'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ],
+        [
+          "ERR_ESPESOR_NEGATIVO",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "j",
+        "TIPO DE  RELLENO 1": "bad",
+        "TIPO DE  RELLENO 2": "bad",
+        "JRC": 21,
+        "RUGOSIDAD DE ESTRUCTURAS": 10,
+        "FORMA DE ESTRUCTURA": "bad",
+        "ALTERACION": "bad",
+        "ESPESOR mm.": -2
+      },
+      "expected": [
+        [
+          "TIPO",
+          "j",
+          "WRN_TIPO_ESTRUCTURA_J",
+          {}
+        ],
+        [
+          "TIPO DE  RELLENO 1",
+          "bad",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "TIPO DE  RELLENO 2",
+          "bad",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "JRC",
+          21,
+          "ERR_JRC_RANGO",
+          {
+            "value": 21
+          }
+        ],
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          10,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 10
+          }
+        ],
+        [
+          "FORMA DE ESTRUCTURA",
+          "bad",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "bad"
+          }
+        ],
+        [
+          "ALTERACION",
+          "bad",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "bad",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "ESPESOR mm.",
+          -2.0,
+          "ERR_ESPESOR_NEGATIVO",
+          {
+            "value": -2.0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_TIPO_ESTRUCTURA_J",
+          "El código de estructura 'J' debe registrarse como 'JN' según el catálogo.",
+          "El código de estructura 'J' debe registrarse como 'JN' según el catálogo.",
+          ""
+        ],
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          ""
+        ],
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          ""
+        ],
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'bad'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'bad'.",
+          "Debe ser P, C, O, E o I."
+        ],
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'bad'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'bad'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ],
+        [
+          "ERR_ESPESOR_NEGATIVO",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "X",
+        "TIPO DE  RELLENO 1": "bad",
+        "TIPO DE  RELLENO 2": "bad",
+        "JRC": 21,
+        "RUGOSIDAD DE ESTRUCTURAS": 10,
+        "FORMA DE ESTRUCTURA": "bad",
+        "ALTERACION": "bad",
+        "ESPESOR mm.": -2
+      },
+      "expected": [
+        [
+          "TIPO",
+          "X",
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          {
+            "value": "X",
+            "allowed_types": [
+              "BED",
+              "CON",
+              "F",
+              "JN",
+              "SZ",
+              "DQ",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "TIPO DE  RELLENO 1",
+          "bad",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "TIPO DE  RELLENO 2",
+          "bad",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "JRC",
+          21,
+          "ERR_JRC_RANGO",
+          {
+            "value": 21
+          }
+        ],
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          10,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 10
+          }
+        ],
+        [
+          "FORMA DE ESTRUCTURA",
+          "bad",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "bad"
+          }
+        ],
+        [
+          "ALTERACION",
+          "bad",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "bad",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "ESPESOR mm.",
+          -2.0,
+          "ERR_ESPESOR_NEGATIVO",
+          {
+            "value": -2.0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_TIPO_ESTRUCTURA_INVALIDO",
+          "Tipo de estructura geológica no permitida: 'X'. Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1'].",
+          "Tipo de estructura geológica no permitida: 'X'.",
+          "Debe ser uno de ['BED', 'CON', 'F', 'JN', 'SZ', 'DQ', '-1']."
+        ],
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          ""
+        ],
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          ""
+        ],
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'bad'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'bad'.",
+          "Debe ser P, C, O, E o I."
+        ],
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'bad'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'bad'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ],
+        [
+          "ERR_ESPESOR_NEGATIVO",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "-1",
+        "TIPO DE  RELLENO 1": "bad",
+        "TIPO DE  RELLENO 2": "bad",
+        "JRC": 21,
+        "RUGOSIDAD DE ESTRUCTURAS": 10,
+        "FORMA DE ESTRUCTURA": "bad",
+        "ALTERACION": "bad",
+        "ESPESOR mm.": -2
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": " -1.0 ",
+        "TIPO DE  RELLENO 1": "bad",
+        "TIPO DE  RELLENO 2": "bad",
+        "JRC": 21,
+        "RUGOSIDAD DE ESTRUCTURAS": 10,
+        "FORMA DE ESTRUCTURA": "bad",
+        "ALTERACION": "bad",
+        "ESPESOR mm.": -2
+      },
+      "expected": [],
+      "formatted": []
+    },
+    {
+      "row": {
+        "TIPO": null,
+        "TIPO DE  RELLENO 1": "bad",
+        "TIPO DE  RELLENO 2": "bad",
+        "JRC": 21,
+        "RUGOSIDAD DE ESTRUCTURAS": 10,
+        "FORMA DE ESTRUCTURA": "bad",
+        "ALTERACION": "bad",
+        "ESPESOR mm.": -2
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "bad",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "TIPO DE  RELLENO 2",
+          "bad",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "JRC",
+          21,
+          "ERR_JRC_RANGO",
+          {
+            "value": 21
+          }
+        ],
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          10,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 10
+          }
+        ],
+        [
+          "FORMA DE ESTRUCTURA",
+          "bad",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "bad"
+          }
+        ],
+        [
+          "ALTERACION",
+          "bad",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "bad",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "ESPESOR mm.",
+          -2.0,
+          "ERR_ESPESOR_NEGATIVO",
+          {
+            "value": -2.0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          ""
+        ],
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          ""
+        ],
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'bad'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'bad'.",
+          "Debe ser P, C, O, E o I."
+        ],
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'bad'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'bad'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ],
+        [
+          "ERR_ESPESOR_NEGATIVO",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": 0,
+        "TIPO DE  RELLENO 1": "bad",
+        "TIPO DE  RELLENO 2": "bad",
+        "JRC": 21,
+        "RUGOSIDAD DE ESTRUCTURAS": 10,
+        "FORMA DE ESTRUCTURA": "bad",
+        "ALTERACION": "bad",
+        "ESPESOR mm.": -2
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "bad",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "TIPO DE  RELLENO 2",
+          "bad",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "JRC",
+          21,
+          "ERR_JRC_RANGO",
+          {
+            "value": 21
+          }
+        ],
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          10,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 10
+          }
+        ],
+        [
+          "FORMA DE ESTRUCTURA",
+          "bad",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "bad"
+          }
+        ],
+        [
+          "ALTERACION",
+          "bad",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "bad",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "ESPESOR mm.",
+          -2.0,
+          "ERR_ESPESOR_NEGATIVO",
+          {
+            "value": -2.0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          ""
+        ],
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          ""
+        ],
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'bad'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'bad'.",
+          "Debe ser P, C, O, E o I."
+        ],
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'bad'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'bad'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ],
+        [
+          "ERR_ESPESOR_NEGATIVO",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": "J.0",
+        "TIPO DE  RELLENO 1": "bad",
+        "TIPO DE  RELLENO 2": "bad",
+        "JRC": 21,
+        "RUGOSIDAD DE ESTRUCTURAS": 10,
+        "FORMA DE ESTRUCTURA": "bad",
+        "ALTERACION": "bad",
+        "ESPESOR mm.": -2
+      },
+      "expected": [
+        [
+          "TIPO",
+          "J",
+          "WRN_TIPO_ESTRUCTURA_J",
+          {}
+        ],
+        [
+          "TIPO DE  RELLENO 1",
+          "bad",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "TIPO DE  RELLENO 2",
+          "bad",
+          "ERR_RELLENO_2_INVALIDO",
+          {
+            "value": "bad",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "JRC",
+          21,
+          "ERR_JRC_RANGO",
+          {
+            "value": 21
+          }
+        ],
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          10,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": 10
+          }
+        ],
+        [
+          "FORMA DE ESTRUCTURA",
+          "bad",
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          {
+            "value": "bad"
+          }
+        ],
+        [
+          "ALTERACION",
+          "bad",
+          "ERR_ALTERACION_INVALIDA",
+          {
+            "value": "bad",
+            "allowed_alteration_types": [
+              "f",
+              "d",
+              "m",
+              "a",
+              "c",
+              "s",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "ESPESOR mm.",
+          -2.0,
+          "ERR_ESPESOR_NEGATIVO",
+          {
+            "value": -2.0
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_TIPO_ESTRUCTURA_J",
+          "El código de estructura 'J' debe registrarse como 'JN' según el catálogo.",
+          "El código de estructura 'J' debe registrarse como 'JN' según el catálogo.",
+          ""
+        ],
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_RELLENO_2_INVALIDO",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 2 ('bad') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          ""
+        ],
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          "La rugosidad de junta (10) está fuera del rango [1, 9].",
+          ""
+        ],
+        [
+          "ERR_FORMA_ESTRUCTURA_INVALIDA",
+          "Forma de estructura inválida: 'bad'. Debe ser P, C, O, E o I.",
+          "Forma de estructura inválida: 'bad'.",
+          "Debe ser P, C, O, E o I."
+        ],
+        [
+          "ERR_ALTERACION_INVALIDA",
+          "Código de alteración inválido: 'bad'. Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1'].",
+          "Código de alteración inválido: 'bad'.",
+          "Debe ser uno de ['f', 'd', 'm', 'a', 'c', 's', '-1']."
+        ],
+        [
+          "ERR_ESPESOR_NEGATIVO",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          "El espesor del relleno no puede ser negativo (-2.0 mm).",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "TIPO": 0,
+        "TIPO DE ESTRUCT": "J",
+        "j_r_c": 21
+      },
+      "expected": [
+        [
+          "TIPO",
+          "J",
+          "WRN_TIPO_ESTRUCTURA_J",
+          {}
+        ],
+        [
+          "JRC",
+          21,
+          "ERR_JRC_RANGO",
+          {
+            "value": 21
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "WRN_TIPO_ESTRUCTURA_J",
+          "El código de estructura 'J' debe registrarse como 'JN' según el catálogo.",
+          "El código de estructura 'J' debe registrarse como 'JN' según el catálogo.",
+          ""
+        ],
+        [
+          "ERR_JRC_RANGO",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          "El valor JRC (21) está fuera del rango permitido [0, 20].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {
+        "tipo_de_estructura": "JN",
+        "tipo_de_relleno_1": "BAD",
+        "rugosidad_de_estructuras": -1.5
+      },
+      "expected": [
+        [
+          "TIPO DE  RELLENO 1",
+          "BAD",
+          "ERR_RELLENO_1_INVALIDO",
+          {
+            "value": "BAD",
+            "allowed_fill_types": [
+              "c",
+              "cwf",
+              "si",
+              "sf",
+              "ep",
+              "ox",
+              "qz",
+              "g",
+              "cl",
+              "ca",
+              "ys",
+              "ch",
+              "sa",
+              "-1"
+            ]
+          }
+        ],
+        [
+          "RUGOSIDAD DE ESTRUCTURAS",
+          -1,
+          "ERR_RUGOSIDAD_RANGO",
+          {
+            "value": -1
+          }
+        ]
+      ],
+      "formatted": [
+        [
+          "ERR_RELLENO_1_INVALIDO",
+          "El tipo de relleno 1 ('BAD') no pertenece al catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1'].",
+          "El tipo de relleno 1 ('BAD') no pertenece al catálogo.",
+          "Catálogo: ['c', 'cwf', 'si', 'sf', 'ep', 'ox', 'qz', 'g', 'cl', 'ca', 'ys', 'ch', 'sa', '-1']."
+        ],
+        [
+          "ERR_RUGOSIDAD_RANGO",
+          "La rugosidad de junta (-1) está fuera del rango [1, 9].",
+          "La rugosidad de junta (-1) está fuera del rango [1, 9].",
+          ""
+        ]
+      ]
+    },
+    {
+      "row": {},
+      "expected": [],
+      "formatted": []
+    }
+  ],
+  "category_names": {
+    "CAT_JRC_RANGO": "Valor JRC fuera de rango permitido [0, 20].",
+    "CAT_RUGOSIDAD_RANGO": "Clase de rugosidad de junta fuera de límites [1, 9].",
+    "CAT_FORMA_ESTRUCTURA_INVALIDA": "Forma de estructura inválida. Debe ser P, C, O, E o I.",
+    "CAT_TIPO_ESTRUCTURA_J": "Tipo de estructura geológica 'J' debe normalizarse a 'JN'."
+  }
+}

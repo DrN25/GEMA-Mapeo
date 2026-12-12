@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Save, AlertTriangle, Check, FileSpreadsheet, X, Activity, AlertCircle, BookOpen } from 'lucide-react';
 import type { WindowData, AllWindowsDiffSummary } from '../../utils/diffUtils';
-import { validatePltEnsayosList } from '../../utils/mandatoryRules';
+import { validatePltEnsayosList, isBlockingValidationAlert } from '../../utils/mandatoryRules';
 import { validateWindowDuplicateCelda } from '../../utils/qaqcValidator';
 import { validatePltQAQC } from '../../utils/pltQaQcRules';
 import type { QaQcAlert } from '../../types/validation';
@@ -17,6 +17,9 @@ export interface PltDiffSummary {
 
 interface SaveConfirmModalProps {
   validationAlerts: QaQcAlert[];
+  pltRemoteAlerts: QaQcAlert[];
+  pltRemotePending: boolean;
+  pltRemoteError?: string;
   validationPending: boolean;
   validationError?: string;
   isOpen: boolean;
@@ -36,6 +39,9 @@ interface SaveConfirmModalProps {
 
 export default function SaveConfirmModal({
   validationAlerts,
+  pltRemoteAlerts,
+  pltRemotePending,
+  pltRemoteError,
   validationPending,
   validationError,
   isOpen,
@@ -72,11 +78,11 @@ export default function SaveConfirmModal({
       ? validatePltQAQC(pltEnsayos, activeWindow?.header ?? null)
       : [];
 
-    return [...validationAlerts.filter(a => a.type !== 'VACIO'), ...dupAlerts, ...pltAlerts];
-  }, [validationAlerts, activeWindow, pltEnsayos, dbCellNames, originalCelda, knownCells]);
+    return [...validationAlerts.filter(a => a.type !== 'VACIO'), ...dupAlerts, ...pltAlerts, ...pltRemoteAlerts];
+  }, [validationAlerts, activeWindow, pltEnsayos, dbCellNames, originalCelda, knownCells, pltRemoteAlerts]);
 
   // CRITICAS y VACIOS bloquean el guardado; ADVERTENCIAS no.
-  const qaqcCriticas = qaqcAlerts.filter(a => a.type === 'CRITICA');
+  const qaqcBlockingAlerts = qaqcAlerts.filter(a => isBlockingValidationAlert(a.type));
   const qaqcAdvertencias = qaqcAlerts.filter(a => a.type === 'ADVERTENCIA');
 
   const [selectedScope, setSelectedScope] = useState<'active' | 'all'>(
@@ -91,8 +97,8 @@ export default function SaveConfirmModal({
     ? invalidPendingCells.filter(v => v.celda !== activeWindow?.header.celda)
     : [];
 
-  const totalBlockingIssuesCount = mapeoIssues.length + pltIssues.length + qaqcCriticas.length;
-  const hasBlockingErrors = totalBlockingIssuesCount > 0 || (!!activeWindow && validationPending);
+  const totalBlockingIssuesCount = mapeoIssues.length + pltIssues.length + qaqcBlockingAlerts.length;
+  const hasBlockingErrors = totalBlockingIssuesCount > 0 || (!!activeWindow && validationPending) || pltRemotePending;
   if (!isOpen) return null;
 
   const isScopeActive = selectedScope === 'active' && activeHasChanges;
@@ -285,7 +291,7 @@ export default function SaveConfirmModal({
                     ¡GUARDADO BLOQUEADO POR COMBINACIÓN INVÁLIDA O CAMPOS FALTANTES!
                   </h4>
                   <p className="text-xs text-rose-300 font-medium mt-0.5">
-                    {validationPending ? (validationError || 'Esperando la validación actual del servidor. Los borradores se conservan.') : `El sistema detectó ${totalBlockingIssuesCount} problema(s) que impiden guardar.`}
+                    {(validationPending || pltRemotePending) ? (validationError || pltRemoteError || 'Esperando la validación actual del servidor. Los borradores se conservan.') : `El sistema detectó ${totalBlockingIssuesCount} problema(s) que impiden guardar.`}
                   </p>
                 </div>
               </div>
@@ -296,15 +302,15 @@ export default function SaveConfirmModal({
                   Detalle de inconsistencias detectadas:
                 </span>
                 <div className="max-h-48 overflow-y-auto space-y-2 pr-2 custom-scrollbar">
-                  {/* QA/QC Críticas */}
-                  {qaqcCriticas.map((err, idx) => (
+                  {/* QA/QC bloqueantes: CRITICA y VACIO */}
+                  {qaqcBlockingAlerts.map((err, idx) => (
                     <div key={`qaqc-${idx}`} className="text-xs bg-red-950/70 border border-red-500/50 rounded-xl p-3 flex items-center justify-between text-red-100 shadow-sm">
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-red-400 shrink-0 shadow-[0_0_8px_rgba(239,68,68,0.6)]" />
                         <span className="font-semibold leading-tight">{err.message}</span>
                       </div>
                       <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-red-500/30 text-red-200 uppercase shrink-0 ml-2 border border-red-500/40 tracking-wider">
-                        Crítico
+                        {err.type === 'VACIO' ? 'Vacío' : 'Crítico'}
                       </span>
                     </div>
                   ))}

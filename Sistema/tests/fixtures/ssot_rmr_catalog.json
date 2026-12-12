@@ -1,0 +1,186 @@
+{
+  "schema_version": "1",
+  "ruleset_version": "mapeo-v1.d0c66e3561ad2383",
+  "required_fields": {
+    "header": [
+      "celda",
+      "este_from",
+      "norte_from",
+      "cota_from",
+      "este_to",
+      "norte_to",
+      "cota_to",
+      "altura",
+      "fecha",
+      "largo",
+      "dip_talud",
+      "dipdir_talud",
+      "dip_hw",
+      "az_hw",
+      "lito_1",
+      "lito_2",
+      "unidad_litologica",
+      "sect_geot",
+      "intemperia",
+      "campana",
+      "nivel",
+      "mapeador"
+    ],
+    "discontinuities": [
+      "familia",
+      "distancia",
+      "dip",
+      "dip_dir",
+      "tipo_estructura",
+      "n_estructuras",
+      "abertura",
+      "espesor",
+      "continuidad",
+      "espaciamiento",
+      "extremos_visibles",
+      "terminacion",
+      "relleno1",
+      "jrc",
+      "rugosidad",
+      "forma",
+      "alteracion"
+    ],
+    "rmrGsi": [
+      "condicion_agua",
+      "gsi_superficie",
+      "gsi_estructura",
+      "control_estructural",
+      "efectos_voladura"
+    ]
+  },
+  "field_labels": {
+    "celda": "Código Celda",
+    "este_from": "Este Inicio",
+    "norte_from": "Norte Inicio",
+    "cota_from": "Cota Inicio",
+    "este_to": "Este Fin",
+    "norte_to": "Norte Fin",
+    "cota_to": "Cota Fin",
+    "altura": "Altura Ventana",
+    "fecha": "Fecha de Mapeo",
+    "largo": "Distancia de Celda",
+    "dip_talud": "Dip Talud",
+    "dipdir_talud": "DipDir Talud",
+    "dip_hw": "Dip HW / Perforación",
+    "az_hw": "Azimut HW / Perforación",
+    "lito_1": "Litología 1",
+    "lito_2": "Litología 2",
+    "lito_3": "Litología 3",
+    "unidad_litologica": "Unidad Litológica",
+    "sect_geot": "Sector Geotécnico",
+    "intemperia": "Intemperismo / Meteorización",
+    "campana": "Campaña",
+    "nivel": "Nivel",
+    "mapeador": "Geólogo Mapeador",
+    "alt_mapeo": "Alteración",
+    "alteracion": "Alteración / Intemperismo Pared",
+    "fase": "Fase",
+    "comentario": "Comentarios",
+    "familia": "Familia",
+    "distancia": "Distancia Estructura",
+    "dip": "Dip (Buzamiento)",
+    "dip_dir": "DipDir (Dirección Buzamiento)",
+    "tipo_estructura": "Tipo de Estructura",
+    "n_estructuras": "N° de Estructuras",
+    "abertura": "Abertura",
+    "espesor": "Espesor de Relleno",
+    "continuidad": "Continuidad / Persistencia",
+    "espaciamiento": "Espaciamiento",
+    "extremos_visibles": "Extremos Visibles",
+    "terminacion": "Terminación",
+    "relleno1": "Tipo de Relleno 1",
+    "relleno2": "Tipo de Relleno 2",
+    "jrc": "JRC",
+    "rugosidad": "Rugosidad de Estructura",
+    "forma": "Forma de Estructura",
+    "condicion_agua": "Condición de Agua",
+    "resistencia_ucs": "Dureza / Resistencia UCS",
+    "is50_mpa": "Is50 (MPa)",
+    "gsi_superficie": "Condición de la Superficie (GSI)",
+    "gsi_visual": "GSI Visual",
+    "gsi_estructura": "Estructura (GSI)",
+    "control_estructural": "Control Estructural",
+    "efectos_voladura": "Efectos de Voladura"
+  },
+  "rules": [
+    {
+      "code": "ERR_RMR_76_CERO",
+      "category_code": "CAT_RMR_CERO",
+      "category_name": "El valor de RMR '76 / '89 no puede ser 0.",
+      "severity": "CRITICA",
+      "columns": [
+        "RMR  '76"
+      ],
+      "message_template": "El valor de RMR '76 no puede ser 0.",
+      "description": "El valor de RMR '76 / '89 no puede ser 0.",
+      "technical_formula": "",
+      "example_ok": "",
+      "example_error": "",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "ERR_RMR_76_CERO",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "RMR  '76"
+      ],
+      "parameters": {
+        "limit": 0,
+        "decimals": null,
+        "allow_negative": false
+      },
+      "legacy_ids": []
+    },
+    {
+      "code": "ERR_RMR_89_CERO",
+      "category_code": "CAT_RMR_CERO",
+      "category_name": "El valor de RMR '76 / '89 no puede ser 0.",
+      "severity": "CRITICA",
+      "columns": [
+        "RMR '89"
+      ],
+      "message_template": "El valor de RMR '89 no puede ser 0.",
+      "description": "El valor de RMR '76 / '89 no puede ser 0.",
+      "technical_formula": "",
+      "example_ok": "",
+      "example_error": "",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "ERR_RMR_89_CERO",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "RMR '89"
+      ],
+      "parameters": {
+        "limit": 0,
+        "decimals": null,
+        "allow_negative": false
+      },
+      "legacy_ids": []
+    }
+  ]
+}

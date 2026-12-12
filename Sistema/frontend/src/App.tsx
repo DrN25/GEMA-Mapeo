@@ -81,6 +81,14 @@ import {
 } from './utils/rmrCalculator';
 
 import { useWindowValidation } from './hooks/useWindowValidation';
+import { usePltIdentityValidation } from './hooks/usePltIdentityValidation';
+import { validatePltIdentity } from './services/pltIdentityValidationApi';
+import { usePltLoadValidation } from './hooks/usePltLoadValidation';
+import { validatePltLoad } from './services/pltLoadValidationApi';
+import { usePltPositiveValidation } from './hooks/usePltPositiveValidation';
+import { validatePltPositive } from './services/pltPositiveValidationApi';
+import { usePltCatalogValidation } from './hooks/usePltCatalogValidation';
+import { validatePltCatalogs } from './services/pltValidationApi';
 import { validateWindows, validationErrorMessage } from './services/validationApi';
 import type { QaQcAlert } from './utils/qaQcRules';
 import { validateWindowDuplicateCelda, type WindowQaQcExtraCtx } from './utils/qaqcValidator';
@@ -694,6 +702,12 @@ const [connectionLost, setConnectionLost] = useState(false);
   }, [workspaceDiff.totalWindowsWithChanges, pltDiffSummary.totalChanges]);
 
   const liveValidation = useWindowValidation(API_BASE, activeWindow, catalogsLoaded);
+  const livePltCatalogs = usePltCatalogValidation(API_BASE, pltEnsayos, catalogsLoaded);
+  const livePltPositive = usePltPositiveValidation(API_BASE, pltEnsayos, catalogsLoaded);
+  const livePltLoad = usePltLoadValidation(API_BASE, pltEnsayos, catalogsLoaded);
+  const livePltIdentity = usePltIdentityValidation(API_BASE, pltEnsayos, catalogsLoaded, activeWindow?.header);
+  const pltEnsayosRef = useRef(pltEnsayos);
+  pltEnsayosRef.current = pltEnsayos;
   const activeWindowRef = useRef(activeWindow);
   activeWindowRef.current = activeWindow;
 
@@ -733,7 +747,25 @@ const [connectionLost, setConnectionLost] = useState(false);
       section: 'VALIDACIÓN',
       message: liveValidation.error || 'Validando el borrador con el servidor…',
     }] : [];
-    setAlerts([...mappingAlerts, ...dupAlerts, ...pltQaQc, ...pltVacios, ...pendingAlert]);
+    const pltCatalogIssues = livePltCatalogs.result?.issues || [];
+    const pltPending: QaQcAlert[] = pltEnsayos.length && !livePltCatalogs.result ? [{
+      fieldId:'plt-direccion_rotura-0', ruleId:'PLT_CATALOG_VALIDATION_PENDING', type:'ADVERTENCIA',
+      section:'ENSAYOS PLT IRREGULARES',
+      message:livePltCatalogs.error || 'Validando los catálogos PLT con el servidor…',
+    }] : [];
+    const positivePending: QaQcAlert[] = pltEnsayos.length && !livePltPositive.result ? [{
+      fieldId:'plt-espesor_d-0',ruleId:'PLT_POSITIVE_VALIDATION_PENDING',type:'ADVERTENCIA',section:'ENSAYOS PLT IRREGULARES',
+      message:livePltPositive.error || 'Validando la positividad PLT con el servidor…',
+    }] : [];
+    const loadPending: QaQcAlert[] = pltEnsayos.length && !livePltLoad.result ? [{
+      fieldId:'plt-fuerza_p-0',ruleId:'PLT_LOAD_VALIDATION_PENDING',type:'ADVERTENCIA',section:'ENSAYOS PLT IRREGULARES',
+      message:livePltLoad.error || 'Validando la carga PLT con el servidor…',
+    }] : [];
+    const identityPending: QaQcAlert[] = pltEnsayos.length && !livePltIdentity.result ? [{
+      fieldId:'plt-muestra-0',ruleId:'PLT_IDENTITY_VALIDATION_PENDING',type:'ADVERTENCIA',section:'ENSAYOS PLT IRREGULARES',
+      message:livePltIdentity.error || 'Validando la identidad PLT con el servidor…',
+    }] : [];
+    setAlerts([...mappingAlerts, ...dupAlerts, ...pltQaQc, ...pltCatalogIssues, ...pltVacios, ...pendingAlert, ...pltPending, ...(livePltPositive.result?.issues || []), ...positivePending, ...(livePltLoad.result?.issues || []), ...loadPending, ...(livePltIdentity.result?.issues || []), ...identityPending]);
     if (activeWindow) {
       const blockingMessages = [
         ...mappingAlerts.filter(a => isBlockingValidationAlert(a.type)).map(a => a.message),
@@ -747,7 +779,7 @@ const [connectionLost, setConnectionLost] = useState(false);
           : {}
       );
     }
-  }, [activeWindow, liveValidation.result, liveValidation.error, catalogsLoaded, pltEnsayos, qaqcExtraCtx]);
+  }, [activeWindow, liveValidation.result, liveValidation.error, catalogsLoaded, pltEnsayos, qaqcExtraCtx, livePltCatalogs.result, livePltCatalogs.error, livePltPositive.result, livePltPositive.error, livePltLoad.result, livePltLoad.error, livePltIdentity.result, livePltIdentity.error]);
 
   // Resetear el registro de campos "tocados" al cambiar de ventana activa
   useEffect(() => {
@@ -1609,6 +1641,7 @@ const [connectionLost, setConnectionLost] = useState(false);
 
     // Validación fresca en servidor para todo borrador a guardar, más detección de celda duplicada
     const expectedActive = JSON.stringify(activeWindowRef.current);
+    const expectedPlt = JSON.stringify(pltEnsayosRef.current);
     const validated = new Map<string, import('./types/validation').WindowValidation>();
     try {
       for (const w of windowsToSave) {
@@ -1661,30 +1694,54 @@ const [connectionLost, setConnectionLost] = useState(false);
       pltPendingToValidate.add(activeCeldaNormPre);
     }
     const pltBlockingCells: string[] = [];
-    for (const celdaName of pltPendingToValidate) {
-      const isCurrentActive = activeCeldaNormPre === celdaName;
-      const rowsToValidate = isCurrentActive ? pltEnsayos : getPltDelta(celdaName);
-      if (!Array.isArray(rowsToValidate) || rowsToValidate.length === 0) continue;
+    const pltValidatedDrafts = new Map<string, string>();
+    try {
+      for (const celdaName of pltPendingToValidate) {
+        const isCurrentActive = activeCeldaNormPre === celdaName;
+        const rowsToValidate = isCurrentActive ? pltEnsayos : getPltDelta(celdaName);
+        if (!Array.isArray(rowsToValidate)) throw new Error('Los ensayos PLT pendientes no tienen un formato válido.');
+        pltValidatedDrafts.set(celdaName, JSON.stringify(rowsToValidate));
+        if (rowsToValidate.length === 0) continue;
 
-      let cellHeader: WindowHeader | null = isCurrentActive ? (activeWindow?.header ?? null) : null;
-      if (!cellHeader) {
-        const winMatch = windowsToSave.find(w => w.header.celda?.trim()?.toUpperCase() === celdaName);
-        if (winMatch) {
-          cellHeader = winMatch.header;
-        } else {
-          try {
-            const cachedRaw = localStorage.getItem(`geolog_window_${celdaName}`) || localStorage.getItem(`geolog_window_snapshot_${celdaName}`);
-            if (cachedRaw) cellHeader = JSON.parse(cachedRaw)?.header ?? null;
-          } catch { /* sin cabecera cacheada */ }
+        let cellHeader: WindowHeader | null = isCurrentActive ? (activeWindow?.header ?? null) : null;
+        if (!cellHeader) {
+          const winMatch = windowsToSave.find(w => w.header.celda?.trim()?.toUpperCase() === celdaName);
+          if (winMatch) {
+            cellHeader = winMatch.header;
+          } else {
+            try {
+              const cachedRaw = localStorage.getItem(`geolog_window_${celdaName}`) || localStorage.getItem(`geolog_window_snapshot_${celdaName}`);
+              if (cachedRaw) cellHeader = JSON.parse(cachedRaw)?.header ?? null;
+            } catch { /* sin cabecera cacheada */ }
+          }
+        }
+
+        const fingerprint = JSON.stringify(rowsToValidate);
+        const [remotePlt,remotePositive,remoteLoad,remoteIdentity] = await Promise.all([
+          validatePltCatalogs(API_BASE, rowsToValidate, undefined, 'plt_save'),
+          validatePltPositive(API_BASE, rowsToValidate, undefined, 'plt_save'),
+          validatePltLoad(API_BASE, rowsToValidate, undefined, 'plt_save'),
+          validatePltIdentity(API_BASE, rowsToValidate, undefined, 'plt_save', cellHeader),
+        ]);
+        pltValidatedDrafts.set(celdaName, fingerprint);
+        const pltVacios = validatePltEnsayosList(rowsToValidate);
+        const pltCritical = validatePltQAQC(rowsToValidate, cellHeader).filter(a => isBlockingValidationAlert(a.type));
+        const totalIssues = pltVacios.length + pltCritical.length + [...remotePlt.issues,...remotePositive.issues,...remoteLoad.issues,...remoteIdentity.issues].filter(a => isBlockingValidationAlert(a.type)).length;
+        if (totalIssues > 0) {
+          pltBlockingCells.push(`${celdaName} (${totalIssues} problema(s) PLT)`);
         }
       }
-
-      const pltVacios = validatePltEnsayosList(rowsToValidate);
-      const pltCritical = validatePltQAQC(rowsToValidate, cellHeader).filter(a => isBlockingValidationAlert(a.type));
-      const totalIssues = pltVacios.length + pltCritical.length;
-      if (totalIssues > 0) {
-        pltBlockingCells.push(`${celdaName} (${totalIssues} problema(s) PLT)`);
+      if (expectedActive !== JSON.stringify(activeWindowRef.current)) throw new Error('El borrador cambió durante la validación. Vuelva a guardar.');
+      if (expectedPlt !== JSON.stringify(pltEnsayosRef.current)) throw new Error('Los ensayos PLT cambiaron durante la validación. Vuelva a guardar.');
+      for (const [cell, fingerprint] of pltValidatedDrafts) {
+        const currentRows = activeCeldaNormPre === cell ? pltEnsayosRef.current : getPltDelta(cell);
+        if (fingerprint !== JSON.stringify(currentRows)) throw new Error('Los ensayos PLT cambiaron durante la validación. Vuelva a guardar.');
       }
+    } catch (err) {
+      setIsLoadingWindow(false);
+      setSyncStatus('unsaved');
+      const message = err instanceof Error ? err.message : 'No se pudieron validar los ensayos PLT.';
+      setSyncMessage(message); alert(message); return;
     }
     if (pltBlockingCells.length > 0) {
       setIsLoadingWindow(false);
@@ -1861,7 +1918,7 @@ const [connectionLost, setConnectionLost] = useState(false);
     }
 
     // Guardado de Ensayos PLT para TODAS las celdas pendientes
-    const pendingPltList = getPendingPltCells();
+    const pendingPltList = [...pltPendingToValidate];
     const activeCeldaNorm = activeWindow?.header?.celda?.trim()?.toUpperCase();
 
     if (activeCeldaNorm && JSON.stringify(pltEnsayos) !== JSON.stringify(pltSnapshotRef.current)) {
@@ -1872,9 +1929,15 @@ const [connectionLost, setConnectionLost] = useState(false);
 
     for (const celdaName of pendingPltList) {
       const isCurrentActive = activeCeldaNorm === celdaName;
-      const rowsToSave = isCurrentActive ? pltEnsayos : getPltDelta(celdaName);
+      const rowsToSave = isCurrentActive ? pltEnsayosRef.current : getPltDelta(celdaName);
 
       try {
+        if (!pltValidatedDrafts.has(celdaName) || JSON.stringify(rowsToSave) !== pltValidatedDrafts.get(celdaName)) {
+          setIsLoadingWindow(false); setSyncStatus('unsaved');
+          setSyncMessage('Los ensayos PLT cambiaron después de validar. Vuelva a guardar.');
+          setSaveErrorData({isOpen:true,title:'Ensayos PLT pendientes',errorMessage:'Los ensayos PLT cambiaron después de validar. Se conservan los cambios pendientes.'});
+          return;
+        }
         const targetUrl = `${API_BASE}/api/ensayos-plt?celda=${encodeURIComponent(celdaName)}`;
         const res = await fetch(targetUrl, {
           method: 'POST',
@@ -2494,6 +2557,7 @@ const [connectionLost, setConnectionLost] = useState(false);
           {currentView === 'plt_ensayos' && (
             <div className="view-mapeo animate-fade-in">
               <PltEnsayosView
+                apiBase={API_BASE}
                 pltEnsayos={pltEnsayos}
                 onChange={handlePltChange}
                 activeWindowCelda={activeWindow?.header.celda || null}
@@ -2609,6 +2673,9 @@ const [connectionLost, setConnectionLost] = useState(false);
         workspaceDiff={workspaceDiff}
         pltDiff={pltDiffSummary}
         pltEnsayos={pltEnsayos}
+        pltRemoteAlerts={[...(livePltCatalogs.result?.issues || []), ...(livePltPositive.result?.issues || []), ...(livePltLoad.result?.issues || []), ...(livePltIdentity.result?.issues || [])]}
+        pltRemotePending={pltEnsayos.length > 0 && (!livePltCatalogs.result || !livePltPositive.result || !livePltLoad.result || !livePltIdentity.result)}
+        pltRemoteError={livePltCatalogs.error || livePltPositive.error || livePltLoad.error || livePltIdentity.error}
         onOpenCatalogs={() => setIsCatalogModalOpen(true)}
         invalidPendingCells={getInvalidPendingCells()}
         dbCellNames={qaqcExtraCtx.dbCellNames}

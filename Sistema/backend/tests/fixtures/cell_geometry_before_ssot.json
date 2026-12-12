@@ -1,0 +1,5558 @@
+{
+  "source_hashes": {
+    "app\\validation\\excel.py": "de9570d074e390b66b8f829733bf5ab942dfa61a068ce58024e5152e975dcc31",
+    "app\\validation\\service.py": "f07f680d49cf715ab4f427f3edebb4bb3cd7e1e23b011a6e08f569d76a5adfc2",
+    "app\\validation\\registry.py": "112fa1a41a4d0ea57c9428c029b782df5855db27d3ee452e51a9083070e25d06"
+  },
+  "scenarios": [
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": null,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'ESTE_FROM'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'ESTE_FROM'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 0,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 0,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada ESTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada ESTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (791010.0 m) en 791000.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (791010.0 m) en 791000.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": -1,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'ESTE_FROM'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'ESTE_FROM'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 789999.99,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 789999.99,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada ESTE_FROM con valor '789999.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada ESTE_FROM con valor '789999.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (1010.01 m) en 1000.01 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (1010.01 m) en 1000.01 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 790000.0,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (1010.0 m) en 1000.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (1010.0 m) en 1000.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 795000.0,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (3990.0 m) en 3980.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (3990.0 m) en 3980.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 795000.01,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 795000.01,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada ESTE_FROM con valor '795000.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada ESTE_FROM con valor '795000.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (3990.01 m) en 3980.01 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (3990.01 m) en 3980.01 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": null,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_TO",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'ESTE_TO'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'ESTE_TO'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 0,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_TO",
+            "valor_actual": 0,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada ESTE_TO con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada ESTE_TO con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (791000.0 m) en 790990.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (791000.0 m) en 790990.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": -1,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_TO",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'ESTE_TO'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'ESTE_TO'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 789999.99,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_TO",
+            "valor_actual": 789999.99,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada ESTE_TO con valor '789999.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada ESTE_TO con valor '789999.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (1000.01 m) en 990.01 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (1000.01 m) en 990.01 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 790000.0,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (1000.0 m) en 990.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (1000.0 m) en 990.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 795000.0,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (4000.0 m) en 3990.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (4000.0 m) en 3990.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 795000.01,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_TO",
+            "valor_actual": 795000.01,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada ESTE_TO con valor '795000.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada ESTE_TO con valor '795000.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (4000.01 m) en 3990.01 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (4000.01 m) en 3990.01 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": null,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_FROM",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'NORTE_FROM'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'NORTE_FROM'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 0,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_FROM",
+            "valor_actual": 0,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada NORTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada NORTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (8420000.0 m) en 8419990.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (8420000.0 m) en 8419990.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": -1,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_FROM",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'NORTE_FROM'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'NORTE_FROM'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8399999.99,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_FROM",
+            "valor_actual": 8399999.99,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada NORTE_FROM con valor '8399999.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada NORTE_FROM con valor '8399999.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (20000.01 m) en 19990.01 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (20000.01 m) en 19990.01 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8400000.0,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (20000.0 m) en 19990.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (20000.0 m) en 19990.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8450000.0,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (30000.0 m) en 29990.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (30000.0 m) en 29990.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8450000.01,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_FROM",
+            "valor_actual": 8450000.01,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada NORTE_FROM con valor '8450000.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada NORTE_FROM con valor '8450000.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (30000.01 m) en 29990.01 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (30000.01 m) en 29990.01 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": null,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_TO",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'NORTE_TO'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'NORTE_TO'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 0,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_TO",
+            "valor_actual": 0,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada NORTE_TO con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada NORTE_TO con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (8420000.0 m) en 8419990.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (8420000.0 m) en 8419990.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": -1,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_TO",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'NORTE_TO'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'NORTE_TO'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8399999.99,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_TO",
+            "valor_actual": 8399999.99,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada NORTE_TO con valor '8399999.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada NORTE_TO con valor '8399999.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (20000.01 m) en 19990.01 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (20000.01 m) en 19990.01 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8400000.0,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (20000.0 m) en 19990.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (20000.0 m) en 19990.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8450000.0,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (30000.0 m) en 29990.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (30000.0 m) en 29990.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8450000.01,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_TO",
+            "valor_actual": 8450000.01,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada NORTE_TO con valor '8450000.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada NORTE_TO con valor '8450000.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (30000.01 m) en 29990.01 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (30000.01 m) en 29990.01 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": null,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "COTA_FROM",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'COTA_FROM'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'COTA_FROM'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 0,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": -1,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "COTA_FROM",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'COTA_FROM'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'COTA_FROM'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 3399.99,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "COTA_FROM",
+            "valor_actual": 3399.99,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada COTA_FROM con valor '3399.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada COTA_FROM con valor '3399.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (600.09 m) en 590.09 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (600.09 m) en 590.09 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 4000,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (3699.99 m) no coincide con el Nivel (4000). Diferencia de 300.01 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (3699.99 m) no coincide con el Nivel (4000). Diferencia de 300.01 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 3400.0,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (600.08 m) en 590.08 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (600.08 m) en 590.08 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 4000,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (3700.0 m) no coincide con el Nivel (4000). Diferencia de 300.0 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (3700.0 m) no coincide con el Nivel (4000). Diferencia de 300.0 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4500.0,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (500.1 m) en 490.1 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (500.1 m) en 490.1 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 4000,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (4250.0 m) no coincide con el Nivel (4000). Diferencia de 250.0 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (4250.0 m) no coincide con el Nivel (4000). Diferencia de 250.0 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4500.01,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "COTA_FROM",
+            "valor_actual": 4500.01,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada COTA_FROM con valor '4500.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada COTA_FROM con valor '4500.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (500.11 m) en 490.11 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (500.11 m) en 490.11 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 4000,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (4250.01 m) no coincide con el Nivel (4000). Diferencia de 250.01 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (4250.01 m) no coincide con el Nivel (4000). Diferencia de 250.01 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": null,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "COTA_TO",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'COTA_TO'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'COTA_TO'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 0,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": -1,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "COTA_TO",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'COTA_TO'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'COTA_TO'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 3399.99,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "COTA_TO",
+            "valor_actual": 3399.99,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada COTA_TO con valor '3399.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada COTA_TO con valor '3399.99' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (600.09 m) en 590.09 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (600.09 m) en 590.09 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 4000,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (3699.99 m) no coincide con el Nivel (4000). Diferencia de 300.01 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (3699.99 m) no coincide con el Nivel (4000). Diferencia de 300.01 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 3400.0,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (600.08 m) en 590.08 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (600.08 m) en 590.08 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 4000,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (3700.0 m) no coincide con el Nivel (4000). Diferencia de 300.0 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (3700.0 m) no coincide con el Nivel (4000). Diferencia de 300.0 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4500.0,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (500.1 m) en 490.1 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (500.1 m) en 490.1 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 4000,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (4250.0 m) no coincide con el Nivel (4000). Diferencia de 250.0 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (4250.0 m) no coincide con el Nivel (4000). Diferencia de 250.0 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4500.01,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "COTA_TO",
+            "valor_actual": 4500.01,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada COTA_TO con valor '4500.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada COTA_TO con valor '4500.01' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (500.11 m) en 490.11 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (500.11 m) en 490.11 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 4000,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (4250.01 m) no coincide con el Nivel (4000). Diferencia de 250.01 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (4250.01 m) no coincide con el Nivel (4000). Diferencia de 250.01 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791000,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 791000,
+            "rule_code": "GEOM_ERR_SEGMENTO_DEGENERADO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "Las coordenadas FROM y TO son iguales. La celda tiene distancia cero.",
+            "mensaje_no_admin": "Las coordenadas FROM y TO son iguales. La celda tiene distancia cero.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.0 m) en 10.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.0 m) en 10.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791000.009,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 791000,
+            "rule_code": "GEOM_ERR_SEGMENTO_DEGENERADO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "Las coordenadas FROM y TO son iguales. La celda tiene distancia cero.",
+            "mensaje_no_admin": "Las coordenadas FROM y TO son iguales. La celda tiene distancia cero.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.01 m) en 9.99 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.01 m) en 9.99 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791000.01,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.01 m) en 9.99 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.01 m) en 9.99 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791000.011,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.01 m) en 9.99 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.01 m) en 9.99 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791000.299,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.3 m) en 9.7 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.3 m) en 9.7 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791000.3,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.3 m) en 9.7 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.3 m) en 9.7 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791000.301,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.3 m) en 9.7 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (0.3 m) en 9.7 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791009.7,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (9.7 m) en 0.3 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (9.7 m) en 0.3 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791009.699,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (9.7 m) en 0.3 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (9.7 m) en 0.3 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010.3,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (10.3 m) en 0.3 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (10.3 m) en 0.3 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010.301,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 10,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (10.3 m) en 0.3 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (10.0 m) difiere de la calculada por coordenadas (10.3 m) en 0.3 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": null,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'Nivel'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'Nivel'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 0,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 1,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 0,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (4000.0 m) no coincide con el Nivel (0). Diferencia de 4000.0 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (4000.0 m) no coincide con el Nivel (0). Diferencia de 4000.0 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 0,
+            "rule_code": "NIVEL_CERO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "Nivel no puede ser cero.",
+            "mensaje_no_admin": "El valor de nivel registrado es 0.",
+            "recomendacion": "Nivel debe ser distinto de cero.",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": -1,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'Nivel'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'Nivel'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": "BAD",
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 3980,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 3979.99,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 3979.99,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (4000.0 m) no coincide con el Nivel (3979.99). Diferencia de 20.01 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (4000.0 m) no coincide con el Nivel (3979.99). Diferencia de 20.01 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4020,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4020.01,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 1,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Nivel",
+            "valor_actual": 4020.01,
+            "rule_code": "GEOM_WRN_COTA_VS_NIVEL",
+            "tipo_incidencia": "ADVERTENCIA",
+            "mensaje": "La cota promedio (4000.0 m) no coincide con el Nivel (4020.01). Diferencia de 20.01 m (tolerancia: 20 m).",
+            "mensaje_no_admin": "La cota promedio (4000.0 m) no coincide con el Nivel (4020.01). Diferencia de 20.01 m (tolerancia: 20 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 1,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 0,
+          "NORTE_FROM": 0,
+          "COTA_FROM": 0,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 0,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada ESTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada ESTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "NORTE_FROM",
+            "valor_actual": 0,
+            "rule_code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La coordenada NORTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "mensaje_no_admin": "La coordenada NORTE_FROM con valor '0.0' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 0,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 0,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1",
+          "COTA": 3990,
+          "COTA.1": 3990
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 1
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "OK",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 0,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 0,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 0,
+            "rule_code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia declarada en Dist.Celda (0.0 m) difiere de la calculada por coordenadas (10.0 m) en 10.0 m (tolerancia: 0.30 m).",
+            "mensaje_no_admin": "La distancia declarada en Dist.Celda (0.0 m) difiere de la calculada por coordenadas (10.0 m) en 10.0 m (tolerancia: 0.30 m).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": 0,
+            "rule_code": "LARGO_CERO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La distancia de celda no puede ser cero.",
+            "mensaje_no_admin": "La distancia de celda registrada es 0.",
+            "recomendacion": "La distancia de celda debe ser mayor a cero.",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 2,
+            "estado_celda": "ALERTA",
+            "dist_celda": 0.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": null,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 1,
+        "total_celdas_evaluadas": 77,
+        "metricas_globales": {
+          "total_celdas_padre": 1,
+          "total_celdas_hija_procesadas": 1,
+          "total_ok": 1,
+          "total_vacios": 1,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "Dist.Celda",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'Dist.Celda'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'Dist.Celda'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 1,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 0.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        },
+        {
+          "CELDA": "SECOND",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        },
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 3,
+        "total_celdas_evaluadas": 231,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 3,
+          "total_ok": 1,
+          "total_vacios": 0,
+          "total_advertencias": 0,
+          "total_alertas": 2,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_padre": "SECOND",
+            "celda_hija": "SECOND-1",
+            "columna": "ESTE_FROM",
+            "valor_actual": 791000,
+            "rule_code": "ERR_COORDENADAS_CELDA_DUPLICADAS",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "La celda 'SECOND' tiene las mismas coordenadas FROM-TO que la celda 'TEST-CELL' (registrada en la fila 2).",
+            "mensaje_no_admin": "La celda 'SECOND' tiene las mismas coordenadas FROM-TO que la celda 'TEST-CELL' (registrada en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 4,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "CELDA",
+            "valor_actual": null,
+            "rule_code": "ERR_CODIGO_CELDA_DUPLICADO",
+            "tipo_incidencia": "ALERTA",
+            "mensaje": "El código de celda 'TEST-CELL' está repetido en el archivo (aparece primero en la fila 2).",
+            "mensaje_no_admin": "El código de celda 'TEST-CELL' está repetido en el archivo (aparece primero en la fila 2).",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 2,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "SECOND": {
+            "total_hijas": 1,
+            "vacios": 0,
+            "advertencias": 0,
+            "alertas": 1,
+            "estado_celda": "ALERTA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "CELDA": "TEST-CELL",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": 4000,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": 4000,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        },
+        {
+          "CELDA": "TEST-CELL",
+          "DIP_TALUD": 50,
+          "TIPO": "-1"
+        },
+        {
+          "CELDA": "SECOND",
+          "ESTE_FROM": 791000,
+          "NORTE_FROM": 8420000,
+          "COTA_FROM": null,
+          "ESTE_TO": 791010,
+          "NORTE_TO": 8420000,
+          "COTA_TO": null,
+          "Dist.Celda": 10,
+          "Nivel": 4000,
+          "TIPO": "-1"
+        }
+      ],
+      "expected": {
+        "proyecto": "ferrobamba",
+        "total_filas_procesadas": 3,
+        "total_celdas_evaluadas": 231,
+        "metricas_globales": {
+          "total_celdas_padre": 2,
+          "total_celdas_hija_procesadas": 3,
+          "total_ok": 3,
+          "total_vacios": 4,
+          "total_advertencias": 0,
+          "total_alertas": 0,
+          "total_celdas_ok": 0
+        },
+        "distribucion_filas_campana": {},
+        "distribucion_geotecnico": {},
+        "consolidado_tabla": {},
+        "incidencias": [
+          {
+            "fila_excel": 2,
+            "celda_padre": "TEST-CELL",
+            "celda_hija": "TEST-CELL-1",
+            "columna": "DIP_TALUD",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          },
+          {
+            "fila_excel": 4,
+            "celda_padre": "SECOND",
+            "celda_hija": "SECOND-1",
+            "columna": "COTA_FROM",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'COTA_FROM'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'COTA_FROM'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 4,
+            "celda_padre": "SECOND",
+            "celda_hija": "SECOND-1",
+            "columna": "COTA_TO",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'COTA_TO'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'COTA_TO'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Estructuras"
+          },
+          {
+            "fila_excel": 4,
+            "celda_padre": "SECOND",
+            "celda_hija": "SECOND-1",
+            "columna": "DIP_TALUD",
+            "valor_actual": null,
+            "rule_code": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "tipo_incidencia": "VACIO",
+            "mensaje": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "mensaje_no_admin": "Campo obligatorio vacío: 'DIP_TALUD'.",
+            "recomendacion": "",
+            "campania": "N/A",
+            "geotecnico": "N/A",
+            "sector_geotecnico": "N/A",
+            "tipo_mapeo": "Mapeo de Celdas"
+          }
+        ],
+        "resumen_por_celda_padre": {
+          "TEST-CELL": {
+            "total_hijas": 2,
+            "vacios": 1,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          },
+          "SECOND": {
+            "total_hijas": 1,
+            "vacios": 3,
+            "advertencias": 0,
+            "alertas": 0,
+            "estado_celda": "ADVERTENCIA",
+            "dist_celda": 10.0,
+            "campania": "N/A"
+          }
+        }
+      }
+    }
+  ],
+  "windows": [
+    {
+      "draft": {
+        "header": {
+          "celda": "TEST-SSOT-UI",
+          "campania": 7,
+          "fecha": "2026-01-02",
+          "nivel": "4000",
+          "fase": "1",
+          "este_from": 791000,
+          "norte_from": 8420000,
+          "cota_from": 4000,
+          "este_to": 791000,
+          "norte_to": 8420000,
+          "cota_to": 4000,
+          "largo": 10.49,
+          "altura": 2,
+          "dip_talud": 60,
+          "dip_hw": 0,
+          "az_hw": 90,
+          "dipdir_talud": 180,
+          "lito_1": "MZB",
+          "lito_2": "MZB",
+          "lito_3": "MZB_EQ",
+          "unidad_litologica": "INTRUSIVOS",
+          "sect_geot": "TEST",
+          "intemperia": "f",
+          "mapeador": "TEST",
+          "condicion_agua": "C",
+          "resistencia_ucs": "R4",
+          "gsi_estructura": "B",
+          "gsi_superficie": "VG",
+          "gsi_visual": 0,
+          "control_estructural": 1,
+          "efectos_voladura": 1
+        },
+        "joints": [
+          {
+            "id": 42,
+            "familia": 1,
+            "distancia": 1,
+            "dip": 30,
+            "dip_dir": 20,
+            "tipo_estructura": "JN",
+            "n_estructuras": 1,
+            "abertura": 0,
+            "espesor": 0,
+            "continuidad": 0.5,
+            "espaciamiento": 1,
+            "extremos_visibles": 1,
+            "terminacion": 1,
+            "relleno1": "c",
+            "relleno2": "-1",
+            "jrc": 0,
+            "rugosidad": 9,
+            "forma": "P",
+            "alteracion": "f"
+          }
+        ]
+      },
+      "expected": {
+        "client_id": "TEST-SSOT-UI",
+        "can_save": false,
+        "issues": [
+          {
+            "issue_id": "GEOM_ERR_SEGMENTO_DEGENERADO:header:este_to",
+            "rule_id": "GEOM_ERR_SEGMENTO_DEGENERADO",
+            "ruleId": "GEOM_ERR_SEGMENTO_DEGENERADO",
+            "severity": "CRITICA",
+            "type": "CRITICA",
+            "blocking": true,
+            "fieldId": "header-este_to",
+            "path": "header.este_to",
+            "entity_id": "header",
+            "row_index": null,
+            "section": "DATOS DE REGISTRO",
+            "message": "La longitud física de la celda debe ser al menos 0.01 m.",
+            "observed_value": null
+          }
+        ],
+        "derived": {
+          "gsi_visual": 85,
+          "rqd_est": 100.0,
+          "condicion_rating_89": 24.0,
+          "geometry": null
+        },
+        "counts": {
+          "CRITICA": 1,
+          "ADVERTENCIA": 0,
+          "VACIO": 0
+        },
+        "coverage": {
+          "evaluated_extension_rule_ids": [
+            "ABERTURA_CERO_CON_ESPESOR",
+            "ALTURA_CERO",
+            "ALTURA_MAXIMA",
+            "ALTURA_NEGATIVA",
+            "AZ_HW_RANGO",
+            "DIPDIR_TALUD_RANGO",
+            "DIP_DIR_ENTERO",
+            "DIP_DIR_RANGO",
+            "DIP_ESTRUCTURA_ENTERO",
+            "DIP_HW_RANGO",
+            "DISTANCIA_CERO",
+            "ESPACIAMIENTO_EXCEDE_LARGO",
+            "ESPESOR_NO_CERO_RELLENO_LIMPIO",
+            "ESPESOR_SUPERA_LARGO",
+            "FASE_CERO",
+            "FASE_NEGATIVA",
+            "FECHA_CAMPANA_ANIO",
+            "GSI_VISUAL_ENTERO",
+            "GSI_VISUAL_NEGATIVO",
+            "GSI_VISUAL_RANGO",
+            "JRC_ENTERO",
+            "JRC_RUGOSIDAD_CATALOGO",
+            "LARGO_CERO",
+            "LARGO_MAXIMO",
+            "LARGO_NEGATIVO",
+            "NIVEL_CERO",
+            "NIVEL_NEGATIVO",
+            "N_ESTRUCTURAS_CERO",
+            "N_ESTRUCTURAS_NEGATIVO",
+            "RUGOSIDAD_ENTERO"
+          ],
+          "context": "window_preview"
+        }
+      }
+    },
+    {
+      "draft": {
+        "header": {
+          "celda": "TEST-SSOT-UI",
+          "campania": 7,
+          "fecha": "2026-01-02",
+          "nivel": "4000",
+          "fase": "1",
+          "este_from": 0,
+          "norte_from": 0,
+          "cota_from": 0,
+          "este_to": 0,
+          "norte_to": 0,
+          "cota_to": 0,
+          "largo": 10.49,
+          "altura": 2,
+          "dip_talud": 60,
+          "dip_hw": 0,
+          "az_hw": 90,
+          "dipdir_talud": 180,
+          "lito_1": "MZB",
+          "lito_2": "MZB",
+          "lito_3": "MZB_EQ",
+          "unidad_litologica": "INTRUSIVOS",
+          "sect_geot": "TEST",
+          "intemperia": "f",
+          "mapeador": "TEST",
+          "condicion_agua": "C",
+          "resistencia_ucs": "R4",
+          "gsi_estructura": "B",
+          "gsi_superficie": "VG",
+          "gsi_visual": 0,
+          "control_estructural": 1,
+          "efectos_voladura": 1
+        },
+        "joints": [
+          {
+            "id": 42,
+            "familia": 1,
+            "distancia": 1,
+            "dip": 30,
+            "dip_dir": 20,
+            "tipo_estructura": "JN",
+            "n_estructuras": 1,
+            "abertura": 0,
+            "espesor": 0,
+            "continuidad": 0.5,
+            "espaciamiento": 1,
+            "extremos_visibles": 1,
+            "terminacion": 1,
+            "relleno1": "c",
+            "relleno2": "-1",
+            "jrc": 0,
+            "rugosidad": 9,
+            "forma": "P",
+            "alteracion": "f"
+          }
+        ]
+      },
+      "expected": {
+        "client_id": "TEST-SSOT-UI",
+        "can_save": false,
+        "issues": [
+          {
+            "issue_id": "GEOM_ERR_SEGMENTO_DEGENERADO:header:este_to",
+            "rule_id": "GEOM_ERR_SEGMENTO_DEGENERADO",
+            "ruleId": "GEOM_ERR_SEGMENTO_DEGENERADO",
+            "severity": "CRITICA",
+            "type": "CRITICA",
+            "blocking": true,
+            "fieldId": "header-este_to",
+            "path": "header.este_to",
+            "entity_id": "header",
+            "row_index": null,
+            "section": "DATOS DE REGISTRO",
+            "message": "La longitud física de la celda debe ser al menos 0.01 m.",
+            "observed_value": null
+          }
+        ],
+        "derived": {
+          "gsi_visual": 85,
+          "rqd_est": 100.0,
+          "condicion_rating_89": 24.0,
+          "geometry": null
+        },
+        "counts": {
+          "CRITICA": 1,
+          "ADVERTENCIA": 0,
+          "VACIO": 0
+        },
+        "coverage": {
+          "evaluated_extension_rule_ids": [
+            "ABERTURA_CERO_CON_ESPESOR",
+            "ALTURA_CERO",
+            "ALTURA_MAXIMA",
+            "ALTURA_NEGATIVA",
+            "AZ_HW_RANGO",
+            "DIPDIR_TALUD_RANGO",
+            "DIP_DIR_ENTERO",
+            "DIP_DIR_RANGO",
+            "DIP_ESTRUCTURA_ENTERO",
+            "DIP_HW_RANGO",
+            "DISTANCIA_CERO",
+            "ESPACIAMIENTO_EXCEDE_LARGO",
+            "ESPESOR_NO_CERO_RELLENO_LIMPIO",
+            "ESPESOR_SUPERA_LARGO",
+            "FASE_CERO",
+            "FASE_NEGATIVA",
+            "FECHA_CAMPANA_ANIO",
+            "GSI_VISUAL_ENTERO",
+            "GSI_VISUAL_NEGATIVO",
+            "GSI_VISUAL_RANGO",
+            "JRC_ENTERO",
+            "JRC_RUGOSIDAD_CATALOGO",
+            "LARGO_CERO",
+            "LARGO_MAXIMO",
+            "LARGO_NEGATIVO",
+            "NIVEL_CERO",
+            "NIVEL_NEGATIVO",
+            "N_ESTRUCTURAS_CERO",
+            "N_ESTRUCTURAS_NEGATIVO",
+            "RUGOSIDAD_ENTERO"
+          ],
+          "context": "window_preview"
+        }
+      }
+    },
+    {
+      "draft": {
+        "header": {
+          "celda": "TEST-SSOT-UI",
+          "campania": 7,
+          "fecha": "2026-01-02",
+          "nivel": "4000",
+          "fase": "1",
+          "este_from": 791000,
+          "norte_from": 8420000,
+          "cota_from": 4000,
+          "este_to": null,
+          "norte_to": 8420000,
+          "cota_to": 4000,
+          "largo": 10.49,
+          "altura": 2,
+          "dip_talud": 60,
+          "dip_hw": 0,
+          "az_hw": 90,
+          "dipdir_talud": 180,
+          "lito_1": "MZB",
+          "lito_2": "MZB",
+          "lito_3": "MZB_EQ",
+          "unidad_litologica": "INTRUSIVOS",
+          "sect_geot": "TEST",
+          "intemperia": "f",
+          "mapeador": "TEST",
+          "condicion_agua": "C",
+          "resistencia_ucs": "R4",
+          "gsi_estructura": "B",
+          "gsi_superficie": "VG",
+          "gsi_visual": 0,
+          "control_estructural": 1,
+          "efectos_voladura": 1
+        },
+        "joints": [
+          {
+            "id": 42,
+            "familia": 1,
+            "distancia": 1,
+            "dip": 30,
+            "dip_dir": 20,
+            "tipo_estructura": "JN",
+            "n_estructuras": 1,
+            "abertura": 0,
+            "espesor": 0,
+            "continuidad": 0.5,
+            "espaciamiento": 1,
+            "extremos_visibles": 1,
+            "terminacion": 1,
+            "relleno1": "c",
+            "relleno2": "-1",
+            "jrc": 0,
+            "rugosidad": 9,
+            "forma": "P",
+            "alteracion": "f"
+          }
+        ]
+      },
+      "expected": {
+        "client_id": "TEST-SSOT-UI",
+        "can_save": false,
+        "issues": [
+          {
+            "issue_id": "ERR_CAMPO_OBLIGATORIO_VACIO:header:este_to",
+            "rule_id": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "ruleId": "ERR_CAMPO_OBLIGATORIO_VACIO",
+            "severity": "VACIO",
+            "type": "VACIO",
+            "blocking": true,
+            "fieldId": "header-este_to",
+            "path": "header.este_to",
+            "entity_id": "header",
+            "row_index": null,
+            "section": "DATOS DE REGISTRO",
+            "message": "El campo 'Este Fin' es obligatorio.",
+            "observed_value": null
+          }
+        ],
+        "derived": {
+          "gsi_visual": 85,
+          "rqd_est": 100.0,
+          "condicion_rating_89": 24.0,
+          "geometry": null
+        },
+        "counts": {
+          "CRITICA": 0,
+          "ADVERTENCIA": 0,
+          "VACIO": 1
+        },
+        "coverage": {
+          "evaluated_extension_rule_ids": [
+            "ABERTURA_CERO_CON_ESPESOR",
+            "ALTURA_CERO",
+            "ALTURA_MAXIMA",
+            "ALTURA_NEGATIVA",
+            "AZ_HW_RANGO",
+            "DIPDIR_TALUD_RANGO",
+            "DIP_DIR_ENTERO",
+            "DIP_DIR_RANGO",
+            "DIP_ESTRUCTURA_ENTERO",
+            "DIP_HW_RANGO",
+            "DISTANCIA_CERO",
+            "ESPACIAMIENTO_EXCEDE_LARGO",
+            "ESPESOR_NO_CERO_RELLENO_LIMPIO",
+            "ESPESOR_SUPERA_LARGO",
+            "FASE_CERO",
+            "FASE_NEGATIVA",
+            "FECHA_CAMPANA_ANIO",
+            "GSI_VISUAL_ENTERO",
+            "GSI_VISUAL_NEGATIVO",
+            "GSI_VISUAL_RANGO",
+            "JRC_ENTERO",
+            "JRC_RUGOSIDAD_CATALOGO",
+            "LARGO_CERO",
+            "LARGO_MAXIMO",
+            "LARGO_NEGATIVO",
+            "NIVEL_CERO",
+            "NIVEL_NEGATIVO",
+            "N_ESTRUCTURAS_CERO",
+            "N_ESTRUCTURAS_NEGATIVO",
+            "RUGOSIDAD_ENTERO"
+          ],
+          "context": "window_preview"
+        }
+      }
+    },
+    {
+      "draft": {
+        "header": {
+          "celda": "TEST-SSOT-UI",
+          "campania": 7,
+          "fecha": "2026-01-02",
+          "nivel": "4000",
+          "fase": "1",
+          "este_from": 791000,
+          "norte_from": 8420000,
+          "cota_from": 4000,
+          "este_to": 791000.009,
+          "norte_to": 8420000,
+          "cota_to": 4000,
+          "largo": 10.49,
+          "altura": 2,
+          "dip_talud": 60,
+          "dip_hw": 0,
+          "az_hw": 90,
+          "dipdir_talud": 180,
+          "lito_1": "MZB",
+          "lito_2": "MZB",
+          "lito_3": "MZB_EQ",
+          "unidad_litologica": "INTRUSIVOS",
+          "sect_geot": "TEST",
+          "intemperia": "f",
+          "mapeador": "TEST",
+          "condicion_agua": "C",
+          "resistencia_ucs": "R4",
+          "gsi_estructura": "B",
+          "gsi_superficie": "VG",
+          "gsi_visual": 0,
+          "control_estructural": 1,
+          "efectos_voladura": 1
+        },
+        "joints": [
+          {
+            "id": 42,
+            "familia": 1,
+            "distancia": 1,
+            "dip": 30,
+            "dip_dir": 20,
+            "tipo_estructura": "JN",
+            "n_estructuras": 1,
+            "abertura": 0,
+            "espesor": 0,
+            "continuidad": 0.5,
+            "espaciamiento": 1,
+            "extremos_visibles": 1,
+            "terminacion": 1,
+            "relleno1": "c",
+            "relleno2": "-1",
+            "jrc": 0,
+            "rugosidad": 9,
+            "forma": "P",
+            "alteracion": "f"
+          }
+        ]
+      },
+      "expected": {
+        "client_id": "TEST-SSOT-UI",
+        "can_save": false,
+        "issues": [
+          {
+            "issue_id": "GEOM_ERR_SEGMENTO_DEGENERADO:header:este_to",
+            "rule_id": "GEOM_ERR_SEGMENTO_DEGENERADO",
+            "ruleId": "GEOM_ERR_SEGMENTO_DEGENERADO",
+            "severity": "CRITICA",
+            "type": "CRITICA",
+            "blocking": true,
+            "fieldId": "header-este_to",
+            "path": "header.este_to",
+            "entity_id": "header",
+            "row_index": null,
+            "section": "DATOS DE REGISTRO",
+            "message": "La longitud física de la celda debe ser al menos 0.01 m.",
+            "observed_value": null
+          }
+        ],
+        "derived": {
+          "gsi_visual": 85,
+          "rqd_est": 100.0,
+          "condicion_rating_89": 24.0,
+          "geometry": {
+            "length_m": 0.008999999961815774,
+            "dip_hw": -0.0,
+            "az_hw": 90.0,
+            "dipdir_talud": 180.0
+          }
+        },
+        "counts": {
+          "CRITICA": 1,
+          "ADVERTENCIA": 0,
+          "VACIO": 0
+        },
+        "coverage": {
+          "evaluated_extension_rule_ids": [
+            "ABERTURA_CERO_CON_ESPESOR",
+            "ALTURA_CERO",
+            "ALTURA_MAXIMA",
+            "ALTURA_NEGATIVA",
+            "AZ_HW_RANGO",
+            "DIPDIR_TALUD_RANGO",
+            "DIP_DIR_ENTERO",
+            "DIP_DIR_RANGO",
+            "DIP_ESTRUCTURA_ENTERO",
+            "DIP_HW_RANGO",
+            "DISTANCIA_CERO",
+            "ESPACIAMIENTO_EXCEDE_LARGO",
+            "ESPESOR_NO_CERO_RELLENO_LIMPIO",
+            "ESPESOR_SUPERA_LARGO",
+            "FASE_CERO",
+            "FASE_NEGATIVA",
+            "FECHA_CAMPANA_ANIO",
+            "GSI_VISUAL_ENTERO",
+            "GSI_VISUAL_NEGATIVO",
+            "GSI_VISUAL_RANGO",
+            "JRC_ENTERO",
+            "JRC_RUGOSIDAD_CATALOGO",
+            "LARGO_CERO",
+            "LARGO_MAXIMO",
+            "LARGO_NEGATIVO",
+            "NIVEL_CERO",
+            "NIVEL_NEGATIVO",
+            "N_ESTRUCTURAS_CERO",
+            "N_ESTRUCTURAS_NEGATIVO",
+            "RUGOSIDAD_ENTERO"
+          ],
+          "context": "window_preview"
+        }
+      }
+    },
+    {
+      "draft": {
+        "header": {
+          "celda": "TEST-SSOT-UI",
+          "campania": 7,
+          "fecha": "2026-01-02",
+          "nivel": "4000",
+          "fase": "1",
+          "este_from": 791000,
+          "norte_from": 8420000,
+          "cota_from": 4000,
+          "este_to": 791000.01,
+          "norte_to": 8420000,
+          "cota_to": 4000,
+          "largo": 10.49,
+          "altura": 2,
+          "dip_talud": 60,
+          "dip_hw": 0,
+          "az_hw": 90,
+          "dipdir_talud": 180,
+          "lito_1": "MZB",
+          "lito_2": "MZB",
+          "lito_3": "MZB_EQ",
+          "unidad_litologica": "INTRUSIVOS",
+          "sect_geot": "TEST",
+          "intemperia": "f",
+          "mapeador": "TEST",
+          "condicion_agua": "C",
+          "resistencia_ucs": "R4",
+          "gsi_estructura": "B",
+          "gsi_superficie": "VG",
+          "gsi_visual": 0,
+          "control_estructural": 1,
+          "efectos_voladura": 1
+        },
+        "joints": [
+          {
+            "id": 42,
+            "familia": 1,
+            "distancia": 1,
+            "dip": 30,
+            "dip_dir": 20,
+            "tipo_estructura": "JN",
+            "n_estructuras": 1,
+            "abertura": 0,
+            "espesor": 0,
+            "continuidad": 0.5,
+            "espaciamiento": 1,
+            "extremos_visibles": 1,
+            "terminacion": 1,
+            "relleno1": "c",
+            "relleno2": "-1",
+            "jrc": 0,
+            "rugosidad": 9,
+            "forma": "P",
+            "alteracion": "f"
+          }
+        ]
+      },
+      "expected": {
+        "client_id": "TEST-SSOT-UI",
+        "can_save": true,
+        "issues": [],
+        "derived": {
+          "gsi_visual": 85,
+          "rqd_est": 100.0,
+          "condicion_rating_89": 24.0,
+          "geometry": {
+            "length_m": 0.010000000009313226,
+            "dip_hw": -0.0,
+            "az_hw": 90.0,
+            "dipdir_talud": 180.0
+          }
+        },
+        "counts": {
+          "CRITICA": 0,
+          "ADVERTENCIA": 0,
+          "VACIO": 0
+        },
+        "coverage": {
+          "evaluated_extension_rule_ids": [
+            "ABERTURA_CERO_CON_ESPESOR",
+            "ALTURA_CERO",
+            "ALTURA_MAXIMA",
+            "ALTURA_NEGATIVA",
+            "AZ_HW_RANGO",
+            "DIPDIR_TALUD_RANGO",
+            "DIP_DIR_ENTERO",
+            "DIP_DIR_RANGO",
+            "DIP_ESTRUCTURA_ENTERO",
+            "DIP_HW_RANGO",
+            "DISTANCIA_CERO",
+            "ESPACIAMIENTO_EXCEDE_LARGO",
+            "ESPESOR_NO_CERO_RELLENO_LIMPIO",
+            "ESPESOR_SUPERA_LARGO",
+            "FASE_CERO",
+            "FASE_NEGATIVA",
+            "FECHA_CAMPANA_ANIO",
+            "GSI_VISUAL_ENTERO",
+            "GSI_VISUAL_NEGATIVO",
+            "GSI_VISUAL_RANGO",
+            "JRC_ENTERO",
+            "JRC_RUGOSIDAD_CATALOGO",
+            "LARGO_CERO",
+            "LARGO_MAXIMO",
+            "LARGO_NEGATIVO",
+            "NIVEL_CERO",
+            "NIVEL_NEGATIVO",
+            "N_ESTRUCTURAS_CERO",
+            "N_ESTRUCTURAS_NEGATIVO",
+            "RUGOSIDAD_ENTERO"
+          ],
+          "context": "window_preview"
+        }
+      }
+    }
+  ],
+  "thresholds": {
+    "COORD_ESTE_MIN": 790000.0,
+    "COORD_ESTE_MAX": 795000.0,
+    "COORD_NORTE_MIN": 8400000.0,
+    "COORD_NORTE_MAX": 8450000.0,
+    "COORD_COTA_MIN": 3400.0,
+    "COORD_COTA_MAX": 4500.0,
+    "COTA_VS_NIVEL_MAX_DIFF": 20.0,
+    "DISTANCIA_CELDA_MAX_DIFF": 0.3,
+    "ESTRUCTURA_DISTANCIA_TOLERANCIA": 0.03,
+    "ESTRUCTURA_COORD_TOLERANCIA": 0.3,
+    "MIN_SEGMENT_LENGTH": 0.01
+  },
+  "metadata": {
+    "GEOM_ERR_COORD_FUERA_DE_PROYECTO": {
+      "code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+      "category_code": "CAT_GEOM_COORDENADAS",
+      "columns": [
+        "ESTE_FROM",
+        "NORTE_FROM",
+        "COTA_FROM",
+        "ESTE_TO",
+        "NORTE_TO",
+        "COTA_TO"
+      ],
+      "message_template": "La coordenada {columna} con valor '{valor}' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+      "observation_template": "La coordenada {columna} con valor '{valor}' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+      "recommendation_template": "",
+      "description": "Revisa que las coordenadas Este, Norte y Cota estén dentro de los límites del proyecto minero.",
+      "technical_formula": "Este ∈ [790000, 795000] ∧ Norte ∈ [8400000, 8450000] ∧ Cota ∈ [3400, 4500]",
+      "example_ok": "ESTE_FROM: 792533.9 m, NORTE_FROM: 8441076.2 m, COTA: 4260.0 msnm",
+      "example_error": "ESTE_FROM: 79253.9 m (falta un dígito) o ESTE_FROM: 0.0",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "enabled": true,
+      "scope": [
+        "backend"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "severity": "ALERTA"
+    },
+    "GEOM_ERR_SEGMENTO_DEGENERADO": {
+      "code": "GEOM_ERR_SEGMENTO_DEGENERADO",
+      "category_code": "CAT_GEOM_LONGITUD",
+      "columns": [
+        "ESTE_FROM",
+        "NORTE_FROM",
+        "COTA_FROM",
+        "ESTE_TO",
+        "NORTE_TO",
+        "COTA_TO"
+      ],
+      "message_template": "Las coordenadas FROM y TO son iguales. La celda tiene distancia cero.",
+      "observation_template": "Las coordenadas FROM y TO son iguales. La celda tiene distancia cero.",
+      "recommendation_template": "",
+      "description": "Revisa que la celda tenga longitud física real y no tenga las mismas coordenadas de inicio y fin.",
+      "technical_formula": "√(ΔX² + ΔY² + ΔZ²) < 0.01 m",
+      "example_ok": "FROM=(792533.9, 8441076.2, 4260.0), TO=(792539.1, 8441090.3, 4260.0)",
+      "example_error": "FROM=(792533.9, 8441076.2, 4260.0), TO=(792533.9, 8441076.2, 4260.0)",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "enabled": true,
+      "scope": [
+        "frontend",
+        "backend"
+      ],
+      "operations": [
+        "window_preview",
+        "window_save",
+        "import_save",
+        "excel_review"
+      ],
+      "views": [
+        "mapeo_ventana",
+        "carga_revision"
+      ],
+      "severity": "ALERTA"
+    },
+    "GEOM_WRN_COTA_VS_NIVEL": {
+      "code": "GEOM_WRN_COTA_VS_NIVEL",
+      "category_code": "CAT_GEOM_NIVEL",
+      "columns": [
+        "Nivel",
+        "COTA_FROM",
+        "COTA_TO"
+      ],
+      "message_template": "La cota promedio ({cota_prom} m) no coincide con el Nivel ({nivel}). Diferencia de {diff} m (tolerancia: 20 m).",
+      "observation_template": "La cota promedio ({cota_prom} m) no coincide con el Nivel ({nivel}). Diferencia de {diff} m (tolerancia: 20 m).",
+      "recommendation_template": "",
+      "description": "Revisa que la cota promedio entre FROM y TO no se aleje más de 20 m del valor en la columna Nivel.",
+      "technical_formula": "|((Cota_FROM + Cota_TO)/2) - Nivel| > 20.0 m",
+      "example_ok": "Nivel: 4260, Cota_FROM: 4260.0 m, Cota_TO: 4260.5 m (Diferencia: 0.25 m)",
+      "example_error": "Nivel: 3960, Cota_FROM: 4260.0 m, Cota_TO: 4260.0 m (Diferencia: 300 m)",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "enabled": true,
+      "scope": [
+        "backend"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "severity": "ADVERTENCIA"
+    },
+    "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD": {
+      "code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+      "category_code": "CAT_DISTANCIA_CELDA",
+      "columns": [
+        "Dist.Celda",
+        "ESTE_FROM",
+        "NORTE_FROM",
+        "COTA_FROM",
+        "ESTE_TO",
+        "NORTE_TO",
+        "COTA_TO"
+      ],
+      "message_template": "La distancia declarada en Dist.Celda ({decl} m) difiere de la calculada por coordenadas ({calc} m) en {diff} m (tolerancia: 0.30 m).",
+      "observation_template": "La distancia declarada en Dist.Celda ({decl} m) difiere de la calculada por coordenadas ({calc} m) en {diff} m (tolerancia: 0.30 m).",
+      "recommendation_template": "",
+      "description": "Compara la columna Dist.Celda contra la distancia real calculada entre FROM y TO.",
+      "technical_formula": "|D_3D - Dist.Celda| > 0.30 m, donde D_3D = √(ΔX² + ΔY² + ΔZ²)",
+      "example_ok": "Dist.Celda: 15.0 m, Coordenadas calculan: 15.02 m (Diferencia: 0.02 m)",
+      "example_error": "Dist.Celda: 15.0 m, Coordenadas calculan: 15.40 m (Diferencia: 0.40 m)",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "enabled": true,
+      "scope": [
+        "backend"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "severity": "ALERTA"
+    }
+  },
+  "categories": {
+    "CAT_GEOM_COORDENADAS": {
+      "code": "CAT_GEOM_COORDENADAS",
+      "name": "Coordenadas fuera del rango del proyecto.",
+      "observation_name": "Coordenadas fuera del rango del proyecto.",
+      "severity": "ALERTA"
+    },
+    "CAT_GEOM_LONGITUD": {
+      "code": "CAT_GEOM_LONGITUD",
+      "name": "Celda con distancia cero (FROM y TO iguales).",
+      "observation_name": "Celda con distancia cero (FROM y TO iguales).",
+      "severity": "ALERTA"
+    },
+    "CAT_GEOM_NIVEL": {
+      "code": "CAT_GEOM_NIVEL",
+      "name": "Diferencia entre la Cota promedio y el Nivel.",
+      "observation_name": "Diferencia entre la Cota promedio y el Nivel.",
+      "severity": "ADVERTENCIA"
+    },
+    "CAT_DISTANCIA_CELDA": {
+      "code": "CAT_DISTANCIA_CELDA",
+      "name": "Diferencia entre Dist.Celda y coordenadas 3D.",
+      "observation_name": "Diferencia entre Dist.Celda y coordenadas 3D.",
+      "severity": "ALERTA"
+    }
+  },
+  "registry_order": [
+    "ERR_DIP_TALUD_RANGO",
+    "ERR_AGUA_76_CODIGO_INVALIDO",
+    "ERR_AGUA_89_CODIGO_INVALIDO",
+    "ERR_AGUA_76_LIMITE_EXCEDIDO",
+    "ERR_AGUA_89_LIMITE_EXCEDIDO",
+    "ERR_AGUA_76_INCONGRUENTE",
+    "ERR_AGUA_89_INCONGRUENTE",
+    "WRN_AGUA_76_VALOR_MEDIO",
+    "WRN_AGUA_89_VALOR_MEDIO",
+    "ERR_DUREZA_76_INVALIDA",
+    "ERR_DUREZA_89_INVALIDA",
+    "ERR_RESISTENCIA_76_LIMITE_EXCEDIDO",
+    "ERR_RESISTENCIA_89_LIMITE_EXCEDIDO",
+    "ERR_RESISTENCIA_76_INCONGRUENTE",
+    "ERR_RESISTENCIA_89_INCONGRUENTE",
+    "WRN_RESISTENCIA_76_VALOR_ALEJADO",
+    "WRN_RESISTENCIA_89_VALOR_ALEJADO",
+    "ERR_CONTROL_ESTRUCTURAL_76_FUERA_LIMITES",
+    "ERR_CONTROL_ESTRUCTURAL_89_FUERA_LIMITES",
+    "ERR_EFECTOS_VOLADURA_76_EXCEDE_ESCALA",
+    "ERR_EFECTOS_VOLADURA_89_EXCEDE_ESCALA",
+    "WRN_EFECTOS_VOLADURA_76_VALOR_MEDIO",
+    "WRN_EFECTOS_VOLADURA_89_VALOR_MEDIO",
+    "WRN_RQD_VAL_76_VALOR_ALEJADO",
+    "WRN_RQD_VAL_89_VALOR_ALEJADO",
+    "ERR_RQD_76_SUPERIOR_100",
+    "ERR_RQD_89_SUPERIOR_100",
+    "ERR_RQD_76_INCONGRUENTE",
+    "ERR_RQD_89_INCONGRUENTE",
+    "ERR_ESPACIAMIENTO_PROMEDIO_76_NEGATIVO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_89_NEGATIVO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_76_CERO",
+    "ERR_ESPACIAMIENTO_PROMEDIO_89_CERO",
+    "ERR_ESPACIAMIENTO_VALOR_76_RANGO",
+    "ERR_ESPACIAMIENTO_VALOR_89_RANGO",
+    "WRN_ESPACIAMIENTO_VALOR_76_VALOR_MEDIO",
+    "WRN_ESPACIAMIENTO_VALOR_89_VALOR_MEDIO",
+    "ERR_ESPACIAMIENTO_VALOR_76_NO_ALINEADO",
+    "ERR_ESPACIAMIENTO_VALOR_89_NO_ALINEADO",
+    "WRN_TIPO_ESTRUCTURA_J",
+    "ERR_TIPO_ESTRUCTURA_INVALIDO",
+    "ERR_RELLENO_1_INVALIDO",
+    "ERR_RELLENO_2_INVALIDO",
+    "ERR_JRC_RANGO",
+    "ERR_RUGOSIDAD_RANGO",
+    "ERR_FORMA_ESTRUCTURA_INVALIDA",
+    "ERR_ALTERACION_INVALIDA",
+    "ERR_ESPESOR_NEGATIVO",
+    "ERR_ABERTURA_NEGATIVO",
+    "ERR_ESPESOR_SUPERIOR_ABERTURA",
+    "ERR_ABERTURA_EXCEDE_CELDA",
+    "ERR_CONTINUIDAD_NEGATIVA",
+    "ERR_ESPACIAMIENTO_NEGATIVO",
+    "ERR_DIP_ESTRUC_RANGO",
+    "ERR_NUMERO_ESTRUCTURAS_DECIMAL",
+    "ERR_LITOLOGIA_COMBINACION_INVALIDA",
+    "ERR_UNIDAD_LITOLOGICA_INCONGRUENTE",
+    "ERR_UCS_DIVERGENTE_IS50",
+    "WRN_UCS_VS_IS50_K_DIVERGENTE",
+    "ERR_CELDA_PADRE_MISSING",
+    "ERR_CAMPO_OBLIGATORIO_VACIO",
+    "ERR_RMR_76_CERO",
+    "ERR_RMR_89_CERO",
+    "WRN_DIP_TALUD_DISCREPANCIA",
+    "WRN_DIP_DISCREPANCIA_COORD",
+    "WRN_AZ_HOLE_DISCREPANCIA",
+    "WRN_DIP_DIR_TALUD_DISCREPANCIA",
+    "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+    "GEOM_ERR_SEGMENTO_DEGENERADO",
+    "GEOM_WRN_COTA_VS_NIVEL",
+    "ERR_CODIGO_CELDA_DUPLICADO",
+    "ERR_COORDENADAS_CELDA_DUPLICADAS",
+    "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+    "ERR_DISTANCIA_ESTRUCTURA_EXCEDE_CELDA",
+    "ERR_COORD_ESTRUCTURA_FUERA_DE_CELDA",
+    "ERR_COORD_ESTRUCTURA_DISCREPANCIA_CALCULO",
+    "LARGO_CERO",
+    "LARGO_NEGATIVO",
+    "LARGO_MAXIMO",
+    "ALTURA_CERO",
+    "ALTURA_NEGATIVA",
+    "ALTURA_MAXIMA",
+    "DIP_HW_RANGO",
+    "DIPDIR_TALUD_RANGO",
+    "AZ_HW_RANGO",
+    "DIP_DIR_RANGO",
+    "FASE_CERO",
+    "FASE_NEGATIVA",
+    "NIVEL_CERO",
+    "NIVEL_NEGATIVO",
+    "N_ESTRUCTURAS_CERO",
+    "N_ESTRUCTURAS_NEGATIVO",
+    "DIP_ESTRUCTURA_ENTERO",
+    "DIP_DIR_ENTERO",
+    "JRC_ENTERO",
+    "RUGOSIDAD_ENTERO",
+    "GSI_VISUAL_ENTERO",
+    "DISTANCIA_CERO",
+    "ABERTURA_CERO_CON_ESPESOR",
+    "ESPESOR_SUPERA_LARGO",
+    "ESPESOR_NO_CERO_RELLENO_LIMPIO",
+    "ESPACIAMIENTO_EXCEDE_LARGO",
+    "FECHA_CAMPANA_ANIO",
+    "JRC_RUGOSIDAD_CATALOGO",
+    "GSI_VISUAL_NEGATIVO",
+    "GSI_VISUAL_RANGO",
+    "ERR_VALOR_NUMERICO_INVALIDO"
+  ]
+}

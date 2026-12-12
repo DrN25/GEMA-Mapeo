@@ -76,7 +76,7 @@ export const MANDATORY_FIELD_RULES: MandatoryFieldRules = {
     direccion_rotura: true,
     tipo_fractura: true,
 
-    // OPCIONALES Y CAMPOS DERIVADOS DE ENSAYO (observaciones es obligatorio condicionalmente si P > 60 kN)
+    // OPCIONALES Y CAMPOS DERIVADOS DE ENSAYO (observaciones se valida condicionalmente en el backend)
     ejecutado_por: false,
     litologia_2: false,
     litologia_3: false,
@@ -156,7 +156,7 @@ function getFieldValue(obj: any, key: string): any {
   return undefined;
 }
 
-function isBlank(val: any): boolean {
+export function isPltMandatoryBlank(val: any): boolean {
   if (val === null || val === undefined) return true;
   if (typeof val === 'string') {
     const trimmed = val.trim();
@@ -175,7 +175,7 @@ export function validatePltEnsayosList(pltEnsayos: any[]): MissingFieldIssue[] {
   pltEnsayos.forEach((row: any, idx: number) => {
     for (const [key, isRequired] of Object.entries(MANDATORY_FIELD_RULES.pltEnsayos)) {
       const val = getFieldValue(row, key);
-      if (isRequired && isBlank(val)) {
+      if (isRequired && isPltMandatoryBlank(val)) {
         issues.push({
           group: 'plt',
           section: 'ENSAYOS PLT IRREGULARES',
@@ -187,17 +187,7 @@ export function validatePltEnsayosList(pltEnsayos: any[]): MissingFieldIssue[] {
       }
     }
 
-    const fuerzaPNum = !isBlank(row?.fuerza_p) ? Number(row.fuerza_p) : NaN;
-    if (Number.isFinite(fuerzaPNum) && fuerzaPNum > 60 && isBlank(row?.observaciones)) {
-      issues.push({
-        group: 'plt',
-        section: 'ENSAYOS PLT IRREGULARES',
-        fieldKey: 'observaciones',
-        fieldLabel: PLT_FIELD_LABELS.observaciones || 'Observaciones',
-        rowIndex: idx + 1,
-        message: `PLT Irregulares (Fila ${idx + 1}): Fuerza P = ${fuerzaPNum} kN (> 60 kN). Es obligatorio registrar un comentario en 'Observaciones'.`
-      });
-    }
+
   });
 
   return issues;

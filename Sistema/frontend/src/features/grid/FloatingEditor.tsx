@@ -74,6 +74,9 @@ export const FloatingEditor: React.FC<FloatingEditorProps> = ({
   };
 
   const isSelect = column.editor === 'select';
+  const showCurrentValue = isSelect && ['direccion_rotura','tipo_fractura'].includes(column.id)
+    && editorValue !== null && editorValue !== undefined && String(editorValue) !== ''
+    && !resolvedOptions.includes(String(editorValue));
   const isDate = column.editor === 'date' || column.type === 'date';
 
   let borderColor = 'border-indigo-500 ring-2 ring-indigo-500/40';
@@ -106,6 +109,7 @@ export const FloatingEditor: React.FC<FloatingEditorProps> = ({
           className={`w-full h-full bg-navy-950 border ${borderColor} text-slate-100 px-1 text-center text-xs font-semibold rounded shadow-lg outline-none cursor-pointer`}
         >
           <option value="" className="bg-navy-950 text-slate-500">—</option>
+          {showCurrentValue && <option value={String(editorValue)} disabled>{String(editorValue)} (valor actual)</option>}
           {resolvedOptions.map((opt) => (
             <option key={opt} value={opt} className="bg-navy-950 text-slate-200">
               {opt}

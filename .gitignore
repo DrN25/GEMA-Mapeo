@@ -53,3 +53,9 @@ pnpm-debug.log*
 Thumbs.db
 Desktop.ini
 ~$*
+
+# Versioned SSOT design decisions and migration ledger
+!Sistema/docs/
+Sistema/docs/*
+!Sistema/docs/ssot-reglas/
+!Sistema/docs/ssot-reglas/*.md

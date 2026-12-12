@@ -1,0 +1,4883 @@
+{
+  "cases": [
+    {
+      "field": "campania",
+      "value": null,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "CAMPANA SRK",
+            "valor_actual": "—",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Campaña'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": "",
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 6
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": "",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "CAMPANA SRK",
+            "valor_actual": "—",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Campaña'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "",
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": "",
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 6
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": "BAD",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": "BAD",
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_CAMPANIA_RANGO",
+            "celda_mapeo": "CELL",
+            "campania": "BAD",
+            "columna": "CAMPANA SRK",
+            "valor_actual": "BAD",
+            "mensaje": "Campaña con valor 'BAD' fuera de rango. Debe ser un año entre 2000 y 2035."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": "BAD",
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "BAD",
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "BAD",
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "BAD",
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "BAD",
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "BAD",
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": "BAD",
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 2,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": false,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": false,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_CAMPANIA_RANGO",
+            "celda_mapeo": "CELL",
+            "campania": false,
+            "columna": "CAMPANA SRK",
+            "valor_actual": "False",
+            "mensaje": "Campaña con valor 'False' fuera de rango. Debe ser un año entre 2000 y 2035."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": false,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": false,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": false,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": false,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": false,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": false,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": false,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 2,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": true,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": true,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_CAMPANIA_RANGO",
+            "celda_mapeo": "CELL",
+            "campania": true,
+            "columna": "CAMPANA SRK",
+            "valor_actual": "True",
+            "mensaje": "Campaña con valor 'True' fuera de rango. Debe ser un año entre 2000 y 2035."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": true,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": true,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": true,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": true,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": true,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": true,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": true,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 2,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": 1999,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 1999,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_CAMPANIA_RANGO",
+            "celda_mapeo": "CELL",
+            "campania": 1999,
+            "columna": "CAMPANA SRK",
+            "valor_actual": "1999",
+            "mensaje": "Campaña con valor '1999' fuera de rango. Debe ser un año entre 2000 y 2035."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 1999,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 1999,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 1999,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 1999,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 1999,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 1999,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 1999,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 2,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": 1999.99,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 1999.99,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_CAMPANIA_RANGO",
+            "celda_mapeo": "CELL",
+            "campania": 1999.99,
+            "columna": "CAMPANA SRK",
+            "valor_actual": "1999.99",
+            "mensaje": "Campaña con valor '1999.99' fuera de rango. Debe ser un año entre 2000 y 2035."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 1999.99,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 1999.99,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 1999.99,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 1999.99,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 1999.99,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 1999.99,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 1999.99,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 2,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": 2000,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2000,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2000,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2000,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2000,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2000,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2000,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2000,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2000,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": 2000.9,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2000.9,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2000.9,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2000.9,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2000.9,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2000.9,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2000.9,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2000.9,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2000.9,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": 2035,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2035,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2035,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2035,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2035,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2035,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2035,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2035,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2035,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": 2036,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2036,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2036,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2036,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2036,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2036,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2036,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2036,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2036,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": 2050,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2050,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2050,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2050,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2050,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2050,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2050,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2050,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2050,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": 2050.9,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2050.9,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2050.9,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2050.9,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2050.9,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2050.9,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2050.9,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2050.9,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2050.9,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": 2051,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2051,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_CAMPANIA_RANGO",
+            "celda_mapeo": "CELL",
+            "campania": 2051,
+            "columna": "CAMPANA SRK",
+            "valor_actual": "2051",
+            "mensaje": "Campaña con valor '2051' fuera de rango. Debe ser un año entre 2000 y 2035."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2051,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2051,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2051,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2051,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2051,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2051,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2051,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 2,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": " 2026 ",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": " 2026 ",
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": " 2026 ",
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": " 2026 ",
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": " 2026 ",
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": " 2026 ",
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": " 2026 ",
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": " 2026 ",
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": " 2026 ",
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": "2,026",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": "2,026",
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_CAMPANIA_RANGO",
+            "celda_mapeo": "CELL",
+            "campania": "2,026",
+            "columna": "CAMPANA SRK",
+            "valor_actual": "2,026",
+            "mensaje": "Campaña con valor '2,026' fuera de rango. Debe ser un año entre 2000 y 2035."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": "2,026",
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "2,026",
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "2,026",
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "2,026",
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "2,026",
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "2,026",
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": "2,026",
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 2,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "campania",
+      "value": "NaN",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": "NaN",
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "NaN",
+            "columna": "CAMPANA SRK",
+            "valor_actual": "—",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Campaña'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": "NaN",
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "NaN",
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "NaN",
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "NaN",
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "NaN",
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": "NaN",
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": "NaN",
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 6
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": null,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FECHA DE ENSAYO2",
+            "valor_actual": "—",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Fecha de ensayo'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL": {
+            "celda": "CELL",
+            "fecha": "SIN_FECHA",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 6
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FECHA DE ENSAYO2",
+            "valor_actual": "—",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Fecha de ensayo'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL": {
+            "celda": "CELL",
+            "fecha": "SIN_FECHA",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 6
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "BAD",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_FORMATO_FECHA_INVALIDO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FECHA DE ENSAYO2",
+            "valor_actual": "BAD",
+            "mensaje": "Fecha de ensayo 'BAD' tiene un formato no válido o no parseable."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (BAD)": {
+            "celda": "CELL",
+            "fecha": "BAD",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 2,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": false,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (1899-12-30)": {
+            "celda": "CELL",
+            "fecha": "1899-12-30",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": true,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (1899-12-31)": {
+            "celda": "CELL",
+            "fecha": "1899-12-31",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": 0,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (1899-12-30)": {
+            "celda": "CELL",
+            "fecha": "1899-12-30",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": 1,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (1899-12-31)": {
+            "celda": "CELL",
+            "fecha": "1899-12-31",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": 45000,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2023-03-15)": {
+            "celda": "CELL",
+            "fecha": "2023-03-15",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": -1,
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (1899-12-29)": {
+            "celda": "CELL",
+            "fecha": "1899-12-29",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "2026-01-02",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "02/01/2026",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "01/02/2025",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2025-02-01)": {
+            "celda": "CELL",
+            "fecha": "2025-02-01",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "2025-02-29",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_FORMATO_FECHA_INVALIDO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FECHA DE ENSAYO2",
+            "valor_actual": "2025-02-29",
+            "mensaje": "Fecha de ensayo '2025-02-29' tiene un formato no válido o no parseable."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2025-02-29)": {
+            "celda": "CELL",
+            "fecha": "2025-02-29",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 2,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "2024-02-29",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2024-02-29)": {
+            "celda": "CELL",
+            "fecha": "2024-02-29",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "4-Sep-25",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2025-09-04)": {
+            "celda": "CELL",
+            "fecha": "2025-09-04",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "4/set/25",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2025-09-04)": {
+            "celda": "CELL",
+            "fecha": "2025-09-04",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "04-Sept-2025",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2025-09-04)": {
+            "celda": "CELL",
+            "fecha": "2025-09-04",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "31/Dic/69",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2069-12-31)": {
+            "celda": "CELL",
+            "fecha": "2069-12-31",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "31/Dic/70",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (1970-12-31)": {
+            "celda": "CELL",
+            "fecha": "1970-12-31",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "2040-01-02",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2040-01-02)": {
+            "celda": "CELL",
+            "fecha": "2040-01-02",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "2026-01-02 12:34:56",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "2026/01/02",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "01.02.2025",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2025-02-01)": {
+            "celda": "CELL",
+            "fecha": "2025-02-01",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "N/A",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FECHA DE ENSAYO2",
+            "valor_actual": "—",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Fecha de ensayo'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL": {
+            "celda": "CELL",
+            "fecha": "SIN_FECHA",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 6
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": "NaN",
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FECHA DE ENSAYO2",
+            "valor_actual": "—",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Fecha de ensayo'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL": {
+            "celda": "CELL",
+            "fecha": "SIN_FECHA",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 6
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    },
+    {
+      "field": "fecha_ensayo",
+      "value": {
+        "type": "datetime",
+        "iso": "2026-01-02T12:34:56"
+      },
+      "expected": {
+        "formato_detectado": "FORMAT_STANDARD_34",
+        "total_filas_procesadas": 1,
+        "incidencias": [
+          {
+            "fila_excel": 3,
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "Celda de mapeo",
+            "valor_actual": "A",
+            "mensaje": "Celda 'CELL': Registro incompleto con 1/4 muestras (A).",
+            "tipo_incidencia": "ADVERTENCIA",
+            "rule_code": "WRN_PLT_CELDA_INCOMPLETA"
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "ALERTA",
+            "rule_code": "ERR_PLT_COMBINACION_LITOLOGICA_NO_VALIDA",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "LITOLOGIA 1",
+            "valor_actual": "INTRUSIVO/MZB/MZB_EQ",
+            "mensaje": "Combinación (INTRUSIVO, MZB, MZB_EQ) no pertenece al catálogo geológico."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "DIAMETRO EQUIVALENTE (CM)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Diámetro equivalente (cm)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "F",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor F'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "IS(50) (MPA)",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Is(50) (MPa)'."
+          },
+          {
+            "fila_excel": 3,
+            "tipo_incidencia": "VACIO",
+            "rule_code": "ERR_PLT_CAMPO_OBLIGATORIO_VACIO",
+            "celda_mapeo": "CELL",
+            "campania": 2026,
+            "columna": "FACTOR DE CONVERSION K",
+            "valor_actual": "",
+            "mensaje": "Campo obligatorio se encuentra vacío: 'Factor de conversión K'."
+          }
+        ],
+        "resumen_por_celda": {
+          "CELL (2026-01-02)": {
+            "celda": "CELL",
+            "fecha": "2026-01-02",
+            "campania": 2026,
+            "tipo_litologico": "INTRUSIVOS",
+            "nivel": 4000.0,
+            "total_muestras": 1,
+            "secuencia": "A",
+            "estado_secuencia": "INCOMPLETA (1/4: A)",
+            "filas": [
+              3
+            ],
+            "alertas": 1,
+            "advertencias": 1,
+            "vacios": 5
+          }
+        },
+        "resumen_fractura": {
+          "M": 1,
+          "E": 0,
+          "C": 0,
+          "otros": 0
+        }
+      }
+    }
+  ],
+  "previous_exceptions": [
+    {
+      "field": "campania",
+      "value": "Infinity",
+      "exception_type": "OverflowError",
+      "exception_message": "cannot convert float infinity to integer"
+    },
+    {
+      "field": "campania",
+      "value": "-Infinity",
+      "exception_type": "OverflowError",
+      "exception_message": "cannot convert float infinity to integer"
+    }
+  ],
+  "date_probes": [
+    {
+      "value": null,
+      "parsed": null,
+      "text": null
+    },
+    {
+      "value": "",
+      "parsed": null,
+      "text": null
+    },
+    {
+      "value": "BAD",
+      "parsed": null,
+      "text": "BAD"
+    },
+    {
+      "value": false,
+      "parsed": "1899-12-30T00:00:00",
+      "text": "1899-12-30"
+    },
+    {
+      "value": true,
+      "parsed": "1899-12-31T00:00:00",
+      "text": "1899-12-31"
+    },
+    {
+      "value": 0,
+      "parsed": "1899-12-30T00:00:00",
+      "text": "1899-12-30"
+    },
+    {
+      "value": 1,
+      "parsed": "1899-12-31T00:00:00",
+      "text": "1899-12-31"
+    },
+    {
+      "value": 45000,
+      "parsed": "2023-03-15T00:00:00",
+      "text": "2023-03-15"
+    },
+    {
+      "value": -1,
+      "parsed": "1899-12-29T00:00:00",
+      "text": "1899-12-29"
+    },
+    {
+      "value": "2026-01-02",
+      "parsed": "2026-01-02T00:00:00",
+      "text": "2026-01-02"
+    },
+    {
+      "value": "02/01/2026",
+      "parsed": "2026-01-02T00:00:00",
+      "text": "2026-01-02"
+    },
+    {
+      "value": "01/02/2025",
+      "parsed": "2025-02-01T00:00:00",
+      "text": "2025-02-01"
+    },
+    {
+      "value": "2025-02-29",
+      "parsed": null,
+      "text": "2025-02-29"
+    },
+    {
+      "value": "2024-02-29",
+      "parsed": "2024-02-29T00:00:00",
+      "text": "2024-02-29"
+    },
+    {
+      "value": "4-Sep-25",
+      "parsed": "2025-09-04T00:00:00",
+      "text": "2025-09-04"
+    },
+    {
+      "value": "4/set/25",
+      "parsed": "2025-09-04T00:00:00",
+      "text": "2025-09-04"
+    },
+    {
+      "value": "04-Sept-2025",
+      "parsed": "2025-09-04T00:00:00",
+      "text": "2025-09-04"
+    },
+    {
+      "value": "31/Dic/69",
+      "parsed": "2069-12-31T00:00:00",
+      "text": "2069-12-31"
+    },
+    {
+      "value": "31/Dic/70",
+      "parsed": "1970-12-31T00:00:00",
+      "text": "1970-12-31"
+    },
+    {
+      "value": "2040-01-02",
+      "parsed": "2040-01-02T00:00:00",
+      "text": "2040-01-02"
+    },
+    {
+      "value": "2026-01-02 12:34:56",
+      "parsed": "2026-01-02T12:34:56",
+      "text": "2026-01-02"
+    },
+    {
+      "value": "2026/01/02",
+      "parsed": "2026-01-02T00:00:00",
+      "text": "2026-01-02"
+    },
+    {
+      "value": "01.02.2025",
+      "parsed": "2025-02-01T00:00:00",
+      "text": "2025-02-01"
+    },
+    {
+      "value": "N/A",
+      "parsed": null,
+      "text": null
+    },
+    {
+      "value": "NaN",
+      "parsed": null,
+      "text": null
+    },
+    {
+      "value": {
+        "type": "datetime",
+        "iso": "2026-01-02T12:34:56"
+      },
+      "parsed": "2026-01-02T12:34:56",
+      "text": "2026-01-02"
+    }
+  ],
+  "month_map": {
+    "ENE": 1,
+    "JAN": 1,
+    "ENERO": 1,
+    "JANUARY": 1,
+    "FEB": 2,
+    "FEBRERO": 2,
+    "FEBRUARY": 2,
+    "MAR": 3,
+    "MARZO": 3,
+    "MARCH": 3,
+    "ABR": 4,
+    "APR": 4,
+    "ABRIL": 4,
+    "APRIL": 4,
+    "MAY": 5,
+    "MAYO": 5,
+    "JUN": 6,
+    "JUNIO": 6,
+    "JUNE": 6,
+    "JUL": 7,
+    "JULIO": 7,
+    "JULY": 7,
+    "AGO": 8,
+    "AUG": 8,
+    "AGOSTO": 8,
+    "AUGUST": 8,
+    "SEP": 9,
+    "SET": 9,
+    "SEPT": 9,
+    "SEPTIEMBRE": 9,
+    "SEPTEMBER": 9,
+    "OCT": 10,
+    "OCTUBRE": 10,
+    "OCTOBER": 10,
+    "NOV": 11,
+    "NOVIEMBRE": 11,
+    "NOVEMBER": 11,
+    "DIC": 12,
+    "DEC": 12,
+    "DICIEMBRE": 12,
+    "DECEMBER": 12
+  },
+  "metadata": {
+    "ERR_PLT_CAMPANIA_RANGO": {
+      "code": "ERR_PLT_CAMPANIA_RANGO",
+      "category_code": "CAT_PLT_CAMPANA_INVALIDA",
+      "columns": [
+        "Campaña"
+      ],
+      "message_template": "Campaña con valor '{value}' fuera de rango. Debe ser un año entre 2000 y 2035."
+    },
+    "ERR_PLT_FORMATO_FECHA_INVALIDO": {
+      "code": "ERR_PLT_FORMATO_FECHA_INVALIDO",
+      "category_code": "CAT_PLT_FECHA_INVALIDA",
+      "columns": [
+        "Fecha de ensayo"
+      ],
+      "message_template": "Fecha de ensayo '{value}' tiene un formato no válido o no parseable."
+    }
+  },
+  "categories": {
+    "CAT_PLT_CAMPANA_INVALIDA": {
+      "code": "CAT_PLT_CAMPANA_INVALIDA",
+      "name": "Año de campaña no válido (debe ser un año entre 2000 y 2035).",
+      "severity": "ALERTA"
+    },
+    "CAT_PLT_FECHA_INVALIDA": {
+      "code": "CAT_PLT_FECHA_INVALIDA",
+      "name": "Fecha de ensayo con formato no válido o no parseable.",
+      "severity": "ALERTA"
+    }
+  },
+  "untouched": {
+    "ERR_PLT_FECHA_FUTURA": {
+      "code": "ERR_PLT_FECHA_FUTURA",
+      "category_code": "CAT_PLT_FECHA_FUTURA",
+      "columns": [
+        "Fecha de ensayo"
+      ],
+      "message_template": "Fecha de ensayo '{value}' es posterior a la fecha actual del sistema."
+    },
+    "ERR_PLT_TIPO_ENSAYO_CATALOGO": {
+      "code": "ERR_PLT_TIPO_ENSAYO_CATALOGO",
+      "category_code": "CAT_PLT_TIPO_ENSAYO_INVALIDO",
+      "columns": [
+        "Tipo de ensayo"
+      ],
+      "message_template": "Tipo de ensayo '{value}' no admitido. Debe ser 'i' (irregular)."
+    }
+  },
+  "source_hashes": {
+    "app/utils/plt_validator.py": "d5b48b651114fe7be75fa3ea0be66e7f76d9b928160081f9d39cddf79314526e",
+    "app/core/rules_plt.py": "899bc0117fd023884cd691033a58038b90dc3db43670dcc4f2172198316a56e4"
+  }
+}

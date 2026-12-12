@@ -1,3 +1,8 @@
+from .evaluators.boundary import excel_required_plan, validate_excel_required, excel_parent_missing, excel_parent_issue
+from .definitions.required_policy import EXCEL_STRUCTURAL_COLUMNS as _STRUCTURAL_MANDATORY_COLS
+from .workbook_state import WorkbookRuleState
+from .evaluators.workbook import validate_code_uniqueness, validate_coordinate_uniqueness, validate_parent_dip
+from .evaluators.cell_geometry import prepare_excel_cell, validate_excel_cell
 import os
 import sys
 import json
@@ -20,6 +25,7 @@ from app.core.catalogs import (
 )
 from app.core.excel_styles import dedup_pandas_headers
 from app.core.rules import RULES_REGISTRY, CATEGORIES_REGISTRY, GEOMECHANICAL_THRESHOLDS
+from app.validation.registry import get_rule_severity
 from app.utils.interpolation import rating_continuo_rqd, rating_continuo_r1
 
 class AuditCancelledError(Exception):
@@ -161,13 +167,6 @@ _PROPAGATE_COLS = (
     'GEOTECNICO', 'Nivel', 'Lito 1', 'Lito 2', 'Lito 3', 'Unidad Litologica', 'sector_geotecnico', 'sector_geotecnicos'
 )
 
-_STRUCTURAL_MANDATORY_COLS = (
-    'TIPO', 'TIPO DE ESTRUCT', 'TIPO DE ESTRUCTURA', 'JRC', 'RUGOSIDAD DE ESTRUCTURAS',
-    'FORMA DE ESTRUCTURA', 'ALTERACION', 'ESPESOR mm.', 'ABERTURA mm.', 'CONTINUIDAD m.',
-    'ESPACIAMIENTO m.', 'DIP_ESTRUC', 'DIP DIR', 'NUMERO DE ESTRUCTURAS', 'N_ESTRUCTURAS',
-    'TIPO DE  RELLENO 1', 'TIPO DE RELLENO 1', 'Dist. de estr.', 'DISTANCIA', 'DISTANCIA DE ESTRUCTURA',
-    'x', 'y', 'z', 'X', 'Y', 'Z'
-)
 
 
 def _clean_col_name(s) -> str:
@@ -262,18 +261,7 @@ def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = Non
             if _clean_col_name(col) not in ('DIP', 'DIPTALUD')
         ]
 
-        _skip_mandatory_cols = frozenset({
-            'COMENTARIO', 'CELDA_DUPLICADA_IGNORE', 'TIPO DE  RELLENO 2', 'TIPO DE RELLENO 2'
-        })
-        check_cols = [
-            (
-                col_key,
-                _clean_col_name(col_key) in _STRUCTURAL_MANDATORY_CLEAN,
-                _clean_col_name(col_key) in ('DIP', 'DIPTALUD')
-            )
-            for col_key in clean_headers
-            if col_key not in _skip_mandatory_cols and not str(col_key).startswith('Unnamed:')
-        ]
+        check_cols = excel_required_plan(clean_headers)
 
         incidencias, resumen_celdas = [], {}
         total_vacios, total_advertencias, total_alertas, total_ok = 0, 0, 0, 0
@@ -284,8 +272,7 @@ def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = Non
         daughter_counters = {}
         parent_properties = {}
         parent_coords_map = {}
-        seen_celda_blocks = {}
-        seen_coords_cells = {}
+        workbook_rule_state = WorkbookRuleState()
         active_celda_padre = None
         active_block_key = None
         last_celda_padre = None
@@ -324,18 +311,16 @@ def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = Non
                     row_dict[col_name] = None
 
             celda_padre = sanitize_value(get_row_val(row_dict, 'CELDA_PADRE'), str)
-            if not celda_padre:
-                association_rule = RULES_REGISTRY['ERR_CELDA_PADRE_MISSING']
-                if association_rule.enabled and 'backend' in association_rule.scope and 'excel_review' in association_rule.operations:
-                    incidencias.append({
-                        "fila_excel": fila_excel, "celda_padre": "N/A", "celda_hija": "N/A",
-                        "columna": "CELDA_PADRE", "valor_actual": None,
-                        "rule_code": "ERR_CELDA_PADRE_MISSING",
-                        "tipo_incidencia": "ALERTA",
-                        "mensaje": "La fila no posee una estación de mapeo válida asociada.",
-                        "tipo_mapeo": "Mapeo de Celdas"
-                    })
-                    total_alertas += 1
+            if excel_parent_missing(celda_padre):
+                issue = excel_parent_issue(fila_excel)
+                if issue is not None:
+                    incidencias.append(issue)
+                    if issue['tipo_incidencia'] == 'ALERTA':
+                        total_alertas += 1
+                    elif issue['tipo_incidencia'] == 'ADVERTENCIA':
+                        total_advertencias += 1
+                    elif issue['tipo_incidencia'] == 'VACIO':
+                        total_vacios += 1
                 idx += 1
                 return
 
@@ -425,8 +410,7 @@ def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = Non
                     raise ValueError(f"Código de regla desconocido: {rule_code}")
                 if not rule.enabled or 'backend' not in rule.scope or 'excel_review' not in rule.operations:
                     return
-                cat = CATEGORIES_REGISTRY.get(rule.category_code)
-                tipo = cat.severity if cat else "ALERTA"
+                tipo = get_rule_severity(rule)
                 msg_admin = rule.format_message(es_admin=True, **msg_kwargs)
                 msg_no_admin = rule.format_message(es_admin=False, **msg_kwargs)
                 try:
@@ -493,25 +477,9 @@ def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = Non
 
             # Comprobación de unicidad de código de celda
             if is_parent_row:
-                if celda_padre in seen_celda_blocks and seen_celda_blocks[celda_padre] != fila_excel:
-                    registrar_error("CELDA", celda_padre, "ERR_CODIGO_CELDA_DUPLICADO", codigo=celda_padre, fila_orig=seen_celda_blocks[celda_padre])
-                else:
-                    seen_celda_blocks[celda_padre] = fila_excel
+                validate_code_uniqueness(workbook_rule_state, celda_padre, fila_excel, registrar_error)
 
-            for col_key, is_struct_col, is_dip_col in check_cols:
-                # Si la fila tiene TIPO == "-1", se desactiva la obligatoriedad de campos de discontinuidad
-                if is_tipo_sin_registro and is_struct_col:
-                    continue
-
-                # Omisión Inteligente de Vacíos: Si es celda secundaria (hija) y la columna NO es de tipo estructural,
-                # omitimos por completo el chequeo de vacío, ya que las columnas de cabecera/geomecánica solo son obligatorias en la fila maestra (padre).
-                if not is_parent_row and not is_struct_col:
-                    continue
-
-                v = sanitize_value(row_dict.get(col_key), str, allow_negative=is_dip_col)
-
-                if v is None:
-                    registrar_error(col_key, None, "ERR_CAMPO_OBLIGATORIO_VACIO", col_key=col_key)
+            validate_excel_required(row_dict, check_cols, is_parent_row, is_tipo_sin_registro, registrar_error)
 
             # 2. Desglose de validaciones estructuradas
             debe_validar_global = is_parent_row
@@ -523,76 +491,28 @@ def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = Non
                         break
 
             if debe_validar_global:
-                # Coordenadas espaciales de la celda
-                ef = sanitize_value(get_row_val(row_dict, 'ESTE_FROM'), float)
-                nf = sanitize_value(get_row_val(row_dict, 'NORTE_FROM'), float)
-                cf = sanitize_value(get_row_val(row_dict, 'COTA_FROM') or get_row_val(row_dict, 'COTA'), float)
-                et = sanitize_value(get_row_val(row_dict, 'ESTE_TO'), float)
-                nt = sanitize_value(get_row_val(row_dict, 'NORTE_TO'), float)
-                ct = sanitize_value(get_row_val(row_dict, 'COTA_TO') or get_row_val(row_dict, 'COTA.1'), float)
-
-                coords_valid = all(val is not None for val in [ef, nf, cf, et, nt, ct]) and not (ef == 0 and nf == 0 and cf == 0)
-
-                largo_calc = None
-                if coords_valid:
-                    dx = et - ef
-                    dy = nt - nf
-                    dz = ct - cf
-                    largo_calc = math.sqrt(dx*dx + dy*dy + dz*dz)
+                # Explicit Excel preparation, including legacy aliases and origin eligibility.
+                cell_geometry_context = prepare_excel_cell(row_dict, resolved_dist_celda)
+                ef, nf, cf, et, nt, ct = cell_geometry_context['coords']
+                coords_valid = cell_geometry_context['coords_valid']
+                largo_calc = cell_geometry_context['length']
 
                 # Guardar coordenadas de la celda padre para las estructuras hijas
                 if is_parent_row:
                     parent_coords_map[active_block_key] = (ef, nf, cf, et, nt, ct)
 
-                    # A. Comprobar que las coordenadas no estén fuera del rango recomendado del proyecto
-                    coords_check = [
-                        ("ESTE_FROM", ef, GEOMECHANICAL_THRESHOLDS["COORD_ESTE_MIN"], GEOMECHANICAL_THRESHOLDS["COORD_ESTE_MAX"]),
-                        ("NORTE_FROM", nf, GEOMECHANICAL_THRESHOLDS["COORD_NORTE_MIN"], GEOMECHANICAL_THRESHOLDS["COORD_NORTE_MAX"]),
-                        ("COTA_FROM", cf, GEOMECHANICAL_THRESHOLDS["COORD_COTA_MIN"], GEOMECHANICAL_THRESHOLDS["COORD_COTA_MAX"]),
-                        ("ESTE_TO", et, GEOMECHANICAL_THRESHOLDS["COORD_ESTE_MIN"], GEOMECHANICAL_THRESHOLDS["COORD_ESTE_MAX"]),
-                        ("NORTE_TO", nt, GEOMECHANICAL_THRESHOLDS["COORD_NORTE_MIN"], GEOMECHANICAL_THRESHOLDS["COORD_NORTE_MAX"]),
-                        ("COTA_TO", ct, GEOMECHANICAL_THRESHOLDS["COORD_COTA_MIN"], GEOMECHANICAL_THRESHOLDS["COORD_COTA_MAX"])
-                    ]
-                    for c_col, c_val, c_min, c_max in coords_check:
-                        if c_val is not None and not (c_min <= c_val <= c_max):
-                            registrar_error(c_col, c_val, "GEOM_ERR_COORD_FUERA_DE_PROYECTO", columna=c_col, valor=c_val)
+                    validate_excel_cell('GEOM_ERR_COORD_FUERA_DE_PROYECTO', cell_geometry_context, registrar_error)
+                    validate_excel_cell('GEOM_ERR_SEGMENTO_DEGENERADO', cell_geometry_context, registrar_error)
 
-                    # B. Comprobar segmento degenerado (FROM == TO) y Distancia 3D
                     if coords_valid:
-                        if largo_calc is not None and largo_calc < GEOMECHANICAL_THRESHOLDS['MIN_SEGMENT_LENGTH']:
-                            registrar_error("ESTE_FROM", ef, "GEOM_ERR_SEGMENTO_DEGENERADO")
+                        validate_coordinate_uniqueness(workbook_rule_state, celda_padre, fila_excel,
+                                                       cell_geometry_context['coords'], registrar_error)
 
-                        # C. Coordenadas duplicadas entre celdas distintas
-                        coord_key = (round(ef, 2), round(nf, 2), round(cf, 2), round(et, 2), round(nt, 2), round(ct, 2))
-                        if coord_key in seen_coords_cells:
-                            prev_cell, prev_fila = seen_coords_cells[coord_key]
-                            if prev_cell != celda_padre:
-                                registrar_error("ESTE_FROM", ef, "ERR_COORDENADAS_CELDA_DUPLICADAS", codigo=celda_padre, otro_codigo=prev_cell, fila_orig=prev_fila)
-                        else:
-                            seen_coords_cells[coord_key] = (celda_padre, fila_excel)
+                    validate_excel_cell('ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD', cell_geometry_context, registrar_error)
+                    validate_excel_cell('GEOM_WRN_COTA_VS_NIVEL', cell_geometry_context, registrar_error)
 
-                        # D. Discrepancia Dist.Celda declarada vs 3D (> 5m ALERTA)
-                        if resolved_dist_celda is not None and largo_calc is not None:
-                            diff_d = abs(largo_calc - resolved_dist_celda)
-                            if diff_d > GEOMECHANICAL_THRESHOLDS["DISTANCIA_CELDA_MAX_DIFF"]:
-                                registrar_error("Dist.Celda", resolved_dist_celda, "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD", decl=round(resolved_dist_celda, 2), calc=round(largo_calc, 2), diff=round(diff_d, 2))
-
-                    # E. Cota vs Nivel (Tolerancia 20m)
-                    raw_nivel = get_row_val(row_dict, "Nivel") or get_row_val(row_dict, "NIVEL")
-                    nivel_val = sanitize_value(raw_nivel, float)
-                    if nivel_val is not None and cf is not None and ct is not None:
-                        cota_prom = (cf + ct) / 2.0
-                        diff_nivel = abs(cota_prom - nivel_val)
-                        if diff_nivel > GEOMECHANICAL_THRESHOLDS["COTA_VS_NIVEL_MAX_DIFF"]:
-                            registrar_error("Nivel", raw_nivel, "GEOM_WRN_COTA_VS_NIVEL", cota_prom=round(cota_prom, 2), diff=round(diff_nivel, 2), nivel=raw_nivel)
-
-                # Comparar DIP_TALUD de fila hija contra el valor de la fila maestra (parent_properties) con 2° de tolerancia
                 if not is_parent_row:
-                    parent_dip_talud = props.get("dip_talud")
-                    entered_dip_talud = sanitize_value(get_row_val(row_dict, 'DIP_TALUD'), float, allow_negative=True)
-                    if entered_dip_talud is not None and parent_dip_talud is not None:
-                        if abs(abs(entered_dip_talud) - abs(parent_dip_talud)) > 2.0:
-                            registrar_error("DIP_TALUD", entered_dip_talud, "WRN_DIP_TALUD_DISCREPANCIA", actual=entered_dip_talud, expected=parent_dip_talud)
+                    validate_parent_dip(row_dict, props.get('dip_talud'), registrar_error)
 
                 validate_geotechnical_header(row_dict, registrar_error)
                 validate_geomechanical_properties(row_dict, registrar_error, resolved_camp)

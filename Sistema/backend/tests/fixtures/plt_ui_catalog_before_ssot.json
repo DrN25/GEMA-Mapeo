@@ -1,0 +1,722 @@
+{
+  "source_sha256": "16fa2931fa960bea75833c0c8879b4a072fa1d71ef8254a0982dc825676112a7",
+  "metadata": [
+    {
+      "id": "PLT_TIPO_FRACTURA_INVALIDO",
+      "severity": "CRITICA",
+      "description": "Tipo de fractura debe ser M (matriz), E (estructura) o C (combinada)."
+    },
+    {
+      "id": "PLT_DIRECCION_ROTURA_INVALIDA",
+      "severity": "CRITICA",
+      "description": "Dirección de rotura debe ser Pa, Pe, NA o N/A."
+    }
+  ],
+  "cases": [
+    {
+      "rows": [],
+      "expected": []
+    },
+    {
+      "rows": [
+        {}
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": " "
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "Pa"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'Pa' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "pa"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'pa' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": " Pe "
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'Pe' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "NA"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'NA' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "N/A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'N/A' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "n/a"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'n/a' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "M"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "m"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "E"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "C"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "BAD"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'BAD' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "-1"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura '-1' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "-"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura '-' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "NR"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'NR' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "NONE"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'NONE' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "NULL"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'NULL' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "NAN"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'NAN' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "0"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura '0' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "false"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'false' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "Pá"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'Pá' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "M/E"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'M/E' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "PA/PE"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'PA/PE' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": ""
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": " "
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "Pa"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "pa"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": " Pe "
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "NA"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "N/A"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "n/a"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "M"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'M' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "m"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'm' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "E"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'E' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "C"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'C' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "BAD"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'BAD' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "-1"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura '-1' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "-"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura '-' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "NR"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'NR' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "NONE"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'NONE' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "NULL"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'NULL' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "NAN"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'NAN' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "0"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura '0' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "false"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'false' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "Pá"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'Pá' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "M/E"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'M/E' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "direccion_rotura": "PA/PE"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'PA/PE' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "tipo_fractura": "BAD",
+          "direccion_rotura": "BAD"
+        },
+        {
+          "tipo_fractura": " M ",
+          "direccion_rotura": "pa"
+        },
+        {
+          "tipo_fractura": "-",
+          "direccion_rotura": "N/A"
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-tipo_fractura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Tipo de fractura 'BAD' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        },
+        {
+          "fieldId": "plt-direccion_rotura-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_DIRECCION_ROTURA_INVALIDA",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Dirección de rotura 'BAD' inválida. Valores admitidos: Pa, Pe, NA o N/A."
+        },
+        {
+          "fieldId": "plt-tipo_fractura-2",
+          "type": "CRITICA",
+          "ruleId": "PLT_TIPO_FRACTURA_INVALIDO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 3: Tipo de fractura '-' inválido. Valores admitidos: M (matriz), E (estructura) o C (combinada)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "schema_version": "1",
+  "ruleset_version": "mapeo-v1.2d5d92f557ca4d95",
+  "required_fields": {
+    "header": [
+      "celda",
+      "este_from",
+      "norte_from",
+      "cota_from",
+      "este_to",
+      "norte_to",
+      "cota_to",
+      "altura",
+      "fecha",
+      "largo",
+      "dip_talud",
+      "dipdir_talud",
+      "dip_hw",
+      "az_hw",
+      "lito_1",
+      "lito_2",
+      "unidad_litologica",
+      "sect_geot",
+      "intemperia",
+      "campana",
+      "nivel",
+      "mapeador"
+    ],
+    "discontinuities": [
+      "familia",
+      "distancia",
+      "dip",
+      "dip_dir",
+      "tipo_estructura",
+      "n_estructuras",
+      "abertura",
+      "espesor",
+      "continuidad",
+      "espaciamiento",
+      "extremos_visibles",
+      "terminacion",
+      "relleno1",
+      "jrc",
+      "rugosidad",
+      "forma",
+      "alteracion"
+    ],
+    "rmrGsi": [
+      "condicion_agua",
+      "gsi_superficie",
+      "gsi_estructura",
+      "control_estructural",
+      "efectos_voladura"
+    ]
+  },
+  "field_labels": {
+    "celda": "Código Celda",
+    "este_from": "Este Inicio",
+    "norte_from": "Norte Inicio",
+    "cota_from": "Cota Inicio",
+    "este_to": "Este Fin",
+    "norte_to": "Norte Fin",
+    "cota_to": "Cota Fin",
+    "altura": "Altura Ventana",
+    "fecha": "Fecha de Mapeo",
+    "largo": "Distancia de Celda",
+    "dip_talud": "Dip Talud",
+    "dipdir_talud": "DipDir Talud",
+    "dip_hw": "Dip HW / Perforación",
+    "az_hw": "Azimut HW / Perforación",
+    "lito_1": "Litología 1",
+    "lito_2": "Litología 2",
+    "lito_3": "Litología 3",
+    "unidad_litologica": "Unidad Litológica",
+    "sect_geot": "Sector Geotécnico",
+    "intemperia": "Intemperismo / Meteorización",
+    "campana": "Campaña",
+    "nivel": "Nivel",
+    "mapeador": "Geólogo Mapeador",
+    "alt_mapeo": "Alteración",
+    "alteracion": "Alteración / Intemperismo Pared",
+    "fase": "Fase",
+    "comentario": "Comentarios",
+    "familia": "Familia",
+    "distancia": "Distancia Estructura",
+    "dip": "Dip (Buzamiento)",
+    "dip_dir": "DipDir (Dirección Buzamiento)",
+    "tipo_estructura": "Tipo de Estructura",
+    "n_estructuras": "N° de Estructuras",
+    "abertura": "Abertura",
+    "espesor": "Espesor de Relleno",
+    "continuidad": "Continuidad / Persistencia",
+    "espaciamiento": "Espaciamiento",
+    "extremos_visibles": "Extremos Visibles",
+    "terminacion": "Terminación",
+    "relleno1": "Tipo de Relleno 1",
+    "relleno2": "Tipo de Relleno 2",
+    "jrc": "JRC",
+    "rugosidad": "Rugosidad de Estructura",
+    "forma": "Forma de Estructura",
+    "condicion_agua": "Condición de Agua",
+    "resistencia_ucs": "Dureza / Resistencia UCS",
+    "is50_mpa": "Is50 (MPa)",
+    "gsi_superficie": "Condición de la Superficie (GSI)",
+    "gsi_visual": "GSI Visual",
+    "gsi_estructura": "Estructura (GSI)",
+    "control_estructural": "Control Estructural",
+    "efectos_voladura": "Efectos de Voladura"
+  },
+  "rules": [
+    {
+      "code": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+      "category_code": "CAT_GEOM_COORDENADAS",
+      "category_name": "Coordenadas fuera del rango del proyecto.",
+      "severity": "CRITICA",
+      "columns": [
+        "ESTE_FROM",
+        "NORTE_FROM",
+        "COTA_FROM",
+        "ESTE_TO",
+        "NORTE_TO",
+        "COTA_TO"
+      ],
+      "message_template": "La coordenada {columna} con valor '{valor}' está fuera del rango del proyecto [Este: 790 000 - 795 000  Norte: 8 400 000 - 8 450 000  Cota: 3400-4500].",
+      "description": "Revisa que las coordenadas Este, Norte y Cota estén dentro de los límites del proyecto minero.",
+      "technical_formula": "Este ∈ [790000, 795000] ∧ Norte ∈ [8400000, 8450000] ∧ Cota ∈ [3400, 4500]",
+      "example_ok": "ESTE_FROM: 792533.9 m, NORTE_FROM: 8441076.2 m, COTA: 4260.0 msnm",
+      "example_error": "ESTE_FROM: 79253.9 m (falta un dígito) o ESTE_FROM: 0.0",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "GEOM_ERR_COORD_FUERA_DE_PROYECTO",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "ESTE_FROM",
+        "NORTE_FROM",
+        "COTA_FROM",
+        "ESTE_TO",
+        "NORTE_TO",
+        "COTA_TO"
+      ],
+      "parameters": {
+        "ranges": {
+          "ESTE_FROM": [
+            790000.0,
+            795000.0
+          ],
+          "NORTE_FROM": [
+            8400000.0,
+            8450000.0
+          ],
+          "COTA_FROM": [
+            3400.0,
+            4500.0
+          ],
+          "ESTE_TO": [
+            790000.0,
+            795000.0
+          ],
+          "NORTE_TO": [
+            8400000.0,
+            8450000.0
+          ],
+          "COTA_TO": [
+            3400.0,
+            4500.0
+          ]
+        }
+      },
+      "legacy_ids": []
+    },
+    {
+      "code": "GEOM_WRN_COTA_VS_NIVEL",
+      "category_code": "CAT_GEOM_NIVEL",
+      "category_name": "Diferencia entre la Cota promedio y el Nivel.",
+      "severity": "ADVERTENCIA",
+      "columns": [
+        "Nivel",
+        "COTA_FROM",
+        "COTA_TO"
+      ],
+      "message_template": "La cota promedio ({cota_prom} m) no coincide con el Nivel ({nivel}). Diferencia de {diff} m (tolerancia: 20 m).",
+      "description": "Revisa que la cota promedio entre FROM y TO no se aleje más de 20 m del valor en la columna Nivel.",
+      "technical_formula": "|((Cota_FROM + Cota_TO)/2) - Nivel| > 20.0 m",
+      "example_ok": "Nivel: 4260, Cota_FROM: 4260.0 m, Cota_TO: 4260.5 m (Diferencia: 0.25 m)",
+      "example_error": "Nivel: 3960, Cota_FROM: 4260.0 m, Cota_TO: 4260.0 m (Diferencia: 300 m)",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "GEOM_WRN_COTA_VS_NIVEL",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "Nivel",
+        "COTA_FROM",
+        "COTA_TO"
+      ],
+      "parameters": {
+        "tolerance": 20.0,
+        "display_decimals": 2
+      },
+      "legacy_ids": []
+    },
+    {
+      "code": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+      "category_code": "CAT_DISTANCIA_CELDA",
+      "category_name": "Diferencia entre Dist.Celda y coordenadas 3D.",
+      "severity": "CRITICA",
+      "columns": [
+        "Dist.Celda",
+        "ESTE_FROM",
+        "NORTE_FROM",
+        "COTA_FROM",
+        "ESTE_TO",
+        "NORTE_TO",
+        "COTA_TO"
+      ],
+      "message_template": "La distancia declarada en Dist.Celda ({decl} m) difiere de la calculada por coordenadas ({calc} m) en {diff} m (tolerancia: 0.30 m).",
+      "description": "Compara la columna Dist.Celda contra la distancia real calculada entre FROM y TO.",
+      "technical_formula": "|D_3D - Dist.Celda| > 0.30 m, donde D_3D = √(ΔX² + ΔY² + ΔZ²)",
+      "example_ok": "Dist.Celda: 15.0 m, Coordenadas calculan: 15.02 m (Diferencia: 0.02 m)",
+      "example_error": "Dist.Celda: 15.0 m, Coordenadas calculan: 15.40 m (Diferencia: 0.40 m)",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "ERR_DISTANCIA_CELDA_DISCREPANCIA_COORD",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "Dist.Celda",
+        "ESTE_FROM",
+        "NORTE_FROM",
+        "COTA_FROM",
+        "ESTE_TO",
+        "NORTE_TO",
+        "COTA_TO"
+      ],
+      "parameters": {
+        "tolerance": 0.3,
+        "display_decimals": 2
+      },
+      "legacy_ids": []
+    }
+  ]
+}

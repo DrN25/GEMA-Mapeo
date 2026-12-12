@@ -1,0 +1,225 @@
+{
+  "schema_version": "1",
+  "ruleset_version": "mapeo-v1.0a6808f0e7ae6610",
+  "required_fields": {
+    "header": [
+      "celda",
+      "este_from",
+      "norte_from",
+      "cota_from",
+      "este_to",
+      "norte_to",
+      "cota_to",
+      "altura",
+      "fecha",
+      "largo",
+      "dip_talud",
+      "dipdir_talud",
+      "dip_hw",
+      "az_hw",
+      "lito_1",
+      "lito_2",
+      "unidad_litologica",
+      "sect_geot",
+      "intemperia",
+      "campana",
+      "nivel",
+      "mapeador"
+    ],
+    "discontinuities": [
+      "familia",
+      "distancia",
+      "dip",
+      "dip_dir",
+      "tipo_estructura",
+      "n_estructuras",
+      "abertura",
+      "espesor",
+      "continuidad",
+      "espaciamiento",
+      "extremos_visibles",
+      "terminacion",
+      "relleno1",
+      "jrc",
+      "rugosidad",
+      "forma",
+      "alteracion"
+    ],
+    "rmrGsi": [
+      "condicion_agua",
+      "gsi_superficie",
+      "gsi_estructura",
+      "control_estructural",
+      "efectos_voladura"
+    ]
+  },
+  "field_labels": {
+    "celda": "Código Celda",
+    "este_from": "Este Inicio",
+    "norte_from": "Norte Inicio",
+    "cota_from": "Cota Inicio",
+    "este_to": "Este Fin",
+    "norte_to": "Norte Fin",
+    "cota_to": "Cota Fin",
+    "altura": "Altura Ventana",
+    "fecha": "Fecha de Mapeo",
+    "largo": "Distancia de Celda",
+    "dip_talud": "Dip Talud",
+    "dipdir_talud": "DipDir Talud",
+    "dip_hw": "Dip HW / Perforación",
+    "az_hw": "Azimut HW / Perforación",
+    "lito_1": "Litología 1",
+    "lito_2": "Litología 2",
+    "lito_3": "Litología 3",
+    "unidad_litologica": "Unidad Litológica",
+    "sect_geot": "Sector Geotécnico",
+    "intemperia": "Intemperismo / Meteorización",
+    "campana": "Campaña",
+    "nivel": "Nivel",
+    "mapeador": "Geólogo Mapeador",
+    "alt_mapeo": "Alteración",
+    "alteracion": "Alteración / Intemperismo Pared",
+    "fase": "Fase",
+    "comentario": "Comentarios",
+    "familia": "Familia",
+    "distancia": "Distancia Estructura",
+    "dip": "Dip (Buzamiento)",
+    "dip_dir": "DipDir (Dirección Buzamiento)",
+    "tipo_estructura": "Tipo de Estructura",
+    "n_estructuras": "N° de Estructuras",
+    "abertura": "Abertura",
+    "espesor": "Espesor de Relleno",
+    "continuidad": "Continuidad / Persistencia",
+    "espaciamiento": "Espaciamiento",
+    "extremos_visibles": "Extremos Visibles",
+    "terminacion": "Terminación",
+    "relleno1": "Tipo de Relleno 1",
+    "relleno2": "Tipo de Relleno 2",
+    "jrc": "JRC",
+    "rugosidad": "Rugosidad de Estructura",
+    "forma": "Forma de Estructura",
+    "condicion_agua": "Condición de Agua",
+    "resistencia_ucs": "Dureza / Resistencia UCS",
+    "is50_mpa": "Is50 (MPa)",
+    "gsi_superficie": "Condición de la Superficie (GSI)",
+    "gsi_visual": "GSI Visual",
+    "gsi_estructura": "Estructura (GSI)",
+    "control_estructural": "Control Estructural",
+    "efectos_voladura": "Efectos de Voladura"
+  },
+  "rules": [
+    {
+      "code": "WRN_DIP_TALUD_DISCREPANCIA",
+      "category_code": "CAT_DIP_TALUD_DISCREPANCIA",
+      "category_name": "Diferencia entre DIP_TALUD y el valor esperado de la celda.",
+      "severity": "ADVERTENCIA",
+      "columns": [
+        "DIP_TALUD"
+      ],
+      "message_template": "La inclinación del talud (DIP_TALUD: {actual}°) difiere del valor esperado ({expected}°). Supera la tolerancia de 2°.",
+      "description": "Diferencia entre DIP_TALUD y el valor esperado de la celda.",
+      "technical_formula": "",
+      "example_ok": "",
+      "example_error": "",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "WRN_DIP_TALUD_DISCREPANCIA",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "DIP_TALUD"
+      ],
+      "parameters": {
+        "tolerance": 2.0
+      },
+      "legacy_ids": []
+    },
+    {
+      "code": "ERR_CODIGO_CELDA_DUPLICADO",
+      "category_code": "CAT_DUPLICADOS_CELDA",
+      "category_name": "Código de celda repetido en el archivo.",
+      "severity": "CRITICA",
+      "columns": [
+        "CELDA"
+      ],
+      "message_template": "El código de celda '{codigo}' está repetido en el archivo (aparece primero en la fila {fila_orig}).",
+      "description": "Revisa que el código de la celda no se repita en filas separadas del archivo.",
+      "technical_formula": "Código de celda único en el archivo",
+      "example_ok": "Celda 'FW-101' registrada en un solo bloque continuo de filas",
+      "example_error": "Celda 'FW-101' reaparece en la fila 450 después de haber cerrado en la fila 35",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "ERR_CODIGO_CELDA_DUPLICADO",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "CELDA"
+      ],
+      "parameters": {},
+      "legacy_ids": []
+    },
+    {
+      "code": "ERR_COORDENADAS_CELDA_DUPLICADAS",
+      "category_code": "CAT_DUPLICADOS_GEOMETRIA",
+      "category_name": "Coordenadas FROM-TO repetidas en otra celda.",
+      "severity": "CRITICA",
+      "columns": [
+        "ESTE_FROM",
+        "NORTE_FROM",
+        "COTA_FROM",
+        "ESTE_TO",
+        "NORTE_TO",
+        "COTA_TO"
+      ],
+      "message_template": "La celda '{codigo}' tiene las mismas coordenadas FROM-TO que la celda '{otro_codigo}' (registrada en la fila {fila_orig}).",
+      "description": "Revisa que dos celdas con distinto nombre no tengan las mismas coordenadas de inicio y fin.",
+      "technical_formula": "‖FROM_A - FROM_B‖ ≤ 0.05 m ∧ ‖TO_A - TO_B‖ ≤ 0.05 m",
+      "example_ok": "Celda A en [FROM1 -> TO1] y Celda B en [FROM2 -> TO2]",
+      "example_error": "Celda A y Celda B tienen exactamente las mismas coordenadas UTM de inicio y fin",
+      "tipo_mapeo": "Mapeo de Celdas",
+      "id": "ERR_COORDENADAS_CELDA_DUPLICADAS",
+      "enabled": true,
+      "status": "active",
+      "scope": [
+        "backend"
+      ],
+      "views": [
+        "carga_revision"
+      ],
+      "operations": [
+        "excel_review"
+      ],
+      "module": "Mapeo de Celdas",
+      "fields": [
+        "ESTE_FROM",
+        "NORTE_FROM",
+        "COTA_FROM",
+        "ESTE_TO",
+        "NORTE_TO",
+        "COTA_TO"
+      ],
+      "parameters": {
+        "decimals": 2
+      },
+      "legacy_ids": []
+    }
+  ]
+}

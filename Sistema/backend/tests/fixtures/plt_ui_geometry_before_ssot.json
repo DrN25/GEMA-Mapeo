@@ -1,0 +1,145 @@
+{
+  "rows": [
+    {
+      "espesor_d": 1,
+      "longitud_l": 0.5,
+      "ancho_w1": 4,
+      "ancho_w2": 4,
+      "_raw_de": 1
+    },
+    {
+      "espesor_d": 3,
+      "longitud_l": 3,
+      "ancho_w1": 3,
+      "ancho_w2": 3,
+      "_raw_de": 3.390137501286538
+    },
+    {
+      "espesor_d": 1.2,
+      "longitud_l": 1.2,
+      "ancho_w1": 4,
+      "ancho_w2": 4
+    },
+    {
+      "espesor_d": 0,
+      "longitud_l": 0.1,
+      "ancho_w1": 2,
+      "ancho_w2": 2,
+      "_raw_de": 3
+    },
+    {
+      "espesor_d": 2,
+      "longitud_l": 1,
+      "ancho_w1": -1,
+      "ancho_w2": 4,
+      "_raw_de": 3
+    },
+    {
+      "espesor_d": 1.201,
+      "longitud_l": 2,
+      "ancho_w1": 4.004,
+      "ancho_w2": 4.005,
+      "_raw_de": 2.48
+    },
+    {
+      "espesor_d": "2.675",
+      "longitud_l": "1",
+      "ancho_w1": "8.916666666666666",
+      "ancho_w2": "8.916666666666666",
+      "_raw_de": "4.2"
+    },
+    {
+      "espesor_d": "",
+      "longitud_l": "5",
+      "ancho_w1": "2",
+      "ancho_w2": "2",
+      "_raw_de": "0"
+    },
+    {
+      "espesor_d": 1,
+      "longitud_l": 1,
+      "ancho_w1": 2,
+      "ancho_w2": 2,
+      "_raw_de": 1.6007692216057308
+    },
+    {
+      "espesor_d": 1,
+      "longitud_l": 1,
+      "ancho_w1": 2,
+      "ancho_w2": 2,
+      "_raw_de": 1.6007690216057309
+    }
+  ],
+  "alerts": [
+    {
+      "fieldId": "plt-espesor_d-0",
+      "type": "ADVERTENCIA",
+      "ruleId": "PLT_GEOMETRIA_FUERA_NORMA",
+      "section": "ENSAYOS PLT IRREGULARES",
+      "message": "PLT Fila 1: Geometría fuera de norma ASTM/ISRM (L=0.5 cm < D=1 cm (distancia mín. 0.5D); D=1 cm fuera de 0.3W < D < W (1.20–4.00 cm))."
+    },
+    {
+      "fieldId": "plt-diametro_equivalente-0",
+      "type": "ADVERTENCIA",
+      "ruleId": "PLT_DIAMETRO_EQUIV_TOLERANCIA",
+      "section": "ENSAYOS PLT IRREGULARES",
+      "message": "PLT Fila 1: Diámetro equivalente importado (1 cm) difiere en más de ±0.005 cm del calculado (2.2568 cm)."
+    },
+    {
+      "fieldId": "plt-espesor_d-1",
+      "type": "ADVERTENCIA",
+      "ruleId": "PLT_GEOMETRIA_FUERA_NORMA",
+      "section": "ENSAYOS PLT IRREGULARES",
+      "message": "PLT Fila 2: Geometría fuera de norma ASTM/ISRM (D=3 cm fuera de 0.3W < D < W (0.90–3.00 cm))."
+    },
+    {
+      "fieldId": "plt-espesor_d-2",
+      "type": "ADVERTENCIA",
+      "ruleId": "PLT_GEOMETRIA_FUERA_NORMA",
+      "section": "ENSAYOS PLT IRREGULARES",
+      "message": "PLT Fila 3: Geometría fuera de norma ASTM/ISRM (D=1.2 cm fuera de 0.3W < D < W (1.20–4.00 cm))."
+    },
+    {
+      "fieldId": "plt-espesor_d-4",
+      "type": "ADVERTENCIA",
+      "ruleId": "PLT_GEOMETRIA_FUERA_NORMA",
+      "section": "ENSAYOS PLT IRREGULARES",
+      "message": "PLT Fila 5: Geometría fuera de norma ASTM/ISRM (L=1 cm < D=2 cm (distancia mín. 0.5D))."
+    },
+    {
+      "fieldId": "plt-espesor_d-5",
+      "type": "ADVERTENCIA",
+      "ruleId": "PLT_GEOMETRIA_FUERA_NORMA",
+      "section": "ENSAYOS PLT IRREGULARES",
+      "message": "PLT Fila 6: Geometría fuera de norma ASTM/ISRM (D=1.201 cm fuera de 0.3W < D < W (1.20–4.00 cm))."
+    },
+    {
+      "fieldId": "plt-diametro_equivalente-5",
+      "type": "ADVERTENCIA",
+      "ruleId": "PLT_DIAMETRO_EQUIV_TOLERANCIA",
+      "section": "ENSAYOS PLT IRREGULARES",
+      "message": "PLT Fila 6: Diámetro equivalente importado (2.48 cm) difiere en más de ±0.005 cm del calculado (2.4746 cm)."
+    },
+    {
+      "fieldId": "plt-espesor_d-6",
+      "type": "ADVERTENCIA",
+      "ruleId": "PLT_GEOMETRIA_FUERA_NORMA",
+      "section": "ENSAYOS PLT IRREGULARES",
+      "message": "PLT Fila 7: Geometría fuera de norma ASTM/ISRM (L=1 cm < D=2.675 cm (distancia mín. 0.5D); D=2.675 cm fuera de 0.3W < D < W (2.67–8.92 cm))."
+    },
+    {
+      "fieldId": "plt-diametro_equivalente-6",
+      "type": "ADVERTENCIA",
+      "ruleId": "PLT_DIAMETRO_EQUIV_TOLERANCIA",
+      "section": "ENSAYOS PLT IRREGULARES",
+      "message": "PLT Fila 7: Diámetro equivalente importado (4.2 cm) difiere en más de ±0.005 cm del calculado (5.5108 cm)."
+    },
+    {
+      "fieldId": "plt-diametro_equivalente-8",
+      "type": "ADVERTENCIA",
+      "ruleId": "PLT_DIAMETRO_EQUIV_TOLERANCIA",
+      "section": "ENSAYOS PLT IRREGULARES",
+      "message": "PLT Fila 9: Diámetro equivalente importado (1.6007692216057308 cm) difiere en más de ±0.005 cm del calculado (1.5958 cm)."
+    }
+  ]
+}

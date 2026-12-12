@@ -1,3 +1,4 @@
+import { formatNumericDisplay } from '../../utils/numericDisplay';
 import React, { useState } from 'react';
 import type { WindowHeader, CalculatorResult } from '../../utils/rmrCalculator';
 import { suggestGsiVisual, gsiVisualRange, GSI_VISUAL_AUTO } from '../../utils/rmrCalculator';
@@ -438,9 +439,9 @@ export default function RmrAnalysis({
               </td>
               <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{gsiCond}</td>
               <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{gsiEstruc}</td>
-              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{gsiVisual?.toFixed(2) ?? '—'}</td>
-              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{ctrl?.toFixed(2) ?? '—'}</td>
-              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{vol?.toFixed(2) ?? '—'}</td>
+              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{formatNumericDisplay(gsiVisual)}</td>
+              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{formatNumericDisplay(ctrl)}</td>
+              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{formatNumericDisplay(vol)}</td>
               <td className="py-3 px-2 text-center border-r border-b border-navy-800/80 font-bold text-amber-300 bg-amber-500/[0.04]">
                 <FormulaTooltipTrigger formulaId="rqd_rating_r76" params={{ rqd: calculated.rqd_est, val: calculated.rqd_rating_76 }} position="bottom" enabled={showFormulas}>
                   <span>{calculated.rqd_rating_76?.toFixed(2) ?? '—'}</span>
@@ -481,8 +482,8 @@ export default function RmrAnalysis({
                   <span>{calculated.rmr_76.toFixed(2)}</span>
                 </FormulaTooltipTrigger>
               </td>
-              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80 text-slate-400">{ucs !== undefined ? ucs.toFixed(2) : '—'}</td>
-              <td className="py-3 px-2 text-center border-b border-navy-800/80 text-slate-400">{is50 !== undefined ? is50.toFixed(2) : '—'}</td>
+              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80 text-slate-400">{formatNumericDisplay(ucs)}</td>
+              <td className="py-3 px-2 text-center border-b border-navy-800/80 text-slate-400">{formatNumericDisplay(is50)}</td>
             </tr>
 
             {/* RMR'89 */}
@@ -527,8 +528,8 @@ export default function RmrAnalysis({
                   <span className="font-bold text-amber-300">{gsiVisual !== undefined ? gsiVisual : '—'}</span>
                 </FormulaTooltipTrigger>
               </td>
-              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{ctrl?.toFixed(2) ?? '—'}</td>
-              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{vol?.toFixed(2) ?? '—'}</td>
+              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{formatNumericDisplay(ctrl)}</td>
+              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80">{formatNumericDisplay(vol)}</td>
               <td className="py-3 px-2 text-center border-r border-b border-navy-800/80 font-bold text-pink-300 bg-pink-500/[0.04]">
                 <FormulaTooltipTrigger
                   formulaId="rqd_rating_r89"
@@ -579,8 +580,8 @@ export default function RmrAnalysis({
                   <span>{calculated.rmr_89.toFixed(2)}</span>
                 </FormulaTooltipTrigger>
               </td>
-              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80 text-slate-400">{ucs !== undefined ? ucs.toFixed(2) : '—'}</td>
-              <td className="py-3 px-2 text-center border-b border-navy-800/80 text-slate-400">{is50 !== undefined ? is50.toFixed(2) : '—'}</td>
+              <td className="py-3 px-2 text-center border-r border-b border-navy-800/80 text-slate-400">{formatNumericDisplay(ucs)}</td>
+              <td className="py-3 px-2 text-center border-b border-navy-800/80 text-slate-400">{formatNumericDisplay(is50)}</td>
             </tr>
           </tbody>
         </table>

@@ -11,9 +11,7 @@ import {
 import {
   getLito2Options,
   getLito3Options,
-  getIsrmClass,
-  CAT_DIRECCION_ROTURA,
-  CAT_TIPO_FRACTURA
+  getIsrmClass
 } from '../../../utils/geomecColumns';
 import { LITHOLOGY_CLASSIFICATION, resolveLithologyCascade } from '../../../utils/catalogData';
 import { resolveExpectedKStrict } from '../../../utils/pltQaQcRules';
@@ -435,7 +433,7 @@ export const PLT_SCHEMA: ColumnSchema[] = [
     module: 'plt',
     defaultWidth: 100,
     minWidth: 80,
-    options: CAT_DIRECCION_ROTURA,
+    options: [],
     emptyPolicy: 'block',
     hint: 'Pa = Paralelo, Pe = Perpendicular, NA = No Aplica'
   }),
@@ -447,7 +445,7 @@ export const PLT_SCHEMA: ColumnSchema[] = [
     module: 'plt',
     defaultWidth: 100,
     minWidth: 80,
-    options: CAT_TIPO_FRACTURA,
+    options: [],
     emptyPolicy: 'block',
     hint: 'M = Matriz (roca intacta), E = Estructura, C = Combinada'
   }),

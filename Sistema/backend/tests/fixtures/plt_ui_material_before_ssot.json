@@ -1,0 +1,180 @@
+{
+  "rows": [
+    {},
+    {
+      "litologia_1": "LMT",
+      "litologia_2": "LMT",
+      "litologia_3": "LMT_C",
+      "factor_conversion_k": 12.29
+    },
+    {
+      "model2022": "LMT_S2",
+      "factor_conversion_k": 15
+    },
+    {
+      "model2022": "ENDO",
+      "factor_conversion_k": 10
+    },
+    {
+      "litologia_1": "GSK",
+      "litologia_2": "X",
+      "factor_conversion_k": 10
+    },
+    {
+      "litologia_1": "BAD",
+      "litologia_2": "BAD",
+      "litologia_3": "BAD",
+      "factor_conversion_k": 35
+    }
+  ],
+  "header": {
+    "lito_1": "LMT",
+    "lito_2": "LMT",
+    "lito_3": "LMT_C"
+  },
+  "empty": [
+    {
+      "expected": null,
+      "issues": []
+    },
+    {
+      "expected": null,
+      "issues": []
+    },
+    {
+      "expected": 14.84,
+      "issues": [
+        {
+          "fieldId": "plt-factor_conversion_k-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_FACTOR_K_INCONGRUENTE",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Factor K (15) no corresponde a la litología declarada (esperado: 14.84)."
+        }
+      ]
+    },
+    {
+      "expected": 9.87,
+      "issues": [
+        {
+          "fieldId": "plt-factor_conversion_k-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_FACTOR_K_INCONGRUENTE",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Factor K (10) no corresponde a la litología declarada (esperado: 9.87)."
+        }
+      ]
+    },
+    {
+      "expected": null,
+      "issues": [
+        {
+          "fieldId": "plt-litologia_1-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_LITOLOGIA_DISTINTA_MAPEO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "No es la litología que registró en mapeo. PLT Fila 1: registró GSK/X y en mapeo figura LMT/LMT/LMT_C. Verifique que el Factor K corresponda a la litología del muestreo."
+        }
+      ]
+    },
+    {
+      "expected": null,
+      "issues": [
+        {
+          "fieldId": "plt-litologia_1-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_LITOLOGIA_DISTINTA_MAPEO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "No es la litología que registró en mapeo. PLT Fila 1: registró BAD/BAD/BAD y en mapeo figura LMT/LMT/LMT_C. Verifique que el Factor K corresponda a la litología del muestreo."
+        },
+        {
+          "fieldId": "plt-factor_conversion_k-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_FACTOR_K_RANGO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Factor K = 35 fuera del rango permitido [5, 30]."
+        }
+      ]
+    }
+  ],
+  "loaded": [
+    {
+      "expected": null,
+      "issues": []
+    },
+    {
+      "expected": 16.83,
+      "issues": [
+        {
+          "fieldId": "plt-factor_conversion_k-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_FACTOR_K_INCONGRUENTE",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Factor K (12.29) no corresponde a la litología declarada (esperado: 16.83)."
+        }
+      ]
+    },
+    {
+      "expected": 14.84,
+      "issues": [
+        {
+          "fieldId": "plt-factor_conversion_k-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_FACTOR_K_INCONGRUENTE",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Factor K (15) no corresponde a la litología declarada (esperado: 14.84)."
+        }
+      ]
+    },
+    {
+      "expected": 9.87,
+      "issues": [
+        {
+          "fieldId": "plt-factor_conversion_k-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_FACTOR_K_INCONGRUENTE",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Factor K (10) no corresponde a la litología declarada (esperado: 9.87)."
+        }
+      ]
+    },
+    {
+      "expected": 11.15,
+      "issues": [
+        {
+          "fieldId": "plt-litologia_1-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_LITOLOGIA_DISTINTA_MAPEO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "No es la litología que registró en mapeo. PLT Fila 1: registró GSK/X y en mapeo figura LMT/LMT/LMT_C. Verifique que el Factor K corresponda a la litología del muestreo."
+        },
+        {
+          "fieldId": "plt-factor_conversion_k-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_FACTOR_K_INCONGRUENTE",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Factor K (10) no corresponde a la litología declarada (esperado: 11.15)."
+        }
+      ]
+    },
+    {
+      "expected": null,
+      "issues": [
+        {
+          "fieldId": "plt-litologia_1-0",
+          "type": "ADVERTENCIA",
+          "ruleId": "PLT_LITOLOGIA_DISTINTA_MAPEO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "No es la litología que registró en mapeo. PLT Fila 1: registró BAD/BAD/BAD y en mapeo figura LMT/LMT/LMT_C. Verifique que el Factor K corresponda a la litología del muestreo."
+        },
+        {
+          "fieldId": "plt-factor_conversion_k-0",
+          "type": "CRITICA",
+          "ruleId": "PLT_FACTOR_K_RANGO",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 1: Factor K = 35 fuera del rango permitido [5, 30]."
+        }
+      ]
+    }
+  ]
+}

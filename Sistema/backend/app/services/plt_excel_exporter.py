@@ -14,7 +14,7 @@ from openpyxl.worksheet.cell_range import CellRange
 from app.core.excel_styles import get_styles, make_wo_cell
 from app.core.audit_helpers import safe_int, safe_float, get_safe_sheet_name
 from app.core.audit_plt_helpers import get_plt_incidence_category_name
-from app.core.rules_plt import CATEGORIES_REGISTRY_PLT, COMPACT_FIELD_CATEGORIES
+from app.core.rules_plt import CATEGORIES_REGISTRY_PLT, COMPACT_FIELD_CATEGORIES, get_plt_category_severity
 
 
 def export_plt_audit_to_excel(diag: dict, compact: dict, filtered: list) -> openpyxl.Workbook:
@@ -386,7 +386,7 @@ def export_plt_audit_to_excel(diag: dict, compact: dict, filtered: list) -> open
         camp_counts = {c: sum(1 for m in matches if str(m.get("campania", "N/A")) == c) for c in all_campaigns}
         catalog_frequencies.append({
             "msg": rule_msg,
-            "severity": cat.severity,
+            "severity": get_plt_category_severity(cat),
             "matches": matches,
             "count": len(matches),
             "camp_counts": camp_counts,

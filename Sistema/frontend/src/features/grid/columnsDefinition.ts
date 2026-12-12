@@ -1,5 +1,6 @@
 // src/features/grid/columnsDefinition.ts
 import type { GridColumnDef, ColumnType } from './types';
+import type { PltCatalogOptions } from '../../services/pltValidationApi';
 import { PLT_SCHEMA, type ColumnSchema } from './schema';
 
 export function schemaToGridColumnDef(col: ColumnSchema): GridColumnDef {
@@ -43,7 +44,12 @@ export function schemaToGridColumnDef(col: ColumnSchema): GridColumnDef {
   };
 }
 
-export function getPltGridColumns(): GridColumnDef[] {
-  return PLT_SCHEMA.filter(c => !c.hidden).map(schemaToGridColumnDef);
+export function getPltGridColumns(catalogOptions?: PltCatalogOptions): GridColumnDef[] {
+  return PLT_SCHEMA.filter(c => !c.hidden).map(schemaToGridColumnDef).map(column => {
+    if (column.id !== 'direccion_rotura' && column.id !== 'tipo_fractura') return column;
+    const options = catalogOptions?.[column.id];
+    return {...column, options:options ? [...options] : [], editor:options ? 'select' : 'none',
+      hint:options ? column.hint : 'Opciones PLT pendientes de cargar desde el servidor.'};
+  });
 }
 

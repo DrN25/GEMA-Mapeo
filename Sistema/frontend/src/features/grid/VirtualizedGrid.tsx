@@ -12,6 +12,7 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { Plus, Trash2, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { GridColumnDef, FloatingEditorPosition, ColumnPinned } from './types';
 import { getPltGridColumns } from './columnsDefinition';
+import type { PltCatalogOptions } from '../../services/pltValidationApi';
 import { useGridStore } from './gridStore';
 import { FloatingEditor } from './FloatingEditor';
 import { FormulaTooltipTrigger } from '../../components/Common/FormulaTooltip';
@@ -22,6 +23,7 @@ export interface CellAlertInfo {
 }
 
 export interface VirtualizedGridProps {
+  catalogOptions?: PltCatalogOptions;
   initialRecords?: Record<string, any>[];
   rowKey?: string;
   height?: string | number;
@@ -433,6 +435,7 @@ const GridRow = React.memo<GridRowProps>(({
 // =========================================================================
 export const VirtualizedGrid: React.FC<VirtualizedGridProps> = ({
   initialRecords,
+  catalogOptions,
   rowKey = 'id',
   height = '520px',
   pinnedConfig,
@@ -500,7 +503,12 @@ export const VirtualizedGrid: React.FC<VirtualizedGridProps> = ({
   }, [dataVersion, onChange, getAllRecords]);
 
   // Definición de columnas
-  const gridColumns = useMemo(() => getPltGridColumns(), []);
+  const gridColumns = useMemo(() => getPltGridColumns(catalogOptions), [catalogOptions]);
+  useEffect(() => {
+    if (editingCell && gridColumns.find(column => column.id === editingCell.colKey)?.editor === 'none') {
+      cancelEditing(); setEditorPos(null);
+    }
+  }, [gridColumns, editingCell, cancelEditing]);
 
   // Filas paginadas activas
   const totalRecords = rowIds.length;
@@ -864,7 +872,7 @@ export const VirtualizedGrid: React.FC<VirtualizedGridProps> = ({
         </table>
 
         {/* Editor Flotante Único */}
-        {isEditing && editorPos && activeColumnDef && (
+        {isEditing && editorPos && activeColumnDef && activeColumnDef.editor !== 'none' && (
           <FloatingEditor
             position={editorPos}
             column={activeColumnDef}

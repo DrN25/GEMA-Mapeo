@@ -1,0 +1,10 @@
+"""Single source of cell geometry limits; legacy threshold exports are projections."""
+CELL_THRESHOLDS = {'COORD_ESTE_MIN': 790000.0,
+ 'COORD_ESTE_MAX': 795000.0,
+ 'COORD_NORTE_MIN': 8400000.0,
+ 'COORD_NORTE_MAX': 8450000.0,
+ 'COORD_COTA_MIN': 3400.0,
+ 'COORD_COTA_MAX': 4500.0,
+ 'COTA_VS_NIVEL_MAX_DIFF': 20.0,
+ 'DISTANCIA_CELDA_MAX_DIFF': 0.3,
+ 'MIN_SEGMENT_LENGTH': 0.01}

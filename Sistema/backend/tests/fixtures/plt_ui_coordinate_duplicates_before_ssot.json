@@ -1,0 +1,6968 @@
+{
+  "source_sha256": "0cddd8ebc006065d5e75d938c2e2a2a70d42d0feea8c7b8ba9c6f2ee824b65c8",
+  "metadata": {
+    "id": "PLT_COORD_DUPLICADAS",
+    "severity": "CRITICA",
+    "description": "Las coordenadas (Este, Norte, Elevación) deben ser distintas para las 4 muestras de una celda."
+  },
+  "cases": [
+    {
+      "name": "empty",
+      "rows": [],
+      "projected": [],
+      "expected": []
+    },
+    {
+      "name": "single",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "duplicate",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "B",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "three_duplicates",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        },
+        {
+          "fieldId": "plt-este-2",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 3 (CELL): Coordenadas (E=791000, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_null",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": null,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": null,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "null"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "null"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_\"\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": "",
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": "",
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": ""
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": ""
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_-1",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "-1"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "-1"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_\"-1\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": "-1",
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": "-1",
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "-1"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "-1"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_\"BAD\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": "BAD",
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": "BAD",
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "BAD"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "BAD"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_false",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": false,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": false,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 0,
+              "display": "false"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 0,
+              "display": "false"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=false, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_true",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": true,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": true,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1,
+              "display": "true"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1,
+              "display": "true"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=true, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_[]",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": [],
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": [],
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": ""
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": ""
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_[2]",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": [
+            2
+          ],
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": [
+            2
+          ],
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 2,
+              "display": "2"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 2,
+              "display": "2"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=2, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_{}",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": {},
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": {},
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "[object Object]"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "[object Object]"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_\"791,000\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": "791,000",
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": "791,000",
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "791,000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": null,
+              "display": "791,000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_\" 4000 \"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": " 4000 ",
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": " 4000 ",
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 4000,
+              "display": " 4000 "
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 4000,
+              "display": " 4000 "
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E= 4000 , N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_0",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 0,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 0,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 0,
+              "display": "0"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 0,
+              "display": "0"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=0, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_-2",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -2,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -2,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -2,
+              "display": "-2"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -2,
+              "display": "-2"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=-2, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_1.125",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.125,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.125,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.125,
+              "display": "1.125"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.125,
+              "display": "1.125"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=1.125, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_1.12",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.12,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.12,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.12,
+              "display": "1.12"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.12,
+              "display": "1.12"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=1.12, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_1.13",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.13,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.13,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.13,
+              "display": "1.13"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.13,
+              "display": "1.13"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=1.13, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_1e+21",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1e+21,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1e+21,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1e+21,
+              "display": "1e+21"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1e+21,
+              "display": "1e+21"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=1e+21, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_-1e+21",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1e+21,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1e+21,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -1e+21,
+              "display": "-1e+21"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -1e+21,
+              "display": "-1e+21"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=-1e+21, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1e-8,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1e-8,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1e-8,
+              "display": "1e-8"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1e-8,
+              "display": "1e-8"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=1e-8, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_-1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1e-8,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1e-8,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -1e-8,
+              "display": "-1e-8"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -1e-8,
+              "display": "-1e-8"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=-1e-8, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_pair_1.125_1.12",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.125,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.12,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.125,
+              "display": "1.125"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.12,
+              "display": "1.12"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_pair_1.125_1.13",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.125,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.13,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.125,
+              "display": "1.125"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.13,
+              "display": "1.13"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_pair_-1.125_-1.12",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1.125,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1.12,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -1.125,
+              "display": "-1.125"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -1.12,
+              "display": "-1.12"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_pair_-1.125_-1.13",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1.125,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1.13,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -1.125,
+              "display": "-1.125"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -1.13,
+              "display": "-1.13"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_pair_0_-1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 0,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": -1e-8,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 0,
+              "display": "0"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": -1e-8,
+              "display": "-1e-8"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_pair_0_1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 0,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1e-8,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 0,
+              "display": "0"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1e-8,
+              "display": "1e-8"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=0, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_pair_1.00004_1.000049",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.00004,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.000049,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.00004,
+              "display": "1.00004"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.000049,
+              "display": "1.000049"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=1.00004, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "este_pair_1.00005_1.000049",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.00005,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.000049,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.00005,
+              "display": "1.00005"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.000049,
+              "display": "1.000049"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "este_pair_1e+21_1.0000000000000001e+21",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1e+21,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 1.0000000000000001e+21,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1e+21,
+              "display": "1e+21"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 1.0000000000000001e+21,
+              "display": "1.0000000000000001e+21"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_null",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": null,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": null,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "null"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "null"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_\"\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": "",
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": "",
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": ""
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": ""
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_-1",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "-1"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "-1"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_\"-1\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": "-1",
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": "-1",
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "-1"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "-1"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_\"BAD\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": "BAD",
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": "BAD",
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "BAD"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "BAD"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_false",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": false,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": false,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 0,
+              "display": "false"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 0,
+              "display": "false"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=false, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_true",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": true,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": true,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1,
+              "display": "true"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1,
+              "display": "true"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=true, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_[]",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": [],
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": [],
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": ""
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": ""
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_[2]",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": [
+            2
+          ],
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": [
+            2
+          ],
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 2,
+              "display": "2"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 2,
+              "display": "2"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=2, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_{}",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": {},
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": {},
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "[object Object]"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "[object Object]"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_\"791,000\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": "791,000",
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": "791,000",
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "791,000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": null,
+              "display": "791,000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_\" 4000 \"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": " 4000 ",
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": " 4000 ",
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 4000,
+              "display": " 4000 "
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 4000,
+              "display": " 4000 "
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N= 4000 , Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_0",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 0,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 0,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 0,
+              "display": "0"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 0,
+              "display": "0"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=0, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_-2",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -2,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -2,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -2,
+              "display": "-2"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -2,
+              "display": "-2"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=-2, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_1.125",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.125,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.125,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.125,
+              "display": "1.125"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.125,
+              "display": "1.125"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=1.125, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_1.12",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.12,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.12,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.12,
+              "display": "1.12"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.12,
+              "display": "1.12"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=1.12, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_1.13",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.13,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.13,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.13,
+              "display": "1.13"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.13,
+              "display": "1.13"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=1.13, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_1e+21",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1e+21,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1e+21,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1e+21,
+              "display": "1e+21"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1e+21,
+              "display": "1e+21"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=1e+21, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_-1e+21",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1e+21,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1e+21,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -1e+21,
+              "display": "-1e+21"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -1e+21,
+              "display": "-1e+21"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=-1e+21, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1e-8,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1e-8,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1e-8,
+              "display": "1e-8"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1e-8,
+              "display": "1e-8"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=1e-8, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_-1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1e-8,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1e-8,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -1e-8,
+              "display": "-1e-8"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -1e-8,
+              "display": "-1e-8"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=-1e-8, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_pair_1.125_1.12",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.125,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.12,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.125,
+              "display": "1.125"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.12,
+              "display": "1.12"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_pair_1.125_1.13",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.125,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.13,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.125,
+              "display": "1.125"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.13,
+              "display": "1.13"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_pair_-1.125_-1.12",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1.125,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1.12,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -1.125,
+              "display": "-1.125"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -1.12,
+              "display": "-1.12"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_pair_-1.125_-1.13",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1.125,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1.13,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -1.125,
+              "display": "-1.125"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -1.13,
+              "display": "-1.13"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_pair_0_-1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 0,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": -1e-8,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 0,
+              "display": "0"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": -1e-8,
+              "display": "-1e-8"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_pair_0_1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 0,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1e-8,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 0,
+              "display": "0"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1e-8,
+              "display": "1e-8"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=0, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_pair_1.00004_1.000049",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.00004,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.000049,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.00004,
+              "display": "1.00004"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.000049,
+              "display": "1.000049"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=1.00004, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "norte_pair_1.00005_1.000049",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.00005,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.000049,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.00005,
+              "display": "1.00005"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.000049,
+              "display": "1.000049"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "norte_pair_1e+21_1.0000000000000001e+21",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1e+21,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 1.0000000000000001e+21,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1e+21,
+              "display": "1e+21"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 1.0000000000000001e+21,
+              "display": "1.0000000000000001e+21"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_null",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": null
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": null
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "null"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "null"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_\"\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": ""
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": ""
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": ""
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": ""
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_-1",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "-1"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "-1"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_\"-1\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": "-1"
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": "-1"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "-1"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "-1"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_\"BAD\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": "BAD"
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": "BAD"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "BAD"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "BAD"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_false",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": false
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": false
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 0,
+              "display": "false"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 0,
+              "display": "false"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=false) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_true",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": true
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": true
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1,
+              "display": "true"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1,
+              "display": "true"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=true) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_[]",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": []
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": []
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": ""
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": ""
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_[2]",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": [
+            2
+          ]
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": [
+            2
+          ]
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 2,
+              "display": "2"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 2,
+              "display": "2"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=2) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_{}",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": {}
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": {}
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "[object Object]"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "[object Object]"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_\"791,000\"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": "791,000"
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": "791,000"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "791,000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": null,
+              "display": "791,000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_\" 4000 \"",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": " 4000 "
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": " 4000 "
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": " 4000 "
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": " 4000 "
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev= 4000 ) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_0",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 0
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 0
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 0,
+              "display": "0"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 0,
+              "display": "0"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=0) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_-2",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -2
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -2
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -2,
+              "display": "-2"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -2,
+              "display": "-2"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=-2) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_1.125",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.125
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.125
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.125,
+              "display": "1.125"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.125,
+              "display": "1.125"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=1.125) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_1.12",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.12
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.12
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.12,
+              "display": "1.12"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.12,
+              "display": "1.12"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=1.12) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_1.13",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.13
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.13
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.13,
+              "display": "1.13"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.13,
+              "display": "1.13"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=1.13) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_1e+21",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1e+21
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1e+21
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1e+21,
+              "display": "1e+21"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1e+21,
+              "display": "1e+21"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=1e+21) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_-1e+21",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1e+21
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1e+21
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -1e+21,
+              "display": "-1e+21"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -1e+21,
+              "display": "-1e+21"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=-1e+21) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1e-8
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1e-8
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1e-8,
+              "display": "1e-8"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1e-8,
+              "display": "1e-8"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=1e-8) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_-1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1e-8
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1e-8
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -1e-8,
+              "display": "-1e-8"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -1e-8,
+              "display": "-1e-8"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=-1e-8) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_pair_1.125_1.12",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.125
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.12
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.125,
+              "display": "1.125"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.12,
+              "display": "1.12"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_pair_1.125_1.13",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.125
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.13
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.125,
+              "display": "1.125"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.13,
+              "display": "1.13"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=1.125) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_pair_-1.125_-1.12",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1.125
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1.12
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -1.125,
+              "display": "-1.125"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -1.12,
+              "display": "-1.12"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_pair_-1.125_-1.13",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1.125
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1.13
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -1.125,
+              "display": "-1.125"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -1.13,
+              "display": "-1.13"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=-1.125) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_pair_0_-1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 0
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": -1e-8
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 0,
+              "display": "0"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": -1e-8,
+              "display": "-1e-8"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "elevacion_pair_0_1e-8",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 0
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1e-8
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 0,
+              "display": "0"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1e-8,
+              "display": "1e-8"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=0) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_pair_1.00004_1.000049",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.00004
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.000049
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.00004,
+              "display": "1.00004"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.000049,
+              "display": "1.000049"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=1.00004) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_pair_1.00005_1.000049",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.00005
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.000049
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.00005,
+              "display": "1.00005"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.000049,
+              "display": "1.000049"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=1.00005) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "elevacion_pair_1e+21_1.0000000000000001e+21",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1e+21
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 1.0000000000000001e+21
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1e+21,
+              "display": "1e+21"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 1.0000000000000001e+21,
+              "display": "1.0000000000000001e+21"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "cells_CELL_OTHER",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "OTHER",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "OTHER",
+          "display_cell": "OTHER",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "cells__",
+      "rows": [
+        {
+          "celda_mapeo": "",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "",
+          "display_cell": "",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "",
+          "display_cell": "",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "cells_AG-00057_AG57",
+      "rows": [
+        {
+          "celda_mapeo": "AG-00057",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "AG57",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "AG57",
+          "display_cell": "AG-00057",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "AG57",
+          "display_cell": "AG57",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (AG-00057): Coordenadas (E=791000, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "cells_ cell _CELL",
+      "rows": [
+        {
+          "celda_mapeo": " cell ",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "cells_A9007199254740993_A9007199254740992",
+      "rows": [
+        {
+          "celda_mapeo": "A9007199254740993",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "A9007199254740992",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "A9007199254740992",
+          "display_cell": "A9007199254740993",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "A9007199254740992",
+          "display_cell": "A9007199254740992",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (A9007199254740993): Coordenadas (E=791000, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "different_dates",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000,
+          "fecha": "2025-01-01"
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000,
+          "fecha": "2026-01-01"
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E=791000, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "insertion_order",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791001,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791001,
+          "norte": 8420000,
+          "elevacion": 4000
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791001,
+              "display": "791001"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791001,
+              "display": "791001"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-3",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 4 (CELL): Coordenadas (E=791000, N=8420000, Elev=4000) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        },
+        {
+          "fieldId": "plt-este-2",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 3 (CELL): Coordenadas (E=791001, N=8420000, Elev=4000) idénticas a la fila 2. Deben ser distintas para cada muestra."
+        }
+      ]
+    },
+    {
+      "name": "first_raw_display",
+      "rows": [
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": " 791000 ",
+          "norte": [
+            "8420000"
+          ],
+          "elevacion": "4000.0"
+        },
+        {
+          "celda_mapeo": "CELL",
+          "muestra": "A",
+          "codigo_muestra": "CELLA",
+          "este": 791000,
+          "norte": 8420000,
+          "elevacion": 4000
+        }
+      ],
+      "projected": [
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": " 791000 "
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000.0"
+            }
+          }
+        },
+        {
+          "group_key": "CELL",
+          "display_cell": "CELL",
+          "coordinates": {
+            "este": {
+              "value": 791000,
+              "display": "791000"
+            },
+            "norte": {
+              "value": 8420000,
+              "display": "8420000"
+            },
+            "elevacion": {
+              "value": 4000,
+              "display": "4000"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "fieldId": "plt-este-1",
+          "type": "CRITICA",
+          "ruleId": "PLT_COORD_DUPLICADAS",
+          "section": "ENSAYOS PLT IRREGULARES",
+          "message": "PLT Fila 2 (CELL): Coordenadas (E= 791000 , N=8420000, Elev=4000.0) idénticas a la fila 1. Deben ser distintas para cada muestra."
+        }
+      ]
+    }
+  ],
+  "rounding_probes": [
+    {
+      "value": 0,
+      "decimals": 0,
+      "expected": "0"
+    },
+    {
+      "value": 0,
+      "decimals": 2,
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "decimals": 4,
+      "expected": "0.0000"
+    },
+    {
+      "value": 0,
+      "decimals": 12,
+      "expected": "0.000000000000"
+    },
+    {
+      "value": 0,
+      "decimals": 0,
+      "expected": "0"
+    },
+    {
+      "value": 0,
+      "decimals": 2,
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "decimals": 4,
+      "expected": "0.0000"
+    },
+    {
+      "value": 0,
+      "decimals": 12,
+      "expected": "0.000000000000"
+    },
+    {
+      "value": 1.125,
+      "decimals": 0,
+      "expected": "1"
+    },
+    {
+      "value": 1.125,
+      "decimals": 2,
+      "expected": "1.13"
+    },
+    {
+      "value": 1.125,
+      "decimals": 4,
+      "expected": "1.1250"
+    },
+    {
+      "value": 1.125,
+      "decimals": 12,
+      "expected": "1.125000000000"
+    },
+    {
+      "value": -1.125,
+      "decimals": 0,
+      "expected": "-1"
+    },
+    {
+      "value": -1.125,
+      "decimals": 2,
+      "expected": "-1.13"
+    },
+    {
+      "value": -1.125,
+      "decimals": 4,
+      "expected": "-1.1250"
+    },
+    {
+      "value": -1.125,
+      "decimals": 12,
+      "expected": "-1.125000000000"
+    },
+    {
+      "value": 2.675,
+      "decimals": 0,
+      "expected": "3"
+    },
+    {
+      "value": 2.675,
+      "decimals": 2,
+      "expected": "2.67"
+    },
+    {
+      "value": 2.675,
+      "decimals": 4,
+      "expected": "2.6750"
+    },
+    {
+      "value": 2.675,
+      "decimals": 12,
+      "expected": "2.675000000000"
+    },
+    {
+      "value": -2.675,
+      "decimals": 0,
+      "expected": "-3"
+    },
+    {
+      "value": -2.675,
+      "decimals": 2,
+      "expected": "-2.67"
+    },
+    {
+      "value": -2.675,
+      "decimals": 4,
+      "expected": "-2.6750"
+    },
+    {
+      "value": -2.675,
+      "decimals": 12,
+      "expected": "-2.675000000000"
+    },
+    {
+      "value": 0.00005,
+      "decimals": 0,
+      "expected": "0"
+    },
+    {
+      "value": 0.00005,
+      "decimals": 2,
+      "expected": "0.00"
+    },
+    {
+      "value": 0.00005,
+      "decimals": 4,
+      "expected": "0.0001"
+    },
+    {
+      "value": 0.00005,
+      "decimals": 12,
+      "expected": "0.000050000000"
+    },
+    {
+      "value": -0.00005,
+      "decimals": 0,
+      "expected": "-0"
+    },
+    {
+      "value": -0.00005,
+      "decimals": 2,
+      "expected": "-0.00"
+    },
+    {
+      "value": -0.00005,
+      "decimals": 4,
+      "expected": "-0.0001"
+    },
+    {
+      "value": -0.00005,
+      "decimals": 12,
+      "expected": "-0.000050000000"
+    },
+    {
+      "value": 0.005,
+      "decimals": 0,
+      "expected": "0"
+    },
+    {
+      "value": 0.005,
+      "decimals": 2,
+      "expected": "0.01"
+    },
+    {
+      "value": 0.005,
+      "decimals": 4,
+      "expected": "0.0050"
+    },
+    {
+      "value": 0.005,
+      "decimals": 12,
+      "expected": "0.005000000000"
+    },
+    {
+      "value": -0.005,
+      "decimals": 0,
+      "expected": "-0"
+    },
+    {
+      "value": -0.005,
+      "decimals": 2,
+      "expected": "-0.01"
+    },
+    {
+      "value": -0.005,
+      "decimals": 4,
+      "expected": "-0.0050"
+    },
+    {
+      "value": -0.005,
+      "decimals": 12,
+      "expected": "-0.005000000000"
+    },
+    {
+      "value": 1e-8,
+      "decimals": 0,
+      "expected": "0"
+    },
+    {
+      "value": 1e-8,
+      "decimals": 2,
+      "expected": "0.00"
+    },
+    {
+      "value": 1e-8,
+      "decimals": 4,
+      "expected": "0.0000"
+    },
+    {
+      "value": 1e-8,
+      "decimals": 12,
+      "expected": "0.000000010000"
+    },
+    {
+      "value": -1e-8,
+      "decimals": 0,
+      "expected": "-0"
+    },
+    {
+      "value": -1e-8,
+      "decimals": 2,
+      "expected": "-0.00"
+    },
+    {
+      "value": -1e-8,
+      "decimals": 4,
+      "expected": "-0.0000"
+    },
+    {
+      "value": -1e-8,
+      "decimals": 12,
+      "expected": "-0.000000010000"
+    },
+    {
+      "value": 999999999999999900000,
+      "decimals": 0,
+      "expected": "999999999999999868928"
+    },
+    {
+      "value": 999999999999999900000,
+      "decimals": 2,
+      "expected": "999999999999999868928.00"
+    },
+    {
+      "value": 999999999999999900000,
+      "decimals": 4,
+      "expected": "999999999999999868928.0000"
+    },
+    {
+      "value": 999999999999999900000,
+      "decimals": 12,
+      "expected": "999999999999999868928.000000000000"
+    },
+    {
+      "value": 1e+21,
+      "decimals": 0,
+      "expected": null
+    },
+    {
+      "value": 1e+21,
+      "decimals": 2,
+      "expected": null
+    },
+    {
+      "value": 1e+21,
+      "decimals": 4,
+      "expected": null
+    },
+    {
+      "value": 1e+21,
+      "decimals": 12,
+      "expected": null
+    },
+    {
+      "value": -1e+21,
+      "decimals": 0,
+      "expected": null
+    },
+    {
+      "value": -1e+21,
+      "decimals": 2,
+      "expected": null
+    },
+    {
+      "value": -1e+21,
+      "decimals": 4,
+      "expected": null
+    },
+    {
+      "value": -1e+21,
+      "decimals": 12,
+      "expected": null
+    },
+    {
+      "value": 1.7976931348623157e+308,
+      "decimals": 0,
+      "expected": null
+    },
+    {
+      "value": 1.7976931348623157e+308,
+      "decimals": 2,
+      "expected": null
+    },
+    {
+      "value": 1.7976931348623157e+308,
+      "decimals": 4,
+      "expected": null
+    },
+    {
+      "value": 1.7976931348623157e+308,
+      "decimals": 12,
+      "expected": null
+    },
+    {
+      "value": 5e-324,
+      "decimals": 0,
+      "expected": "0"
+    },
+    {
+      "value": 5e-324,
+      "decimals": 2,
+      "expected": "0.00"
+    },
+    {
+      "value": 5e-324,
+      "decimals": 4,
+      "expected": "0.0000"
+    },
+    {
+      "value": 5e-324,
+      "decimals": 12,
+      "expected": "0.000000000000"
+    },
+    {
+      "value": 4000.005,
+      "decimals": 0,
+      "expected": "4000"
+    },
+    {
+      "value": 4000.005,
+      "decimals": 2,
+      "expected": "4000.01"
+    },
+    {
+      "value": 4000.005,
+      "decimals": 4,
+      "expected": "4000.0050"
+    },
+    {
+      "value": 4000.005,
+      "decimals": 12,
+      "expected": "4000.005000000000"
+    }
+  ]
+}
