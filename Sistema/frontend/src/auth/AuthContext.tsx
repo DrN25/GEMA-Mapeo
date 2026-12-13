@@ -18,11 +18,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const TOKEN_KEY = 'gema_auth_token';
 const USER_KEY = 'gema_auth_user';
 
-const API_BASE = import.meta.env.VITE_API_BASE || (
-  typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-    ? `${window.location.protocol}//${window.location.hostname}:8001`
-    : ''
-);
+const API_BASE = import.meta.env.VITE_API_BASE || '';
 
 function buildUrl(endpoint: string): string {
   if (endpoint.startsWith('http://') || endpoint.startsWith('https://')) return endpoint;

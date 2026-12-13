@@ -20,11 +20,7 @@ import { getAuthHeaders } from '../../utils/apiClient';
 import { exportVentanaFromMemory, exportMultipleVentanas } from '../../services/excelExportService';
 import type { ScanCeldaItem, ScanImportedCellItem, ScanPreviewResponse } from './types';
 
-const DEFAULT_API_BASE = import.meta.env.VITE_API_BASE || (
-  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? `${window.location.protocol}//${window.location.hostname}:8001`
-    : ''
-);
+const DEFAULT_API_BASE = import.meta.env.VITE_API_BASE || '';
 
 const HEADER_FIELDS: ScanFieldDef[] = [
   // Identificación

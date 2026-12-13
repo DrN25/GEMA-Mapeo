@@ -89,11 +89,8 @@ import { validatePltEnsayosList, toVacioAlerts, isBlockingValidationAlert } from
 import { validatePltQAQC } from './utils/pltQaQcRules';
 import { arePltRowsEqual, applyPltFormulas } from './utils/geomecColumns';
 
-const API_BASE = import.meta.env.VITE_API_BASE || (
-  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? `${window.location.protocol}//${window.location.hostname}:8001`
-    : ''
-);
+// Rutas relativas por defecto: el proxy de Vite (dev) o gateway/túnel (prod) resuelven /api -> backend
+const API_BASE = import.meta.env.VITE_API_BASE || '';
 const RESOLVED_API_BASE = API_BASE;
 
 import { normalizeJoints, windowFromServerResponse, excelDataToWindowData, applyDistanceCascade } from './utils/windowTransform';

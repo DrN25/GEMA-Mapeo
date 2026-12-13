@@ -11,11 +11,7 @@ import type { WindowData } from '../utils/diffUtils';
 import { calculateWindowGeomec, suggestGsiVisual } from '../utils/rmrCalculator';
 import { windowFromServerResponse } from '../utils/windowTransform';
 
-const DEFAULT_API_BASE = import.meta.env.VITE_API_BASE || (
-  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? `${window.location.protocol}//${window.location.hostname}:8001`
-    : ''
-);
+const DEFAULT_API_BASE = import.meta.env.VITE_API_BASE || '';
 
 function triggerBlobDownload(blob: Blob, filename: string) {
   const url = window.URL.createObjectURL(blob);
