@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { Home, Map, TrendingUp, Share2, Moon, Sun, FileSpreadsheet, Users, LogOut, ShieldAlert, Key } from 'lucide-react';
+import { Home, Map, TrendingUp, Share2, Moon, Sun, FileSpreadsheet, Users, LogOut, ShieldAlert, Key, BarChart3, Search, Layers, ChevronDown } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
 import { ChangePasswordModal } from '../modals/ChangePasswordModal';
+
+export type PltSubTab = 'resumen' | 'explorador' | 'registro' | 'qaqc';
 
 interface SidebarProps {
   currentView: string;
@@ -10,6 +12,9 @@ interface SidebarProps {
   onToggleDarkMode: () => void;
   selectedWindow: string | null;
   isCollapsed: boolean;
+  pltSubTab?: PltSubTab;
+  onPltSubTabChange?: (tab: PltSubTab) => void;
+  pltAlertCount?: number;
 }
 
 export default function Sidebar({
@@ -18,7 +23,10 @@ export default function Sidebar({
   darkMode,
   onToggleDarkMode,
   selectedWindow,
-  isCollapsed
+  isCollapsed,
+  pltSubTab = 'resumen',
+  onPltSubTabChange,
+  pltAlertCount = 0,
 }: SidebarProps) {
   const { user, logout, hasRole } = useAuth();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
@@ -78,29 +86,96 @@ export default function Sidebar({
                   {items.map(item => {
                     const isActive = currentView === item.id;
                     const Icon = item.icon;
+                    const isPltParent = item.id === 'plt_ensayos';
+                    const pltChildren: { id: PltSubTab; label: string; icon: typeof BarChart3; badge?: string | number; badgeTone?: string }[] = [
+                      { id: 'resumen', label: 'Resumen', icon: BarChart3 },
+                      { id: 'explorador', label: 'Explorador Global', icon: Search },
+                      {
+                        id: 'registro',
+                        label: 'Registro por Celda',
+                        icon: Layers,
+                        ...(selectedWindow ? { badge: selectedWindow, badgeTone: 'bg-violet-500/15 text-violet-700 dark:text-violet-300' } : {}),
+                      },
+                      {
+                        id: 'qaqc',
+                        label: 'QA/QC',
+                        icon: ShieldAlert,
+                        ...(pltAlertCount > 0 ? { badge: pltAlertCount, badgeTone: 'bg-rose-500 text-white' } : {}),
+                      },
+                    ];
 
                     return (
-                      <button
-                        key={item.id}
-                        onClick={() => onViewChange(item.id)}
-                        className={`w-full flex items-center justify-between px-3.5 py-3 rounded-lg text-xs text-left transition-all relative group ${isActive
-                          ? 'bg-indigo-600/10 text-indigo-400 font-bold border-l-2 border-indigo-500 shadow-[inset_0_0_10px_rgba(99,102,241,0.05)]'
-                          : 'hover:bg-navy-900/30 hover:text-slate-200 text-slate-400'
-                          }`}
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <Icon
-                            size={16}
-                            className={`${isActive ? 'text-indigo-400' : 'text-slate-500 group-hover:text-indigo-400'
-                              } transition-colors shrink-0`}
-                          />
-                          <span className="leading-tight break-words font-semibold tracking-wide">{item.label}</span>
-                        </div>
+                      <div key={item.id}>
+                        <button
+                          onClick={() => {
+                            if (isPltParent && currentView !== 'plt_ensayos' && onPltSubTabChange) {
+                              onPltSubTabChange('resumen');
+                            }
+                            onViewChange(item.id);
+                          }}
+                          className={`w-full flex items-center justify-between px-3.5 py-3 rounded-lg text-xs text-left transition-all relative group ${isActive
+                            ? 'bg-indigo-600/10 text-indigo-400 font-bold border-l-2 border-indigo-500 shadow-[inset_0_0_10px_rgba(99,102,241,0.05)]'
+                            : 'hover:bg-navy-900/30 hover:text-slate-200 text-slate-400'
+                            }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <Icon
+                              size={16}
+                              className={`${isActive ? 'text-indigo-400' : 'text-slate-500 group-hover:text-indigo-400'
+                                } transition-colors shrink-0`}
+                            />
+                            <span className="leading-tight break-words font-semibold tracking-wide">{item.label}</span>
+                          </div>
 
-                        {isActive && (
-                          <span className="absolute right-0 top-1 bottom-1 w-1 bg-indigo-500 rounded-l-md shadow-[0_0_8px_rgba(99,102,241,0.8)]" />
+                          {isPltParent && isActive && (
+                            <ChevronDown size={14} className="text-indigo-400 shrink-0" aria-hidden="true" />
+                          )}
+
+                          {isActive && !isPltParent && (
+                            <span className="absolute right-0 top-1 bottom-1 w-1 bg-indigo-500 rounded-l-md shadow-[0_0_8px_rgba(99,102,241,0.8)]" />
+                          )}
+                        </button>
+
+                        {isPltParent && isActive && onPltSubTabChange && (
+                          <div
+                            id="sidebar-plt-sections"
+                            className="ml-4 mt-1 space-y-0.5 border-l border-navy-800 pl-3"
+                          >
+                            {pltChildren.map(({ id: subId, label: subLabel, icon: SubIcon, badge, badgeTone }) => {
+                              const subActive = pltSubTab === subId;
+                              return (
+                                <button
+                                  key={subId}
+                                  type="button"
+                                  onClick={() => onPltSubTabChange(subId)}
+                                  aria-current={subActive ? 'page' : undefined}
+                                  className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors group ${
+                                    subActive
+                                      ? 'bg-violet-500/10 text-violet-400 font-bold border-l-2 border-violet-500'
+                                      : 'text-slate-400 hover:text-slate-200 hover:bg-navy-900/30'
+                                  }`}
+                                >
+                                  <span className="flex items-center gap-2 min-w-0">
+                                    <SubIcon
+                                      size={13}
+                                      className={`shrink-0 ${
+                                        subActive ? 'text-violet-400' : 'text-slate-500 group-hover:text-violet-400'
+                                      }`}
+                                      aria-hidden="true"
+                                    />
+                                    <span className="truncate text-[11px]">{subLabel}</span>
+                                  </span>
+                                  {badge !== undefined && (
+                                    <span className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold shrink-0 ${badgeTone || ''}`}>
+                                      {badge}
+                                    </span>
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
                         )}
-                      </button>
+                      </div>
                     );
                   })}
                 </div>

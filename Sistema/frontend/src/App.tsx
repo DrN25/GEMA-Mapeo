@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { Save, ArrowLeft, BarChart3, Layers, Gauge, BookOpen, X, Calculator, Menu, FileSpreadsheet, Activity, RotateCcw, Loader2, LogOut, User as UserIcon } from 'lucide-react';
 
-import Sidebar from './components/Layout/Sidebar';
+import Sidebar, { type PltSubTab } from './components/Layout/Sidebar';
 import Dashboard from './components/Dashboard/Dashboard';
 import type { WindowSummary } from './components/Dashboard/Dashboard';
 import VentanaForm from './components/views/VentanaForm';
@@ -158,6 +158,7 @@ function AppContent() {
   });
 
   const [pltEnsayos, setPltEnsayos] = useState<any[]>([]);
+  const [pltStandaloneCelda, setPltStandaloneCelda] = useState<string | null>(null);
   const pltSnapshotRef = useRef<any[]>([]);
   const [showFormulas, setShowFormulas] = useState<boolean>(true);
 
@@ -221,8 +222,9 @@ function AppContent() {
   }, [pageSize]);
 
   // Si la vista requiere celda activa pero no hay ninguna seleccionada, redirigir a dashboard
+  // (Ensayos PLT Irregulares ahora soporta acceso global sin celda activa)
   useEffect(() => {
-    if (!activeWindow && (currentView === 'mapeo' || currentView === 'grafico' || currentView === 'plt_ensayos')) {
+    if (!activeWindow && (currentView === 'mapeo' || currentView === 'grafico')) {
       setCurrentView('dashboard');
     }
   }, [activeWindow, currentView]);
@@ -263,6 +265,7 @@ function AppContent() {
 
   // UI & Theme
   const [darkMode, setDarkMode] = useState<boolean>(() => getStoredDarkMode());
+  const [pltSubTab, setPltSubTab] = useState<PltSubTab>('resumen');
   const [selectedRowIndex, setSelectedRowIndex] = useState<number | null>(null);
   const [isImportModalOpen, setIsImportModalOpen] = useState<boolean>(false);
   const [isScanModalOpen, setIsScanModalOpen] = useState<boolean>(false);
@@ -879,6 +882,7 @@ const [connectionLost, setConnectionLost] = useState(false);
           rqd89_pct: v.rqd89_pct !== null && v.rqd89_pct !== undefined ? v.rqd89_pct : null,
           gsi_visual: v.gsi_visual !== null && v.gsi_visual !== undefined ? v.gsi_visual : null,
           class_89: v.rmr_89 >= 81 ? 'MUY BUENA' : v.rmr_89 >= 61 ? 'BUENA' : v.rmr_89 >= 41 ? 'MALA' : 'MUY MALA',
+          plt_count: typeof v.plt_count === 'number' ? v.plt_count : 0,
         }));
         setWindows(summaries);
         setKpis(data.kpis);
@@ -912,7 +916,7 @@ const [connectionLost, setConnectionLost] = useState(false);
   const loadedPltCeldaRef = useRef<string | null>(null);
 
   const fetchPltEnsayos = async (celda?: string, force: boolean = false) => {
-    const targetCelda = (celda || activeWindow?.header?.celda || "").trim().toUpperCase();
+    const targetCelda = (celda || activeWindow?.header?.celda || pltStandaloneCelda || "").trim().toUpperCase();
     if (!targetCelda) {
       setPltEnsayos([]);
       pltSnapshotRef.current = [];
@@ -964,7 +968,7 @@ const [connectionLost, setConnectionLost] = useState(false);
 
   const handlePltChange = (newRows: any[]) => {
     setPltEnsayos(newRows);
-    const celda = activeWindow?.header?.celda?.trim()?.toUpperCase();
+    const celda = (activeWindow?.header?.celda || pltStandaloneCelda)?.trim()?.toUpperCase();
     if (celda) {
       savePltDelta(celda, newRows);
       const snap = pltSnapshotRef.current;
@@ -996,6 +1000,7 @@ const [connectionLost, setConnectionLost] = useState(false);
     if (isOtherCell) {
       await handleSelectWindow(celda);
       await fetchPltEnsayos(celda, true);
+      setPltSubTab('registro');
       setCurrentView('plt_ensayos');
     }
     setPltEnsayos(prev => [...prev, ...computedRows]);
@@ -1003,7 +1008,8 @@ const [connectionLost, setConnectionLost] = useState(false);
     addPendingPltCell(celda);
   };
 
-  const handleSelectWindow = async (name: string) => {
+  const handleSelectWindow = async (name: string, options?: { stayInPlt?: boolean }) => {
+    const stayInPlt = Boolean(options?.stayInPlt);
     setSyncStatus('saving');
     // Carga desde el caché local (borrador). Devuelve true si se cargó.
     const loadCachedLocal = (): boolean => {
@@ -1100,13 +1106,14 @@ const [connectionLost, setConnectionLost] = useState(false);
         evictSincronizadas(ctx);
 
         fetchPltEnsayos(name);
+        setPltStandaloneCelda(null);
         setDbOnline(true);
         if (!hasPendingRef.current) {
           setSyncStatus('synced');
         } else {
           setSyncStatus('unsaved');
         }
-        setCurrentView('mapeo');
+        setCurrentView(stayInPlt ? 'plt_ensayos' : 'mapeo');
         setSelectedRowIndex(0);
         return;
       }
@@ -1115,6 +1122,13 @@ const [connectionLost, setConnectionLost] = useState(false);
         // La celda no existe en BD (borrador local): NO es una desconexión.
         // El estado de sincronización lo recalcula el efecto reactivo.
         const loaded = loadCachedLocal();
+        if (!loaded && stayInPlt) {
+          const cleanName = name.trim().toUpperCase();
+          setPltStandaloneCelda(cleanName);
+          await fetchPltEnsayos(cleanName, true);
+          setCurrentView('plt_ensayos');
+          return;
+        }
         if (!loaded) {
           if (!hasPendingRef.current) {
             setSyncStatus('synced');
@@ -1123,7 +1137,7 @@ const [connectionLost, setConnectionLost] = useState(false);
             setSyncStatus('unsaved');
           }
         }
-        setCurrentView('mapeo');
+        setCurrentView(stayInPlt ? 'plt_ensayos' : 'mapeo');
         return;
       }
 
@@ -1653,7 +1667,7 @@ const [connectionLost, setConnectionLost] = useState(false);
 
     // Validación previa de ensayos PLT pendientes (4 muestras A-B-C-D, coordenadas, K, carga P/Obs)
     const pltPendingToValidate = new Set<string>(getPendingPltCells());
-    const activeCeldaNormPre = activeWindow?.header?.celda?.trim()?.toUpperCase();
+    const activeCeldaNormPre = (activeWindow?.header?.celda || pltStandaloneCelda)?.trim()?.toUpperCase();
     if (activeCeldaNormPre && JSON.stringify(pltEnsayos) !== JSON.stringify(pltSnapshotRef.current)) {
       pltPendingToValidate.add(activeCeldaNormPre);
     }
@@ -1859,7 +1873,7 @@ const [connectionLost, setConnectionLost] = useState(false);
 
     // Guardado de Ensayos PLT para TODAS las celdas pendientes
     const pendingPltList = getPendingPltCells();
-    const activeCeldaNorm = activeWindow?.header?.celda?.trim()?.toUpperCase();
+    const activeCeldaNorm = (activeWindow?.header?.celda || pltStandaloneCelda)?.trim()?.toUpperCase();
 
     if (activeCeldaNorm && JSON.stringify(pltEnsayos) !== JSON.stringify(pltSnapshotRef.current)) {
       if (!pendingPltList.includes(activeCeldaNorm)) {
@@ -2025,6 +2039,7 @@ const [connectionLost, setConnectionLost] = useState(false);
     if (fieldId.startsWith('header-') || fieldId.startsWith('joint-')) {
       setCurrentView('mapeo');
     } else if (fieldId.startsWith('plt-')) {
+      setPltSubTab('registro');
       setCurrentView('plt_ensayos');
     }
 
@@ -2084,6 +2099,9 @@ const [connectionLost, setConnectionLost] = useState(false);
         onToggleDarkMode={() => setDarkMode(!darkMode)}
         selectedWindow={activeWindow ? activeWindow.header.celda : null}
         isCollapsed={sidebarCollapsed}
+        pltSubTab={pltSubTab}
+        onPltSubTabChange={(tab) => setPltSubTab(tab)}
+        pltAlertCount={alerts.filter(a => a?.fieldId?.startsWith('plt-')).length}
       />
 
       {/* 2. MAIN CONTAINER */}
@@ -2491,14 +2509,22 @@ const [connectionLost, setConnectionLost] = useState(false);
           {currentView === 'plt_ensayos' && (
             <div className="view-mapeo animate-fade-in">
               <PltEnsayosView
+                apiBase={RESOLVED_API_BASE}
                 pltEnsayos={pltEnsayos}
                 onChange={handlePltChange}
-                activeWindowCelda={activeWindow?.header.celda || null}
+                activeWindowCelda={activeWindow?.header.celda || pltStandaloneCelda || null}
                 activeHeader={activeWindow?.header || null}
                 alerts={alerts}
                 showFormulas={showFormulas}
+                darkMode={darkMode}
                 knownCells={knownCells}
+                activeSubTab={pltSubTab}
+                onSubTabChange={(tab) => setPltSubTab(tab)}
                 onImportToCell={handlePltImport}
+                onOpenCell={async (celda) => {
+                  setPltSubTab('registro');
+                  await handleSelectWindow(celda, { stayInPlt: true });
+                }}
               />
             </div>
           )}

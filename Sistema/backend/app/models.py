@@ -116,6 +116,7 @@ class Ventana(Base):
     codigo_celda = Column("CodigoCelda", String(20), nullable=False)
     campania_id = Column("CampañaID", Integer, ForeignKey("dbo.Campañas.CampañaID"), nullable=False)
     sector_geotecnico_id = Column("SectorGeotecnicoID", Integer, ForeignKey("mapeo.SectoresGeotecnicos.SectorGeotecnicoID"), nullable=False)
+    proyecto = Column("Proyecto", String(100), nullable=True)
     fecha_mapeo = Column("FechaMapeo", Date, nullable=True)
     nivel = Column("Nivel", String(50), nullable=True)
 
@@ -303,6 +304,8 @@ class EnsayoPLT(Base):
     tipo_ensayo_id = Column("TipoEnsayoPLT_ID", Integer, nullable=True, default=4)
     direccion_id = Column("DireccionID", Integer, nullable=True)
     tipo_fractura_id = Column("TipoFracturaPLT_ID", Integer, nullable=True)
+    resistencia_isrm_id = Column("ResistenciaISRM_ID", Integer, nullable=True)
+    factor_k_id = Column("FactorK_ID", Integer, nullable=True)
     factor_k_valor = Column("FactorK_Valor", Numeric(5, 2), nullable=True)
     fecha_ensayo = Column("FechaEnsayo", Date, nullable=True)
     ejecucion_ensayo = Column("EjecucionEnsayo", String(40), nullable=True)

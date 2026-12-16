@@ -61,6 +61,7 @@ export const CellTable: React.FC<CellTableProps> = ({
             <th className="py-2 px-4">Celda</th>
             <th className="py-2 px-4">Fecha</th>
             <th className="py-2 px-4">Sector</th>
+            <th className="py-2 px-4 text-center text-purple-400">PLT</th>
             <th className="py-2 px-4 text-center text-amber-400">RMR 76</th>
             <th className="py-2 px-4 text-center text-pink-400">RMR 89</th>
             <th className="py-2 px-4 text-center text-amber-400">RQD % 76</th>
@@ -77,7 +78,7 @@ export const CellTable: React.FC<CellTableProps> = ({
                   <div className="h-4 w-4 bg-navy-800/60 rounded mx-auto" />
                 </td>
               )}
-              {[...Array(9)].map((_, j) => (
+              {[...Array(10)].map((_, j) => (
                 <td key={j} className="py-2.5 px-4">
                   <div className="h-3 bg-navy-800/60 rounded w-3/4 mx-auto" />
                 </td>
@@ -123,6 +124,7 @@ export const CellTable: React.FC<CellTableProps> = ({
                 </td>
                 <td className="py-2.5 px-4 text-slate-400 text-[10px]">{pc.fecha_mapeo || '—'}</td>
                 <td className="py-2.5 px-4 text-slate-400">{pc.sector_geotecnico || '—'}</td>
+                <td className="py-2.5 px-4 text-center text-slate-500">—</td>
                 <td className="py-2.5 px-4 text-center text-slate-500">—</td>
                 <td className="py-2.5 px-4 text-center text-slate-500">—</td>
                 <td className="py-2.5 px-4 text-center text-slate-500">—</td>
@@ -213,6 +215,15 @@ export const CellTable: React.FC<CellTableProps> = ({
                 </td>
                 <td className="py-2.5 px-4 text-slate-400 text-[10px]">{w.fecha_mapeo}</td>
                 <td className="py-2.5 px-4 text-slate-400">{w.sector_geotecnico || '—'}</td>
+                <td className="py-2.5 px-4 text-center">
+                  {(w.plt_count ?? 0) > 0 ? (
+                    <span className="inline-flex items-center justify-center min-w-[1.5rem] px-1.5 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/30 text-purple-400 font-black text-[11px] tabular-nums">
+                      {w.plt_count}
+                    </span>
+                  ) : (
+                    <span className="text-slate-500 font-semibold">0</span>
+                  )}
+                </td>
                 <td className="py-2.5 px-4 text-center font-bold text-amber-400">{w.rmr_76.toFixed(2)}</td>
                 <td className="py-2.5 px-4 text-center font-bold text-pink-400">{w.rmr_89.toFixed(2)}</td>
                 <td className="py-2.5 px-4 text-center text-amber-400">{w.rqd76_pct !== null ? w.rqd76_pct.toFixed(2) : '—'}</td>
@@ -266,7 +277,7 @@ export const CellTable: React.FC<CellTableProps> = ({
 
           {!loading && windows.length === 0 && pendingCells.length === 0 && (
             <tr>
-              <td colSpan={isSelectMode ? 10 : 9} className="py-12 text-center text-slate-500 text-xs font-semibold">
+              <td colSpan={isSelectMode ? 11 : 10} className="py-12 text-center text-slate-500 text-xs font-semibold">
                 {emptyMessage}
               </td>
             </tr>

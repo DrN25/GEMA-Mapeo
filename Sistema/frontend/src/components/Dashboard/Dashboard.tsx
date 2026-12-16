@@ -22,6 +22,7 @@ export interface WindowSummary {
   rqd89_pct: number | null;
   gsi_visual: number | null;
   class_89: string;
+  plt_count?: number;
 }
 
 export interface DashboardKPIs {

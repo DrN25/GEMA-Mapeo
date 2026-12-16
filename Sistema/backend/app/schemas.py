@@ -269,6 +269,7 @@ class EnsayoPLTSaveSchema(BaseModel):
     id: Optional[int] = None
     campana: Optional[Union[int, str]] = 2026
     fecha_ensayo: Optional[date] = None
+    proyecto: Optional[str] = None
     sector_geotecnico: Optional[str] = None
     ejecutado_por: Optional[str] = None
     zona_mapeo: Optional[str] = None
@@ -329,6 +330,7 @@ class VentanaListItemSchema(BaseModel):
     rqd89_pct: Optional[float] = None
     gsi_visual: Optional[float] = None
     discontinuidades_count: int = 0
+    plt_count: int = 0
     creado_en: Optional[datetime] = None
 
     class Config:
@@ -355,6 +357,26 @@ class VentanasPaginatedResponse(BaseModel):
     page_size: int = 20
     total_pages: int = 1
     kpis: VentanasKPISchema = VentanasKPISchema()
+
+
+class PltSearchKpiSchema(BaseModel):
+    """Métricas agregadas reales del subconjunto PLT filtrado en servidor."""
+    total_filtered: int = 0
+    tipo_m_count: int = 0
+    geom_valid_count: int = 0
+    is50_avg_m: Optional[float] = None
+    ucs_avg_m: Optional[float] = None
+    zonas_count: int = 0
+
+
+class PltSearchResponseSchema(BaseModel):
+    items: List[EnsayoPLTSaveSchema] = []
+    page: int = 1
+    page_size: int = 50
+    total_filtered: int = 0
+    total_pages: int = 1
+    total_global: int = 0
+    kpis: PltSearchKpiSchema = PltSearchKpiSchema()
 
 
 # ============================================================================

@@ -646,6 +646,7 @@ def get_ventanas(
     geo_ids = {v.geotecnico_id for v in items if v.geotecnico_id}
     sec_ids = {v.sector_geotecnico_id for v in items if v.sector_geotecnico_id}
     lito_ids = {v.litologia1_id for v in items if v.litologia1_id}
+    win_ids = [v.ventana_id for v in items]
 
     geo_map = {}
     if geo_ids:
@@ -656,6 +657,15 @@ def get_ventanas(
     lito_map = {}
     if lito_ids:
         lito_map = {l.litologia_id: l.codigo for l in db.query(models.Litologia).filter(models.Litologia.litologia_id.in_(lito_ids)).all()}
+    plt_map = {}
+    if win_ids:
+        plt_rows = (
+            db.query(models.EnsayoPLT.ventana_id, func.count(models.EnsayoPLT.ensayo_plt_id))
+            .filter(models.EnsayoPLT.ventana_id.in_(win_ids))
+            .group_by(models.EnsayoPLT.ventana_id)
+            .all()
+        )
+        plt_map = {vid: int(cnt) for vid, cnt in plt_rows}
 
     items_data = []
     for v in items:
@@ -674,6 +684,7 @@ def get_ventanas(
             rqd89_pct=float(v.rqd_rmr89) if v.rqd_rmr89 is not None else None,
             gsi_visual=float(v.gsi_visual_rmr89) if v.gsi_visual_rmr89 is not None else None,
             discontinuidades_count=len(v.discontinuidades),
+            plt_count=plt_map.get(v.ventana_id, 0),
             creado_en=v.fecha_registro,
         ))
 

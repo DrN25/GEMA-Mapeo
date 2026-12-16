@@ -434,6 +434,9 @@ input[type=number] {
 .light aside [class*="border-violet-500/"],
 .light header [class*="border-violet-500/"],
 .light .view-dashboard [class*="border-violet-500/"], .light .view-mapeo [class*="border-violet-500/"], .light .view-modal [class*="border-violet-500/"] { border-color: #a78bfa; }
+.light .view-dashboard [class*="bg-purple-500/15"], .light .view-modal [class*="bg-purple-500/15"] { background-color: #e9d5ff; }
+.light .view-dashboard [class*="text-purple-400"], .light .view-modal [class*="text-purple-400"] { color: #6b21a8; }
+.light .view-dashboard [class*="border-purple-500/"], .light .view-modal [class*="border-purple-500/"] { border-color: #c084fc; }
 .light aside [class*="bg-rose-500/10"],
 .light header [class*="bg-rose-500/10"],
 .light .view-dashboard [class*="bg-rose-500/10"], .light .view-mapeo [class*="bg-rose-500/10"], .light .view-modal [class*="bg-rose-500/10"] { background-color: #fecdd3; }
