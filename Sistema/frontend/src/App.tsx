@@ -253,9 +253,25 @@ function AppContent() {
   const [activeDateRange, setActiveDateRange] = useState<string>('todo');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [isGlobalSearch, setIsGlobalSearch] = useState<boolean>(false);
+  const [selectedProject, setSelectedProject] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem('geolog_mapeo_project');
+      return saved === 'Ferrobamba' || saved === 'Chalcobamba' ? saved : 'Todos';
+    } catch {
+      return 'Todos';
+    }
+  });
+  const [availableYears, setAvailableYears] = useState<number[]>([2026, 2025, 2024, 2023, 2022, 2021]);
+  const [orderBy, setOrderBy] = useState<'fecha_mapeo' | 'codigo_celda' | 'proyecto' | 'sector' | 'plt_count' | 'rmr76_total' | 'rmr89_total' | 'rqd_rmr76' | 'rqd_rmr89' | 'gsi_visual_rmr89'>('fecha_mapeo');
+  const [orderDir, setOrderDir] = useState<'asc' | 'desc'>('desc');
   const [advancedFilters, setAdvancedFilters] = useState<{
     celda: string;
+    proyecto?: string;
     sector: string;
+    mapeador?: string;
+    anio?: string;
+    fechaDesde?: string;
+    fechaHasta?: string;
     rmr76: string;
     rmr89: string;
     rqd76: string;
@@ -263,7 +279,12 @@ function AppContent() {
     gsi: string;
   }>({
     celda: '',
+    proyecto: '',
     sector: '',
+    mapeador: '',
+    anio: '',
+    fechaDesde: '',
+    fechaHasta: '',
     rmr76: '',
     rmr89: '',
     rqd76: '',
@@ -410,6 +431,14 @@ const [connectionLost, setConnectionLost] = useState(false);
           setSyncMessage('Conectado al servidor de base de datos SQL Server.');
         }
         fetchWindows();
+        fetch(`${API_BASE}/api/ventanas/filtros/opciones`, { headers: getAuthHeaders() })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((opts) => {
+            if (Array.isArray(opts?.anios) && opts.anios.length > 0) {
+              setAvailableYears(opts.anios);
+            }
+          })
+          .catch(() => {});
       } catch (err) {
         console.error("Error loading geomechanical catalogs:", err);
         setBootAttempt(a => a + 1);
@@ -865,64 +894,104 @@ const [connectionLost, setConnectionLost] = useState(false);
     }
   };
 
-  const fetchWindows = async (p?: number, ps?: number, dr?: string, searchTerm?: string, isGlobalSearch?: boolean, advFilters?: typeof advancedFilters) => {
+  const fetchSeqRef = useRef(0);
+  const fetchAbortRef = useRef<AbortController | null>(null);
+
+  const fetchWindows = async (
+    p?: number,
+    ps?: number,
+    dr?: string,
+    searchTerm?: string,
+    isGlobalSearch?: boolean,
+    advFilters?: typeof advancedFilters,
+    projOverride?: string,
+    orderByOverride?: typeof orderBy,
+    orderDirOverride?: typeof orderDir
+  ) => {
+    const reqId = ++fetchSeqRef.current;
+    if (fetchAbortRef.current) {
+      fetchAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    fetchAbortRef.current = controller;
     setLoading(true);
     try {
       const params = new URLSearchParams({
         page: String(p || page),
         page_size: String(ps || pageSize),
-        order_by: 'fecha_mapeo',
-        order_dir: 'desc',
+        order_by: orderByOverride || orderBy,
+        order_dir: orderDirOverride || orderDir,
       });
 
       const af = advFilters || advancedFilters;
-      const hasExplicitSearch = Boolean((searchTerm && searchTerm.trim()) || af.celda.trim());
+      const projActive = projOverride !== undefined ? projOverride : selectedProject;
+      const hasCustomDates = Boolean((af.fechaDesde || '').trim() || (af.fechaHasta || '').trim());
+      const hasExplicitSearch = Boolean((searchTerm && searchTerm.trim()) || af.celda.trim() || (af.anio || '').trim());
       if (isGlobalSearch !== undefined || hasExplicitSearch) {
-        params.set('search_global', String(Boolean(isGlobalSearch) || hasExplicitSearch));
+        params.set('search_global', String((Boolean(isGlobalSearch) || hasExplicitSearch) && !hasCustomDates));
       }
 
+      if (projActive && projActive !== 'Todos') {
+        params.set('proyecto', projActive);
+      } else if ((af.proyecto || '').trim()) {
+        params.set('proyecto', (af.proyecto || '').trim());
+      }
       if (af.celda.trim()) params.set('q', af.celda.trim());
       if (af.sector.trim()) params.set('sector', af.sector.trim());
+      if ((af.mapeador || '').trim()) params.set('mapeador', (af.mapeador || '').trim());
+      if ((af.anio || '').trim()) params.set('anio', (af.anio || '').trim());
       if (af.rmr76 !== '') params.set('rmr76', String(Number(af.rmr76)));
       if (af.rmr89 !== '') params.set('rmr89', String(Number(af.rmr89)));
       if (af.rqd76 !== '') params.set('rqd76', String(Number(af.rqd76)));
       if (af.rqd89 !== '') params.set('rqd89', String(Number(af.rqd89)));
       if (af.gsi !== '') params.set('gsi', String(Number(af.gsi)));
 
-      // Calcular fecha_desde/fecha_hasta según dateRange
+      // Calcular fecha_desde/fecha_hasta según fechas personalizadas o dateRange (cuando no hay año seleccionado)
       const drActive = dr || activeDateRange;
-      const now = new Date();
-      if (drActive === 'hoy') {
-        const today = now.toISOString().split('T')[0];
-        params.set('fecha_desde', today);
-        params.set('fecha_hasta', today);
-      } else if (drActive === 'ayer') {
-        const yesterday = new Date(now);
-        yesterday.setDate(yesterday.getDate() - 1);
-        params.set('fecha_desde', yesterday.toISOString().split('T')[0]);
-        params.set('fecha_hasta', yesterday.toISOString().split('T')[0]);
-      } else if (drActive === 'semana') {
-        const weekAgo = new Date(now);
-        weekAgo.setDate(weekAgo.getDate() - 7);
-        params.set('fecha_desde', weekAgo.toISOString().split('T')[0]);
-        params.set('fecha_hasta', now.toISOString().split('T')[0]);
-      } else if (drActive === 'mes') {
-        const monthAgo = new Date(now);
-        monthAgo.setMonth(monthAgo.getMonth() - 1);
-        params.set('fecha_desde', monthAgo.toISOString().split('T')[0]);
-        params.set('fecha_hasta', now.toISOString().split('T')[0]);
-      } else if (drActive === 'ano') {
-        params.set('fecha_desde', `${now.getFullYear()}-01-01`);
-        params.set('fecha_hasta', now.toISOString().split('T')[0]);
+      if (hasCustomDates) {
+        if ((af.fechaDesde || '').trim()) params.set('fecha_desde', (af.fechaDesde || '').trim());
+        if ((af.fechaHasta || '').trim()) params.set('fecha_hasta', (af.fechaHasta || '').trim());
+      } else if (!(af.anio || '').trim()) {
+        const now = new Date();
+        if (drActive === 'hoy') {
+          const today = now.toISOString().split('T')[0];
+          params.set('fecha_desde', today);
+          params.set('fecha_hasta', today);
+        } else if (drActive === 'ayer') {
+          const yesterday = new Date(now);
+          yesterday.setDate(yesterday.getDate() - 1);
+          params.set('fecha_desde', yesterday.toISOString().split('T')[0]);
+          params.set('fecha_hasta', yesterday.toISOString().split('T')[0]);
+        } else if (drActive === 'semana') {
+          const weekAgo = new Date(now);
+          weekAgo.setDate(weekAgo.getDate() - 7);
+          params.set('fecha_desde', weekAgo.toISOString().split('T')[0]);
+          params.set('fecha_hasta', now.toISOString().split('T')[0]);
+        } else if (drActive === 'mes') {
+          const monthAgo = new Date(now);
+          monthAgo.setMonth(monthAgo.getMonth() - 1);
+          params.set('fecha_desde', monthAgo.toISOString().split('T')[0]);
+          params.set('fecha_hasta', now.toISOString().split('T')[0]);
+        } else if (drActive === 'ano') {
+          params.set('fecha_desde', `${now.getFullYear()}-01-01`);
+          params.set('fecha_hasta', now.toISOString().split('T')[0]);
+        }
       }
 
       if (searchTerm) params.set('q', searchTerm);
 
-      const res = await fetch(`${API_BASE}/api/ventanas?${params}`, { headers: getAuthHeaders() });
+      const res = await fetch(`${API_BASE}/api/ventanas?${params}`, {
+        headers: getAuthHeaders(),
+        signal: controller.signal,
+      });
+      if (reqId !== fetchSeqRef.current) return;
       if (res.ok) {
         const data = await res.json();
+        if (reqId !== fetchSeqRef.current) return;
         const summaries: WindowSummary[] = data.items.map((v: any) => ({
           name: v.codigo,
+          proyecto: v.proyecto || '',
+          campania: v.campania || '',
           fecha_mapeo: v.fecha_mapeo || '',
           sector_geotecnico: v.sector_geotecnico || '',
           geologo: v.mapeador || 'N/A',
@@ -957,13 +1026,16 @@ const [connectionLost, setConnectionLost] = useState(false);
       } else {
         throw new Error();
       }
-    } catch (e) {
+    } catch (e: any) {
+      if (e?.name === 'AbortError' || reqId !== fetchSeqRef.current) return;
       console.warn("Backend offline, loading from local cache.", e);
       setSyncStatus('offline');
       setDbOnline(false);
       setSyncMessage("Servidor backend desconectado.");
     } finally {
-      setLoading(false);
+      if (reqId === fetchSeqRef.current) {
+        setLoading(false);
+      }
     }
   };
 
@@ -1360,6 +1432,14 @@ const [connectionLost, setConnectionLost] = useState(false);
              setSyncStatus('unsaved');
            }
            fetchWindows();
+        fetch(`${API_BASE}/api/ventanas/filtros/opciones`, { headers: getAuthHeaders() })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((opts) => {
+            if (Array.isArray(opts?.anios) && opts.anios.length > 0) {
+              setAvailableYears(opts.anios);
+            }
+          })
+          .catch(() => {});
            refreshAllCellNames();
       } else {
         throw new Error();
@@ -1592,26 +1672,46 @@ const [connectionLost, setConnectionLost] = useState(false);
 
   const handleFilterChange = (filters: { dateRange?: string }) => {
     const newDr = filters.dateRange || activeDateRange;
-    if (newDr !== activeDateRange) {
-      setActiveDateRange(newDr);
-      const termToKeep = isGlobalSearch ? searchTerm : '';
-      if (!isGlobalSearch) {
-        setSearchTerm('');
-      }
-      setPage(1);
-      fetchWindows(1, pageSize, newDr, termToKeep, isGlobalSearch, advancedFilters);
+    const nextAdv = {
+      ...advancedFilters,
+      anio: '',
+      fechaDesde: '',
+      fechaHasta: '',
+    };
+    setActiveDateRange(newDr);
+    setAdvancedFilters(nextAdv);
+    const termToKeep = isGlobalSearch ? searchTerm : '';
+    if (!isGlobalSearch) {
+      setSearchTerm('');
     }
+    setPage(1);
+    fetchWindows(1, pageSize, newDr, termToKeep, isGlobalSearch, nextAdv);
   };
 
-  const handleAdvancedFilterChange = (filters: {
-    celda: string;
-    sector: string;
-    rmr76: string;
-    rmr89: string;
-    rqd76: string;
-    rqd89: string;
-    gsi: string;
-  }) => {
+  const handleProjectScopeChange = (nextProj: string) => {
+    setSelectedProject(nextProj);
+    const nextAdv = nextProj !== 'Todos' ? { ...advancedFilters, proyecto: '' } : advancedFilters;
+    if (nextProj !== 'Todos') {
+      setAdvancedFilters(nextAdv);
+    }
+    try {
+      localStorage.setItem('geolog_mapeo_project', nextProj);
+    } catch {
+      // ignorar cuota
+    }
+    setPage(1);
+    fetchWindows(1, pageSize, activeDateRange, searchTerm, isGlobalSearch, nextAdv, nextProj);
+  };
+
+  const handleSortChange = (col: typeof orderBy) => {
+    const nextDir: 'asc' | 'desc' = orderBy === col ? (orderDir === 'asc' ? 'desc' : 'asc') : 'desc';
+    setOrderBy(col);
+    setOrderDir(nextDir);
+    setPage(1);
+    fetchWindows(1, pageSize, activeDateRange, searchTerm, isGlobalSearch, advancedFilters, selectedProject, col, nextDir);
+  };
+
+  const handleAdvancedFilterChange = (filters: typeof advancedFilters) => {
     setAdvancedFilters(filters);
     setPage(1);
     fetchWindows(1, pageSize, activeDateRange, searchTerm, isGlobalSearch, filters);
@@ -1620,7 +1720,12 @@ const [connectionLost, setConnectionLost] = useState(false);
   const handleClearAdvancedFilters = () => {
     const cleared = {
       celda: '',
+      proyecto: '',
       sector: '',
+      mapeador: '',
+      anio: '',
+      fechaDesde: '',
+      fechaHasta: '',
       rmr76: '',
       rmr89: '',
       rqd76: '',
@@ -2264,6 +2369,18 @@ const [connectionLost, setConnectionLost] = useState(false);
           darkMode={darkMode}
           onToggleDarkMode={() => setDarkMode(!darkMode)}
           selectedWindow={activeWindow ? activeWindow.header.celda : null}
+          activeWindowInfo={
+            activeWindow
+              ? {
+                  proyecto:
+                    windows.find((w) => w.name === activeWindow.header.celda)?.proyecto ||
+                    (selectedProject !== 'Todos' ? selectedProject : ''),
+                  campania: activeWindow.header.campania ?? activeWindow.header.fecha,
+                  geologo: activeWindow.header.mapeador,
+                }
+              : null
+          }
+          hasUnsavedChanges={unsavedCount > 0 || syncStatus === 'unsaved'}
           isCollapsed={sidebarCollapsed}
           onCloseMobile={() => setSidebarCollapsed(true)}
           pltSubTab={pltSubTab}
@@ -2274,13 +2391,15 @@ const [connectionLost, setConnectionLost] = useState(false);
             }
           }}
           pltAlertCount={alerts.filter(a => a?.fieldId?.startsWith('plt-')).length}
+          selectedProject={selectedProject}
+          onProjectChange={handleProjectScopeChange}
         />
       </div>
 
       {/* 2. MAIN CONTAINER */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         {/* Sync Status Header */}
-        <header className="min-h-14 sm:min-h-16 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-2.5 sm:px-4 md:px-6 py-2 border-b border-navy-800 bg-navy-950/40 backdrop-blur z-10 shrink-0">
+        <header className="gema-topbar chrome-dark min-h-14 sm:min-h-16 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-2.5 sm:px-4 md:px-6 py-2 border-b border-navy-800 bg-navy-950/40 backdrop-blur z-10 shrink-0">
           <div className="flex items-center gap-2 md:gap-3 shrink-0">
 
             {/* BOTÓN INTERACTIVO DE COLAPSO */}
@@ -2301,6 +2420,24 @@ const [connectionLost, setConnectionLost] = useState(false);
                 <span className="hidden sm:inline">Volver al Panel</span>
               </button>
             )}
+
+            {/* Etiqueta de Proyecto Activo (solo lectura en Topbar; modificable en el Sidebar) */}
+            <div
+              aria-label="Proyecto activo en Mapeo"
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 h-8 shadow-sm min-w-0 ${
+                selectedProject === 'Ferrobamba'
+                  ? 'bg-cyan-500/10 border-cyan-500/40 text-cyan-800 dark:text-cyan-300'
+                  : selectedProject === 'Chalcobamba'
+                    ? 'bg-amber-500/10 border-amber-500/40 text-amber-800 dark:text-amber-300'
+                    : 'bg-zinc-100 border-zinc-300 text-zinc-700 dark:bg-zinc-800/80 dark:border-zinc-700 dark:text-zinc-200'
+              }`}
+              title="Proyecto activo — cámbialo desde el selector inferior de la barra lateral"
+            >
+              <Layers size={13} className="shrink-0 opacity-90" />
+              <span className="text-[11px] sm:text-xs font-extrabold tracking-wide truncate max-w-[140px] sm:max-w-none">
+                {selectedProject === 'Todos' ? 'Todos los Proyectos' : selectedProject}
+              </span>
+            </div>
           </div>
 
           <div className="flex items-center gap-2 md:gap-4 flex-wrap justify-end min-w-0">
@@ -2437,6 +2574,11 @@ const [connectionLost, setConnectionLost] = useState(false);
               onOpenImportModal={() => setIsImportModalOpen(true)}
               onOpenScanModal={() => setIsScanModalOpen(true)}
               onOpenExportModal={() => setIsExportExcelModalOpen(true)}
+              selectedProject={selectedProject}
+              availableYears={availableYears}
+              orderBy={orderBy}
+              orderDir={orderDir}
+              onSortChange={handleSortChange}
             />
           )}
 

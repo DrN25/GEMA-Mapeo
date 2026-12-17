@@ -10,6 +10,7 @@ Novedades vs versión anterior:
 """
 import os
 import io
+import re
 import math
 import time
 import json
@@ -499,18 +500,117 @@ def calculate_and_persist_subratings(db: Session, v: models.Ventana):
 # ENDPOINTS — CRUD
 # ============================================================================
 
+def _apply_ventana_list_filters(
+    query,
+    *,
+    q: Optional[str],
+    search_global: bool,
+    fecha_desde: Optional[date],
+    fecha_hasta: Optional[date],
+    sector: Optional[str],
+    mapeador: Optional[str],
+    campania: Optional[int],
+    proyecto: Optional[str],
+    anio: Optional[int],
+    rmr76: Optional[float],
+    rmr89: Optional[float],
+    rqd76: Optional[float],
+    rqd89: Optional[float],
+    gsi: Optional[float],
+):
+    """Aplica filtros homogéneos tanto al listado paginado como a KPIs de VentanasMapeo."""
+    query = (
+        query.outerjoin(
+            models.SectorGeotecnico,
+            models.Ventana.sector_geotecnico_id == models.SectorGeotecnico.sector_id,
+        )
+        .outerjoin(
+            models.Geotecnico,
+            models.Ventana.geotecnico_id == models.Geotecnico.geotecnico_id,
+        )
+        .outerjoin(
+            models.Campania,
+            models.Ventana.campania_id == models.Campania.campania_id,
+        )
+    )
+
+    has_q = q and isinstance(q, str) and not q.startswith("Query(") and q.strip()
+    if has_q:
+        q_clean = q.strip()
+        q_terms = [
+            models.Ventana.codigo_celda.ilike(f"%{q_clean}%"),
+            models.SectorGeotecnico.codigo.ilike(f"%{q_clean}%"),
+            models.Geotecnico.nombre.ilike(f"%{q_clean}%"),
+            models.Campania.nombre.ilike(f"%{q_clean}%"),
+        ]
+        if re.fullmatch(r"(19|20)\d{2}", q_clean):
+            yr = int(q_clean)
+            q_terms.append(
+                (models.Ventana.fecha_mapeo >= date(yr, 1, 1))
+                & (models.Ventana.fecha_mapeo <= date(yr, 12, 31))
+            )
+        query = query.filter(or_(*q_terms))
+        if not search_global:
+            if fecha_desde and isinstance(fecha_desde, date):
+                query = query.filter(models.Ventana.fecha_mapeo >= fecha_desde)
+            if fecha_hasta and isinstance(fecha_hasta, date):
+                query = query.filter(models.Ventana.fecha_mapeo <= fecha_hasta)
+    else:
+        if fecha_desde and isinstance(fecha_desde, date):
+            query = query.filter(models.Ventana.fecha_mapeo >= fecha_desde)
+        if fecha_hasta and isinstance(fecha_hasta, date):
+            query = query.filter(models.Ventana.fecha_mapeo <= fecha_hasta)
+
+    if anio and isinstance(anio, int):
+        query = query.filter(
+            or_(
+                (models.Ventana.fecha_mapeo >= date(anio, 1, 1))
+                & (models.Ventana.fecha_mapeo <= date(anio, 12, 31)),
+                models.Campania.nombre.ilike(f"%{anio}%"),
+            )
+        )
+
+    if proyecto and isinstance(proyecto, str) and not proyecto.startswith("Query("):
+        proj_clean = proyecto.strip().lower()
+        if proj_clean and proj_clean not in ("todos", "all", "todos los proyectos"):
+            query = query.filter(func.lower(models.Ventana.proyecto) == proj_clean)
+
+    if sector and isinstance(sector, str) and not sector.startswith("Query(") and sector.strip():
+        query = query.filter(models.SectorGeotecnico.codigo.ilike(f"%{sector.strip()}%"))
+    if mapeador and isinstance(mapeador, str) and not mapeador.startswith("Query(") and mapeador.strip():
+        query = query.filter(models.Geotecnico.nombre.ilike(f"%{mapeador.strip()}%"))
+    if campania and isinstance(campania, int):
+        query = query.filter(models.Ventana.campania_id == campania)
+    if rmr76 is not None and isinstance(rmr76, (int, float)):
+        query = query.filter(models.Ventana.rmr76_total == rmr76)
+    if rmr89 is not None and isinstance(rmr89, (int, float)):
+        query = query.filter(models.Ventana.rmr89_total == rmr89)
+    if rqd76 is not None and isinstance(rqd76, (int, float)):
+        query = query.filter(models.Ventana.rqd_rmr76 == rqd76)
+    if rqd89 is not None and isinstance(rqd89, (int, float)):
+        query = query.filter(models.Ventana.rqd_rmr89 == rqd89)
+    if gsi is not None and isinstance(gsi, (int, float)):
+        query = query.filter(models.Ventana.gsi_visual_rmr89 == gsi)
+    return query
+
+
 @router.get("/ventanas", response_model=schemas.VentanasPaginatedResponse)
 def get_ventanas(
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=200, alias="page_size"),
-    order_by: str = Query("fecha_mapeo", pattern="^(fecha_mapeo|codigo_celda|rmr76_total|rmr89_total)$"),
+    order_by: str = Query(
+        "fecha_mapeo",
+        pattern="^(fecha_mapeo|codigo_celda|proyecto|sector|plt_count|rmr76_total|rmr89_total|rqd_rmr76|rqd_rmr89|gsi_visual_rmr89)$",
+    ),
     order_dir: str = Query("desc", pattern="^(asc|desc)$"),
     fecha_desde: Optional[date] = Query(None),
     fecha_hasta: Optional[date] = Query(None),
     sector: Optional[str] = Query(None),
     mapeador: Optional[str] = Query(None),
     campania: Optional[int] = Query(None),
-    q: Optional[str] = Query(None, description="Buscar por código de celda"),
+    proyecto: Optional[str] = Query(None, description="Filtrar por proyecto (Ferrobamba, Chalcobamba)"),
+    anio: Optional[int] = Query(None, ge=1900, le=2100, description="Filtrar por año de mapeo o campaña"),
+    q: Optional[str] = Query(None, description="Buscar por código de celda, sector, mapeador o año"),
     rmr76: Optional[float] = Query(None, ge=0, le=100, description="RMR 76 exacto"),
     rmr89: Optional[float] = Query(None, ge=0, le=100, description="RMR 89 exacto"),
     rqd76: Optional[float] = Query(None, ge=0, le=100, description="RQD % 76 exacto"),
@@ -527,46 +627,55 @@ def get_ventanas(
 
     # 2. Filtros
     has_q = q and isinstance(q, str) and not q.startswith("Query(") and q.strip()
-    if has_q:
-        q_clean = q.strip()
-        query = query.filter(models.Ventana.codigo_celda.ilike(f"%{q_clean}%"))
-        # Si NO es búsqueda global explícita, respetar el rango de fecha activo
-        if not search_global:
-            if fecha_desde and isinstance(fecha_desde, date):
-                query = query.filter(models.Ventana.fecha_mapeo >= fecha_desde)
-            if fecha_hasta and isinstance(fecha_hasta, date):
-                query = query.filter(models.Ventana.fecha_mapeo <= fecha_hasta)
-    else:
-        if fecha_desde and isinstance(fecha_desde, date):
-            query = query.filter(models.Ventana.fecha_mapeo >= fecha_desde)
-        if fecha_hasta and isinstance(fecha_hasta, date):
-            query = query.filter(models.Ventana.fecha_mapeo <= fecha_hasta)
+    filter_kwargs = dict(
+        q=q,
+        search_global=search_global,
+        fecha_desde=fecha_desde,
+        fecha_hasta=fecha_hasta,
+        sector=sector,
+        mapeador=mapeador,
+        campania=campania,
+        proyecto=proyecto,
+        anio=anio,
+        rmr76=rmr76,
+        rmr89=rmr89,
+        rqd76=rqd76,
+        rqd89=rqd89,
+        gsi=gsi,
+    )
+    query = _apply_ventana_list_filters(query, **filter_kwargs)
 
-    if sector and isinstance(sector, str) and not sector.startswith("Query("):
-        query = query.join(models.SectorGeotecnico, models.Ventana.sector_geotecnico_id == models.SectorGeotecnico.sector_id)
-        query = query.filter(models.SectorGeotecnico.codigo.ilike(f"%{sector}%"))
-    if mapeador and isinstance(mapeador, str) and not mapeador.startswith("Query("):
-        query = query.join(models.Geotecnico, models.Ventana.geotecnico_id == models.Geotecnico.geotecnico_id)
-        query = query.filter(models.Geotecnico.nombre.ilike(f"%{mapeador}%"))
-    if campania and isinstance(campania, int):
-        query = query.filter(models.Ventana.campania_id == campania)
-    if rmr76 is not None and isinstance(rmr76, (int, float)):
-        query = query.filter(models.Ventana.rmr76_total == rmr76)
-    if rmr89 is not None and isinstance(rmr89, (int, float)):
-        query = query.filter(models.Ventana.rmr89_total == rmr89)
-    if rqd76 is not None and isinstance(rqd76, (int, float)):
-        query = query.filter(models.Ventana.rqd_rmr76 == rqd76)
-    if rqd89 is not None and isinstance(rqd89, (int, float)):
-        query = query.filter(models.Ventana.rqd_rmr89 == rqd89)
-    if gsi is not None and isinstance(gsi, (int, float)):
-        query = query.filter(models.Ventana.gsi_visual_rmr89 == gsi)
+    plt_agg = None
+    if order_by == "plt_count":
+        plt_agg = (
+            db.query(
+                models.EnsayoPLT.ventana_id.label("vid"),
+                func.count(models.EnsayoPLT.ensayo_plt_id).label("plt_count"),
+            )
+            .filter(models.EnsayoPLT.ventana_id.isnot(None))
+            .group_by(models.EnsayoPLT.ventana_id)
+            .subquery()
+        )
+        query = query.outerjoin(plt_agg, plt_agg.c.vid == models.Ventana.ventana_id)
 
     # 3. Total antes de paginar
     total_filtered = query.count()
 
     # 4. Ordenamiento con priorización de coincidencia exacta (A1 primero que DA1 o ZA1)
-    order_col = getattr(models.Ventana, order_by, models.Ventana.fecha_mapeo)
-    order_fn = getattr(order_col, order_dir, order_col.desc)
+    order_map = {
+        "fecha_mapeo": models.Ventana.fecha_mapeo,
+        "codigo_celda": models.Ventana.codigo_celda,
+        "proyecto": models.Ventana.proyecto,
+        "sector": models.SectorGeotecnico.codigo,
+        "plt_count": func.coalesce(plt_agg.c.plt_count, 0) if plt_agg is not None else models.Ventana.fecha_mapeo,
+        "rmr76_total": models.Ventana.rmr76_total,
+        "rmr89_total": models.Ventana.rmr89_total,
+        "rqd_rmr76": models.Ventana.rqd_rmr76,
+        "rqd_rmr89": models.Ventana.rqd_rmr89,
+        "gsi_visual_rmr89": models.Ventana.gsi_visual_rmr89,
+    }
+    order_col = order_map.get(order_by, models.Ventana.fecha_mapeo)
+    order_expr = order_col.asc() if order_dir == "asc" else order_col.desc()
 
     if has_q:
         q_clean = q.strip().lower()
@@ -575,15 +684,18 @@ def get_ventanas(
             (func.lower(models.Ventana.codigo_celda).like(f"{q_clean}%"), 1),
             else_=2
         )
-        query = query.order_by(exact_order, order_fn(), models.Ventana.ventana_id.desc())
+        query = query.order_by(exact_order, order_expr, models.Ventana.ventana_id.desc())
     else:
-        query = query.order_by(order_fn(), models.Ventana.ventana_id.desc())
+        query = query.order_by(order_expr, models.Ventana.ventana_id.desc())
 
     # 5. Paginación
     total_pages = max(1, (total_filtered + page_size - 1) // page_size)
     items = query.offset((page - 1) * page_size).limit(page_size).all()
 
-    total_global = db.query(func.count(models.Ventana.ventana_id)).scalar() or 0
+    total_global_q = db.query(func.count(models.Ventana.ventana_id))
+    if proyecto and isinstance(proyecto, str) and proyecto.strip().lower() not in ("", "todos", "all", "todos los proyectos"):
+        total_global_q = total_global_q.filter(func.lower(models.Ventana.proyecto) == proyecto.strip().lower())
+    total_global = total_global_q.scalar() or 0
 
     # 6. KPIs del subconjunto filtrado
     kpis_query = db.query(
@@ -594,28 +706,7 @@ def get_ventanas(
         func.min(models.Ventana.fecha_mapeo),
         func.max(models.Ventana.fecha_mapeo),
     )
-    if has_q:
-        q_clean = q.strip()
-        kpis_query = kpis_query.filter(models.Ventana.codigo_celda.ilike(f"%{q_clean}%"))
-        if not search_global:
-            if fecha_desde and isinstance(fecha_desde, date): kpis_query = kpis_query.filter(models.Ventana.fecha_mapeo >= fecha_desde)
-            if fecha_hasta and isinstance(fecha_hasta, date): kpis_query = kpis_query.filter(models.Ventana.fecha_mapeo <= fecha_hasta)
-    else:
-        if fecha_desde and isinstance(fecha_desde, date): kpis_query = kpis_query.filter(models.Ventana.fecha_mapeo >= fecha_desde)
-        if fecha_hasta and isinstance(fecha_hasta, date): kpis_query = kpis_query.filter(models.Ventana.fecha_mapeo <= fecha_hasta)
-
-    if sector and isinstance(sector, str) and not sector.startswith("Query("):
-        kpis_query = kpis_query.join(models.SectorGeotecnico, models.Ventana.sector_geotecnico_id == models.SectorGeotecnico.sector_id)
-        kpis_query = kpis_query.filter(models.SectorGeotecnico.codigo.ilike(f"%{sector}%"))
-    if mapeador and isinstance(mapeador, str) and not mapeador.startswith("Query("):
-        kpis_query = kpis_query.join(models.Geotecnico, models.Ventana.geotecnico_id == models.Geotecnico.geotecnico_id)
-        kpis_query = kpis_query.filter(models.Geotecnico.nombre.ilike(f"%{mapeador}%"))
-    if campania and isinstance(campania, int): kpis_query = kpis_query.filter(models.Ventana.campania_id == campania)
-    if rmr76 is not None and isinstance(rmr76, (int, float)): kpis_query = kpis_query.filter(models.Ventana.rmr76_total == rmr76)
-    if rmr89 is not None and isinstance(rmr89, (int, float)): kpis_query = kpis_query.filter(models.Ventana.rmr89_total == rmr89)
-    if rqd76 is not None and isinstance(rqd76, (int, float)): kpis_query = kpis_query.filter(models.Ventana.rqd_rmr76 == rqd76)
-    if rqd89 is not None and isinstance(rqd89, (int, float)): kpis_query = kpis_query.filter(models.Ventana.rqd_rmr89 == rqd89)
-    if gsi is not None and isinstance(gsi, (int, float)): kpis_query = kpis_query.filter(models.Ventana.gsi_visual_rmr89 == gsi)
+    kpis_query = _apply_ventana_list_filters(kpis_query, **filter_kwargs)
 
     kpis_row = kpis_query.first()
 
@@ -667,10 +758,17 @@ def get_ventanas(
         )
         plt_map = {vid: int(cnt) for vid, cnt in plt_rows}
 
+    camp_ids = {v.campania_id for v in items if v.campania_id}
+    camp_map = {}
+    if camp_ids:
+        camp_map = {c.campania_id: c.nombre for c in db.query(models.Campania).filter(models.Campania.campania_id.in_(camp_ids)).all()}
+
     items_data = []
     for v in items:
         items_data.append(schemas.VentanaListItemSchema(
             codigo=v.codigo_celda,
+            proyecto=v.proyecto,
+            campania=camp_map.get(v.campania_id),
             fecha_mapeo=v.fecha_mapeo,
             sector_geotecnico=sec_map.get(v.sector_geotecnico_id),
             mapeador=geo_map.get(v.geotecnico_id),
@@ -704,11 +802,27 @@ def get_filtros_opciones(db: Session = Depends(get_db)):
     """Devuelve catálogos para popular los selects de filtros del Dashboard."""
     sectores = db.query(models.SectorGeotecnico).order_by(models.SectorGeotecnico.codigo).all()
     geotecnicos = db.query(models.Geotecnico).order_by(models.Geotecnico.nombre).all()
-    campanias = db.query(models.Campania).order_by(models.Campania.campania_id).all()
+    campanias = db.query(models.Campania).order_by(models.Campania.campania_id.desc()).all()
+    anios_rows = (
+        db.query(func.year(models.Ventana.fecha_mapeo))
+        .filter(models.Ventana.fecha_mapeo.isnot(None))
+        .distinct()
+        .order_by(func.year(models.Ventana.fecha_mapeo).desc())
+        .all()
+    )
+    proyectos_rows = (
+        db.query(models.Ventana.proyecto)
+        .filter(models.Ventana.proyecto.isnot(None))
+        .distinct()
+        .order_by(models.Ventana.proyecto)
+        .all()
+    )
     return {
         "sectores": [{"codigo": s.codigo, "nombre": s.nombre} for s in sectores if s.estado == "Activo"],
         "mapeadores": [{"codigo": g.nombre, "nombre": g.nombre} for g in geotecnicos if g.estado == "Activo"],
         "campanias": [{"id": c.campania_id, "nombre": c.nombre} for c in campanias if c.estado == "Activa"],
+        "anios": [int(r[0]) for r in anios_rows if r[0]],
+        "proyectos": [r[0] for r in proyectos_rows if r[0]],
     }
 
 

@@ -1080,3 +1080,132 @@ input[type=number] {
 .light .litho-text {
   color: var(--litho-light-ink);
 }
+
+/* ================================================================
+ * SIDEBAR OSCURO PIZARRA-INDIGO EN MAPEO (Modo Oscuro y Claro)
+ * Tonalidad slate-indigo exacta (#181832 -> #1d1f38 -> #191b32) con acento violeta.
+ * ================================================================ */
+aside.gema-sidebar.chrome-dark {
+  background: linear-gradient(180deg, #181832 0%, #1d1f38 55%, #191b32 100%) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+.light header.gema-topbar.chrome-dark {
+  background: linear-gradient(90deg, #f3f1ff 0%, #f8faff 100%) !important;
+  border-color: #ddd6fe !important;
+  color: #1e1b4b;
+}
+
+.light aside.gema-sidebar.chrome-dark {
+  --navy-50: 248, 250, 252;
+  --navy-100: 241, 245, 249;
+  --navy-200: 224, 231, 255;
+  --navy-300: 199, 210, 254;
+  --navy-400: 165, 180, 252;
+  --navy-800: 52, 54, 92;
+  --navy-850: 38, 40, 72;
+  --navy-900: 29, 31, 56;
+  --navy-950: 24, 24, 50;
+  --slate-100: 248, 250, 252;
+  --slate-200: 226, 232, 240;
+  --slate-300: 203, 213, 225;
+  --slate-400: 170, 176, 206;
+  --slate-500: 136, 143, 176;
+  background: linear-gradient(180deg, #181832 0%, #1d1f38 55%, #191b32 100%) !important;
+  border-color: #32345a !important;
+  color: #e2e8f0;
+  box-shadow: 4px 0 22px rgba(24, 24, 50, 0.22);
+}
+
+.light aside.gema-sidebar > div {
+  background-color: transparent !important;
+}
+
+.light aside.gema-sidebar [class*="border-navy-800"] {
+  border-color: rgba(165, 180, 252, 0.18) !important;
+}
+
+.light aside.gema-sidebar .bg-navy-900\/90 {
+  background-color: rgba(32, 34, 62, 0.85) !important;
+}
+
+.light aside.gema-sidebar .bg-navy-900\/40 {
+  background-color: rgba(30, 32, 58, 0.72) !important;
+}
+
+.light aside.gema-sidebar .bg-navy-950,
+.light aside.gema-sidebar .bg-navy-950\/60,
+.light aside.gema-sidebar .bg-navy-950\/80,
+.light aside.gema-sidebar .bg-navy-950\/90 {
+  background-color: rgba(24, 25, 48, 0.65) !important;
+}
+
+.light aside.gema-sidebar button[class*="bg-violet-500/10"],
+.light aside.gema-sidebar button[class*="bg-indigo-500/10"] {
+  background-color: rgba(124, 108, 218, 0.22) !important;
+  color: #f5f3ff !important;
+  border-color: #a78bfa !important;
+}
+
+.light aside.gema-sidebar span[class*="bg-violet-500/15"],
+.light aside.gema-sidebar span[class*="bg-sky-500/15"] {
+  background-color: rgba(139, 92, 246, 0.20) !important;
+  border-color: rgba(196, 181, 253, 0.38) !important;
+  color: #ddd6fe !important;
+}
+
+.light aside.gema-sidebar [class*="text-violet-300"],
+.light aside.gema-sidebar [class*="text-violet-400"],
+.light aside.gema-sidebar [class*="text-indigo-300"],
+.light aside.gema-sidebar [class*="text-indigo-400"] {
+  color: #c4b5fd !important;
+}
+
+.light aside.gema-sidebar [class*="bg-emerald-500/10"] {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  border-color: rgba(110, 231, 183, 0.45) !important;
+  color: #a7f3d0 !important;
+}
+
+.light aside.gema-sidebar [class*="bg-amber-500/10"] {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(252, 211, 77, 0.45) !important;
+  color: #fef3c7 !important;
+}
+
+.light aside.gema-sidebar [class*="bg-rose-500/15"],
+.light aside.gema-sidebar [class*="text-rose-300"],
+.light aside.gema-sidebar [class*="text-rose-400"] {
+  color: #fda4af !important;
+}
+
+.light aside.gema-sidebar button[class~="bg-navy-900"],
+.light aside.gema-sidebar button[class*="hover:bg-navy-900"]:hover {
+  background-color: rgba(34, 36, 66, 0.85) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(165, 180, 252, 0.25) !important;
+}
+
+.light aside.gema-sidebar button[class*="hover:bg-navy-900"]:not(:hover) {
+  background-color: transparent !important;
+}
+
+.light aside.gema-sidebar select#mapeo-sidebar-project-selector {
+  background-color: rgba(27, 29, 53, 0.92) !important;
+  border-color: rgba(165, 180, 252, 0.28) !important;
+  color: #f8fafc !important;
+  color-scheme: dark;
+}
+
+.light aside.gema-sidebar select#mapeo-sidebar-project-selector option {
+  background-color: #1d1f38;
+  color: #f8fafc;
+}
+
+.light aside.gema-sidebar ::-webkit-scrollbar-track {
+  background: rgba(24, 24, 50, 0.45);
+}
+
+.light aside.gema-sidebar ::-webkit-scrollbar-thumb {
+  background: rgba(165, 180, 252, 0.25);
+}

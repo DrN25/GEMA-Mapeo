@@ -317,6 +317,8 @@ class EnsayoPLTSaveSchema(BaseModel):
 
 class VentanaListItemSchema(BaseModel):
     codigo: str
+    proyecto: Optional[str] = None
+    campania: Optional[str] = None
     fecha_mapeo: Optional[date] = None
     sector_geotecnico: Optional[str] = None
     mapeador: Optional[str] = None

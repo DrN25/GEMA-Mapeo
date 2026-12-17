@@ -115,7 +115,15 @@ export function getPendingCellNames(): string[] {
  */
 export function getLocalOnlyPendingSummaries(knownFromDb: string[]): PendingCellSummary[] {
   const dbSet = new Set((knownFromDb || []).map(n => n.trim().toUpperCase()));
-  return getPendingCellSummaries().filter(pc => !dbSet.has(pc.name.trim().toUpperCase()));
+  return getPendingCellSummaries().filter(pc => {
+    const up = pc.name.trim().toUpperCase();
+    if (dbSet.has(up)) return false;
+    try {
+      return !localStorage.getItem(`geolog_window_snapshot_${pc.name}`);
+    } catch {
+      return true;
+    }
+  });
 }
 
 /** Resúmenes de los borradores locales para el Dashboard. */

@@ -103,20 +103,20 @@ export function KpiCard({
         <>
           <div className="flex items-center justify-between gap-3 w-full">
             <div className="min-w-0 space-y-1">
-              <span className="gema-kpi-label text-[10px] font-black uppercase tracking-widest block truncate">
+              <span className="gema-kpi-label text-[10px] font-black uppercase tracking-widest block leading-tight">
                 {label}
               </span>
               <div
                 data-accent={accentValue ? 'true' : undefined}
-                className={`gema-kpi-value text-2xl font-black font-mono tabular-nums leading-tight tracking-tight flex items-baseline gap-1.5 ${valueClassName}`}
+                className={`gema-kpi-value text-2xl font-black font-mono tabular-nums leading-tight tracking-tight flex items-baseline gap-1.5 flex-wrap ${valueClassName}`}
               >
-                <span className="truncate">{value}</span>
+                <span className="whitespace-nowrap">{value}</span>
                 {unit !== undefined && unit !== null && (
                   <span className="gema-kpi-sub text-xs font-bold">{unit}</span>
                 )}
               </div>
               {subtitle && (
-                <div className="gema-kpi-accent text-[11px] font-bold leading-snug truncate">
+                <div className="gema-kpi-accent text-[11px] font-bold leading-snug">
                   {subtitle}
                 </div>
               )}

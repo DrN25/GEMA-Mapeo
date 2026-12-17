@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
-import { Plus, Map, User, LayoutGrid, TrendingUp, FileSpreadsheet, Calendar, ScanLine } from 'lucide-react';
+import { Plus, Map, User, LayoutGrid, TrendingUp, FileSpreadsheet, Calendar, ScanLine, Layers } from 'lucide-react';
 import CreateWindowModal from '../modals/CreateWindowModal';
 import type { PendingCellSummary } from '../../utils/cellRegistry';
 import { getAllKnownCellNames } from '../../utils/cellRegistry';
 import CellFilters, { type AdvancedFiltersState } from './CellFilters';
-import CellTable from './CellTable';
+import CellTable, { type DashboardSortCol } from './CellTable';
 import PaginationControl from '../Common/PaginationControl';
 import { KpiCard } from '../ui/KpiCard';
 
 export interface WindowSummary {
   name: string;
+  proyecto?: string;
+  campania?: string;
   fecha_mapeo: string;
   sector_geotecnico?: string;
   geologo: string;
@@ -65,6 +67,11 @@ interface DashboardProps {
   onOpenImportModal: () => void;
   onOpenScanModal: () => void;
   onOpenExportModal?: () => void;
+  selectedProject?: string;
+  availableYears?: number[];
+  orderBy?: DashboardSortCol;
+  orderDir?: 'asc' | 'desc';
+  onSortChange?: (col: DashboardSortCol) => void;
 }
 
 export default function Dashboard({
@@ -89,7 +96,12 @@ export default function Dashboard({
   onDeleteWindow,
   onOpenImportModal,
   onOpenScanModal,
-  onOpenExportModal
+  onOpenExportModal,
+  selectedProject = 'Todos',
+  availableYears,
+  orderBy = 'fecha_mapeo',
+  orderDir = 'desc',
+  onSortChange,
 }: DashboardProps) {
   const [showModal, setShowModal] = useState(false);
 
@@ -101,25 +113,55 @@ export default function Dashboard({
   };
 
   const dateObj = new Date();
-  const filterLabel = activeDateRange === 'hoy' ? 'Hoy' :
-    activeDateRange === 'ayer' ? 'Ayer' :
-      activeDateRange === 'semana' ? 'Esta semana' :
-        activeDateRange === 'mes' ? 'Este mes' :
-          activeDateRange === 'ano' ? 'Este año' : 'Todo';
+  const filterLabel = (advancedFilters.anio || '').trim()
+    ? `Campaña ${advancedFilters.anio}`
+    : (advancedFilters.fechaDesde || advancedFilters.fechaHasta)
+      ? `${advancedFilters.fechaDesde || 'Inicio'} → ${advancedFilters.fechaHasta || 'Hoy'}`
+      : activeDateRange === 'hoy'
+        ? 'Hoy'
+        : activeDateRange === 'ayer'
+          ? 'Ayer'
+          : activeDateRange === 'semana'
+            ? 'Últimos 7 días'
+            : activeDateRange === 'mes'
+              ? 'Últimos 30 días'
+              : activeDateRange === 'ano'
+                ? 'Este año'
+                : 'Todo';
+
+  const projectPillCls =
+    selectedProject === 'Ferrobamba'
+      ? 'bg-cyan-500/10 border-cyan-500/45 text-cyan-800 dark:text-cyan-300'
+      : selectedProject === 'Chalcobamba'
+        ? 'bg-amber-500/10 border-amber-500/45 text-amber-800 dark:text-amber-300'
+        : 'bg-zinc-100 border-zinc-300 text-zinc-700 dark:bg-zinc-800/80 dark:border-zinc-700 dark:text-zinc-200';
+
   const kpiSubset = totalFiltered !== (kpis?.total_global || 0) && kpis
     ? `Sobre ${totalFiltered.toLocaleString()} celdas de ${kpis.total_global.toLocaleString()} totales`
     : `Total: ${(kpis?.total_global || 0).toLocaleString()} celdas`;
 
   return (
     <>
-      <div className="space-y-6 select-none w-full animate-fade-in text-left view-dashboard">
-        <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
-          <div>
-            <h2 className="text-xl font-black text-slate-100 tracking-wide flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(139,92,246,0.8)]" />
-              <span>Mapeo Geomecánico de Ventanas de Detalle</span>
-            </h2>
-            <p className="text-slate-400 text-xs mt-1 font-semibold">{kpiSubset}</p>
+      <div className="space-y-5 select-none w-full animate-fade-in text-left view-dashboard">
+        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-3.5">
+          <div className="space-y-1.5 min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="text-xl font-black text-slate-100 tracking-wide flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(139,92,246,0.8)] shrink-0" />
+                <span>Mapeo Geomecánico de Ventanas de Detalle</span>
+              </h2>
+              <span
+                className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-xl border-2 text-xs sm:text-sm font-black uppercase tracking-wider shadow-sm ${projectPillCls}`}
+              >
+                <Layers size={14} className="shrink-0" />
+                <span>
+                  {selectedProject === 'Todos'
+                    ? 'Todos los Proyectos'
+                    : selectedProject}
+                </span>
+              </span>
+            </div>
+            <p className="text-slate-400 text-xs font-semibold">{kpiSubset}</p>
           </div>
           <div className="flex items-center gap-2.5 flex-wrap justify-start md:justify-end">
             {onOpenExportModal && (
@@ -155,20 +197,22 @@ export default function Dashboard({
           </div>
         </div>
 
-        {/* Filtros de Rango de Fecha y Filtros Avanzados */}
+        {/* Filtros de Rango de Fecha y Búsqueda Flexible */}
         <CellFilters
           activeDateRange={activeDateRange}
           onFilterChange={onFilterChange}
           advancedFilters={advancedFilters}
           onAdvancedFilterChange={onAdvancedFilterChange}
           onClearAdvancedFilters={onClearAdvancedFilters}
+          selectedProject={selectedProject}
+          availableYears={availableYears}
         />
 
         {/* KPIs contextuales */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 2xl:grid-cols-6 gap-3.5">
           <KpiCard
             tone="violet"
-            label="Rango activo"
+            label="Filtro Activo"
             value={filterLabel}
             valueClassName="!text-base !font-sans"
             subtitle={formatDate(dateObj)}
@@ -230,6 +274,12 @@ export default function Dashboard({
             pendingCells={pendingCells}
             pendingCellNames={pendingCellNames}
             mode="dashboard"
+            selectedProject={selectedProject}
+            activeFilterProyecto={advancedFilters.proyecto || ''}
+            onFilterProject={(proj) => onAdvancedFilterChange({ ...advancedFilters, proyecto: proj })}
+            orderBy={orderBy}
+            orderDir={orderDir}
+            onSortChange={onSortChange}
             onSelectWindow={onSelectWindow}
             onDeleteWindow={onDeleteWindow}
             emptyMessage={`No se encontraron celdas en este rango. ${activeDateRange === 'hoy' ? 'Crea la primera del día.' : 'Prueba con otro filtro.'}`}
@@ -239,6 +289,7 @@ export default function Dashboard({
             page={page}
             pageSize={pageSize}
             totalPages={totalPages}
+            totalFiltered={totalFiltered}
             onPageChange={onPageChange}
             onPageSizeChange={onPageSizeChange}
           />
