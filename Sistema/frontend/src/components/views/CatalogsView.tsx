@@ -15,45 +15,23 @@ import {
 } from '../../utils/rmrInterpolation';
 import tablaLitologiasImg from '../../images/catalogs/tabla_litologias.png';
 import gsiImg from '../../images/catalogs/gsi.png';
+import { getLithologyUnitEntry } from '../../utils/lithologyUnitPalette';
 
 const getGroupBadge = (grupo: string) => {
-  const g = String(grupo).toUpperCase();
-  if (g.includes("INTRUSIVO")) {
+  const entry = getLithologyUnitEntry(grupo);
+  if (entry.key === 'DESCONOCIDO') {
     return (
-      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold bg-violet-500/10 border border-violet-500/30 text-violet-300">
-        INTRUSIVOS
+      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold border litho-chip litho-desconocido uppercase">
+        {grupo || '—'}
       </span>
     );
   }
-  if (g.includes("SEDIMENTARIA") || g.includes("SEDIMENTARIO")) {
-    return (
-      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold bg-sky-500/10 border border-sky-500/30 text-sky-300">
-        SEDIMENTARIAS
-      </span>
-    );
-  }
-  if (g.includes("METAMORFICA") || g.includes("METAMORFICO")) {
-    return (
-      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
-        METAMÓRFICAS
-      </span>
-    );
-  }
-  if (g.includes("BRECHA")) {
-    return (
-      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold bg-rose-500/10 border border-rose-500/30 text-rose-300">
-        BRECHAS
-      </span>
-    );
-  }
-  if (g.includes("ENDOSKARN")) {
-    return (
-      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/10 border border-amber-500/30 text-amber-300">
-        ENDOSKARN
-      </span>
-    );
-  }
-  return <span className="text-slate-400 font-bold">{grupo}</span>;
+  const displayLabel = entry.key === 'SEDIMENTARIOS' ? 'SEDIMENTARIAS' : entry.label.toUpperCase();
+  return (
+    <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold border ${entry.chip}`}>
+      {displayLabel}
+    </span>
+  );
 };
 
 interface CatalogsViewProps {
@@ -1056,16 +1034,20 @@ export default function CatalogsView({ mode = 'ventanas' }: CatalogsViewProps) {
                 </thead>
                 <tbody className="divide-y divide-navy-900/30 text-slate-300 font-medium">
                   {[
-                    { code: "R0", min: "0.25", max: "1.00", desc: "Extremadamente débil", color: "text-rose-400" },
-                    { code: "R1", min: "1.00", max: "5.00", desc: "Muy débil", color: "text-orange-400" },
-                    { code: "R2", min: "5.00", max: "25.00", desc: "Débil", color: "text-amber-400" },
-                    { code: "R3", min: "25.00", max: "50.00", desc: "Moderadamente resistente", color: "text-yellow-400" },
-                    { code: "R4", min: "50.00", max: "100.00", desc: "Resistente", color: "text-emerald-400" },
-                    { code: "R5", min: "100.00", max: "250.00", desc: "Muy resistente", color: "text-cyan-400" },
-                    { code: "R6", min: "250.00", max: "> 250.00", desc: "Extremadamente resistente", color: "text-indigo-400" }
+                    { code: "R0", min: "0.25", max: "1.00", desc: "Extremadamente débil", cls: "isrm-chip isrm-r0" },
+                    { code: "R1", min: "1.00", max: "5.00", desc: "Muy débil", cls: "isrm-chip isrm-r1" },
+                    { code: "R2", min: "5.00", max: "25.00", desc: "Débil", cls: "isrm-chip isrm-r2" },
+                    { code: "R3", min: "25.00", max: "50.00", desc: "Moderadamente resistente", cls: "isrm-chip isrm-r3" },
+                    { code: "R4", min: "50.00", max: "100.00", desc: "Resistente", cls: "isrm-chip isrm-r4" },
+                    { code: "R5", min: "100.00", max: "250.00", desc: "Muy resistente", cls: "isrm-chip isrm-r5" },
+                    { code: "R6", min: "250.00", max: "> 250.00", desc: "Extremadamente resistente", cls: "isrm-chip isrm-r6" }
                   ].map((row, index) => (
                     <tr key={index} className="hover:bg-navy-900/20">
-                      <td className={`py-2.5 px-4 font-black ${row.color}`}>{row.code}</td>
+                      <td className="py-2.5 px-4">
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-black border ${row.cls}`}>
+                          {row.code}
+                        </span>
+                      </td>
                       <td className="py-2.5 px-4 text-center font-mono">{row.min}</td>
                       <td className="py-2.5 px-4 text-center font-mono">{row.max}</td>
                       <td className="py-2.5 px-4">{row.desc}</td>

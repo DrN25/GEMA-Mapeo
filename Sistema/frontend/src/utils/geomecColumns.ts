@@ -704,16 +704,12 @@ export const getCellClassName = (c: any, val: any) => {
             return `${base} text-slate-500 italic bg-navy-950/10 justify-center`;
         }
         if (c.key === "resistencia_isrm" && val) {
-            const isrmColors: Record<string, string> = {
-                r0: "text-rose-400 font-bold",
-                r1: "text-orange-400 font-bold",
-                r2: "text-amber-400 font-bold",
-                r3: "text-yellow-400 font-bold",
-                r4: "text-emerald-400 font-bold",
-                r5: "text-cyan-400 font-extrabold",
-                r6: "text-blue-400 font-extrabold",
-            };
-            return `${base} ${isrmColors[val.toLowerCase()] || "text-slate-400"} justify-center`;
+            const code = String(val).trim().toLowerCase();
+            const isrmClass =
+                code === "suelo" || code === "r0" || code === "r1" || code === "r2" || code === "r3" || code === "r4" || code === "r5" || code === "r6"
+                    ? `isrm-text isrm-${code} font-extrabold`
+                    : "text-slate-400";
+            return `${base} ${isrmClass} justify-center`;
         }
 
         return `${base} outline outline-1 outline-offset-[-2px] outline-dashed outline-indigo-500/35 bg-indigo-500/[0.03] text-indigo-300 font-semibold`;

@@ -492,7 +492,7 @@ export default function PltResumenTab({
           title: `${pal?.label ?? u.grupo} (${u.pct}%)`,
           value: u.ensayos,
           filterKey: u.grupo,
-          barClass: pal?.bar ?? 'bg-slate-500',
+          barClass: pal?.bar ?? 'litho-bar litho-desconocido',
           pct: u.pct,
           litoTop: u.lito_top,
           ucsProm: u.ucs_prom,
@@ -752,7 +752,7 @@ export default function PltResumenTab({
                     return (
                       <span
                         key={u.grupo}
-                        className={`h-full ${pal?.bar ?? 'bg-slate-500'}`}
+                        className={`h-full ${pal?.bar ?? 'litho-bar litho-desconocido'}`}
                         style={{ width: `${u.pct}%` }}
                       />
                     );

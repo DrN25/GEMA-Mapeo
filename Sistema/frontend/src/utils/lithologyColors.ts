@@ -3,6 +3,11 @@
  * y utilidades de contraste accesible (WCAG) para gráficos y etiquetas.
  */
 
+import {
+  UNIFIED_LITHO_UNIT_PALETTE,
+  normalizeLithologyUnitKey,
+} from './lithologyUnitPalette';
+
 export interface LithologyStyleEntry {
   name: string;
   bg: string;
@@ -105,51 +110,51 @@ export const LITHOLOGY_STYLES: Record<string, LithologyStyleEntry> = {
 export const LITHOLOGY_GROUP_COLORS: Record<LithologyGroupColor['key'], LithologyGroupColor> = {
   INTRUSIVOS: {
     key: 'INTRUSIVOS',
-    label: 'Intrusivos',
-    bg: '#FF6699',
-    text: '#000000',
-    solid: '#f43f5e',
-    fill: 'rgba(244, 63, 94, 0.22)',
+    label: UNIFIED_LITHO_UNIT_PALETTE.INTRUSIVOS.label,
+    bg: UNIFIED_LITHO_UNIT_PALETTE.INTRUSIVOS.hex,
+    text: UNIFIED_LITHO_UNIT_PALETTE.INTRUSIVOS.solidInk,
+    solid: UNIFIED_LITHO_UNIT_PALETTE.INTRUSIVOS.hex,
+    fill: UNIFIED_LITHO_UNIT_PALETTE.INTRUSIVOS.fill,
   },
   SEDIMENTARIOS: {
     key: 'SEDIMENTARIOS',
     label: 'Sedimentarios',
-    bg: '#BBFFFF',
-    text: '#000000',
-    solid: '#0ea5e9',
-    fill: 'rgba(14, 165, 233, 0.24)',
+    bg: UNIFIED_LITHO_UNIT_PALETTE.SEDIMENTARIOS.hex,
+    text: UNIFIED_LITHO_UNIT_PALETTE.SEDIMENTARIOS.solidInk,
+    solid: UNIFIED_LITHO_UNIT_PALETTE.SEDIMENTARIOS.hex,
+    fill: UNIFIED_LITHO_UNIT_PALETTE.SEDIMENTARIOS.fill,
   },
   METAMORFICAS: {
     key: 'METAMORFICAS',
-    label: 'Metamórficas',
-    bg: '#BBDD55',
-    text: '#000000',
-    solid: '#84cc16',
-    fill: 'rgba(132, 204, 22, 0.24)',
+    label: UNIFIED_LITHO_UNIT_PALETTE.METAMORFICAS.label,
+    bg: UNIFIED_LITHO_UNIT_PALETTE.METAMORFICAS.hex,
+    text: UNIFIED_LITHO_UNIT_PALETTE.METAMORFICAS.solidInk,
+    solid: UNIFIED_LITHO_UNIT_PALETTE.METAMORFICAS.hex,
+    fill: UNIFIED_LITHO_UNIT_PALETTE.METAMORFICAS.fill,
   },
   BRECHAS: {
     key: 'BRECHAS',
-    label: 'Brechas',
-    bg: '#FFDD99',
-    text: '#000000',
-    solid: '#f59e0b',
-    fill: 'rgba(245, 158, 11, 0.24)',
+    label: UNIFIED_LITHO_UNIT_PALETTE.BRECHAS.label,
+    bg: UNIFIED_LITHO_UNIT_PALETTE.BRECHAS.hex,
+    text: UNIFIED_LITHO_UNIT_PALETTE.BRECHAS.solidInk,
+    solid: UNIFIED_LITHO_UNIT_PALETTE.BRECHAS.hex,
+    fill: UNIFIED_LITHO_UNIT_PALETTE.BRECHAS.fill,
   },
   ENDOSKARN: {
     key: 'ENDOSKARN',
-    label: 'Endoskarn',
-    bg: '#7030A0',
-    text: '#FFFFFF',
-    solid: '#9333ea',
-    fill: 'rgba(147, 51, 234, 0.24)',
+    label: UNIFIED_LITHO_UNIT_PALETTE.ENDOSKARN.label,
+    bg: UNIFIED_LITHO_UNIT_PALETTE.ENDOSKARN.hex,
+    text: UNIFIED_LITHO_UNIT_PALETTE.ENDOSKARN.solidInk,
+    solid: UNIFIED_LITHO_UNIT_PALETTE.ENDOSKARN.hex,
+    fill: UNIFIED_LITHO_UNIT_PALETTE.ENDOSKARN.fill,
   },
   DESCONOCIDO: {
     key: 'DESCONOCIDO',
-    label: 'Sin clasificar',
-    bg: '#CBD5E1',
-    text: '#0F172A',
-    solid: '#94A3B8',
-    fill: 'rgba(148, 163, 184, 0.14)',
+    label: UNIFIED_LITHO_UNIT_PALETTE.DESCONOCIDO.label,
+    bg: UNIFIED_LITHO_UNIT_PALETTE.DESCONOCIDO.hex,
+    text: UNIFIED_LITHO_UNIT_PALETTE.DESCONOCIDO.solidInk,
+    solid: UNIFIED_LITHO_UNIT_PALETTE.DESCONOCIDO.hex,
+    fill: UNIFIED_LITHO_UNIT_PALETTE.DESCONOCIDO.fill,
   },
 };
 
@@ -164,18 +169,7 @@ const CHALCO_STYLE_OVERRIDES: Record<string, LithologyStyleEntry> = {
 };
 
 export function normalizeLithologyGroup(rawGroup: string | undefined | null): LithologyGroupColor['key'] {
-  const g = String(rawGroup || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .trim()
-    .toUpperCase();
-  if (!g) return 'DESCONOCIDO';
-  if (g.includes('ENDOSKARN') || g === 'ENDO') return 'ENDOSKARN';
-  if (g.includes('EXOSKARN') || g.includes('METAMORF') || g.includes('ALTERAD') || g === 'SKARN') return 'METAMORFICAS';
-  if (g.includes('INTRUS')) return 'INTRUSIVOS';
-  if (g.includes('SEDIMENT') || g.includes('CARBONAT')) return 'SEDIMENTARIOS';
-  if (g.includes('BRECH')) return 'BRECHAS';
-  return 'DESCONOCIDO';
+  return normalizeLithologyUnitKey(rawGroup);
 }
 
 export function resolveLithologyStyleEntry(
