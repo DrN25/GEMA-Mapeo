@@ -686,14 +686,14 @@ export default function PltInteractiveRegistro({
           </div>
 
           {activeHeader ? (
-            <dl className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-3 lg:grid-cols-6">
-              <div>
+            <dl className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-start lg:justify-between lg:gap-x-6 lg:gap-y-3">
+              <div className="min-w-0">
                 <dt className="text-[10px] font-bold uppercase text-slate-400">Nivel</dt>
                 <dd className="mt-0.5 font-mono font-bold text-slate-100">
                   {activeHeader.nivel ?? '—'}
                 </dd>
               </div>
-              <div>
+              <div className="min-w-0">
                 <dt className="text-[10px] font-bold uppercase text-slate-400">Campaña</dt>
                 <dd className="mt-0.5 font-mono font-bold text-slate-100">
                   {activeHeader.campania
@@ -701,7 +701,7 @@ export default function PltInteractiveRegistro({
                     : '—'}
                 </dd>
               </div>
-              <div className="col-span-2">
+              <div className="col-span-2 min-w-0 sm:col-span-2 lg:col-span-1">
                 <dt className="text-[10px] font-bold uppercase text-slate-400">
                   Litología de Ventana
                 </dt>
@@ -724,11 +724,11 @@ export default function PltInteractiveRegistro({
                   )}
                 </dd>
               </div>
-              <div>
+              <div className="min-w-0">
                 <dt className="text-[10px] font-bold uppercase text-slate-400">
                   Este / Norte (From)
                 </dt>
-                <dd className="mt-0.5 font-mono text-[11px] font-semibold text-slate-200">
+                <dd className="mt-0.5 font-mono text-[11px] font-semibold text-slate-200 tabular-nums whitespace-nowrap">
                   {activeHeader.este_from !== null && activeHeader.este_from !== undefined && String(activeHeader.este_from).trim() !== ''
                     ? Number(activeHeader.este_from).toFixed(2)
                     : '—'}{' '}
@@ -738,11 +738,11 @@ export default function PltInteractiveRegistro({
                     : '—'}
                 </dd>
               </div>
-              <div>
+              <div className="min-w-0">
                 <dt className="text-[10px] font-bold uppercase text-slate-400">
                   Dureza / UCS Campo
                 </dt>
-                <dd className="mt-0.5 font-mono font-bold text-slate-100">
+                <dd className="mt-0.5 font-mono font-bold text-slate-100 whitespace-nowrap">
                   {activeHeader.ucs_mpa
                     ? `${activeHeader.ucs_mpa} MPa`
                     : activeHeader.resistencia_ucs || '—'}
@@ -773,7 +773,7 @@ export default function PltInteractiveRegistro({
               <Box size={16} />
             </span>
             <h3 className="text-xs font-black uppercase tracking-wider text-slate-100">
-              2. Lote Compartido y Clasificación Litológica
+              2. Datos del lote de muestras y clasificación litológica
             </h3>
           </div>
         </div>
@@ -1052,8 +1052,16 @@ export default function PltInteractiveRegistro({
             </div>
           ) : (
             <div className="space-y-4">
-              {/* Tarjetas elevadas con selección inequívoca y botones accesibles sin anidamiento */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {/* Contenedor propio para el selector de muestras: separa físicamente la tira A–D del editor inferior */}
+              <div className="plt-section-card rounded-xl border p-3">
+                <div className="mb-2.5 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span>Muestras de la celda</span>
+                  <span className="font-medium normal-case tracking-normal opacity-80">
+                    Selecciona o arrastra para reordenar
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {computedRows.map((row, idx) => {
                   const isActive = idx === selectedIdx;
                   const isDragging = idx === dragIdx;
@@ -1061,17 +1069,12 @@ export default function PltInteractiveRegistro({
                   const blank = isSpecimenBlank(row);
                   const letter = row.muestra || getNextAlphabetLetter([], idx);
                   const rot = String(row.tipo_fractura || '').trim().toUpperCase();
-                  const accentBar =
-                    rot === 'M'
-                      ? 'border-l-emerald-500'
-                      : rot === 'E'
-                      ? 'border-l-amber-500'
-                      : rot === 'C' || rot === 'M-E' || rot === 'E-M'
-                      ? 'border-l-violet-500'
-                      : 'border-l-slate-500';
 
                   const valL = row.muestra_valida_longitud;
                   const valW = row.muestra_valida_ancho;
+                  const hasValidity = Boolean(valL && valW);
+                  const isGeomValid = valL === 'SÍ' && valW === 'SÍ';
+
                   const dimsLabel =
                     typeof row.espesor_d === 'number' || typeof row.ancho_w === 'number'
                       ? `${row.espesor_d ?? '—'}×${row.longitud_l ?? '—'}×${row.ancho_w ?? '—'}`
@@ -1099,18 +1102,18 @@ export default function PltInteractiveRegistro({
                         setDragIdx(null);
                         setDragOverIdx(null);
                       }}
-                      className={`group flex flex-col justify-between gap-2 rounded-xl border-2 border-l-4 ${accentBar} p-2.5 text-left transition-all ${
+                      className={`group flex flex-col justify-between overflow-hidden rounded-xl border text-left transition-all duration-150 ${
                         isDragging ? 'opacity-50 scale-[0.98]' : ''
                       } ${
                         isDragOver
                           ? 'border-sky-400 ring-2 ring-sky-400/50 bg-sky-500/10'
                           : isActive
-                          ? 'plt-sample-card-active ring-2 ring-violet-500/35'
+                          ? 'plt-sample-card-active border-2 ring-2 ring-violet-500/20'
                           : 'plt-sample-card'
                       }`}
                     >
-                      {/* Cabecera: selector clicable + botón basura hermano (sin elementos interactivos anidados) */}
-                      <div className="flex items-center justify-between gap-1.5">
+                      {/* Cabecera contenida: selector clicable + botón basura hermano */}
+                      <div className="plt-sample-head flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5">
                         <button
                           type="button"
                           aria-pressed={isActive}
@@ -1118,15 +1121,15 @@ export default function PltInteractiveRegistro({
                             setSelectedIdx(idx);
                             setShowSpecimenOverride(false);
                           }}
-                          className="flex items-center gap-1.5 min-w-0 flex-1 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-md"
+                          className="flex items-center gap-1.5 min-w-0 flex-1 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-md py-0.5"
                         >
                           <GripVertical
                             size={13}
-                            className="shrink-0 cursor-grab text-slate-400 active:cursor-grabbing"
+                            className="shrink-0 cursor-grab text-slate-400 opacity-55 transition-opacity group-hover:opacity-100 active:cursor-grabbing"
                             aria-hidden="true"
                           />
                           <span
-                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-black ${
+                            className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-md font-mono text-xs font-black transition-colors ${
                               isActive
                                 ? 'bg-violet-600 text-white shadow-sm'
                                 : 'plt-toggle-idle border'
@@ -1134,7 +1137,7 @@ export default function PltInteractiveRegistro({
                           >
                             {letter}
                           </span>
-                          <span className="truncate font-mono text-sm font-black tracking-tight text-slate-100">
+                          <span className="truncate font-mono text-base font-black tracking-tight text-slate-100">
                             {row.codigo_muestra || `${activeWindowCelda || ''}-${letter}`}
                           </span>
                           {isActive && (
@@ -1153,13 +1156,13 @@ export default function PltInteractiveRegistro({
                               : `Eliminar ${row.codigo_muestra || letter} (pide confirmación)`
                           }
                           aria-label={`Eliminar ${row.codigo_muestra || letter}`}
-                          className="shrink-0 rounded-md p-1 text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300 cursor-pointer"
+                          className="plt-btn-rose shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-lg border transition-colors cursor-pointer"
                         >
                           <Trash2 size={13} />
                         </button>
                       </div>
 
-                      {/* Cuerpo seleccionable */}
+                      {/* Cuerpo seleccionable: geometría arriba + tríada equilibrada (P / Is50 / UCS) + clasificación nativa */}
                       <button
                         type="button"
                         tabIndex={-1}
@@ -1167,62 +1170,89 @@ export default function PltInteractiveRegistro({
                           setSelectedIdx(idx);
                           setShowSpecimenOverride(false);
                         }}
-                        className="w-full space-y-2 text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-violet-500 rounded-lg"
+                        className="flex flex-1 flex-col justify-between text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
                       >
-                        <div className="plt-sample-metrics grid grid-cols-2 gap-1.5 rounded-lg border px-2 py-1.5 font-mono text-[10px]">
-                          <div className="truncate">
-                            <span className="text-slate-400">D·L·W </span>
-                            <strong className="text-slate-100">{dimsLabel}</strong>
-                          </div>
-                          <div className="text-right truncate">
-                            <span className="text-slate-400">P </span>
-                            <strong className="text-slate-100">
-                              {typeof row.fuerza_p === 'number' ? `${row.fuerza_p} kN` : '—'}
+                        {/* Línea geométrica D×L×W̄ + validez L/W */}
+                        <div className="flex items-center justify-between gap-2 px-3 py-1.5 font-mono text-[10.5px] tabular-nums">
+                          <span className="truncate text-slate-400" title="Espesor D × Longitud L × Ancho promedio W̄ (cm)">
+                            <span className="mr-1 text-[9.5px] font-semibold">D·L·W̄</span>
+                            <strong className="font-bold text-slate-100">{dimsLabel}</strong>
+                            {dimsLabel !== '—' && <span className="ml-0.5 text-[9.5px] opacity-75">cm</span>}
+                          </span>
+
+                          <span
+                            className={`shrink-0 inline-flex items-center gap-0.5 font-bold ${
+                              hasValidity
+                                ? isGeomValid
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-rose-600 dark:text-rose-400'
+                                : 'text-slate-400'
+                            }`}
+                            title="Validez geométrica Longitud (L ≥ D) y Ancho (0.3W < D < W)"
+                          >
+                            {hasValidity ? (
+                              isGeomValid ? (
+                                <CheckCircle2 size={10} />
+                              ) : (
+                                <AlertTriangle size={10} />
+                              )
+                            ) : null}
+                            <span>L/W:{hasValidity ? (isGeomValid ? 'SÍ' : 'NO') : '—'}</span>
+                          </span>
+                        </div>
+
+                        {/* Tríada equilibrada P | Is(50) | UCS más protagonista y con igual peso visual */}
+                        <div className="plt-sample-triad grid grid-cols-3 border-t font-mono tabular-nums">
+                          <div className="px-2 py-2.5 text-center">
+                            <span className="block text-[9.5px] font-bold tracking-wider text-slate-400">
+                              <span className="uppercase">P</span> (kN)
+                            </span>
+                            <strong className="mt-0.5 block text-[15px] leading-tight font-black text-slate-100">
+                              {typeof row.fuerza_p === 'number' ? row.fuerza_p : '—'}
                             </strong>
                           </div>
-                          <div className="truncate">
-                            <span className="text-slate-400">Is50 </span>
-                            <strong className="text-sky-600 dark:text-sky-300">
+                          <div className="px-2 py-2.5 text-center">
+                            <span className="block text-[9.5px] font-bold tracking-wider text-slate-400">
+                              <span className="uppercase">Is50</span> (MPa)
+                            </span>
+                            <strong className="mt-0.5 block text-[15px] leading-tight font-black text-sky-600 dark:text-sky-300">
                               {typeof row.is_50 === 'number' ? row.is_50.toFixed(2) : '—'}
                             </strong>
                           </div>
-                          <div className="text-right truncate">
-                            <span className="text-slate-400">UCS </span>
-                            <strong className="text-amber-600 dark:text-amber-300">
-                              {typeof row.ucs === 'number' ? `${row.ucs.toFixed(1)}` : '—'}
+                          <div className="px-2 py-2.5 text-center">
+                            <span className="block text-[9.5px] font-bold tracking-wider text-slate-400">
+                              <span className="uppercase">UCS</span> (MPa)
+                            </span>
+                            <strong className="mt-0.5 block text-[15px] leading-tight font-black text-amber-600 dark:text-amber-300">
+                              {typeof row.ucs === 'number' ? row.ucs.toFixed(1) : '—'}
                             </strong>
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-between gap-1 text-[10px] font-mono">
+                        {/* Pie de clasificación usando el mismo estilo de Dirección / Fractura que la sección inferior + ISRM */}
+                        <div className="plt-sample-footer flex items-center justify-between gap-1.5 border-t px-2.5 py-1.5 text-[10px] font-mono">
                           <div className="flex items-center gap-1 min-w-0">
                             <span
-                              className={`rounded border px-1.5 py-0.5 font-extrabold ${
+                              className={`rounded border px-1.5 py-0.5 font-extrabold shadow-xs ${
                                 rot === 'M'
-                                  ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                                  : rot === 'E'
-                                  ? 'border-amber-500/35 bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                                  ? 'border-emerald-500 bg-emerald-600 text-white'
                                   : rot
-                                  ? 'border-violet-500/35 bg-violet-500/15 text-violet-700 dark:text-violet-300'
+                                  ? 'border-amber-500 bg-amber-600 text-white'
                                   : 'plt-toggle-idle'
                               }`}
+                              title="Tipo de fractura"
                             >
                               {rot || '—'}
                             </span>
-                            <span className="rounded border border-sky-500/25 bg-sky-500/10 px-1.5 py-0.5 font-bold text-sky-700 dark:text-sky-300">
-                              {row.direccion_rotura || '—'}
-                            </span>
                             <span
-                              className={`font-bold ${
-                                valL === 'SÍ' && valW === 'SÍ'
-                                  ? 'text-emerald-600 dark:text-emerald-400'
-                                  : valL === 'NO' || valW === 'NO'
-                                  ? 'text-rose-600 dark:text-rose-400'
-                                  : 'text-slate-400'
+                              className={`rounded border px-1.5 py-0.5 font-bold shadow-xs ${
+                                row.direccion_rotura
+                                  ? 'border-sky-500 bg-sky-600 text-white'
+                                  : 'plt-toggle-idle'
                               }`}
-                              title="Validez geométrica Longitud (L≥D) y Ancho (0.3W<D<W)"
+                              title="Dirección de rotura"
                             >
-                              L/W:{valL && valW ? (valL === 'SÍ' && valW === 'SÍ' ? 'SÍ' : 'NO') : '—'}
+                              {row.direccion_rotura || '—'}
                             </span>
                           </div>
 
@@ -1230,6 +1260,7 @@ export default function PltInteractiveRegistro({
                             className={`shrink-0 rounded border px-1.5 py-0.5 font-black ${isrmBadge(
                               row.resistencia_isrm
                             )}`}
+                            title="Índice de resistencia ISRM"
                           >
                             {row.resistencia_isrm || '—'}
                           </span>
@@ -1238,6 +1269,7 @@ export default function PltInteractiveRegistro({
                     </article>
                   );
                 })}
+                </div>
               </div>
 
             {/* Editor Visual del Ensayo Activo (altura balanceada entre ambas columnas) */}
@@ -1833,13 +1865,13 @@ export default function PltInteractiveRegistro({
           ================================================================ */}
       {computedRows.length > 0 && (
         <section
-          aria-label="Muestras y rotura por espécimen"
+          aria-label="Tabla de registro del lote de muestras"
           className="plt-section-card rounded-2xl border p-4 sm:p-5 space-y-4 shadow-sm"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/80 pb-3">
             <div className="flex items-center gap-2.5">
               <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
-                Muestras y rotura por espécimen
+                Tabla de registro del lote de muestras
               </h4>
               <span className="rounded-md border border-navy-800 bg-navy-900/50 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-400">
                 {computedRows.length} {computedRows.length === 1 ? 'ensayo' : 'ensayos'}
@@ -1877,22 +1909,22 @@ export default function PltInteractiveRegistro({
           </div>
 
           <div className="plt-table-shell overflow-x-auto rounded-xl border">
-            <table className="w-full min-w-[920px] text-left text-xs">
+            <table className="w-full min-w-[820px] text-left text-xs">
               <thead className="plt-table-head text-xs font-bold">
                 <tr>
-                  <th className="w-20 px-2.5 py-2.5">Muestra</th>
-                  <th className="min-w-28 px-2.5 py-2.5">Código</th>
-                  <th className="min-w-24 px-2 py-2.5 text-right">D (cm)</th>
-                  <th className="min-w-24 px-2 py-2.5 text-right">L (cm)</th>
-                  <th className="min-w-24 px-2 py-2.5 text-right">W1 (cm)</th>
-                  <th className="min-w-24 px-2 py-2.5 text-right">W2 (cm)</th>
-                  <th className="min-w-24 px-2 py-2.5 text-right">P (kN)</th>
-                  <th className="min-w-28 px-2 py-2.5">Dirección</th>
-                  <th className="min-w-28 px-2 py-2.5">Fractura</th>
-                  <th className="min-w-20 px-2.5 py-2.5 text-right">Is(50)</th>
-                  <th className="min-w-20 px-2.5 py-2.5 text-right">UCS</th>
-                  <th className="w-16 px-2.5 py-2.5 text-center">ISRM</th>
-                  <th className="w-14 px-2.5 py-2.5 text-center">Acción</th>
+                  <th className="w-16 px-2 py-2.5 text-center">Muestra</th>
+                  <th className="w-24 px-2 py-2.5 text-center">Código</th>
+                  <th className="w-20 px-1.5 py-2.5 text-center">D (cm)</th>
+                  <th className="w-20 px-1.5 py-2.5 text-center">L (cm)</th>
+                  <th className="w-20 px-1.5 py-2.5 text-center">W1 (cm)</th>
+                  <th className="w-20 px-1.5 py-2.5 text-center">W2 (cm)</th>
+                  <th className="w-20 px-1.5 py-2.5 text-center">P (kN)</th>
+                  <th className="w-24 px-1.5 py-2.5 text-center">Dirección</th>
+                  <th className="w-24 px-1.5 py-2.5 text-center">Fractura</th>
+                  <th className="w-16 px-2 py-2.5 text-center">Is(50)</th>
+                  <th className="w-16 px-2 py-2.5 text-center">UCS</th>
+                  <th className="w-14 px-2 py-2.5 text-center">ISRM</th>
+                  <th className="w-14 px-2 py-2.5 text-center">Acción</th>
                 </tr>
               </thead>
               <tbody>

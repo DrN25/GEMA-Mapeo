@@ -204,42 +204,91 @@
   border-color: #cbd5e1;
 }
 
-/* Bandeja contenedora de tarjetas de muestra + Tarjetas con contraste alto y selección protagonista */
+/* Tarjetas de muestra: azul-índigo intermedio (entre celeste y morado) para inactivas, violeta Mapeo para la activa */
 .plt-sample-card {
-  background-color: #0f1c33;
-  border-color: #294066;
+  background-color: #102042;
+  border-color: #315394;
 }
 .plt-sample-card:hover {
-  border-color: #7c3aed;
-  background-color: #152544;
+  border-color: #6085d4;
+  background-color: #152952;
 }
 .plt-sample-card-active {
-  background-color: #1b163d;
-  border-color: #8b5cf6;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.45);
+  background-color: #1d1642;
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.42), 0 8px 20px rgba(2, 6, 23, 0.52);
 }
 .light .plt-sample-card {
-  background-color: #ffffff;
-  border-color: #94a3b8;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  background-color: #dde8fd;
+  border-color: #82a9f0;
 }
 .light .plt-sample-card:hover {
-  border-color: #6d28d9;
-  background-color: #faf9ff;
+  border-color: #4f79d9;
+  background-color: #e6effe;
 }
 .light .plt-sample-card-active {
-  background-color: #f4efff;
+  background-color: #f4eeff;
   border-color: #6d28d9;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 0 0 1px rgba(109, 40, 217, 0.30), 0 8px 18px rgba(109, 40, 217, 0.16);
 }
 
-.plt-sample-metrics {
-  background-color: #091325;
-  border-color: #1e3252;
+.plt-sample-head {
+  background-color: #152954;
+  border-color: #29467e;
 }
-.light .plt-sample-metrics {
-  background-color: #eef3f9;
-  border-color: #cbd5e1;
+.plt-sample-card-active .plt-sample-head {
+  background-color: #2a2060;
+  border-color: rgba(167, 139, 250, 0.42);
+}
+.light .plt-sample-head {
+  background-color: #cadbfa;
+  border-color: #9cbbf3;
+}
+.light .plt-sample-card-active .plt-sample-head {
+  background-color: #e7dcff;
+  border-color: #c4b0f6;
+}
+
+.plt-sample-triad {
+  border-color: #29467e;
+}
+.plt-sample-triad > * + * {
+  border-left: 1px solid #29467e;
+}
+.plt-sample-card-active .plt-sample-triad {
+  border-color: rgba(167, 139, 250, 0.30);
+}
+.plt-sample-card-active .plt-sample-triad > * + * {
+  border-left: 1px solid rgba(167, 139, 250, 0.30);
+}
+.light .plt-sample-triad {
+  border-color: #acc6f5;
+}
+.light .plt-sample-triad > * + * {
+  border-left: 1px solid #acc6f5;
+}
+.light .plt-sample-card-active .plt-sample-triad {
+  border-color: #d6c8fa;
+}
+.light .plt-sample-card-active .plt-sample-triad > * + * {
+  border-left: 1px solid #d6c8fa;
+}
+
+.plt-sample-footer {
+  background-color: #0c1936;
+  border-color: #29467e;
+}
+.plt-sample-card-active .plt-sample-footer {
+  background-color: #161036;
+  border-color: rgba(167, 139, 250, 0.30);
+}
+.light .plt-sample-footer {
+  background-color: #d2e0fb;
+  border-color: #acc6f5;
+}
+.light .plt-sample-card-active .plt-sample-footer {
+  background-color: #ede4ff;
+  border-color: #d6c8fa;
 }
 
 /* Campos autocalculados estilo ComputedField de Logueo */

@@ -215,10 +215,10 @@ export default function PltBlockDiagram({
     const ratioL =
       numL && numD ? Math.max(0.85, Math.min(2.4, numL / Math.max(numD, 0.1))) : 1.7;
 
-    const vbW = large ? 460 : 284;
-    const vbH = large ? 228 : 166;
+    const vbW = large ? 320 : 284;
+    const vbH = large ? 196 : 166;
 
-    const scale = large ? 1.24 : 0.92;
+    const scale = large ? 1.05 : 0.92;
     const boxW = Math.round(Math.min(126, Math.max(64, 62 * ratioW)) * scale);
     const boxH = Math.round(
       Math.min(68, Math.max(36, 68 / Math.max(0.9, ratioW * 0.58))) * scale
@@ -246,7 +246,7 @@ export default function PltBlockDiagram({
       <svg
         viewBox={`0 0 ${vbW} ${vbH}`}
         className={`w-full select-none rounded-lg border ${
-          large ? 'max-h-[240px]' : 'max-h-[172px]'
+          large ? 'h-full max-h-[205px]' : 'max-h-[172px]'
         }`}
         style={{ background: wellBg, borderColor: wellBorder }}
         role="img"
@@ -512,7 +512,7 @@ export default function PltBlockDiagram({
   const renderInspectorPanel = (compact: boolean) => {
     const detail = activePart ? inspectDetails[activePart] : null;
     return (
-      <div className="plt-inspector-box rounded-xl border p-2.5 space-y-2">
+      <div className={`plt-inspector-box rounded-xl border p-2.5 flex flex-col justify-start gap-2.5 ${compact ? '' : 'h-full'}`}>
         <div className="flex flex-wrap items-center justify-between gap-1.5">
           <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
             <MousePointerClick size={11} className="text-sky-500" />
@@ -648,7 +648,7 @@ export default function PltBlockDiagram({
         </div>
 
         {/* Gauge 2: Longitud mínima al borde libre */}
-        <div className="space-y-1.5 border-t border-navy-800/40 pt-3">
+        <div className="space-y-1 border-t border-navy-800/40 pt-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-slate-200">
               Longitud Libre al Borde <span className="font-mono text-slate-400">(L ≥ D · L/2 ≥ 0.5·D)</span>
@@ -899,18 +899,18 @@ export default function PltBlockDiagram({
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="plt-modal-panel flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border shadow-2xl"
+              className="plt-modal-panel flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border shadow-2xl"
             >
-              <div className="plt-modal-header flex items-center justify-between gap-3 border-b px-5 py-3.5">
+              <div className="plt-modal-header flex items-center justify-between gap-3 border-b px-4 py-2.5">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="rounded-lg border border-sky-500/35 bg-sky-500/15 p-2 text-sky-500">
-                    <Ruler size={18} />
+                  <span className="rounded-lg border border-sky-500/35 bg-sky-500/15 p-1.5 text-sky-500">
+                    <Ruler size={17} />
                   </span>
                   <div>
                     <h3 className="text-sm font-black uppercase tracking-wider text-slate-100">
                       Geometría e Inspección de Probeta PLT Irregular
                     </h3>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-[11px] text-slate-400">
                       Norma ASTM D5731 / ISRM · {codigoMuestra || 'Ensayo actual'}
                     </p>
                   </div>
@@ -921,28 +921,34 @@ export default function PltBlockDiagram({
                 <button
                   type="button"
                   onClick={() => setFullscreen(false)}
-                  className="plt-toggle-idle rounded-lg border p-2 transition-colors cursor-pointer"
+                  className="plt-toggle-idle rounded-lg border p-1.5 transition-colors cursor-pointer"
                   aria-label="Cerrar modal"
                 >
-                  <X size={18} />
+                  <X size={17} />
                 </button>
               </div>
 
-              <div className="plt-workwell grid gap-4 overflow-y-auto p-4 sm:p-5 lg:grid-cols-12 items-start">
-                {/* Columna Izquierda: Perspectiva 3D + Inspector Fijo + Ventanas Normativas nítidas */}
-                <div className="space-y-4 lg:col-span-7">
-                  <div className="plt-section-card rounded-xl border p-4 space-y-3">
+              <div className="plt-workwell grid gap-3 overflow-y-auto p-3.5 sm:p-4 lg:grid-cols-12 items-start">
+                {/* Columna Izquierda: Perspectiva 3D con Inspector lateral + Ventanas Normativas compactas */}
+                <div className="space-y-3 lg:col-span-7">
+                  <div className="plt-section-card rounded-xl border p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-300">
                       <span>1. Perspectiva Isométrica 3D y Puntas ASTM (60°)</span>
                       <span className="font-mono text-sky-500">
                         {fractura ? `Rotura ${fractura}` : 'Sin rotura'}
                       </span>
                     </div>
-                    {renderIsoSvg(true)}
-                    {renderInspectorPanel(false)}
+                    <div className="grid gap-3 md:grid-cols-12 items-stretch">
+                      <div className="md:col-span-7 flex items-center justify-center">
+                        {renderIsoSvg(true)}
+                      </div>
+                      <div className="md:col-span-5">
+                        {renderInspectorPanel(false)}
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="plt-section-card rounded-xl border p-4 space-y-3">
+                  <div className="plt-section-card rounded-xl border p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-300">
                       <span>2. Ventanas Normativas de Geometría</span>
                       <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-500">
@@ -950,7 +956,7 @@ export default function PltBlockDiagram({
                       </span>
                     </div>
 
-                    <div className="plt-subblock-surface rounded-xl border p-3.5">
+                    <div className="plt-subblock-surface rounded-xl border p-3">
                       {renderNormativeGauges()}
                     </div>
 
@@ -988,13 +994,13 @@ export default function PltBlockDiagram({
                 </div>
 
                 {/* Columna Derecha: Ajuste Sincronizado + Cálculo Geomecánico */}
-                <div className="space-y-4 lg:col-span-5">
-                  <div className="plt-section-card rounded-xl border p-4 space-y-3">
+                <div className="space-y-3 lg:col-span-5">
+                  <div className="plt-section-card rounded-xl border p-3.5 space-y-2.5">
                     <h4 className="text-xs font-black uppercase tracking-wider text-slate-300">
                       Ajuste Numérico Sincronizado
                     </h4>
-                    <div className="plt-subblock-surface rounded-xl border p-3 space-y-3">
-                      <div className="grid grid-cols-2 gap-2.5">
+                    <div className="plt-subblock-surface rounded-xl border p-2.5 space-y-2.5">
+                      <div className="grid grid-cols-2 gap-2">
                         <PltNumericField
                           field="espesor_d"
                           label="Espesor D"
@@ -1114,11 +1120,11 @@ export default function PltBlockDiagram({
                     </div>
                   </div>
 
-                  <div className="plt-section-card rounded-xl border p-4 space-y-3 text-xs">
+                  <div className="plt-section-card rounded-xl border p-3.5 space-y-2.5 text-xs">
                     <h4 className="text-xs font-black uppercase tracking-wider text-slate-300">
                       Cálculo Geomecánico en Vivo
                     </h4>
-                    <div className="plt-subblock-surface rounded-xl border p-3 space-y-1.5 font-mono text-[11px]">
+                    <div className="plt-subblock-surface rounded-xl border p-2.5 space-y-1 font-mono text-[11px]">
                       <FormulaTooltipTrigger
                         formulaId="plt_ancho_w"
                         params={{ w1: numW1 ?? '—', w2: numW2 ?? '—', val: numW !== null ? numW.toFixed(2) : '—' }}
