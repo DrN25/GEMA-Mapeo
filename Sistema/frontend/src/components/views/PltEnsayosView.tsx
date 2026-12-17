@@ -1,20 +1,16 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import * as XLSX from 'xlsx';
-import {
-  Download,
-  FileSpreadsheet,
-  Layers,
-  Plus,
-  Search,
-  ShieldAlert,
-  Table2,
-} from 'lucide-react';
+import { AlertTriangle, FlaskConical, Layers, Plus, X } from 'lucide-react';
 import PltExcelImportModal from '../modals/PltExcelImportModal';
-import { VirtualizedGrid, type CellAlertInfo } from '../../features/grid';
+import BaseEditableGrid from '../Common/BaseEditableGrid';
+import GeotechModuleLayout from '../Layout/GeotechModuleLayout';
+import { dispatchFocusGridCell } from '../Common/grid/types';
 import PltResumenTab from '../../features/plt/PltResumenTab';
 import PltExplorerTab from '../../features/plt/PltExplorerTab';
 import PltQaqcTab from '../../features/plt/PltQaqcTab';
 import PltInteractiveRegistro from '../../features/plt/PltInteractiveRegistro';
+import { getPltTableColumns, type PltEnrichedRow } from '../../features/plt/pltTableColumns';
 import {
   fetchVentanasPicker,
   type PltPickerItem,
@@ -22,10 +18,12 @@ import {
 } from '../../features/plt/pltApi';
 import type { PltSubTab } from '../Layout/Sidebar';
 import type { WindowHeader } from '../../utils/rmrCalculator';
-import type { QaQcAlert } from '../../utils/qaQcRules';
+import type { QaQcAlert } from '../../types/validation';
 import { getCampaniaYear } from '../../utils/campaniasCatalog';
 import {
   PLT_COLUMN_DEFS as COLS,
+  CAT_DIRECCION_ROTURA,
+  CAT_TIPO_FRACTURA,
   ISRM_TABLE,
   applyLitoCascade,
   applyPltFormulas,
@@ -34,6 +32,33 @@ import {
 } from '../../utils/geomecColumns';
 
 export type { PltSubTab };
+
+const EDITABLE_PLT_FIELDS = [
+  'celda_mapeo',
+  'muestra',
+  'campana',
+  'fecha_ensayo',
+  'ejecutado_por',
+  'tipo_ensayo',
+  'nivel',
+  'litologia_1',
+  'litologia_2',
+  'litologia_3',
+  'este',
+  'norte',
+  'elevacion',
+  'espesor_d',
+  'longitud_l',
+  'ancho_w1',
+  'ancho_w2',
+  'fuerza_p',
+  'direccion_rotura',
+  'tipo_fractura',
+  'factor_conversion_k',
+  'sector_geotecnico',
+  'zona_mapeo',
+  'observaciones',
+] as const;
 
 interface PltEnsayosViewProps {
   apiBase?: string;
@@ -51,6 +76,7 @@ interface PltEnsayosViewProps {
   onImportToCell?: (celda: string, rows: any[]) => void;
   onOpenCell?: (celda: string) => Promise<void> | void;
   onResetToMapeoCell?: () => Promise<void> | void;
+  onTableModeChange?: (isTable: boolean) => void;
 }
 
 export default function PltEnsayosView({
@@ -69,6 +95,7 @@ export default function PltEnsayosView({
   onImportToCell,
   onOpenCell,
   onResetToMapeoCell,
+  onTableModeChange,
 }: PltEnsayosViewProps) {
   const [internalSubTab, setInternalSubTab] = useState<PltSubTab>('resumen');
   const activeSubTab = controlledSubTab ?? internalSubTab;
@@ -77,18 +104,29 @@ export default function PltEnsayosView({
     else setInternalSubTab(tab);
   };
 
-  // Vista principal de Registro por Celda: interactiva (como LGG), con toggle a Tabla (+ QA/QC)
+  // Vista principal: interactiva, con conmutador a Vista Tabla idéntica a GEMA Logueo
   const [viewMode, setViewMode] = useState<'interactivo' | 'tabla'>('interactivo');
-  const [tableSubTab, setTableSubTab] = useState<'tabla' | 'qaqc'>('tabla');
+  const [tableSubTab, setTableSubTab] = useState<'plt' | 'qaqc'>('plt');
+  const [showKpis, setShowKpis] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
+  const [selectedRowIndex, setSelectedRowIndex] = useState<number | null>(0);
 
   const [explorerPreset, setExplorerPreset] = useState<Partial<PltSearchParams> | null>(null);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
+  const [showExtraAssayModal, setShowExtraAssayModal] = useState(false);
 
-  // Picker global de todas las ventanas (~9,167 celdas de Ferrobamba + Chalcobamba)
+  // Avisar a App.tsx si estamos en modo tabla full-height (igual a Logueo GeotechModuleLayout)
+  useEffect(() => {
+    onTableModeChange?.(activeSubTab === 'registro' && viewMode === 'tabla');
+    return () => onTableModeChange?.(false);
+  }, [activeSubTab, viewMode, onTableModeChange]);
+
+  // Picker global de ventanas
   const [pickerCells, setPickerCells] = useState<PltPickerItem[]>([]);
   const [pickerLoading, setPickerLoading] = useState(false);
 
   useEffect(() => {
+    if (activeSubTab !== 'registro' || pickerCells.length > 0) return;
     const controller = new AbortController();
     setPickerLoading(true);
     fetchVentanasPicker(apiBase, controller.signal)
@@ -97,16 +135,13 @@ export default function PltEnsayosView({
           setPickerCells(items);
         }
       })
-      .catch(() => {
-        // No pisar pickerCells con knownCells: mergedPickerCells usa knownCells solo como fallback temporal
-      })
+      .catch(() => {})
       .finally(() => {
         if (!controller.signal.aborted) setPickerLoading(false);
       });
     return () => controller.abort();
-  }, [apiBase, activeSubTab === 'registro' && pickerCells.length === 0]);
+  }, [apiBase, activeSubTab, pickerCells.length]);
 
-  // Asegurar que las celdas conocidas locales también aparezcan si aún no están en BD
   const mergedPickerCells = useMemo(() => {
     if (pickerCells.length === 0) {
       return knownCells.map((c) => ({ codigo: c, proyecto: null, sector: null, nivel: null }));
@@ -123,25 +158,41 @@ export default function PltEnsayosView({
     return extras.length > 0 ? [...extras, ...pickerCells] : pickerCells;
   }, [pickerCells, knownCells]);
 
-  // Filtro rápido exclusivamente local para la grilla editable en Vista Tabla
+  // Filtros locales estilo GeotechModuleLayout (Logueo)
   const [localSearch, setLocalSearch] = useState('');
-  const [localFractura, setLocalFractura] = useState<'' | 'M' | 'E' | 'C'>('');
+  const [localFractura, setLocalFractura] = useState('');
+  const [localDireccion, setLocalDireccion] = useState('');
+  const [localIsrm, setLocalIsrm] = useState('');
 
+  // Escucha de enfoque programático desde ValidationPanel / App.tsx cuando estamos en Vista Tabla
   useEffect(() => {
     const onFocusPlt = (evt: Event) => {
-      const detail = (evt as CustomEvent<{ rowIndex?: number }>).detail;
-      if (!detail) return;
-      if (viewMode === 'tabla' && tableSubTab === 'qaqc') {
-        setTableSubTab('tabla');
+      const detail = (evt as CustomEvent<{ rowIndex?: number; colKey?: string; openEditor?: boolean }>).detail;
+      if (!detail || viewMode !== 'tabla') return;
+      if (tableSubTab === 'qaqc') {
+        setTableSubTab('plt');
       }
-      if (typeof detail.rowIndex === 'number' && (localSearch || localFractura)) {
+      if (typeof detail.rowIndex === 'number' && (localSearch || localFractura || localDireccion || localIsrm)) {
         setLocalSearch('');
         setLocalFractura('');
+        setLocalDireccion('');
+        setLocalIsrm('');
+      }
+      if (typeof detail.rowIndex === 'number') {
+        setSelectedRowIndex(detail.rowIndex);
+        setTimeout(() => {
+          dispatchFocusGridCell({
+            idPrefix: 'plt',
+            rowIndex: detail.rowIndex!,
+            colKey: detail.colKey || 'espesor_d',
+            openEditor: detail.openEditor !== false,
+          });
+        }, 70);
       }
     };
     window.addEventListener('gema:focus-plt-field', onFocusPlt);
     return () => window.removeEventListener('gema:focus-plt-field', onFocusPlt);
-  }, [viewMode, tableSubTab, localSearch, localFractura]);
+  }, [viewMode, tableSubTab, localSearch, localFractura, localDireccion, localIsrm]);
 
   const todayLocalIso = () => new Date().toLocaleDateString('en-CA');
 
@@ -169,7 +220,7 @@ export default function PltEnsayosView({
         ? Number(hdr.nivel)
         : null;
     const hdrCampaniaYear = hdr?.campania ? getCampaniaYear(hdr.campania) : null;
-    const pickerMatch = pickerCells.find(
+    const pickerMatch = mergedPickerCells.find(
       (c) => c.codigo.toUpperCase() === celdaTarget
     );
     const proyectoTarget =
@@ -208,7 +259,6 @@ export default function PltEnsayosView({
       ancho_w1: null,
       ancho_w2: null,
       fuerza_p: null,
-      // Catálogos propios del espécimen empiezan vacíos (sin preselección automática)
       direccion_rotura: '',
       tipo_fractura: '',
       observaciones: '',
@@ -222,13 +272,42 @@ export default function PltEnsayosView({
     return applyPltFormulas(draft);
   };
 
-  const handleAddRow = () => {
+  const handleAddRow = useCallback(() => {
     const maxId = pltEnsayos.reduce((mx, r) => Math.max(mx, Number(r?.id) || 0), Date.now());
     const nextLetter = getNextAlphabeticalMuestra(pltEnsayos);
-    onChange([...pltEnsayos, createEmptyRow(maxId + 1, undefined, nextLetter)]);
-  };
+    const nextRow = createEmptyRow(maxId + 1, undefined, nextLetter);
+    onChange([...pltEnsayos, nextRow]);
+    setSelectedRowIndex(pltEnsayos.length);
+  }, [pltEnsayos, onChange, activeWindowCelda, activeHeader, mergedPickerCells]);
 
-  const handleGenerate4Samples = () => {
+  const nextAlphaLetter = useMemo(
+    () => getNextAlphabeticalMuestra(pltEnsayos),
+    [pltEnsayos]
+  );
+
+  const handleRequestTableAddRow = useCallback(() => {
+    if (pltEnsayos.length >= 4) {
+      setShowExtraAssayModal(true);
+      return;
+    }
+    handleAddRow();
+  }, [pltEnsayos.length, handleAddRow]);
+
+  const confirmExtraAssay = useCallback(() => {
+    setShowExtraAssayModal(false);
+    handleAddRow();
+  }, [handleAddRow]);
+
+  useEffect(() => {
+    if (!showExtraAssayModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowExtraAssayModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showExtraAssayModal]);
+
+  const handleGenerate4Samples = useCallback(() => {
     const targetCelda = (activeWindowCelda || activeHeader?.celda || '').trim().toUpperCase();
     if (!targetCelda) return;
 
@@ -248,49 +327,162 @@ export default function PltEnsayosView({
       createEmptyRow(baseId + idx + 1, targetCelda, letter)
     );
     onChange([...pltEnsayos, ...newRows]);
-  };
+  }, [pltEnsayos, activeWindowCelda, activeHeader, mergedPickerCells, onChange]);
+
+  const missingStandardCount = useMemo(() => {
+    const used = new Set(
+      pltEnsayos.map((r) => String(r?.muestra || '').trim().toUpperCase()).filter(Boolean)
+    );
+    return (['A', 'B', 'C', 'D'] as const).filter((l) => !used.has(l)).length;
+  }, [pltEnsayos]);
 
   const allComputedRows = useMemo(
     () => pltEnsayos.map((r) => applyPltFormulas(r)),
     [pltEnsayos]
   );
 
-  const localFilteredRows = useMemo(() => {
-    let rows = allComputedRows;
-    if (localSearch.trim()) {
-      const term = localSearch.trim().toUpperCase();
-      rows = rows.filter(
-        (r) =>
-          (r.codigo_muestra || '').toUpperCase().includes(term) ||
-          (r.muestra || '').toUpperCase().includes(term) ||
-          (r.litologia_1 || '').toUpperCase().includes(term) ||
-          (r.ejecutado_por || '').toUpperCase().includes(term)
-      );
-    }
-    if (localFractura) {
-      rows = rows.filter(
-        (r) => String(r.tipo_fractura || '').trim().toUpperCase() === localFractura
-      );
-    }
-    return rows;
-  }, [allComputedRows, localSearch, localFractura]);
+  const enrichedFilteredRows = useMemo<PltEnrichedRow[]>(() => {
+    const term = localSearch.trim().toUpperCase();
+    return allComputedRows
+      .map((row, originalIndex) => ({ row, originalIndex }))
+      .filter(({ row }) => {
+        if (term) {
+          const matchTerm =
+            (row.codigo_muestra || '').toUpperCase().includes(term) ||
+            (row.muestra || '').toUpperCase().includes(term) ||
+            (row.litologia_1 || '').toUpperCase().includes(term) ||
+            (row.ejecutado_por || '').toUpperCase().includes(term);
+          if (!matchTerm) return false;
+        }
+        if (localFractura && String(row.tipo_fractura || '').trim().toUpperCase() !== localFractura) {
+          return false;
+        }
+        if (localDireccion && String(row.direccion_rotura || '').trim().toUpperCase() !== localDireccion.toUpperCase()) {
+          return false;
+        }
+        if (localIsrm && String(row.resistencia_isrm || '').trim().toUpperCase() !== localIsrm.toUpperCase()) {
+          return false;
+        }
+        return true;
+      });
+  }, [allComputedRows, localSearch, localFractura, localDireccion, localIsrm]);
 
-  const hasLocalFilter = localSearch.trim() !== '' || localFractura !== '';
+  const effectiveProject = useMemo(() => {
+    const hdrProj = (activeHeader as any)?.proyecto;
+    if (hdrProj) return String(hdrProj);
+    const cellUp = (activeWindowCelda || '').trim().toUpperCase();
+    const pickerHit = mergedPickerCells.find((c) => c.codigo.toUpperCase() === cellUp);
+    if (pickerHit?.proyecto) return pickerHit.proyecto;
+    return pltEnsayos[0]?.proyecto ? String(pltEnsayos[0].proyecto) : '';
+  }, [activeHeader, activeWindowCelda, mergedPickerCells, pltEnsayos]);
+
+  const handleGridCellChange = useCallback(
+    (origIdx: number, field: string, value: unknown) => {
+      const curr = pltEnsayos[origIdx];
+      if (!curr) return;
+
+      let updated: any = {
+        ...curr,
+        [field]: value,
+        _dirty: true,
+      };
+
+      if (field === 'celda_mapeo' || field === 'muestra') {
+        const cleanCelda = String(updated.celda_mapeo || '').trim().toUpperCase();
+        const cleanMuestra = String(updated.muestra || '').trim().toUpperCase();
+        updated.celda_mapeo = cleanCelda;
+        updated.muestra = cleanMuestra;
+        updated.codigo_muestra = formatPltCodigoMuestra(cleanCelda, cleanMuestra, {
+          proyecto: updated.proyecto || effectiveProject,
+        });
+      }
+
+      if (field === 'litologia_1' || field === 'litologia_2' || field === 'litologia_3') {
+        updated = applyLitoCascade(field, String(value ?? ''), updated);
+      }
+
+      updated = applyPltFormulas(updated);
+      const next = pltEnsayos.map((r, idx) => (idx === origIdx ? updated : r));
+      onChange(next);
+    },
+    [pltEnsayos, onChange, effectiveProject]
+  );
+
+  const handleDuplicateRowBelow = useCallback(
+    (origIdx: number) => {
+      const src = pltEnsayos[origIdx];
+      if (!src) return;
+      const maxId = pltEnsayos.reduce((mx, r) => Math.max(mx, Number(r?.id) || 0), Date.now());
+      const nextLetter = getNextAlphabeticalMuestra(pltEnsayos);
+      const clone: any = applyPltFormulas({
+        ...src,
+        id: maxId + 1,
+        muestra: nextLetter,
+        codigo_muestra: formatPltCodigoMuestra(src.celda_mapeo, nextLetter, {
+          proyecto: src.proyecto || effectiveProject,
+        }),
+        _dirty: true,
+      });
+      const next = [...pltEnsayos];
+      next.splice(origIdx + 1, 0, clone);
+      onChange(next);
+      setSelectedRowIndex(origIdx + 1);
+    },
+    [pltEnsayos, onChange, effectiveProject]
+  );
+
+  const handleDeleteRow = useCallback(
+    (origIdx: number) => {
+      const target = pltEnsayos[origIdx];
+      if (!target) return;
+      if (!confirm(`¿Eliminar el ensayo PLT ${target.codigo_muestra || `#${origIdx + 1}`}?`)) return;
+      const next = pltEnsayos.filter((_, i) => i !== origIdx);
+      onChange(next);
+      setSelectedRowIndex((prev) => {
+        if (next.length === 0) return null;
+        if (prev === null) return 0;
+        return Math.min(prev, next.length - 1);
+      });
+    },
+    [pltEnsayos, onChange]
+  );
+
+  // Refs estables para no recrear columnas en cada edición (patrón LggView / StructuralView)
+  const duplicateRef = useRef(handleDuplicateRowBelow);
+  const deleteRef = useRef(handleDeleteRow);
+  duplicateRef.current = handleDuplicateRowBelow;
+  deleteRef.current = handleDeleteRow;
+
+  const stableDuplicate = useCallback((idx: number) => duplicateRef.current(idx), []);
+  const stableDelete = useCallback((idx: number) => deleteRef.current(idx), []);
+
+  const tableColumns = useMemo(
+    () =>
+      getPltTableColumns({
+        darkMode,
+        proyecto: effectiveProject,
+        duplicateRowBelow: stableDuplicate,
+        deleteRow: stableDelete,
+      }),
+    [darkMode, effectiveProject, stableDuplicate, stableDelete]
+  );
 
   const handleExportCellExcel = () => {
-    const dataToExport = localFilteredRows.map((r, idx) => {
+    const dataToExport = enrichedFilteredRows.map(({ row: r }, idx) => {
       const obj: Record<string, any> = { '#': idx + 1 };
       COLS.forEach((c) => {
         obj[c.label] = r[c.key] ?? '';
       });
       return obj;
     });
-    const mRows = localFilteredRows.filter((r) => String(r?.tipo_fractura || '').trim().toUpperCase() === 'M');
+    const mRows = enrichedFilteredRows
+      .map((e) => e.row)
+      .filter((r) => String(r?.tipo_fractura || '').trim().toUpperCase() === 'M');
     const is50V = mRows.map((r) => r.is_50).filter((v): v is number => typeof v === 'number');
     const ucsV = mRows.map((r) => r.ucs).filter((v): v is number => typeof v === 'number');
     const summaryRows = [
       { Indicador: 'Celda activa', Valor: activeWindowCelda || '—' },
-      { Indicador: 'Total ensayos PLT', Valor: localFilteredRows.length },
+      { Indicador: 'Total ensayos PLT', Valor: enrichedFilteredRows.length },
       { Indicador: 'Tipo de Rotura M (Matriz)', Valor: mRows.length },
       { Indicador: 'Is(50) Promedio M (MPa)', Valor: is50V.length ? Number((is50V.reduce((a, b) => a + b, 0) / is50V.length).toFixed(4)) : '' },
       { Indicador: 'UCS Promedio M (MPa)', Valor: ucsV.length ? Number((ucsV.reduce((a, b) => a + b, 0) / ucsV.length).toFixed(2)) : '' },
@@ -307,58 +499,17 @@ export default function PltEnsayosView({
     XLSX.writeFile(wb, `plt_${safeCell}.xlsx`);
   };
 
-  const rowIndexById = useMemo(() => {
-    const map = new Map<number, number>();
-    pltEnsayos.forEach((r, idx) => {
-      const idNum = Number(r?.id);
-      if (Number.isFinite(idNum)) map.set(idNum, idx);
-    });
-    return map;
-  }, [pltEnsayos]);
-
-  const alertsByRowId = useMemo(() => {
-    const map = new Map<number, Record<string, CellAlertInfo>>();
-    if (!Array.isArray(alerts) || alerts.length === 0) return map;
-
-    const rank: Record<'CRITICA' | 'VACIO' | 'ADVERTENCIA', number> = {
-      CRITICA: 3,
-      VACIO: 2,
-      ADVERTENCIA: 1,
-    };
-
-    for (const al of alerts) {
-      if (!al?.fieldId || !al.fieldId.startsWith('plt-')) continue;
-      const m = /^plt-(.+)-(\d+)$/.exec(al.fieldId);
-      if (!m) continue;
-      const colKey = m[1];
-      const origIdx = Number(m[2]);
-      const targetRow = pltEnsayos[origIdx];
-      if (!targetRow) continue;
-      const rowId = Number(targetRow.id);
-      if (!Number.isFinite(rowId)) continue;
-
-      let recAlerts = map.get(rowId);
-      if (!recAlerts) {
-        recAlerts = {};
-        map.set(rowId, recAlerts);
-      }
-      const existing = recAlerts[colKey];
-      const sev: 'CRITICA' | 'VACIO' | 'ADVERTENCIA' =
-        al.type === 'CRITICA' ? 'CRITICA' : al.type === 'VACIO' ? 'VACIO' : 'ADVERTENCIA';
-      if (!existing) {
-        recAlerts[colKey] = { severity: sev, messages: [al.message] };
-      } else {
-        const nextSev = rank[sev] > rank[existing.severity] ? sev : existing.severity;
-        const msgs = existing.messages.includes(al.message) ? existing.messages : [...existing.messages, al.message];
-        recAlerts[colKey] = { severity: nextSev, messages: msgs };
-      }
-    }
-    return map;
-  }, [alerts, pltEnsayos]);
-
   const pltAlertsCount = useMemo(
     () => alerts.filter((a) => a?.fieldId?.startsWith('plt-')).length,
     [alerts]
+  );
+
+  const tableSubTabs = useMemo(
+    () => [
+      { id: 'plt', label: 'Registro de Ensayos PLT' },
+      { id: 'qaqc', label: 'Análisis QA/QC', badge: pltAlertsCount },
+    ],
+    [pltAlertsCount]
   );
 
   const handleOpenCellAndRegister = async (celda: string) => {
@@ -381,8 +532,111 @@ export default function PltEnsayosView({
     setActiveSubTab('registro');
   };
 
+  const handleAlertFix = (rowIdx?: number, fieldId?: string) => {
+    setTableSubTab('plt');
+    setLocalSearch('');
+    setLocalFractura('');
+    setLocalDireccion('');
+    setLocalIsrm('');
+
+    const parsed = fieldId ? /^plt-(.+)-(\d+)$/.exec(fieldId) : null;
+    const targetRowIdx = parsed ? Number(parsed[2]) : rowIdx ?? 0;
+    const targetColKey = parsed ? parsed[1] : 'espesor_d';
+
+    setSelectedRowIndex(targetRowIdx);
+    setTimeout(() => {
+      dispatchFocusGridCell({
+        idPrefix: 'plt',
+        rowIndex: targetRowIdx,
+        colKey: targetColKey,
+        openEditor: true,
+      });
+    }, 60);
+  };
+
+  // Panel de filtros colapsable (idéntico al grid 4 cols de LggView / StructuralView)
+  const filterPanelContent = (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-navy-950/40 p-3.5 sm:p-4 border border-navy-800/60 rounded-xl">
+      <div className="space-y-1">
+        <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+          Buscar Muestra / Lito
+        </label>
+        <input
+          type="text"
+          placeholder="ej. WW10-A, LMT..."
+          value={localSearch}
+          onChange={(e) => setLocalSearch(e.target.value)}
+          className="w-full bg-navy-950 border border-navy-800 hover:border-navy-700 rounded-lg px-2.5 py-1.5 text-slate-200 text-xs focus:outline-none focus:border-violet-500"
+        />
+      </div>
+
+      <div className="space-y-1">
+        <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+          Tipo de Fractura
+        </label>
+        <select
+          value={localFractura}
+          onChange={(e) => setLocalFractura(e.target.value)}
+          className="w-full bg-navy-950 border border-navy-800 hover:border-navy-700 rounded-lg px-2.5 py-1.5 text-slate-200 text-xs focus:outline-none"
+        >
+          <option value="">TODAS</option>
+          {CAT_TIPO_FRACTURA.map((opt) => (
+            <option key={opt} value={opt}>{opt}</option>
+          ))}
+        </select>
+      </div>
+
+      <div className="space-y-1">
+        <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+          Dirección de Rotura
+        </label>
+        <select
+          value={localDireccion}
+          onChange={(e) => setLocalDireccion(e.target.value)}
+          className="w-full bg-navy-950 border border-navy-800 hover:border-navy-700 rounded-lg px-2.5 py-1.5 text-slate-200 text-xs focus:outline-none"
+        >
+          <option value="">TODAS</option>
+          {CAT_DIRECCION_ROTURA.map((opt) => (
+            <option key={opt} value={opt}>{opt}</option>
+          ))}
+        </select>
+      </div>
+
+      <div className="space-y-1">
+        <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+          Resistencia ISRM
+        </label>
+        <select
+          value={localIsrm}
+          onChange={(e) => setLocalIsrm(e.target.value)}
+          className="w-full bg-navy-950 border border-navy-800 hover:border-navy-700 rounded-lg px-2.5 py-1.5 text-slate-200 text-xs focus:outline-none"
+        >
+          <option value="">TODAS</option>
+          {ISRM_TABLE.map((row) => (
+            <option key={row.indice} value={row.indice}>
+              {row.indice} ({row.denominacion})
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+  );
+
+  const selectedDisplayIndex =
+    selectedRowIndex !== null
+      ? enrichedFilteredRows.findIndex((r) => r.originalIndex === selectedRowIndex)
+      : null;
+
+  const isTableViewActive = activeSubTab === 'registro' && viewMode === 'tabla';
+
   return (
-    <div className="space-y-4 select-none animate-fade-in text-left">
+    <div
+      className={
+        isTableViewActive
+          ? 'h-full w-full flex flex-col min-h-0 min-w-0 animate-fade-in text-left'
+          : 'space-y-4 select-none animate-fade-in text-left'
+      }
+    >
       {/* 1: RESUMEN */}
       {activeSubTab === 'resumen' && (
         <PltResumenTab
@@ -403,7 +657,7 @@ export default function PltEnsayosView({
         />
       )}
 
-      {/* 3: REGISTRO POR CELDA (Interactivo por defecto, o Tabla + QA/QC) */}
+      {/* 3: REGISTRO POR CELDA (Interactivo por defecto, o Tabla idéntica a GEMA Logueo) */}
       {activeSubTab === 'registro' && (
         viewMode === 'interactivo' ? (
           <PltInteractiveRegistro
@@ -421,7 +675,7 @@ export default function PltEnsayosView({
             onSelectPltCell={(celda) => onOpenCell && onOpenCell(celda)}
             onResetToMapeoCell={onResetToMapeoCell}
             onSwitchToTable={(sub) => {
-              setTableSubTab(sub === 'qaqc' ? 'qaqc' : 'tabla');
+              setTableSubTab(sub === 'qaqc' ? 'qaqc' : 'plt');
               setViewMode('tabla');
             }}
             onOpenImport={() => setIsImportModalOpen(true)}
@@ -430,208 +684,182 @@ export default function PltEnsayosView({
             onAddRow={handleAddRow}
           />
         ) : (
-          <div className="space-y-4">
-            {/* Barra superior de Vista Tabla (mismo patrón LggView: subtabs + botón Vista interactiva) */}
-            <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy-800 px-4 py-2.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setTableSubTab('tabla')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                    tableSubTab === 'tabla'
-                      ? 'bg-violet-600 text-white shadow-sm'
-                      : 'border border-navy-800 bg-navy-900 text-slate-300 hover:text-slate-100'
-                  }`}
-                >
-                  <Table2 size={13} />
-                  <span>Registro PLT ({activeWindowCelda || 'Sin celda'})</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setTableSubTab('qaqc')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                    tableSubTab === 'qaqc'
-                      ? 'bg-violet-600 text-white shadow-sm'
-                      : 'border border-navy-800 bg-navy-900 text-slate-300 hover:text-slate-100'
-                  }`}
-                >
-                  <ShieldAlert size={13} />
-                  <span>Análisis QA/QC</span>
-                  {pltAlertsCount > 0 && (
-                    <span className="rounded-full bg-rose-500 px-1.5 py-0.5 font-mono text-[10px] font-black text-white">
-                      {pltAlertsCount}
-                    </span>
-                  )}
-                </button>
-              </div>
-
+          <GeotechModuleLayout
+            activeSubTab={tableSubTab}
+            setActiveSubTab={setTableSubTab}
+            subTabs={tableSubTabs}
+            gridTabId="plt"
+            accent="violet"
+            tabBarExtra={
               <button
                 type="button"
                 onClick={() => setViewMode('interactivo')}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-xs font-bold text-violet-700 transition-colors hover:bg-violet-500/20 dark:text-violet-300"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-violet-500/40 bg-violet-500/10 hover:bg-violet-500/20 text-violet-400 text-xs font-bold cursor-pointer whitespace-nowrap transition-colors"
+                title="Cambiar a la vista interactiva por muestra"
               >
                 <Layers size={13} />
-                <span>Vista interactiva</span>
+                <span className="hidden sm:inline">Vista interactiva</span>
               </button>
-            </div>
-
-            {tableSubTab === 'qaqc' ? (
+            }
+            title={`Registro de Ensayos PLT Irregulares · Celda ${activeWindowCelda || '—'}`}
+            subtitle="Ensayos de carga puntual irregulares, geometría W/De, UCS e índice ISRM"
+            badge={
+              effectiveProject ? (
+                <span
+                  className={`rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${
+                    effectiveProject.toLowerCase().includes('chalco')
+                      ? 'border-cyan-500/35 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300'
+                      : 'border-indigo-500/35 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300'
+                  }`}
+                >
+                  {effectiveProject}
+                </span>
+              ) : undefined
+            }
+            icon={<FlaskConical size={18} />}
+            showKpis={showKpis}
+            setShowKpis={setShowKpis}
+            showFilters={showFilters}
+            setShowFilters={setShowFilters}
+            onImportClick={() => setIsImportModalOpen(true)}
+            onExportClick={handleExportCellExcel}
+            isExportDisabled={enrichedFilteredRows.length === 0}
+            filterContent={filterPanelContent}
+            activeUnitName={activeWindowCelda || 'SIN CELDA'}
+            executorName={pltEnsayos[0]?.ejecutado_por || ''}
+            onAddRow={handleRequestTableAddRow}
+            addBtnLabel="Agregar ensayo"
+            extraToolbarActions={
+              <button
+                type="button"
+                onClick={handleGenerate4Samples}
+                disabled={missingStandardCount === 0 || !activeWindowCelda}
+                className="flex items-center gap-1.5 bg-cyan-500/10 border border-cyan-500/35 hover:bg-cyan-500/20 text-cyan-300 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+                title={
+                  !activeWindowCelda
+                    ? 'Selecciona una celda activa'
+                    : missingStandardCount > 0
+                    ? `Crear muestras faltantes (${missingStandardCount}) del lote estándar A–D`
+                    : 'Las 4 muestras estándar A–D ya están registradas'
+                }
+              >
+                <Plus size={13} />
+                <span>
+                  {pltEnsayos.length === 0
+                    ? 'Agregar ensayos A–D'
+                    : missingStandardCount > 0
+                    ? `Completar A–D (${missingStandardCount})`
+                    : 'Lote A–D completo'}
+                </span>
+              </button>
+            }
+            recordCount={enrichedFilteredRows.length}
+            recordLabel={enrichedFilteredRows.length === 1 ? 'ensayo' : 'ensayos'}
+          >
+            {tableSubTab === 'plt' ? (
+              <BaseEditableGrid<PltEnrichedRow>
+                data={enrichedFilteredRows}
+                columns={tableColumns}
+                selectedRowIndex={selectedDisplayIndex !== -1 ? selectedDisplayIndex : null}
+                onSelectRow={(displayIdx) => {
+                  const orig = enrichedFilteredRows[displayIdx]?.originalIndex;
+                  setSelectedRowIndex(orig !== undefined ? orig : null);
+                }}
+                onCellChange={(displayIdx, field, val) => {
+                  const orig = enrichedFilteredRows[displayIdx]?.originalIndex;
+                  if (orig !== undefined) {
+                    handleGridCellChange(orig, String(field), val);
+                  }
+                }}
+                alerts={alerts}
+                idPrefix="plt"
+                onAddRow={handleRequestTableAddRow}
+                getRowKey={(entry) => entry.row?.id ?? entry.originalIndex}
+                getAlertRowIndex={(entry) => entry.originalIndex}
+                editableFields={[...EDITABLE_PLT_FIELDS] as any}
+                darkMode={darkMode}
+                emptyMessage="Sin ensayos PLT para los filtros actuales."
+              />
+            ) : (
               <PltQaqcTab
                 activeWindowCelda={activeWindowCelda}
                 pltEnsayos={pltEnsayos}
                 alerts={alerts}
-                onFocusRowInRegister={(rowIdx, fieldId) => {
-                  setTableSubTab('tabla');
-                  const parsed = fieldId ? /^plt-(.+)-(\d+)$/.exec(fieldId) : null;
-                  setTimeout(() => {
-                    window.dispatchEvent(
-                      new CustomEvent('gema:focus-plt-field', {
-                        detail: {
-                          fieldId: fieldId || (rowIdx !== undefined ? `plt-espesor_d-${rowIdx}` : ''),
-                          colKey: parsed ? parsed[1] : 'espesor_d',
-                          rowIndex: parsed ? Number(parsed[2]) : rowIdx,
-                          openEditor: true,
-                        },
-                      })
-                    );
-                  }, 60);
-                }}
+                onFocusRowInRegister={handleAlertFix}
               />
-            ) : (
-              <>
-                <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy-800 p-3.5">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <h2 className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-100">
-                      <span className="h-2.5 w-2.5 rounded-full bg-violet-500" />
-                      <span>Tabla PLT · Celda {activeWindowCelda || '—'}</span>
-                    </h2>
-                    <span className="rounded-full border border-navy-800 bg-navy-900 px-3 py-0.5 text-xs font-bold text-slate-300">
-                      {hasLocalFilter ? `${localFilteredRows.length} / ${pltEnsayos.length}` : pltEnsayos.length} ensayos
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setIsImportModalOpen(true)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
-                    >
-                      <FileSpreadsheet size={13} />
-                      <span>Importar Excel</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleExportCellExcel}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
-                    >
-                      <Download size={13} />
-                      <span>Exportar Excel</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleGenerate4Samples}
-                      disabled={!activeWindowCelda}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-700 hover:bg-cyan-500/20 disabled:opacity-40 dark:text-cyan-300"
-                    >
-                      <Plus size={13} />
-                      <span>Generar 4 muestras (A–D)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleAddRow}
-                      disabled={!activeWindowCelda}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-violet-500 disabled:opacity-40"
-                    >
-                      <Plus size={13} />
-                      <span>Nueva Fila</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy-800 px-4 py-2.5">
-                  <div className="relative min-w-[220px] max-w-sm flex-1">
-                    <Search size={13} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                    <input
-                      type="text"
-                      placeholder="Filtrar en esta celda (muestra, código, lito)..."
-                      value={localSearch}
-                      onChange={(e) => setLocalSearch(e.target.value)}
-                      className="w-full rounded-lg border border-navy-800 bg-navy-900 py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder-slate-500 outline-none focus:border-violet-500"
-                    />
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                    <span className="mr-1 text-[11px] font-bold text-slate-400">Rotura:</span>
-                    {(['', 'M', 'E', 'C'] as const).map((code) => (
-                      <button
-                        key={code || 'ALL'}
-                        type="button"
-                        onClick={() => setLocalFractura(code)}
-                        className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
-                          localFractura === code
-                            ? 'border-violet-500 bg-violet-600 text-white'
-                            : 'border-navy-800 bg-navy-900 text-slate-300 hover:border-violet-500/50'
-                        }`}
-                      >
-                        {code === '' ? 'Todas' : code}
-                      </button>
-                    ))}
-                    {hasLocalFilter && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setLocalSearch('');
-                          setLocalFractura('');
-                        }}
-                        className="ml-2 text-xs font-bold text-violet-600 hover:underline dark:text-violet-400"
-                      >
-                        Limpiar
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                <VirtualizedGrid
-                  initialRecords={localFilteredRows}
-                  rowKey="id"
-                  height="600px"
-                  defaultPageSize={50}
-                  alertsByRowId={alertsByRowId}
-                  rowIndexById={rowIndexById}
-                  showFormulas={showFormulas}
-                  onChange={(updatedRecords) => {
-                    if (!hasLocalFilter) {
-                      onChange(updatedRecords);
-                      return;
-                    }
-                    const currentFilteredIds = new Set(localFilteredRows.map((r) => r.id));
-                    const updatedIds = new Set(updatedRecords.map((r) => r.id));
-                    const updatedMap = new Map(updatedRecords.map((r) => [r.id, r]));
-
-                    const nextFull = pltEnsayos
-                      .filter((orig) => !currentFilteredIds.has(orig.id) || updatedIds.has(orig.id))
-                      .map((orig) => updatedMap.get(orig.id) || orig);
-
-                    for (const r of updatedRecords) {
-                      if (!pltEnsayos.some((orig) => orig.id === r.id)) {
-                        nextFull.push(r);
-                      }
-                    }
-                    onChange(nextFull);
-                  }}
-                  onDeleteRow={(deletedId) => {
-                    onChange(pltEnsayos.filter((r) => r.id !== deletedId));
-                  }}
-                />
-              </>
             )}
-          </div>
+          </GeotechModuleLayout>
         )
       )}
+
+      {/* Modal de confirmación al superar 4 muestras en Vista Tabla */}
+      {showExtraAssayModal &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Confirmar ensayo adicional por encima de 4 muestras"
+            onClick={() => setShowExtraAssayModal(false)}
+            className="fixed inset-0 view-modal z-50 flex items-center justify-center bg-navy-950/80 p-4 backdrop-blur-md animate-fade-in text-left"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="glass-panel w-full max-w-md overflow-hidden rounded-2xl border border-amber-500/40 bg-navy-950 text-slate-100 shadow-2xl"
+            >
+              <div className="h-1.5 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600" />
+              <div className="flex items-center justify-between border-b border-navy-800 px-5 py-3.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="rounded-lg border border-amber-500/35 bg-amber-500/15 p-2 text-amber-500">
+                    <AlertTriangle size={16} />
+                  </span>
+                  <div>
+                    <h4 className="text-xs font-black uppercase tracking-wider text-slate-100">
+                      Supera el estándar de 4 muestras
+                    </h4>
+                    <p className="text-[11px] text-slate-400">
+                      Celda {activeWindowCelda || 'actual'} ({pltEnsayos.length} registradas)
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowExtraAssayModal(false)}
+                  className="rounded-lg p-1 text-slate-400 hover:bg-navy-800 hover:text-slate-100"
+                  aria-label="Cerrar confirmación"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div className="space-y-4 p-5 text-xs">
+                <p className="text-slate-300 leading-relaxed">
+                  Los ensayos PLT por celda normalmente deben ser <strong>4 muestras (A, B, C y D)</strong>. Ya existen{' '}
+                  <strong>{pltEnsayos.length}</strong> muestras registradas. ¿Realmente deseas agregar una muestra adicional{' '}
+                  <strong className="font-mono text-violet-500">{nextAlphaLetter}</strong>?
+                </p>
+
+                <div className="flex items-center justify-end gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowExtraAssayModal(false)}
+                    className="rounded-lg border border-navy-700/70 bg-navy-900/40 px-3.5 py-2 text-xs font-bold text-slate-200 hover:bg-navy-800"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={confirmExtraAssay}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-amber-500"
+                  >
+                    <Plus size={13} />
+                    <span>Sí, agregar muestra {nextAlphaLetter}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Importador Excel modular */}
       <PltExcelImportModal

@@ -267,6 +267,7 @@ function AppContent() {
   // UI & Theme
   const [darkMode, setDarkMode] = useState<boolean>(() => getStoredDarkMode());
   const [pltSubTab, setPltSubTab] = useState<PltSubTab>('resumen');
+  const [isPltTableView, setIsPltTableView] = useState<boolean>(false);
   const [selectedRowIndex, setSelectedRowIndex] = useState<number | null>(null);
   const [isImportModalOpen, setIsImportModalOpen] = useState<boolean>(false);
   const [isScanModalOpen, setIsScanModalOpen] = useState<boolean>(false);
@@ -2302,7 +2303,13 @@ const [connectionLost, setConnectionLost] = useState(false);
         </header>
 
         {/* Main Content scroll window */}
-        <main className="flex-1 overflow-y-auto p-3 md:p-6 space-y-6">
+        <main
+          className={
+            currentView === 'plt_ensayos' && isPltTableView
+              ? 'flex-1 flex flex-col min-w-0 overflow-hidden p-2.5 sm:p-4 lg:p-5'
+              : 'flex-1 overflow-y-auto p-3 md:p-6 space-y-6'
+          }
+        >
           {currentView === 'admin_usuarios' && hasRole(['admin']) && (
             <div className="view-mapeo animate-fade-in">
               <AdminUsersView />
@@ -2587,7 +2594,13 @@ const [connectionLost, setConnectionLost] = useState(false);
           )}
 
           {currentView === 'plt_ensayos' && (
-            <div className="view-mapeo animate-fade-in">
+            <div
+              className={
+                isPltTableView
+                  ? 'view-mapeo animate-fade-in flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden'
+                  : 'view-mapeo animate-fade-in'
+              }
+            >
               <PltEnsayosView
                 apiBase={RESOLVED_API_BASE}
                 pltEnsayos={pltEnsayos}
@@ -2601,6 +2614,7 @@ const [connectionLost, setConnectionLost] = useState(false);
                 knownCells={knownCells}
                 activeSubTab={pltSubTab}
                 onSubTabChange={(tab) => setPltSubTab(tab)}
+                onTableModeChange={(isTable) => setIsPltTableView(isTable)}
                 onImportToCell={handlePltImport}
                 onOpenCell={async (celda) => {
                   setPltSubTab('registro');

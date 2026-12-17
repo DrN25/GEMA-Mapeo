@@ -228,7 +228,16 @@ input[type=number] {
 .border-separate th,
 .border-separate td {
   border-bottom-width: 1px;
-  border-bottom-color: rgba(255, 255, 255, 0.03);
+  border-bottom-color: rgb(var(--navy-900));
+}
+
+.light select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+.dark select option {
+  background-color: #0b1629;
+  color: #f1f5f9;
 }
 
 
@@ -274,6 +283,21 @@ input[type=number] {
 .light aside [class*="border-sky-500/"],
 .light header [class*="border-sky-500/"],
 .light .view-dashboard [class*="border-sky-500/"], .light .view-mapeo [class*="border-sky-500/"], .light .view-modal [class*="border-sky-500/"] { border-color: #38bdf8; }
+.light aside [class*="bg-blue-500/10"],
+.light header [class*="bg-blue-500/10"],
+.light .view-dashboard [class*="bg-blue-500/10"], .light .view-mapeo [class*="bg-blue-500/10"], .light .view-modal [class*="bg-blue-500/10"] { background-color: #dbeafe; }
+.light aside [class*="hover:bg-blue-500/20"]:hover,
+.light header [class*="hover:bg-blue-500/20"]:hover,
+.light .view-dashboard [class*="hover:bg-blue-500/20"]:hover, .light .view-mapeo [class*="hover:bg-blue-500/20"]:hover, .light .view-modal [class*="hover:bg-blue-500/20"]:hover { background-color: #bfdbfe; }
+.light aside [class*="text-blue-300"],
+.light header [class*="text-blue-300"],
+.light .view-dashboard [class*="text-blue-300"], .light .view-mapeo [class*="text-blue-300"], .light .view-modal [class*="text-blue-300"] { color: #1e40af; }
+.light aside [class*="text-blue-400"],
+.light header [class*="text-blue-400"],
+.light .view-dashboard [class*="text-blue-400"], .light .view-mapeo [class*="text-blue-400"], .light .view-modal [class*="text-blue-400"] { color: #1e40af; }
+.light aside [class*="border-blue-500/"],
+.light header [class*="border-blue-500/"],
+.light .view-dashboard [class*="border-blue-500/"], .light .view-mapeo [class*="border-blue-500/"], .light .view-modal [class*="border-blue-500/"] { border-color: #3b82f6; }
 .light aside [class*="bg-red-500/10"],
 .light header [class*="bg-red-500/10"],
 .light .view-dashboard [class*="bg-red-500/10"], .light .view-mapeo [class*="bg-red-500/10"], .light .view-modal [class*="bg-red-500/10"] { background-color: #fecaca; }
@@ -646,6 +670,31 @@ input[type=number] {
  * perdian con el fondo; se refuerzan para definir tarjetas, KPIs,
  * filtros e inputs. El modo oscuro NO se ve afectado.
  * ================================================================ */
-.light .view-dashboard [class*="border-navy-800"], .light .view-mapeo [class*="border-navy-800"], .light .view-modal [class*="border-navy-800"] {
+.light .view-dashboard [class*="border-navy-800"]:not([class*="th-grid-"]):not(th):not(td),
+.light .view-mapeo [class*="border-navy-800"]:not([class*="th-grid-"]):not(th):not(td),
+.light .view-modal [class*="border-navy-800"]:not([class*="th-grid-"]):not(th):not(td) {
   border-color: #94a3b8;
 }
+
+/* Tokens opacos y filas unificadas con GEMA Logueo */
+.th-grid-sticky { background-color: #0b1629 !important; color: #e2e8f0 !important; border-bottom-color: #1e3a5f !important; }
+.light .th-grid-sticky { background-color: #e2e8f0 !important; color: #0f172a !important; border-bottom-color: #cbd5e1 !important; }
+.th-grid-neutral { background-color: #111f38 !important; color: #e2e8f0 !important; border-bottom-color: #1e3354 !important; }
+.light .th-grid-neutral { background-color: #f1f5f9 !important; color: #1e293b !important; border-bottom-color: #cbd5e1 !important; }
+.th-grid-blue { background-color: #0d2240 !important; color: #93c5fd !important; border-bottom-color: rgba(59, 130, 246, 0.45) !important; }
+.light .th-grid-blue { background-color: #dbeafe !important; color: #1e40af !important; border-bottom-color: #93c5fd !important; }
+.th-grid-purple { background-color: #1c1336 !important; color: #d8b4fe !important; border-bottom-color: rgba(168, 85, 247, 0.45) !important; }
+.light .th-grid-purple { background-color: #f3e8ff !important; color: #6b21a8 !important; border-bottom-color: #d8b4fe !important; }
+.th-grid-indigo { background-color: #151b3d !important; color: #a5b4fc !important; border-bottom-color: rgba(99, 102, 241, 0.45) !important; }
+.light .th-grid-indigo { background-color: #e0e7ff !important; color: #3730a3 !important; border-bottom-color: #a5b4fc !important; }
+.th-grid-amber { background-color: #291c09 !important; color: #fcd34d !important; border-bottom-color: rgba(245, 158, 11, 0.5) !important; }
+.light .th-grid-amber { background-color: #fef3c7 !important; color: #92400e !important; border-bottom-color: #fcd34d !important; }
+.th-grid-fuchsia { background-color: #2b1133 !important; color: #f0abfc !important; border-bottom-color: rgba(217, 70, 239, 0.5) !important; }
+.light .th-grid-fuchsia { background-color: #fae8ff !important; color: #86198f !important; border-bottom-color: #f0abfc !important; }
+.th-grid-emerald { background-color: #09261d !important; color: #6ee7b7 !important; border-bottom-color: rgba(16, 185, 129, 0.45) !important; }
+.light .th-grid-emerald { background-color: #d1fae5 !important; color: #065f46 !important; border-bottom-color: #6ee7b7 !important; }
+
+.geotech-table-row:hover { background-color: rgba(139, 92, 246, 0.08); }
+.light .geotech-table-row:hover { background-color: rgba(241, 245, 249, 0.92); }
+.geotech-table-row.geotech-row-selected { background-color: rgba(148, 163, 184, 0.06); }
+.light .geotech-table-row.geotech-row-selected { background-color: rgba(248, 250, 252, 0.94); }
