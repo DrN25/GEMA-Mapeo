@@ -248,11 +248,27 @@ def test_export_excel_y_celda_no_colisiona_prefijos(plt_client: TestClient):
 
     res_xlsx = plt_client.get("/api/ensayos-plt/export?tipo_fractura=M")
     assert res_xlsx.status_code == 200
+    assert "GT_PLT_IRREGULAR.xlsx" in res_xlsx.headers.get("content-disposition", "")
     wb = openpyxl.load_workbook(io.BytesIO(res_xlsx.content))
-    assert "PLT Irregulares" in wb.sheetnames
-    assert "Resumen Roca Intacta (M)" in wb.sheetnames
-    ws = wb["PLT Irregulares"]
-    assert ws.max_row == 3  # cabecera + 2 filas Tipo M
+    assert wb.sheetnames == ["PLT_IR_FBB", "PLT_IR_CHB"]
+    ws = wb["PLT_IR_FBB"]
+    ws_chb = wb["PLT_IR_CHB"]
+    assert ws["F2"].value == "BASE DE DATOS ENSAYO DE CARGA PUNTUAL EN BLOQUES IRREGULARES-FBB"
+    assert ws_chb["F2"].value == "BASE DE DATOS ENSAYO DE CARGA PUNTUAL EN BLOQUES IRREGULARES-CHB"
+    assert ws.max_row == 6  # filas 1..5 cabecera plantilla + 1 fila Tipo M Ferrobamba (AG5A)
+    assert ws_chb.max_row == 6  # filas 1..5 cabecera plantilla + 1 fila Tipo M Chalcobamba (AG57A)
+    assert ws["C6"].value == "I"
+    assert ws["AI6"].value == "Ferrobamba"
+    assert ws_chb["AI6"].value == "Chalcobamba"
+    assert "#REF!" not in str(ws["AG6"].value or "")
+
+    # Filtro por proyecto específico -> 1 hoja PLT_IR y nombre GT_FBB_PLT_IRREGULAR.xlsx
+    res_fbb = plt_client.get("/api/ensayos-plt/export?proyecto=Ferrobamba&tipo_fractura=M")
+    assert res_fbb.status_code == 200
+    assert "GT_FBB_PLT_IRREGULAR.xlsx" in res_fbb.headers.get("content-disposition", "")
+    wb_fbb = openpyxl.load_workbook(io.BytesIO(res_fbb.content))
+    assert wb_fbb.sheetnames == ["PLT_IR"]
+    assert wb_fbb["PLT_IR"].max_row == 6
 
 
 def test_picker_incluye_litologias_y_catalogs_campaigns_desde_bd(plt_client: TestClient):

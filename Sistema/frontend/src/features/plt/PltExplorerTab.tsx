@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import * as XLSX from 'xlsx';
 import {
   Database,
   Download,
@@ -16,11 +15,12 @@ import {
 } from 'lucide-react';
 import SectionHeader from '../../components/ui/SectionHeader';
 import PaginationControl from '../../components/Common/PaginationControl';
-import { ISRM_TABLE, PLT_COLUMN_DEFS } from '../../utils/geomecColumns';
+import { ISRM_TABLE } from '../../utils/geomecColumns';
 import PltCellPicker from './PltCellPicker';
 import PltGlobalTable from './PltGlobalTable';
 import {
   downloadPltFilteredExcel,
+  exportPltRowsFromTemplate,
   fetchPltResumen,
   fetchPltSearch,
   type PltPickerItem,
@@ -190,49 +190,15 @@ export default function PltExplorerTab({
     setShowExportModal(true);
   };
 
-  const handleExportCurrentPage = () => {
-    const dataToExport = items.map((r, idx) => {
-      const obj: Record<string, any> = { '#': (page - 1) * pageSize + idx + 1 };
-      PLT_COLUMN_DEFS.forEach((c) => {
-        obj[c.label] = r[c.key] ?? '';
-      });
-      return obj;
-    });
-    const mRows = items.filter(
-      (r) => String(r?.tipo_fractura || '').trim().toUpperCase() === 'M'
-    );
-    const is50V = mRows.map((r) => r.is_50).filter((v): v is number => typeof v === 'number');
-    const ucsV = mRows.map((r) => r.ucs).filter((v): v is number => typeof v === 'number');
-    const summaryRows = [
-      { Indicador: 'Página exportada', Valor: `${page} de ${response?.total_pages ?? 1}` },
-      { Indicador: 'Registros exportados', Valor: items.length },
-      { Indicador: 'Tipo de Rotura M (Matriz)', Valor: mRows.length },
-      {
-        Indicador: 'Is(50) Promedio M (MPa)',
-        Valor: is50V.length ? Number((is50V.reduce((a, b) => a + b, 0) / is50V.length).toFixed(4)) : '',
-      },
-      {
-        Indicador: 'UCS Promedio M (MPa)',
-        Valor: ucsV.length ? Number((ucsV.reduce((a, b) => a + b, 0) / ucsV.length).toFixed(2)) : '',
-      },
-      ...ISRM_TABLE.map((row) => ({
-        Indicador: `ISRM ${row.indice} (${row.denominacion})`,
-        Valor: mRows.filter((r) => r.resistencia_isrm === row.indice).length,
-      })),
-    ];
-
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dataToExport), `PLT Pagina ${page}`);
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'Resumen Tipo M');
-    XLSX.writeFile(wb, `plt_consulta_pag_${page}.xlsx`);
-  };
-
   const handleConfirmExport = async () => {
     setExporting(true);
     setError(null);
     try {
       if (exportScope === 'page') {
-        handleExportCurrentPage();
+        await exportPltRowsFromTemplate(apiBase, {
+          items: items as Record<string, any>[],
+          proyecto: applied.proyecto || undefined,
+        });
       } else {
         await downloadPltFilteredExcel(apiBase, applied);
       }
@@ -750,7 +716,7 @@ export default function PltExplorerTab({
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-400">
-                      Incluye hojas de datos completos, resumen Tipo M y fórmulas ASTM.
+                      Exporta en la plantilla oficial PLT_IR (en "Todos" incluye hojas FBB y CHB).
                     </p>
                   </div>
                 </label>

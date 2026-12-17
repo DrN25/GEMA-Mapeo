@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import * as XLSX from 'xlsx';
 import { AlertTriangle, FlaskConical, Layers, Plus, X } from 'lucide-react';
 import PltExcelImportModal from '../modals/PltExcelImportModal';
 import BaseEditableGrid from '../Common/BaseEditableGrid';
@@ -12,6 +11,7 @@ import PltQaqcTab from '../../features/plt/PltQaqcTab';
 import PltInteractiveRegistro from '../../features/plt/PltInteractiveRegistro';
 import { getPltTableColumns, type PltEnrichedRow } from '../../features/plt/pltTableColumns';
 import {
+  exportPltRowsFromTemplate,
   fetchVentanasPicker,
   type PltPickerItem,
   type PltSearchParams,
@@ -21,7 +21,6 @@ import type { WindowHeader } from '../../utils/rmrCalculator';
 import type { QaQcAlert } from '../../types/validation';
 import { getCampaniaYear } from '../../utils/campaniasCatalog';
 import {
-  PLT_COLUMN_DEFS as COLS,
   CAT_DIRECCION_ROTURA,
   CAT_TIPO_FRACTURA,
   ISRM_TABLE,
@@ -467,36 +466,27 @@ export default function PltEnsayosView({
     [darkMode, effectiveProject, stableDuplicate, stableDelete]
   );
 
-  const handleExportCellExcel = () => {
-    const dataToExport = enrichedFilteredRows.map(({ row: r }, idx) => {
-      const obj: Record<string, any> = { '#': idx + 1 };
-      COLS.forEach((c) => {
-        obj[c.label] = r[c.key] ?? '';
-      });
-      return obj;
-    });
-    const mRows = enrichedFilteredRows
-      .map((e) => e.row)
-      .filter((r) => String(r?.tipo_fractura || '').trim().toUpperCase() === 'M');
-    const is50V = mRows.map((r) => r.is_50).filter((v): v is number => typeof v === 'number');
-    const ucsV = mRows.map((r) => r.ucs).filter((v): v is number => typeof v === 'number');
-    const summaryRows = [
-      { Indicador: 'Celda activa', Valor: activeWindowCelda || '—' },
-      { Indicador: 'Total ensayos PLT', Valor: enrichedFilteredRows.length },
-      { Indicador: 'Tipo de Rotura M (Matriz)', Valor: mRows.length },
-      { Indicador: 'Is(50) Promedio M (MPa)', Valor: is50V.length ? Number((is50V.reduce((a, b) => a + b, 0) / is50V.length).toFixed(4)) : '' },
-      { Indicador: 'UCS Promedio M (MPa)', Valor: ucsV.length ? Number((ucsV.reduce((a, b) => a + b, 0) / ucsV.length).toFixed(2)) : '' },
-      ...ISRM_TABLE.map((row) => ({
-        Indicador: `ISRM ${row.indice} (${row.denominacion})`,
-        Valor: mRows.filter((r) => r.resistencia_isrm === row.indice).length,
-      })),
-    ];
-
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dataToExport), 'PLT Celda');
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'Resumen Tipo M');
+  const handleExportCellExcel = async () => {
     const safeCell = (activeWindowCelda || 'celda').replace(/[^A-Za-z0-9_-]+/g, '_');
-    XLSX.writeFile(wb, `plt_${safeCell}.xlsx`);
+    const itemsToExport = enrichedFilteredRows.map(({ row: r }) => ({
+      ...r,
+      proyecto: r.proyecto || effectiveProject || undefined,
+      zona_mapeo: r.zona_mapeo || activeHeader?.sect_geot || activeHeader?.fase || activeHeader?.sector || undefined,
+      sector_geotecnico: r.sector_geotecnico || activeHeader?.sector || undefined,
+    }));
+    try {
+      await exportPltRowsFromTemplate(
+        apiBase,
+        {
+          items: itemsToExport,
+          proyecto: effectiveProject || undefined,
+          celda: activeWindowCelda || undefined,
+        },
+        `GT_PLT_IRREGULAR_${safeCell}.xlsx`
+      );
+    } catch (err) {
+      console.error('Error exportando Excel PLT de celda:', err);
+    }
   };
 
   const pltAlertsCount = useMemo(

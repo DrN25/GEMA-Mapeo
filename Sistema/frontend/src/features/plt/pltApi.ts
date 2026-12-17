@@ -270,6 +270,31 @@ export async function fetchPltSearch(
   return res.json();
 }
 
+function extractFilenameFromDisposition(res: Response, fallback: string): string {
+  const disp = res.headers.get('Content-Disposition') || res.headers.get('content-disposition') || '';
+  const utf8Match = disp.match(/filename\*=UTF-8''([^;\n]+)/i);
+  if (utf8Match?.[1]) {
+    try {
+      return decodeURIComponent(utf8Match[1].trim().replace(/^["']|["']$/g, ''));
+    } catch {
+      return utf8Match[1].trim();
+    }
+  }
+  const plainMatch = disp.match(/filename="?([^";\n]+)"?/i);
+  return plainMatch?.[1]?.trim() || fallback;
+}
+
+function triggerXlsxDownload(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
 export async function downloadPltFilteredExcel(
   apiBase: string,
   params: Omit<PltSearchParams, 'page' | 'page_size'>
@@ -282,14 +307,38 @@ export async function downloadPltFilteredExcel(
     throw new Error(`Error ${res.status} al exportar Excel PLT`);
   }
   const blob = await res.blob();
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'plt_ensayos_irregulares.xlsx';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+  const projLow = (params.proyecto || '').toLowerCase();
+  const fallback = projLow.includes('chalco')
+    ? 'GT_CHB_PLT_IRREGULAR.xlsx'
+    : projLow.includes('ferro')
+    ? 'GT_FBB_PLT_IRREGULAR.xlsx'
+    : 'GT_PLT_IRREGULAR.xlsx';
+  triggerXlsxDownload(blob, extractFilenameFromDisposition(res, fallback));
+}
+
+export async function exportPltRowsFromTemplate(
+  apiBase: string,
+  payload: {
+    items: Record<string, any>[];
+    proyecto?: string | null;
+    celda?: string | null;
+  },
+  fallbackFilename?: string
+): Promise<void> {
+  const res = await fetch(`${apiBase}/api/ensayos-plt/exportar-template`, {
+    method: 'POST',
+    headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const errJson = await res.json().catch(() => null);
+    throw new Error(errJson?.detail || `Error ${res.status} al exportar plantilla PLT`);
+  }
+  const blob = await res.blob();
+  const projLow = (payload.proyecto || '').toLowerCase();
+  const prefix = projLow.includes('chalco') ? 'GT_CHB_PLT_IRREGULAR' : projLow.includes('ferro') ? 'GT_FBB_PLT_IRREGULAR' : 'GT_PLT_IRREGULAR';
+  const defaultName = fallbackFilename || `${prefix}.xlsx`;
+  triggerXlsxDownload(blob, extractFilenameFromDisposition(res, defaultName));
 }
 
 export interface PltPickerItem {

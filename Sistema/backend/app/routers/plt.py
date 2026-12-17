@@ -13,7 +13,7 @@ import re
 import statistics
 from typing import Any, Dict, List, Optional, Tuple
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Body, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 import openpyxl
 from sqlalchemy import and_, case, desc, func, or_, text
@@ -1143,70 +1143,45 @@ def export_ensayos_plt_excel(
     )
     items = _serialize_plt_rows(rows_orm, db)
 
-    wb = openpyxl.Workbook()
-    ws = wb.active
-    ws.title = "PLT Irregulares"
-    headers = [
-        "#", "Campaña", "Fecha Ensayo", "Ejecutado por", "Zona / Sector", "Nivel",
-        "Celda Mapeo", "Muestra", "Código Muestra", "Lito 1", "Lito 2", "Lito 3",
-        "Unidad Litológica", "D (cm)", "L (cm)", "W1 (cm)", "W2 (cm)", "W (cm)",
-        "Válida Long", "Válida Ancho", "Fuerza P (kN)", "Dir. Rotura", "Tipo Fractura",
-        "De (cm)", "Factor F", "Is (MPa)", "Is(50) (MPa)", "Factor K", "UCS (MPa)", "ISRM",
-        "Observaciones",
-    ]
-    ws.append(headers)
-    for idx, it in enumerate(items, start=1):
-        ws.append([
-            idx,
-            it.campana,
-            it.fecha_ensayo.isoformat() if it.fecha_ensayo else "",
-            it.ejecutado_por or "",
-            it.zona_mapeo or it.sector_geotecnico or "",
-            it.nivel or "",
-            it.celda_mapeo or "",
-            it.muestra or "",
-            it.codigo_muestra or "",
-            it.litologia_1 or "",
-            it.litologia_2 or "",
-            it.litologia_3 or "",
-            it.tipo_litologico or "",
-            it.espesor_d,
-            it.longitud_l,
-            it.ancho_w1,
-            it.ancho_w2,
-            it.ancho_w,
-            it.muestra_valida_longitud or "",
-            it.muestra_valida_ancho or "",
-            it.fuerza_p,
-            it.direccion_rotura or "",
-            it.tipo_fractura or "",
-            it.diametro_equivalente,
-            it.f,
-            it.is_mpa,
-            it.is_50,
-            it.factor_conversion_k,
-            it.ucs,
-            it.resistencia_isrm or "",
-            it.observaciones or "",
-        ])
+    from app.services.plt_irregular_exporter import export_plt_irregulares_to_excel
 
-    ws_sum = wb.create_sheet("Resumen Roca Intacta (M)")
-    m_rows = [it for it in items if (it.tipo_fractura or "").upper() == "M"]
-    is50_m = [it.is_50 for it in m_rows if isinstance(it.is_50, (int, float)) and it.is_50 > 0]
-    ucs_m = [it.ucs for it in m_rows if isinstance(it.ucs, (int, float)) and it.ucs > 0]
-    ws_sum.append(["Indicador", "Valor", "Criterio"])
-    ws_sum.append(["Total ensayos exportados", len(items), "Según filtros aplicados"])
-    ws_sum.append(["Tipo de Rotura M (Matriz)", len(m_rows), "Único integrado en resistencia intacta"])
-    ws_sum.append(["Is(50) Promedio M (MPa)", round(sum(is50_m) / len(is50_m), 3) if is50_m else "", "Solo rotura M"])
-    ws_sum.append(["UCS Promedio M (MPa)", round(sum(ucs_m) / len(ucs_m), 2) if ucs_m else "", "Solo rotura M"])
-
-    buf = io.BytesIO()
-    wb.save(buf)
-    buf.seek(0)
+    buf, filename = export_plt_irregulares_to_excel(
+        items,
+        proyecto_filtro=proyecto,
+    )
     return StreamingResponse(
         buf,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={"Content-Disposition": 'attachment; filename="plt_ensayos_irregulares.xlsx"'},
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.post("/ensayos-plt/exportar-template")
+def export_ensayos_plt_template_post(payload: Dict[str, Any] = Body(...)):
+    """
+    Exporta filas PLT Irregulares en memoria usando la plantilla oficial `plt_irregular_template.xlsx`.
+    Usado por Vista de Celda (antes o después de guardar) y Página Actual del Explorador.
+    """
+    from app.services.plt_irregular_exporter import export_plt_irregulares_to_excel
+
+    items = payload.get("items")
+    if items is None:
+        items = [payload]
+    if not isinstance(items, list):
+        raise HTTPException(status_code=400, detail="'items' debe ser una lista de registros PLT.")
+
+    proyecto = payload.get("proyecto")
+    celda = payload.get("celda")
+
+    buf, filename = export_plt_irregulares_to_excel(
+        items,
+        proyecto_filtro=proyecto,
+        celda_filtro=celda,
+    )
+    return StreamingResponse(
+        buf,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
 
 
