@@ -401,6 +401,15 @@ export function formatPltCodigoMuestra(
     return `${c}-${m}`;
 }
 
+export function getPltFactorExponent(deCm: number): number {
+    return (deCm >= 4.5 && deCm <= 5.5) ? 0.5 : 0.45;
+}
+
+export function calcPltFactorF(deCm: number | null | undefined): number | null {
+    if (deCm === null || deCm === undefined || !Number.isFinite(deCm) || deCm <= 0) return null;
+    return roundTo(Math.pow(deCm / 5.0, getPltFactorExponent(deCm)), 4);
+}
+
 export function applyPltFormulas(row: any) {
     const r = { ...row };
     const num = (v: any) => (v !== null && v !== undefined && String(v).trim() !== "" && !isNaN(Number(v))) ? Number(v) : null;
@@ -421,7 +430,7 @@ export function applyPltFormulas(row: any) {
     r.muestra_valida_longitud = (L !== null && D !== null) ? (L >= D ? "SÍ" : "NO") : null;
     r.muestra_valida_ancho = (D !== null && W !== null) ? (D > 0.3 * W && D < W ? "SÍ" : "NO") : null;
     r.diametro_equivalente = (D !== null && W !== null && D > 0 && W > 0) ? roundTo(Math.sqrt(4 * D * W / Math.PI), 4) : null;
-    r.f = (r.diametro_equivalente !== null && r.diametro_equivalente > 0) ? roundTo(Math.pow((r.diametro_equivalente * 10) / 50, 0.45), 4) : null;
+    r.f = calcPltFactorF(r.diametro_equivalente);
 
     const P = num(r.fuerza_p);
     r.is_mpa = (P !== null && r.diametro_equivalente !== null && r.diametro_equivalente > 0)

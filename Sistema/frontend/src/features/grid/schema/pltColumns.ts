@@ -13,6 +13,7 @@ import {
   getLito3Options,
   getIsrmClass,
   formatPltCodigoMuestra,
+  calcPltFactorF,
   CAT_DIRECCION_ROTURA,
   CAT_TIPO_FRACTURA
 } from '../../../utils/geomecColumns';
@@ -486,13 +487,8 @@ export const PLT_SCHEMA: ColumnSchema[] = [
     defaultWidth: 90,
     minWidth: 70,
     decimals: 4,
-    calculate: (row: Record<string, any>) => {
-      const de = numOrNull(row.diametro_equivalente);
-      return (de !== null && de > 0)
-        ? roundTo(Math.pow((de * 10) / 50, 0.45), 4)
-        : null;
-    },
-    hint: 'F = ((De * 10) / 50) ^ 0.45'
+    calculate: (row: Record<string, any>) => calcPltFactorF(numOrNull(row.diametro_equivalente)),
+    hint: 'F = (De / 5)^0.50 si 4.5 ≤ De ≤ 5.5 cm; sino (De / 5)^0.45'
   }),
   calculatedColumn({
     id: 'is_mpa',

@@ -410,13 +410,15 @@ export const FORMULA_DEFS: Record<string, FormulaDef> = {
     },
     plt_f_factor: {
         title: "Factor de Corrección por Tamaño (f)",
-        equation: "f = (De * 10 / 50) ^ 0.45",
-        description: "Factor de corrección de escala estándar para normalizar el diámetro equivalente a la referencia de 50 mm.",
+        equation: "f = (De / 5) ^ 0.50 si 4.5 ≤ De ≤ 5.5 cm; sino (De / 5) ^ 0.45",
+        description: "Factor de corrección de escala respecto a la probeta patrón de 50 mm (usa exponente 0.50 en el rango 4.5–5.5 cm y 0.45 fuera de él).",
         inputs: [COLUMN_NAMES.diametro_equivalente],
         calcExplanation: (params) => {
             if (!params) return "";
             const { de, val } = params;
-            return `(${typeof de === 'number' ? (de * 10).toFixed(1) : '0'} / 50) ^ 0.45 = ${val ?? '—'}`;
+            const deNum = typeof de === 'number' ? de : (de !== undefined && de !== null && !isNaN(Number(de)) ? Number(de) : null);
+            const exp = (deNum !== null && deNum >= 4.5 && deNum <= 5.5) ? '0.50' : '0.45';
+            return `(${deNum !== null ? (deNum * 10).toFixed(1) : '0'} / 50) ^ ${exp} = ${val ?? '—'}`;
         }
     },
     plt_is_mpa: {

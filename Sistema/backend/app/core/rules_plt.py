@@ -121,7 +121,7 @@ CATEGORIES_REGISTRY_PLT: Dict[str, RuleCategoryPLT] = {
         "CAT_PLT_DIAMETRO_EQUIV_INCONGRUENTE", "Diámetro equivalente De (cm) no coincide con la fórmula sqrt(4*D*W/pi) dentro de ±0.005 cm.", "ALERTA"
     ),
     "CAT_PLT_FACTOR_F_INCONGRUENTE": RuleCategoryPLT(
-        "CAT_PLT_FACTOR_F_INCONGRUENTE", "Factor de corrección F no coincide con la fórmula ((De*10)/50)^0.45.", "ALERTA"
+        "CAT_PLT_FACTOR_F_INCONGRUENTE", "Factor de corrección F no coincide con ((De*10)/50)^0.50 (4.5≤De≤5.5 cm) o ^0.45.", "ALERTA"
     ),
     "CAT_PLT_IS_INCONGRUENTE": RuleCategoryPLT(
         "CAT_PLT_IS_INCONGRUENTE", "Índice Is (MPa) no coincide con la fórmula P*1000/(De*10)^2.", "ALERTA"
@@ -415,7 +415,7 @@ RULES_REGISTRY_PLT: Dict[str, ErrorRulePLT] = {
         "ERR_PLT_FACTOR_F_INCONGRUENTE",
         "CAT_PLT_FACTOR_F_INCONGRUENTE",
         ["Factor F"],
-        "El factor F ({actual}) no coincide con el cálculo ((De*10)/50)^0.45 = {expected}.",
+        "El factor F ({actual}) no coincide con el cálculo (De/5)^0.50 si 4.5≤De≤5.5 cm o ^0.45 = {expected}.",
     ),
     "ERR_PLT_IS_INCONGRUENTE": ErrorRulePLT(
         "ERR_PLT_IS_INCONGRUENTE",

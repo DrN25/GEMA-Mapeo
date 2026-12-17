@@ -33,6 +33,22 @@ from app.core.rules_plt import RULES_REGISTRY_PLT, CATEGORIES_REGISTRY_PLT, COMP
 
 
 PLT_MANDATORY_COLS_COUNT = 34
+PLT_F_BAND_MIN_CM = 4.5
+PLT_F_BAND_MAX_CM = 5.5
+PLT_F_EXP_BAND = 0.50
+PLT_F_EXP_DEFAULT = 0.45
+
+
+def get_plt_f_exponent(de_cm: float) -> float:
+    """Exponente del factor F: 0.50 cuando 4.5 <= De <= 5.5 cm, caso contrario 0.45."""
+    return PLT_F_EXP_BAND if (PLT_F_BAND_MIN_CM <= de_cm <= PLT_F_BAND_MAX_CM) else PLT_F_EXP_DEFAULT
+
+
+def compute_plt_f(de_cm: Optional[float]) -> Optional[float]:
+    """Calcula el factor de corrección por tamaño F para De (cm) redondeado a 4 decimales."""
+    if de_cm is None or de_cm <= 0:
+        return None
+    return round(math.pow(de_cm / 5.0, get_plt_f_exponent(de_cm)), 4)
 CAT_DIRECCION_ROTURA = ["Pa", "Pe", "NA", "N/A"]
 CAT_TIPO_FRACTURA = ["M", "E", "C"]
 
@@ -943,9 +959,8 @@ def validate_plt_standard_34(
 
         effective_de = de_num if de_num is not None else calc_de
 
-        calc_f = None
-        if effective_de is not None and effective_de > 0:
-            calc_f = round(math.pow(effective_de / 5.0, 0.45), 4)
+        calc_f = compute_plt_f(effective_de)
+        if calc_f is not None:
 
             if f_num is None:
                 reg_err("f", get_val("f"), "ERR_PLT_CAMPO_OBLIGATORIO_VACIO", col_name="Factor F")
@@ -1501,9 +1516,8 @@ def validate_plt_compact_field(
 
         # Factor F
         f_num = sanitize_number(rd.get("f"))
-        calc_f = None
-        if effective_de is not None and effective_de > 0:
-            calc_f = round(math.pow(effective_de / 5.0, 0.45), 4)
+        calc_f = compute_plt_f(effective_de)
+        if calc_f is not None:
 
             if f_num is None:
                 reg_err_comp("F", rd.get("f"), "ERR_PLT_CAMPO_OBLIGATORIO_VACIO", col_name="F")

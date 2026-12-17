@@ -20,7 +20,7 @@ from app.routers.plt import (
 )
 from app.schemas import EnsayoPLTSaveSchema
 from app.services.plt_excel_exporter import export_plt_audit_to_excel
-from app.utils.plt_validator import validate_plt_excel
+from app.utils.plt_validator import compute_plt_f, validate_plt_excel
 
 
 STD_HEADERS = [
@@ -52,7 +52,7 @@ def _compute_expected_metrics(
     w = round((w1 + w2) / 2.0, 3)
     raw_de = math.sqrt((4.0 * w * d) / math.pi)
     de = round(raw_de, 4)
-    f_val = round(math.pow(de / 5.0, 0.45), 4)
+    f_val = compute_plt_f(de)
     is_val = round((p * 1000.0) / math.pow(de * 10.0, 2), 4)
     is50 = round(is_val * f_val, 4)
     ucs = round(is50 * k, 3)
@@ -107,7 +107,7 @@ def _make_std_row(
     m = _compute_expected_metrics(d=d, l=l, w1=w1, w2=w2, p=p, k=k)
     de_used = de_override if de_override is not None else m["de"]
     # Recalculate F/Is/Is50/UCS using the row's stored De if overridden so downstream formula parity holds
-    f_used = round(math.pow(de_used / 5.0, 0.45), 4)
+    f_used = compute_plt_f(de_used)
     is_used = round((p * 1000.0) / math.pow(de_used * 10.0, 2), 4)
     is50_used = round(is_used * f_used, 4)
     ucs_used = round(is50_used * k, 3)
@@ -278,18 +278,24 @@ def test_factor_k_mismatch_is_warning_and_out_of_range_is_alert(tmp_path):
     assert len(k_rng) == 1 and k_rng[0]["tipo_incidencia"] == "ALERTA" and k_rng[0]["fila_excel"] == 4
 
 
-def test_fracture_catalog_strict_m_e_c_and_unified_f_exponent(tmp_path):
-    """Solo M, E, C son válidos ('M-E' rechazado); F siempre usa exponente 0.45 incluso De en [4,6]."""
+def test_fracture_catalog_strict_m_e_c_and_band_f_exponent(tmp_path):
+    """Solo M, E, C son válidos; F usa exponente 0.50 en [4.5, 5.5] cm y 0.45 fuera de ese rango."""
     xlsx = tmp_path / "frac_and_f.xlsx"
-    # D=3.6, W=5.3 -> raw_de=4.9289 (en [4, 6]), helper usa math.pow(de/5.0, 0.45)
+    # Dentro [4.5, 5.5]: D=3.6, W=5.3 -> raw_de=4.9289 (exp 0.50)
+    # Fuera [4.5, 5.5]: D=3.0, W=4.0 -> raw_de=3.9088 (exp 0.45) y D=5.5, W=7.0 -> raw_de=7.0014 (exp 0.45)
+    assert compute_plt_f(4.5) == round(math.pow(4.5 / 5.0, 0.50), 4)
+    assert compute_plt_f(5.5) == round(math.pow(5.5 / 5.0, 0.50), 4)
+    assert compute_plt_f(4.49) == round(math.pow(4.49 / 5.0, 0.45), 4)
+    assert compute_plt_f(5.51) == round(math.pow(5.51 / 5.0, 0.45), 4)
+
     rows = [
         _make_std_row(muestra="A", este=793150.1, d=3.6, l=5.0, w1=5.2, w2=5.4, frac="M"),
-        _make_std_row(muestra="B", este=793151.1, d=3.6, l=5.0, w1=5.2, w2=5.4, frac="E"),
-        _make_std_row(muestra="C", este=793152.1, d=3.6, l=5.0, w1=5.2, w2=5.4, frac="C"),
+        _make_std_row(muestra="B", este=793151.1, d=3.0, l=4.0, w1=4.0, w2=4.0, frac="E"),
+        _make_std_row(muestra="C", este=793152.1, d=5.5, l=6.5, w1=7.0, w2=7.0, frac="C"),
         _make_std_row(muestra="D", este=793153.1, d=3.6, l=5.0, w1=5.2, w2=5.4, frac="M-E"),
     ]
     _write_std_workbook(xlsx, rows)
-    diag = validate_plt_excel(str(xlsx), tolerance=0.01, project="ferrobamba")
+    diag = validate_plt_excel(str(xlsx), tolerance=0.001, project="ferrobamba")
 
     frac_errs = [i for i in diag["incidencias"] if i["rule_code"] == "ERR_PLT_TIPO_FRACTURA_CATALOGO"]
     f_errs = [i for i in diag["incidencias"] if i["rule_code"] == "ERR_PLT_FACTOR_F_INCONGRUENTE"]
@@ -297,6 +303,15 @@ def test_fracture_catalog_strict_m_e_c_and_unified_f_exponent(tmp_path):
     assert len(f_errs) == 0
     assert len(frac_errs) == 1 and frac_errs[0]["fila_excel"] == 6
     assert diag["resumen_fractura"] == {"M": 1, "E": 1, "C": 1, "otros": 1}
+
+    # Verificar que usar 0.45 cuando De está en [4.5, 5.5] (ej. De=4.5) dispara alerta con tol=0.001
+    xlsx_bad_f = tmp_path / "bad_f_band.xlsx"
+    bad_row = _make_std_row(muestra="A", este=793160.1, d=4.5 * math.pi / 4.0, l=5.0, w1=4.5, w2=4.5, frac="M")
+    # Forzar F como si usara 0.45 en De≈4.5 cm (índice 27 = col F)
+    bad_row[27] = round(math.pow(bad_row[26] / 5.0, 0.45), 4)
+    _write_std_workbook(xlsx_bad_f, [bad_row])
+    diag_bad = validate_plt_excel(str(xlsx_bad_f), tolerance=0.001, project="ferrobamba")
+    assert any(i["rule_code"] == "ERR_PLT_FACTOR_F_INCONGRUENTE" for i in diag_bad["incidencias"])
 
 
 def test_compact_field_format_all_new_rules(tmp_path):

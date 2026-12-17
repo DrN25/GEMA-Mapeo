@@ -278,7 +278,7 @@ def export_plt_audit_to_excel(diag: dict, compact: dict, filtered: list) -> open
         ("Ancho promedio (W)", "W = (W1 + W2) / 2", "Promedio de anchos medidos en bloques irregulares (cm)."),
         ("Validez geométrica", "0.3·W < D < W  |  L ≥ D (dist. mín. ≥ 0.5·D)", "Relación D/W entre 0.3 y 1.0 y distancia mínima libre 0.5D."),
         ("Diámetro equivalente (De)", "De = √(4 × D × W / π)", "Reproducido en cm con tolerancia máxima de ±0.005 cm."),
-        ("Factor de corrección (F)", "F = (De_mm / 50)^0.45 = ((De·10) / 50)^0.45", "Corrección por tamaño respecto a probeta patrón de 50 mm."),
+        ("Factor de corrección (F)", "F = (De/5)^0.50 si 4.5≤De≤5.5 cm; sino (De/5)^0.45", "Corrección por tamaño respecto a probeta patrón de 50 mm."),
         ("Índice sin corrección (Is)", "Is = (P × 1000) / (De_mm)²", "P: Fuerza de rotura (kN), De_mm = De × 10 (mm) → MPa."),
         ("Índice corregido Is(50)", "Is(50) = F × Is", "Índice corregido a 50 mm (MPa); requiere 0.3W < D < W."),
         ("Resistencia UCS / RCS", "RCS = Is(50) × K", "K: Factor litológico asociado a la litología; alerta >55/>60 kN."),

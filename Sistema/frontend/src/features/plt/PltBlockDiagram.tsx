@@ -1158,7 +1158,9 @@ export default function PltBlockDiagram({
                         enabled={showFormulas}
                       >
                         <div className="plt-formula-row flex justify-between gap-2 cursor-help rounded px-2 py-1">
-                          <span className="text-slate-400">F = (De_mm / 50)^0.45</span>
+                          <span className="text-slate-400">
+                            F = (De_mm / 50)^{typeof deq === 'number' && deq >= 4.5 && deq <= 5.5 ? '0.50' : '0.45'}
+                          </span>
                           <span className="font-bold text-slate-100">
                             {typeof factorF === 'number' ? factorF.toFixed(4) : '—'}
                           </span>
