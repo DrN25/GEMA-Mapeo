@@ -283,6 +283,17 @@ function AppContent() {
     return typeof window !== 'undefined' && window.innerWidth < 1024;
   });
 
+  // Auto-colapsar sidebar al cruzar por debajo de 1024px (lg) para evitar aplastar el contenido en móvil/tablet
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const handleMedia = (e: MediaQueryListEvent) => {
+      setSidebarCollapsed(e.matches);
+    };
+    mq.addEventListener('change', handleMedia);
+    return () => mq.removeEventListener('change', handleMedia);
+  }, []);
+
   // UI & Theme
   const [darkMode, setDarkMode] = useState<boolean>(() => getStoredDarkMode());
   const [pltSubTab, setPltSubTab] = useState<PltSubTab>(() => {
@@ -2227,23 +2238,49 @@ const [connectionLost, setConnectionLost] = useState(false);
 
   return (
     <div className="flex h-screen overflow-hidden bg-navy-950 text-slate-100 font-sans">
-      {/* 1. SIDEBAR */}
-      <Sidebar
-        currentView={currentView}
-        onViewChange={(view) => setCurrentView(view)}
-        darkMode={darkMode}
-        onToggleDarkMode={() => setDarkMode(!darkMode)}
-        selectedWindow={activeWindow ? activeWindow.header.celda : null}
-        isCollapsed={sidebarCollapsed}
-        pltSubTab={pltSubTab}
-        onPltSubTabChange={(tab) => setPltSubTab(tab)}
-        pltAlertCount={alerts.filter(a => a?.fieldId?.startsWith('plt-')).length}
-      />
+      {/* 1. SIDEBAR (Drawer superpuesto en móvil/tablet < 1024px; columna fija en desktop >= 1024px) */}
+      {!sidebarCollapsed && (
+        <div
+          aria-hidden="true"
+          onClick={() => setSidebarCollapsed(true)}
+          className="fixed inset-0 bg-black/55 backdrop-blur-[1px] z-40 lg:hidden"
+        />
+      )}
+      <div
+        className={`fixed inset-y-0 left-0 z-50 lg:static lg:z-auto transition-all duration-300 shrink-0 ${
+          sidebarCollapsed
+            ? '-translate-x-full lg:translate-x-0 lg:w-0 overflow-hidden pointer-events-none'
+            : 'translate-x-0 w-64'
+        }`}
+      >
+        <Sidebar
+          currentView={currentView}
+          onViewChange={(view) => {
+            setCurrentView(view);
+            if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+              setSidebarCollapsed(true);
+            }
+          }}
+          darkMode={darkMode}
+          onToggleDarkMode={() => setDarkMode(!darkMode)}
+          selectedWindow={activeWindow ? activeWindow.header.celda : null}
+          isCollapsed={sidebarCollapsed}
+          onCloseMobile={() => setSidebarCollapsed(true)}
+          pltSubTab={pltSubTab}
+          onPltSubTabChange={(tab) => {
+            setPltSubTab(tab);
+            if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+              setSidebarCollapsed(true);
+            }
+          }}
+          pltAlertCount={alerts.filter(a => a?.fieldId?.startsWith('plt-')).length}
+        />
+      </div>
 
       {/* 2. MAIN CONTAINER */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         {/* Sync Status Header */}
-        <header className="min-h-16 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 md:px-6 py-2 border-b border-navy-800 bg-navy-950/40 backdrop-blur z-10 shrink-0">
+        <header className="min-h-14 sm:min-h-16 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-2.5 sm:px-4 md:px-6 py-2 border-b border-navy-800 bg-navy-950/40 backdrop-blur z-10 shrink-0">
           <div className="flex items-center gap-2 md:gap-3 shrink-0">
 
             {/* BOTÓN INTERACTIVO DE COLAPSO */}
@@ -2338,14 +2375,15 @@ const [connectionLost, setConnectionLost] = useState(false);
               <button
                 onClick={() => setShowSaveConfirmModal(true)}
                 disabled={isLoadingWindow || (unsavedCount === 0 && syncStatus !== 'unsaved')}
-                className={`flex items-center gap-1.5 px-3 md:px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-md active:scale-95 border relative shrink-0 ${unsavedCount > 0 || syncStatus === 'unsaved'
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 md:px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-md active:scale-95 border relative shrink-0 ${unsavedCount > 0 || syncStatus === 'unsaved'
                   ? 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.15)] animate-pulse'
                   : 'bg-navy-900 border-navy-800 text-slate-500 cursor-not-allowed opacity-70'
                   }`}
                 title="Guardar todos los cambios en SQL Server"
               >
                 <Save size={14} />
-                <span>GUARDAR CAMBIOS</span>
+                <span className="sm:hidden">Guardar</span>
+                <span className="hidden sm:inline">GUARDAR CAMBIOS</span>
                 {(unsavedCount > 0 || syncStatus === 'unsaved') && (
                   <span className="ml-1 bg-amber-500 text-navy-950 font-black text-[10px] px-1.5 py-0.5 rounded-full">
                     {unsavedCount > 0 ? unsavedCount : '!'}
@@ -2361,8 +2399,8 @@ const [connectionLost, setConnectionLost] = useState(false);
         <main
           className={
             currentView === 'plt_ensayos' && isPltTableView
-              ? 'flex-1 flex flex-col min-w-0 overflow-hidden p-2.5 sm:p-4 lg:p-5'
-              : 'flex-1 overflow-y-auto p-3 md:p-6 space-y-6'
+              ? 'flex-1 flex flex-col min-w-0 min-h-0 lg:overflow-hidden overflow-y-auto p-2.5 sm:p-4 lg:p-5'
+              : 'flex-1 min-w-0 overflow-y-auto p-2.5 sm:p-4 md:p-6 space-y-6'
           }
         >
           {currentView === 'admin_usuarios' && hasRole(['admin']) && (

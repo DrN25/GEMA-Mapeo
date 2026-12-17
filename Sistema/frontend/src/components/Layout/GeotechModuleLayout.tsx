@@ -98,8 +98,8 @@ export default function GeotechModuleLayout<T extends string = string>({
   return (
     <div className="h-full w-full flex flex-col select-none min-h-0 min-w-0 overflow-hidden">
       {/* Sub-Pestañas Superiores - Idénticas a Logueo */}
-      <div className="flex border-b border-navy-850 dark:border-navy-800 shrink-0 mb-3 justify-between items-center gap-2 min-w-0">
-        <div className="flex items-center overflow-x-auto no-scrollbar min-w-0">
+      <div className="flex flex-wrap border-b border-navy-850 dark:border-navy-800 shrink-0 mb-3 justify-between items-center gap-2 min-w-0">
+        <div className="flex items-center overflow-x-auto no-scrollbar min-w-0 max-w-full">
           {subTabs.map((tab) => (
             <button
               key={tab.id}
@@ -121,7 +121,7 @@ export default function GeotechModuleLayout<T extends string = string>({
           ))}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 pb-1">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0 pb-1">
           {tabBarExtra}
           {activeSubTab === resolvedGridTabId && (
             <button

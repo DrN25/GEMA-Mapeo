@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Home, Map, TrendingUp, Share2, Moon, Sun, FileSpreadsheet, Users, LogOut, ShieldAlert, Key, BarChart3, Search, Layers, ChevronDown, ChevronRight } from 'lucide-react';
+import { Home, Map, TrendingUp, Share2, Moon, Sun, FileSpreadsheet, Users, LogOut, ShieldAlert, Key, BarChart3, Search, Layers, ChevronDown, ChevronRight, X } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
 import { ChangePasswordModal } from '../modals/ChangePasswordModal';
 
@@ -12,6 +12,7 @@ interface SidebarProps {
   onToggleDarkMode: () => void;
   selectedWindow: string | null;
   isCollapsed: boolean;
+  onCloseMobile?: () => void;
   pltSubTab?: PltSubTab;
   onPltSubTabChange?: (tab: PltSubTab) => void;
   pltAlertCount?: number;
@@ -24,6 +25,7 @@ export default function Sidebar({
   onToggleDarkMode,
   selectedWindow,
   isCollapsed,
+  onCloseMobile,
   pltSubTab = 'resumen',
   onPltSubTabChange,
   pltAlertCount = 0,
@@ -63,13 +65,25 @@ export default function Sidebar({
                 {selectedWindow ? `Celda: ${selectedWindow}` : 'Ninguna Celda'}
               </p>
             </div>
-            <button
-              onClick={onToggleDarkMode}
-              className="p-2 rounded-lg bg-navy-900 hover:bg-navy-850 border border-navy-800 text-slate-400 hover:text-slate-100 transition-all shadow-md active:scale-95"
-              title="Alternar Modo Claro/Oscuro"
-            >
-              {darkMode ? <Sun size={15} /> : <Moon size={15} />}
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={onToggleDarkMode}
+                className="p-2 rounded-lg bg-navy-900 hover:bg-navy-850 border border-navy-800 text-slate-400 hover:text-slate-100 transition-all shadow-md active:scale-95"
+                title="Alternar Modo Claro/Oscuro"
+              >
+                {darkMode ? <Sun size={15} /> : <Moon size={15} />}
+              </button>
+              {onCloseMobile && (
+                <button
+                  type="button"
+                  onClick={onCloseMobile}
+                  aria-label="Cerrar menú lateral"
+                  className="lg:hidden p-2 rounded-lg bg-navy-900 hover:bg-navy-850 border border-navy-800 text-slate-400 hover:text-slate-100 transition-all shadow-md active:scale-95"
+                >
+                  <X size={15} />
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Navigation */}

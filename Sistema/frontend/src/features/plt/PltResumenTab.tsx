@@ -234,7 +234,7 @@ function HorizontalBarChart({
   getTooltip?: (row: { label: string; value: number }) => string;
 }) {
   const { maximum, ticks } = scaleFor(rows.map((r) => r.value));
-  const grid = 'grid grid-cols-[minmax(6.8rem,2.1fr)_minmax(0,5fr)_3.25rem] items-center gap-2.5';
+  const grid = 'grid grid-cols-[minmax(5.2rem,1.9fr)_minmax(0,5fr)_2.75rem] sm:grid-cols-[minmax(6.8rem,2.1fr)_minmax(0,5fr)_3.25rem] items-center gap-2 sm:gap-2.5';
 
   return (
     <div className="flex flex-1 flex-col justify-between min-h-[260px]">
@@ -519,13 +519,13 @@ export default function PltResumenTab({
           <h2 className="text-xl font-black tracking-wide text-slate-100">Ensayos PLT Irregulares</h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-sm font-semibold text-slate-300">
-            <span>Campaña</span>
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-300 min-w-0">
+            <span className="shrink-0">Campaña</span>
             <select
               value={campana}
               onChange={(e) => setCampana(e.target.value)}
-              className="min-w-28 rounded-lg border border-navy-700/70 bg-navy-900/40 px-2.5 py-1.5 text-xs font-semibold text-slate-100 focus:outline-none focus:ring-1 focus:ring-violet-500/50"
+              className="min-w-0 sm:min-w-28 rounded-lg border border-navy-700/70 bg-navy-900/40 px-2.5 py-1.5 text-xs font-semibold text-slate-100 focus:outline-none focus:ring-1 focus:ring-violet-500/50"
             >
               <option value="">Todas</option>
               {(data?.catalogs.campanas ?? []).map((c) => (
@@ -536,12 +536,12 @@ export default function PltResumenTab({
             </select>
           </label>
 
-          <label className="flex items-center gap-2 text-sm font-semibold text-slate-300">
-            <span>Proyecto</span>
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-300 min-w-0">
+            <span className="shrink-0">Proyecto</span>
             <select
               value={proyecto}
               onChange={(e) => setProyecto(e.target.value)}
-              className="min-w-32 rounded-lg border border-navy-700/70 bg-navy-900/40 px-2.5 py-1.5 text-xs font-semibold text-slate-100 focus:outline-none focus:ring-1 focus:ring-violet-500/50"
+              className="min-w-0 sm:min-w-32 rounded-lg border border-navy-700/70 bg-navy-900/40 px-2.5 py-1.5 text-xs font-semibold text-slate-100 focus:outline-none focus:ring-1 focus:ring-violet-500/50"
             >
               <option value="">Todos</option>
               {projectOptions.map((p) => (
@@ -556,7 +556,7 @@ export default function PltResumenTab({
             <button
               type="button"
               onClick={onNewRegister}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 cursor-pointer whitespace-nowrap"
             >
               <Plus size={14} aria-hidden="true" />
               <span>Nuevo Registro</span>
@@ -594,21 +594,21 @@ export default function PltResumenTab({
 
       {/* Fila de 6 KPIs clave con estructura tipo AssayTypeCards */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400">
             <span>Indicadores geotécnicos y cobertura</span>
           </h3>
           <button
             type="button"
             onClick={() => onExplore(basePreset)}
-            className="flex items-center gap-1 text-xs font-bold text-violet-600 hover:text-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 rounded px-1 dark:text-violet-400 dark:hover:text-violet-300"
+            className="flex items-center gap-1 text-xs font-bold text-violet-600 hover:text-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 rounded px-1 dark:text-violet-400 dark:hover:text-violet-300 cursor-pointer whitespace-nowrap"
           >
             <span>Explorar registros</span>
             <ChevronRight size={13} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
           {/* 1. Is(50) Promedio + locator min..max */}
           <KpiCard
             tone="sky"

@@ -652,7 +652,7 @@ export default function PltEnsayosView({
       className={
         isTableViewActive
           ? 'h-full w-full flex flex-col min-h-0 min-w-0 animate-fade-in text-left'
-          : 'space-y-4 select-none animate-fade-in text-left'
+          : 'w-full min-w-0 space-y-4 select-none animate-fade-in text-left'
       }
     >
       {/* 1: RESUMEN */}

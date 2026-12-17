@@ -223,7 +223,7 @@ export default function PltCellPicker({
               setDisplayLimit((n) => n + 150);
             }
           }}
-          className="plt-dropdown-menu absolute left-0 right-0 z-[70] mt-1 max-h-72 w-full overflow-y-auto rounded-xl border p-1.5"
+          className="plt-dropdown-menu absolute left-0 right-0 z-[70] mt-1 max-h-72 w-full max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border p-1.5"
         >
           <li className="px-2.5 py-1 text-[10px] font-semibold text-slate-400 flex items-center justify-between border-b border-navy-800/40 mb-1">
             <span>

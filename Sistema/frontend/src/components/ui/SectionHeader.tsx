@@ -34,14 +34,14 @@ export default function SectionHeader({
     <div
       className={`glass-panel p-3.5 sm:p-4 rounded-xl border border-navy-800/80 bg-navy-900/40 shadow-md backdrop-blur-md space-y-3 ${className}`}
     >
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
           <div className={`p-2.5 rounded-lg shrink-0 flex items-center justify-center ${iconBadgeCls}`}>
             {icon}
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-sm sm:text-base font-bold text-slate-100 tracking-tight truncate">
+              <h2 className="text-sm sm:text-base font-bold text-slate-100 tracking-tight break-words leading-tight">
                 {title}
               </h2>
               {badge}
@@ -53,7 +53,7 @@ export default function SectionHeader({
         </div>
 
         {actions && (
-          <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div>
+          <div className="flex flex-wrap items-center gap-2 min-w-0 xl:justify-end">{actions}</div>
         )}
       </div>
 

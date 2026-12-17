@@ -526,7 +526,7 @@ export default function PltInteractiveRegistro({
     deleteCandidateIdx !== null ? computedRows[deleteCandidateIdx] ?? null : null;
 
   return (
-    <div className="plt-station-canvas mx-auto max-w-7xl space-y-4 rounded-2xl border p-2.5 sm:p-4 select-none animate-fade-in text-left">
+    <div className="plt-station-canvas mx-auto w-full min-w-0 max-w-7xl space-y-4 overflow-x-hidden rounded-2xl border p-2.5 sm:p-4 select-none animate-fade-in text-left">
       {/* Barra superior estilo Logueo (Importar / Exportar viven en la tabla de muestras) */}
       <div className="plt-section-card flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border px-4 py-2.5 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
@@ -840,13 +840,13 @@ export default function PltInteractiveRegistro({
         ) : (
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-12 items-start">
             {/* Izquierda: Datos compartidos del lote en sub-bloque 2x3 compacto */}
-            <div className="xl:col-span-6 plt-subblock-surface rounded-xl border p-3.5 space-y-2.5">
+            <div className="min-w-0 xl:col-span-6 plt-subblock-surface rounded-xl border p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2 pb-0.5">
                 <span className="text-[11px] font-black uppercase tracking-widest text-slate-400">
                   Datos del Lote
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 sm:grid-cols-3">
                 <div className="space-y-1">
                   <label className="block text-[11px] font-bold uppercase tracking-wide text-slate-400">
                     Campaña (BD)
@@ -947,7 +947,7 @@ export default function PltInteractiveRegistro({
             </div>
 
             {/* Derecha: Bloque único de Litología estilo Logueo */}
-            <div id="plt-interactive-lito-batch" tabIndex={-1} className="xl:col-span-6 rounded-xl focus:outline-none">
+            <div id="plt-interactive-lito-batch" tabIndex={-1} className="min-w-0 xl:col-span-6 rounded-xl focus:outline-none">
               <PltLithologySelector
                 lito1={batchRef.litologia_1}
                 lito2={batchRef.litologia_2}
@@ -1307,7 +1307,7 @@ export default function PltInteractiveRegistro({
             {/* Editor Visual del Ensayo Activo (altura balanceada entre ambas columnas) */}
             {activeRow && (
               <div className="grid gap-4 lg:grid-cols-12 items-start">
-                <div className="space-y-3 lg:col-span-4">
+                <div className="min-w-0 space-y-3 lg:col-span-4">
                   <PltBlockDiagram
                     codigoMuestra={activeRow.codigo_muestra || activeRow.muestra}
                     d={typeof activeRow.espesor_d === 'number' ? activeRow.espesor_d : Number(activeRow.espesor_d) || null}
@@ -1393,7 +1393,7 @@ export default function PltInteractiveRegistro({
                 </div>
 
                 {/* Columna Derecha · Sub-bloques claramente separados estilo Logueo LGG */}
-                <div className="space-y-4 lg:col-span-8">
+                <div className="min-w-0 space-y-4 lg:col-span-8">
                   <div className="plt-section-card rounded-xl border p-4 space-y-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/80 pb-2.5">
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -1445,7 +1445,7 @@ export default function PltInteractiveRegistro({
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+                      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
                         <div className="space-y-1">
                           <label className="block text-[11px] font-bold uppercase tracking-wide text-slate-400">
                             Muestra
@@ -1577,7 +1577,7 @@ export default function PltInteractiveRegistro({
                         <span className="block text-[11px] font-black uppercase tracking-widest text-slate-400">
                           Tipo de Fractura
                         </span>
-                        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-1.5 sm:grid-cols-3">
                           {FRACTURE_OPTIONS.map((opt) => {
                             const active =
                               String(activeRow.tipo_fractura || '').toUpperCase() === opt.code;
@@ -1615,7 +1615,7 @@ export default function PltInteractiveRegistro({
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+                      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
                         <div className="flex flex-col gap-1 min-w-0">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">
                             Ancho W̄

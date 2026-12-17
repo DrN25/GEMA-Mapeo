@@ -53,8 +53,8 @@ export const PaginationControl: React.FC<PaginationControlProps> = ({
   };
 
   return (
-    <div className={`flex flex-wrap items-center justify-between gap-4 pt-2 ${className}`}>
-      <div className="flex items-center gap-2 text-xs text-slate-400">
+    <div className={`flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 pt-2 ${className}`}>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
         <span>Filas por página:</span>
         <select
           value={pageSize}
@@ -73,7 +73,7 @@ export const PaginationControl: React.FC<PaginationControlProps> = ({
       </div>
 
       {totalPages > 1 && (
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
           <button
             onClick={() => onPageChange(page - 1)}
             disabled={page <= 1}

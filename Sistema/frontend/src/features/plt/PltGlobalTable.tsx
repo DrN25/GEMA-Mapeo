@@ -87,7 +87,20 @@ export default function PltGlobalTable({
 }: PltGlobalTableProps) {
   const [colWidths, setColWidths] = useState<Record<string, number>>(loadSavedWidths);
   const [selectedRowIdx, setSelectedRowIdx] = useState<number | null>(null);
+  const [enableSticky, setEnableSticky] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return true;
+    return !window.matchMedia('(max-width: 767px)').matches;
+  });
   const parentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e: MediaQueryListEvent) => setEnableSticky(!e.matches);
+    setEnableSticky(!mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     if (resetWidthsTrigger <= 0) return;
@@ -596,7 +609,7 @@ export default function PltGlobalTable({
         ref={parentRef}
         tabIndex={0}
         data-testid="plt-global-grid"
-        className="flex-1 overflow-auto relative min-h-[240px] focus:outline-none"
+        className="flex-1 overflow-auto relative min-h-[340px] lg:min-h-[240px] focus:outline-none"
       >
         <table
           className="geotech-grid-table border-separate text-xs text-left"
@@ -627,8 +640,8 @@ export default function PltGlobalTable({
                 const colId = header.column.id;
                 const w = colWidths[colId] ?? 100;
                 const meta = header.column.columnDef.meta as GlobalColMeta | undefined;
-                const isStickyLeft = meta?.sticky === 'left';
-                const isStickyRight = meta?.sticky === 'right';
+                const isStickyLeft = enableSticky && meta?.sticky === 'left';
+                const isStickyRight = enableSticky && meta?.sticky === 'right';
 
                 const thStyle: React.CSSProperties = {
                   width: `${w}px`,
@@ -709,8 +722,8 @@ export default function PltGlobalTable({
                     {row.getVisibleCells().map((cell) => {
                       const colId = cell.column.id;
                       const meta = cell.column.columnDef.meta as GlobalColMeta | undefined;
-                      const isStickyLeft = meta?.sticky === 'left';
-                      const isStickyRight = meta?.sticky === 'right';
+                      const isStickyLeft = enableSticky && meta?.sticky === 'left';
+                      const isStickyRight = enableSticky && meta?.sticky === 'right';
                       const isStickyAny = isStickyLeft || isStickyRight;
 
                       const customStyle = meta?.getCellStyle ? meta.getCellStyle(row.original) : undefined;
