@@ -159,8 +159,16 @@ function AppContent() {
   });
 
   const [pltEnsayos, setPltEnsayos] = useState<any[]>([]);
-  const [pltStandaloneCelda, setPltStandaloneCelda] = useState<string | null>(null);
+  const [pltStandaloneCelda, setPltStandaloneCelda] = useState<string | null>(() => {
+    try {
+      const saved = localStorage.getItem('geolog_mapeo_plt_standalone_celda')?.trim().toUpperCase();
+      return saved || null;
+    } catch {
+      return null;
+    }
+  });
   const [pltStandaloneHeader, setPltStandaloneHeader] = useState<WindowHeader | null>(null);
+  const hydratedPltStandaloneRef = useRef(false);
   const pltSnapshotRef = useRef<any[]>([]);
   const [showFormulas, setShowFormulas] = useState<boolean>(true);
 
@@ -209,6 +217,16 @@ function AppContent() {
       localStorage.setItem('geolog_window_current_view', currentView);
     } catch (e) { }
   }, [currentView]);
+
+  useEffect(() => {
+    try {
+      if (pltStandaloneCelda) {
+        localStorage.setItem('geolog_mapeo_plt_standalone_celda', pltStandaloneCelda);
+      } else {
+        localStorage.removeItem('geolog_mapeo_plt_standalone_celda');
+      }
+    } catch { }
+  }, [pltStandaloneCelda]);
 
   // Persistir paginación en localStorage
   useEffect(() => {
@@ -267,7 +285,19 @@ function AppContent() {
 
   // UI & Theme
   const [darkMode, setDarkMode] = useState<boolean>(() => getStoredDarkMode());
-  const [pltSubTab, setPltSubTab] = useState<PltSubTab>('resumen');
+  const [pltSubTab, setPltSubTab] = useState<PltSubTab>(() => {
+    try {
+      const saved = localStorage.getItem('geolog_mapeo_plt_subtab');
+      return saved === 'resumen' || saved === 'registro' || saved === 'explorador' ? saved : 'resumen';
+    } catch {
+      return 'resumen';
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('geolog_mapeo_plt_subtab', pltSubTab);
+    } catch { }
+  }, [pltSubTab]);
   const [isPltTableView, setIsPltTableView] = useState<boolean>(false);
   const [selectedRowIndex, setSelectedRowIndex] = useState<number | null>(null);
   const [isImportModalOpen, setIsImportModalOpen] = useState<boolean>(false);
@@ -672,12 +702,19 @@ const [connectionLost, setConnectionLost] = useState(false);
   }, [activeWindow, dbSnapshotHash, pendingImports]);
 
   useEffect(() => {
-    if (pltStandaloneCelda) return;
+    if (!catalogsLoaded) return;
+    if (pltStandaloneCelda) {
+      if (!hydratedPltStandaloneRef.current) {
+        hydratedPltStandaloneRef.current = true;
+        void handleSelectPltCell(pltStandaloneCelda);
+      }
+      return;
+    }
     const targetCelda = activeWindow?.header?.celda?.trim()?.toUpperCase();
     if (targetCelda && loadedPltCeldaRef.current !== targetCelda) {
       fetchPltEnsayos(targetCelda, true);
     }
-  }, [activeWindow?.header?.celda, pltStandaloneCelda]);
+  }, [catalogsLoaded, activeWindow?.header?.celda, pltStandaloneCelda]);
 
   // Actualización reactiva del estado de sincronización (amarillo / verde)
   // hasPendingRef: espejo SIEMPRE actual del estado pendiente (ventana + PLT),
@@ -990,6 +1027,7 @@ const [connectionLost, setConnectionLost] = useState(false);
   };
 
   const handleSelectPltCell = async (celda: string) => {
+    hydratedPltStandaloneRef.current = true;
     const clean = (celda || '').trim().toUpperCase();
     const mapeoCelda = activeWindow?.header?.celda?.trim()?.toUpperCase() || '';
     if (!clean || (mapeoCelda && clean === mapeoCelda)) {
@@ -2113,15 +2151,31 @@ const [connectionLost, setConnectionLost] = useState(false);
       setCurrentView('plt_ensayos');
 
       const parsed = /^plt-(.+)-(\d+)$/.exec(fieldId);
+      const colKey = parsed ? parsed[1] : fieldId.replace(/^plt-/, '');
+      const rowIndex = parsed ? Number(parsed[2]) : undefined;
       const detail = {
         fieldId,
-        colKey: parsed ? parsed[1] : fieldId.replace(/^plt-/, ''),
-        rowIndex: parsed ? Number(parsed[2]) : undefined,
+        colKey,
+        rowIndex,
         openEditor: true,
       };
-      setTimeout(() => {
-        window.dispatchEvent(new CustomEvent('gema:focus-plt-field', { detail }));
-      }, 140);
+      let attempts = 0;
+      const tryDispatchPltFocus = () => {
+        const isInteractiveReady = Boolean(document.getElementById('plt-step-3'));
+        const isGridReady =
+          rowIndex !== undefined &&
+          Boolean(
+            document.getElementById(`plt-${colKey}-${rowIndex}`) ||
+              document.querySelector('.geotech-grid-table')
+          );
+        if (isInteractiveReady || isGridReady || attempts >= 6) {
+          window.dispatchEvent(new CustomEvent('gema:focus-plt-field', { detail }));
+          return;
+        }
+        attempts += 1;
+        setTimeout(tryDispatchPltFocus, 65);
+      };
+      setTimeout(tryDispatchPltFocus, 70);
       return;
     }
 
@@ -2628,13 +2682,11 @@ const [connectionLost, setConnectionLost] = useState(false);
         </main>
 
         {/* 3. QA/QC VALIDATION PANEL */}
-        {alerts.length > 0 && (activeWindow || currentView === 'plt_ensayos') && (
-          <div className="absolute bottom-6 right-6 z-50 view-modal">
-            <ValidationPanel
-              alerts={alerts}
-              onFocusField={handleFocusField}
-            />
-          </div>
+        {(alerts.length > 0 || activeWindow || pltStandaloneCelda) && currentView !== 'auditoria_masiva' && (
+          <ValidationPanel
+            alerts={alerts}
+            onFocusField={handleFocusField}
+          />
         )}
       </div>
       <ExcelImportModal

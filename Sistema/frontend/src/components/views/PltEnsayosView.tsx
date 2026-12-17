@@ -104,8 +104,36 @@ export default function PltEnsayosView({
   };
 
   // Vista principal: interactiva, con conmutador a Vista Tabla idéntica a GEMA Logueo
-  const [viewMode, setViewMode] = useState<'interactivo' | 'tabla'>('interactivo');
-  const [tableSubTab, setTableSubTab] = useState<'plt' | 'qaqc'>('plt');
+  const [viewMode, setViewMode] = useState<'interactivo' | 'tabla'>(() => {
+    try {
+      return localStorage.getItem('geolog_mapeo_plt_view_mode') === 'tabla' ? 'tabla' : 'interactivo';
+    } catch {
+      return 'interactivo';
+    }
+  });
+  const [tableSubTab, setTableSubTab] = useState<'plt' | 'qaqc'>(() => {
+    try {
+      return localStorage.getItem('geolog_mapeo_plt_table_subtab') === 'qaqc' ? 'qaqc' : 'plt';
+    } catch {
+      return 'plt';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('geolog_mapeo_plt_view_mode', viewMode);
+    } catch {
+      // ignore
+    }
+  }, [viewMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('geolog_mapeo_plt_table_subtab', tableSubTab);
+    } catch {
+      // ignore
+    }
+  }, [tableSubTab]);
   const [showKpis, setShowKpis] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
   const [selectedRowIndex, setSelectedRowIndex] = useState<number | null>(0);

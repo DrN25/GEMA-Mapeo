@@ -18,6 +18,7 @@ interface PltLithologySelectorProps {
   proyecto?: string | null;
   title?: string;
   showFormulas?: boolean;
+  factorKInputId?: string;
   headerRight?: React.ReactNode;
   onChangeField: (
     key: 'litologia_1' | 'litologia_2' | 'litologia_3' | 'factor_conversion_k',
@@ -40,6 +41,7 @@ export default function PltLithologySelector({
   proyecto,
   title = 'Clasificación Litológica',
   showFormulas = true,
+  factorKInputId,
   headerRight,
   onChangeField,
 }: PltLithologySelectorProps) {
@@ -108,10 +110,13 @@ export default function PltLithologySelector({
 
   const [kDraft, setKDraft] = useState<string>(() => formatK(factorK));
   const [kFocused, setKFocused] = useState(false);
+  const [kHint, setKHint] = useState<string | null>(null);
+  const resolvedFactorKId = factorKInputId || `${uid}-factor_k`;
 
   useEffect(() => {
     if (!kFocused) {
       setKDraft(formatK(factorK));
+      setKHint(null);
     }
   }, [factorK, kFocused]);
 
@@ -238,14 +243,14 @@ export default function PltLithologySelector({
 
         <div className="min-w-0 space-y-1">
           <label
-            htmlFor={`${uid}-factor_k`}
+            htmlFor={resolvedFactorKId}
             className="flex min-h-[18px] items-center justify-between gap-1 truncate text-[11px] font-bold uppercase tracking-wider text-slate-400"
           >
             <span>
               Factor K{proyecto ? ` (${proyecto})` : ''}
             </span>
-            {kOutOfBounds && (
-              <span className="text-[10px] font-bold text-rose-500">Rango 5–30</span>
+            {(kHint || kOutOfBounds) && (
+              <span className="text-[10px] font-bold text-rose-500">{kHint || 'Rango 5–30'}</span>
             )}
           </label>
           <FormulaTooltipTrigger
@@ -273,10 +278,11 @@ export default function PltLithologySelector({
               }`}
             >
               <input
-                id={`${uid}-factor_k`}
+                id={resolvedFactorKId}
                 aria-label={`Factor K${proyecto ? ` (${proyecto})` : ''}`}
                 type="text"
                 inputMode="decimal"
+                autoComplete="off"
                 value={kDraft}
                 placeholder="—"
                 title={showFormulas ? undefined : 'Factor de conversión K (derivado de litología o editable entre 5 y 30)'}
@@ -294,25 +300,51 @@ export default function PltLithologySelector({
                   );
                   setKDraft(san);
                   if (!san) {
+                    setKHint(null);
                     onChangeField('factor_conversion_k', null);
                   } else if (!san.endsWith('.')) {
                     const n = Number(san);
-                    if (Number.isFinite(n)) onChangeField('factor_conversion_k', n);
+                    if (Number.isFinite(n)) {
+                      if (n >= 5 && n <= 30) {
+                        setKHint(null);
+                        onChangeField('factor_conversion_k', n);
+                      } else {
+                        setKHint('Rango 5–30');
+                      }
+                    }
                   }
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.currentTarget.blur();
+                  } else if (e.key === 'Escape') {
+                    setKHint(null);
+                    setKDraft(formatK(factorK));
+                    e.currentTarget.blur();
+                  }
+                }}
+                onWheel={(e) => e.currentTarget.blur()}
                 onBlur={() => {
                   setKFocused(false);
                   const t = kDraft.trim();
                   if (!t) {
+                    setKHint(null);
                     onChangeField('factor_conversion_k', null);
                     return;
                   }
                   const n = Number(t);
                   if (Number.isFinite(n)) {
                     const rounded = Number(n.toFixed(kLimits.decDigits));
+                    if (rounded < 5 || rounded > 30) {
+                      setKHint('Rango 5–30');
+                      setKDraft(formatK(factorK));
+                      return;
+                    }
+                    setKHint(null);
                     setKDraft(String(rounded));
                     onChangeField('factor_conversion_k', rounded);
                   } else {
+                    setKHint(null);
                     setKDraft(formatK(factorK));
                   }
                 }}

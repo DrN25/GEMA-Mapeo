@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { getFieldPrecision } from '../../utils/numericPrecision';
 
@@ -51,6 +51,49 @@ function formatInitial(v: unknown): string {
   return String(v).trim();
 }
 
+function canPrefixLeadToRange(
+  prefix: string,
+  min: number | undefined,
+  max: number | undefined,
+  intDigits: number,
+  decDigits: number
+): boolean {
+  if (min === undefined && max === undefined) return true;
+  if (!prefix) return true;
+
+  if (prefix.includes('.')) {
+    const [iPart, fPart = ''] = prefix.split('.');
+    const minPossible = Number(prefix);
+    const rem = Math.max(0, decDigits - fPart.length);
+    const maxPossible = Number((prefix.endsWith('.') ? `${iPart}.` : prefix) + '9'.repeat(rem));
+    if (!Number.isFinite(minPossible) || !Number.isFinite(maxPossible)) return false;
+    return (
+      (min === undefined || maxPossible + 1e-6 >= min) &&
+      (max === undefined || minPossible - 1e-6 <= max)
+    );
+  }
+
+  const n = Number(prefix);
+  if (!Number.isFinite(n)) return false;
+  if (max !== undefined && n > max + 1e-6) return false;
+
+  const maxExtraDigits = Math.max(0, intDigits - prefix.length);
+  const decTail = decDigits > 0 ? 1 - Math.pow(10, -decDigits) : 0;
+  for (let k = 0; k <= maxExtraDigits; k++) {
+    if (k > 0 && prefix === '0') break;
+    const factor = 10 ** k;
+    const lo = n * factor;
+    const hi = lo + (factor - 1) + decTail;
+    if (
+      (min === undefined || hi + 1e-6 >= min) &&
+      (max === undefined || lo - 1e-6 <= max)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 interface PltNumericFieldProps {
   id?: string;
   label?: string;
@@ -74,9 +117,10 @@ interface PltNumericFieldProps {
 }
 
 /**
- * Campo numérico estandarizado para Mapeo PLT siguiendo PolicyNumericField (Logueo) + VentanaForm:
+ * Campo numérico estandarizado para Mapeo PLT siguiendo PolicyNumericField + PltNumericField (Logueo):
  * - Preserva `draft` local durante la escritura (nunca traga `.` ni `.0` mientras se escribe).
  * - Respeta exactamente intDigits y decDigits del SSOT numericPrecision.
+ * - Valida rango `min..max` durante la escritura (prefijo válido) y al confirmar (Enter/blur), revirtiendo con aviso si excede.
  * - Soporta steppers -/+ sincronizados y coherencia de contraste en Dark & Light Mode.
  */
 export default function PltNumericField({
@@ -102,36 +146,61 @@ export default function PltNumericField({
 }: PltNumericFieldProps) {
   const limits = useMemo(() => getPltFieldLimits(field), [field]);
   const [draft, setDraft] = useState<string>(() => formatInitial(value));
+  const [typingHint, setTypingHint] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
 
   useEffect(() => {
     if (!focused) {
       setDraft(formatInitial(value));
+      setTypingHint(null);
     }
   }, [value, focused]);
 
   const commitText = (raw: string) => {
     const trimmed = raw.trim().replace(',', '.');
     if (!trimmed) {
+      setTypingHint(null);
       setDraft('');
       onCommit(null);
       return;
     }
     const parsed = Number(trimmed);
     if (!Number.isFinite(parsed)) {
+      setTypingHint('Formato numérico inválido');
       setDraft(formatInitial(value));
       return;
     }
     const rounded = Number(parsed.toFixed(limits.decDigits));
+    if (
+      (min !== undefined && rounded < min - 1e-6) ||
+      (max !== undefined && rounded > max + 1e-6)
+    ) {
+      setTypingHint(
+        min !== undefined && max !== undefined
+          ? `Rango permitido: ${min} – ${max}`
+          : min !== undefined
+          ? `Mín. permitido: ${min}`
+          : `Máx. permitido: ${max}`
+      );
+      setDraft(formatInitial(value));
+      return;
+    }
+    setTypingHint(null);
     setDraft(String(rounded));
     onCommit(rounded);
   };
 
   const applyStep = (delta: number) => {
     if (readOnly || disabled) return;
-    const base = Number(String(draft || value || '0').replace(',', '.'));
-    const cur = Number.isFinite(base) ? base : 0;
-    let next = Number((cur + delta).toFixed(limits.decDigits));
+    setTypingHint(null);
+    const curValid = Number(String(draft || value || '').replace(',', '.'));
+    const base =
+      Number.isFinite(curValid) && String(draft || value || '').trim() !== ''
+        ? curValid
+        : min !== undefined
+        ? min
+        : 0;
+    let next = Number((base + delta).toFixed(limits.decDigits));
     if (min !== undefined && next < min) next = min;
     if (max !== undefined && next > max) next = max;
     const nextStr = sanitizePltDecimal(String(next), limits.intDigits, limits.decDigits);
@@ -149,12 +218,12 @@ export default function PltNumericField({
 
   const outOfRangeMsg = useMemo(() => {
     if (numericCurrent === null) return null;
-    if (min !== undefined && numericCurrent < min) return `Mín. ${min}`;
-    if (max !== undefined && numericCurrent > max) return `Máx. ${max}`;
+    if (min !== undefined && numericCurrent < min - 1e-6) return `Mín. ${min}`;
+    if (max !== undefined && numericCurrent > max + 1e-6) return `Máx. ${max}`;
     return null;
   }, [numericCurrent, min, max]);
 
-  const effectiveError = error || outOfRangeMsg;
+  const effectiveError = error || typingHint || outOfRangeMsg;
 
   const borderCls = effectiveError
     ? 'border-rose-500/80 ring-1 ring-rose-500/30'
@@ -205,7 +274,7 @@ export default function PltNumericField({
             disabled={disabled}
             onClick={() => applyStep(-step)}
             aria-label={`Disminuir ${label || field}`}
-            className="flex shrink-0 items-center justify-center border-r border-navy-700/70 px-2 text-slate-400 transition-colors hover:bg-navy-800 hover:text-slate-100 disabled:pointer-events-none"
+            className="flex shrink-0 items-center justify-center border-r border-navy-700/70 px-2 text-slate-400 transition-colors hover:bg-navy-800 hover:text-slate-100 disabled:pointer-events-none cursor-pointer"
           >
             <Minus size={12} />
           </button>
@@ -215,26 +284,93 @@ export default function PltNumericField({
           id={id}
           type="text"
           inputMode="decimal"
+          autoComplete="off"
           readOnly={readOnly}
           disabled={disabled}
           value={draft}
           placeholder={placeholder}
-          title={hint || `${limits.intDigits} ent. · máx. ${limits.decDigits} dec.`}
+          title={
+            hint ||
+            (min !== undefined && max !== undefined
+              ? `${limits.intDigits} ent. · máx. ${limits.decDigits} dec. (${min}–${max})`
+              : `${limits.intDigits} ent. · máx. ${limits.decDigits} dec.`)
+          }
           onFocus={() => setFocused(true)}
           onChange={(e) => {
+            const rawVal = e.target.value;
             const sanitized = sanitizePltDecimal(
-              e.target.value,
+              rawVal,
               limits.intDigits,
               limits.decDigits
             );
-            setDraft(sanitized);
             if (!sanitized) {
+              setTypingHint(null);
+              setDraft('');
               onCommit(null);
-            } else if (!sanitized.endsWith('.')) {
+              return;
+            }
+            const isBackspaceOfInvalid =
+              rawVal.length < draft.length &&
+              draft.startsWith(rawVal) &&
+              !canPrefixLeadToRange(
+                draft,
+                min,
+                max,
+                limits.intDigits,
+                limits.decDigits
+              );
+            if (
+              !isBackspaceOfInvalid &&
+              !canPrefixLeadToRange(
+                sanitized,
+                min,
+                max,
+                limits.intDigits,
+                limits.decDigits
+              )
+            ) {
+              setTypingHint(
+                min !== undefined && max !== undefined
+                  ? `Permitido: ${min} – ${max}`
+                  : max !== undefined
+                  ? `Máx. permitido: ${max}`
+                  : `Mín. permitido: ${min}`
+              );
+              return;
+            }
+            if (!sanitized.endsWith('.')) {
               const n = Number(sanitized);
-              if (Number.isFinite(n)) onCommit(n);
+              if (Number.isFinite(n)) {
+                const inRange =
+                  (min === undefined || n >= min - 1e-6) &&
+                  (max === undefined || n <= max + 1e-6);
+                setDraft(sanitized);
+                if (inRange) {
+                  setTypingHint(null);
+                  onCommit(n);
+                } else {
+                  setTypingHint(
+                    min !== undefined && max !== undefined
+                      ? `Rango: ${min} – ${max}`
+                      : null
+                  );
+                }
+                return;
+              }
+            }
+            setTypingHint(null);
+            setDraft(sanitized);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !readOnly && !disabled) {
+              e.currentTarget.blur();
+            } else if (e.key === 'Escape') {
+              setTypingHint(null);
+              setDraft(formatInitial(value));
+              e.currentTarget.blur();
             }
           }}
+          onWheel={(e) => e.currentTarget.blur()}
           onBlur={() => {
             setFocused(false);
             commitText(draft);
@@ -251,7 +387,7 @@ export default function PltNumericField({
             disabled={disabled}
             onClick={() => applyStep(step)}
             aria-label={`Aumentar ${label || field}`}
-            className="flex shrink-0 items-center justify-center border-l border-navy-700/70 px-2 text-slate-400 transition-colors hover:bg-navy-800 hover:text-slate-100 disabled:pointer-events-none"
+            className="flex shrink-0 items-center justify-center border-l border-navy-700/70 px-2 text-slate-400 transition-colors hover:bg-navy-800 hover:text-slate-100 disabled:pointer-events-none cursor-pointer"
           >
             <Plus size={12} />
           </button>

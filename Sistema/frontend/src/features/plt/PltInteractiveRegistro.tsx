@@ -218,30 +218,51 @@ export default function PltInteractiveRegistro({
         setShowSpecimenOverride(true);
       }
 
-      const resolveTargetId = (): string => {
-        if (rawKey === 'ejecutado_por') return 'plt-batch-ejecutado-por';
-        if (rawKey === 'celda_mapeo') return 'plt-step-1';
-        if (rawKey === 'codigo_muestra') return 'plt-interactive-muestra';
-        if (rawKey === 'diametro_equivalente') return 'plt-interactive-espesor_d';
+      const resolveCandidates = (): string[] => {
+        if (rawKey === 'ejecutado_por') return ['plt-batch-ejecutado-por'];
+        if (rawKey === 'celda_mapeo') return ['plt-step-1'];
+        if (rawKey === 'codigo_muestra') return ['plt-interactive-muestra'];
+        if (rawKey === 'diametro_equivalente') {
+          return ['plt-interactive-diametro_equivalente', 'plt-interactive-espesor_d'];
+        }
+        if (rawKey === 'factor_conversion_k') {
+          return [
+            'plt-interactive-factor_conversion_k',
+            'plt-batch-factor_conversion_k',
+            isIndivLito ? 'plt-interactive-lito-specimen' : 'plt-interactive-lito-batch',
+          ];
+        }
         if (
           rawKey === 'litologia_1' ||
           rawKey === 'litologia_2' ||
           rawKey === 'litologia_3' ||
-          rawKey === 'tipo_litologico' ||
-          rawKey === 'factor_conversion_k'
+          rawKey === 'tipo_litologico'
         ) {
-          return isIndivLito ? 'plt-interactive-lito-specimen' : 'plt-interactive-lito-batch';
+          return [isIndivLito ? 'plt-interactive-lito-specimen' : 'plt-interactive-lito-batch'];
         }
-        return `plt-interactive-${rawKey}`;
+        return [`plt-interactive-${rawKey}`];
       };
 
-      setTimeout(() => {
-        const elId = resolveTargetId();
-        const el = document.getElementById(elId);
-        if (!el) return;
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const candidates = resolveCandidates();
+      let tries = 0;
+      const attemptFocus = () => {
+        let el: HTMLElement | null = null;
+        for (const cand of candidates) {
+          el = document.getElementById(cand);
+          if (el) break;
+        }
+        if (!el) {
+          if (tries < 5) {
+            tries += 1;
+            setTimeout(attemptFocus, 70);
+          }
+          return;
+        }
+        el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+        el.classList.remove('plt-focus-pulse');
+        void el.offsetWidth;
         el.classList.add('plt-focus-pulse');
-        setTimeout(() => el.classList.remove('plt-focus-pulse'), 1800);
+        setTimeout(() => el?.classList.remove('plt-focus-pulse'), 1900);
 
         if (
           el instanceof HTMLInputElement ||
@@ -250,11 +271,20 @@ export default function PltInteractiveRegistro({
           el instanceof HTMLTextAreaElement
         ) {
           el.focus({ preventScroll: true });
+          if (el instanceof HTMLInputElement && el.type !== 'date' && !el.readOnly) {
+            el.select();
+          }
         } else {
           const innerFocusable = el.querySelector('input, select, button') as HTMLElement | null;
-          innerFocusable?.focus({ preventScroll: true });
+          if (innerFocusable) {
+            innerFocusable.focus({ preventScroll: true });
+          } else {
+            el.focus({ preventScroll: true });
+          }
         }
-      }, 90);
+      };
+
+      setTimeout(attemptFocus, 95);
     };
 
     window.addEventListener('gema:focus-plt-field', onFocusPlt);
@@ -589,7 +619,8 @@ export default function PltInteractiveRegistro({
           ================================================================ */}
       <section
         id="plt-step-1"
-        className="plt-section-card relative z-30 overflow-visible rounded-2xl border border-l-4 border-l-sky-500 p-4 shadow-sm sm:p-5 space-y-4"
+        tabIndex={-1}
+        className="plt-section-card relative z-30 overflow-visible rounded-2xl border border-l-4 border-l-sky-500 p-4 shadow-sm sm:p-5 space-y-4 focus:outline-none"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/80 pb-2.5">
           <div className="flex items-center gap-2.5">
@@ -916,7 +947,7 @@ export default function PltInteractiveRegistro({
             </div>
 
             {/* Derecha: Bloque único de Litología estilo Logueo */}
-            <div id="plt-interactive-lito-batch" className="xl:col-span-6 rounded-xl">
+            <div id="plt-interactive-lito-batch" tabIndex={-1} className="xl:col-span-6 rounded-xl focus:outline-none">
               <PltLithologySelector
                 lito1={batchRef.litologia_1}
                 lito2={batchRef.litologia_2}
@@ -925,6 +956,7 @@ export default function PltInteractiveRegistro({
                 factorK={batchRef.factor_conversion_k}
                 proyecto={effectiveProject}
                 showFormulas={showFormulas}
+                factorKInputId="plt-batch-factor_conversion_k"
                 headerRight={
                   batchLitoDiffersFromWindow ? (
                     <span className="inline-flex items-center gap-1 rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
@@ -1510,7 +1542,7 @@ export default function PltInteractiveRegistro({
 
                     {/* Sub-bloque 2: Modos de Rotura separados en 2 paneles distintos como RunJointSection */}
                     <div className="grid gap-3 sm:grid-cols-2 items-stretch">
-                      <div id="plt-interactive-direccion_rotura" className="plt-subblock-surface rounded-xl border p-3 space-y-2 flex flex-col justify-between">
+                      <div id="plt-interactive-direccion_rotura" tabIndex={-1} className="plt-subblock-surface rounded-xl border p-3 space-y-2 flex flex-col justify-between focus:outline-none">
                         <span className="block text-[11px] font-black uppercase tracking-widest text-slate-400">
                           Dirección de Rotura
                         </span>
@@ -1541,7 +1573,7 @@ export default function PltInteractiveRegistro({
                         </div>
                       </div>
 
-                      <div id="plt-interactive-tipo_fractura" className="plt-subblock-surface rounded-xl border p-3 space-y-2 flex flex-col justify-between">
+                      <div id="plt-interactive-tipo_fractura" tabIndex={-1} className="plt-subblock-surface rounded-xl border p-3 space-y-2 flex flex-col justify-between focus:outline-none">
                         <span className="block text-[11px] font-black uppercase tracking-widest text-slate-400">
                           Tipo de Fractura
                         </span>
@@ -1599,8 +1631,10 @@ export default function PltInteractiveRegistro({
                             enabled={showFormulas}
                           >
                             <div
+                              id="plt-interactive-ancho_w"
+                              tabIndex={-1}
                               aria-readonly="true"
-                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center gap-1 font-mono cursor-help ${
+                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center gap-1 font-mono cursor-help focus:outline-none ${
                                 typeof activeRow.ancho_w === 'number'
                                   ? 'plt-computed-slate'
                                   : 'plt-computed-neutral'
@@ -1634,8 +1668,10 @@ export default function PltInteractiveRegistro({
                             enabled={showFormulas}
                           >
                             <div
+                              id="plt-interactive-diametro_equivalente"
+                              tabIndex={-1}
                               aria-readonly="true"
-                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center font-mono cursor-help ${
+                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center font-mono cursor-help focus:outline-none ${
                                 typeof activeRow.diametro_equivalente === 'number'
                                   ? 'plt-computed-cyan'
                                   : 'plt-computed-neutral'
@@ -1667,8 +1703,10 @@ export default function PltInteractiveRegistro({
                             enabled={showFormulas}
                           >
                             <div
+                              id="plt-interactive-f"
+                              tabIndex={-1}
                               aria-readonly="true"
-                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center font-mono cursor-help ${
+                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center font-mono cursor-help focus:outline-none ${
                                 typeof activeRow.f === 'number'
                                   ? 'plt-computed-cyan'
                                   : 'plt-computed-neutral'
@@ -1699,8 +1737,10 @@ export default function PltInteractiveRegistro({
                             enabled={showFormulas}
                           >
                             <div
+                              id="plt-interactive-is_mpa"
+                              tabIndex={-1}
                               aria-readonly="true"
-                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center font-mono cursor-help ${
+                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center font-mono cursor-help focus:outline-none ${
                                 typeof activeRow.is_mpa === 'number'
                                   ? 'plt-computed-indigo'
                                   : 'plt-computed-neutral'
@@ -1728,8 +1768,10 @@ export default function PltInteractiveRegistro({
                             enabled={showFormulas}
                           >
                             <div
+                              id="plt-interactive-is_50"
+                              tabIndex={-1}
                               aria-readonly="true"
-                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center font-mono cursor-help ${
+                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center font-mono cursor-help focus:outline-none ${
                                 typeof activeRow.is_50 === 'number'
                                   ? 'plt-computed-slate'
                                   : 'plt-computed-neutral'
@@ -1757,8 +1799,10 @@ export default function PltInteractiveRegistro({
                             enabled={showFormulas}
                           >
                             <div
+                              id="plt-interactive-ucs"
+                              tabIndex={-1}
                               aria-readonly="true"
-                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center font-mono cursor-help ${
+                              className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-2 flex items-center justify-center font-mono cursor-help focus:outline-none ${
                                 typeof activeRow.ucs === 'number'
                                   ? 'plt-computed-amber'
                                   : 'plt-computed-neutral'
@@ -1783,8 +1827,10 @@ export default function PltInteractiveRegistro({
                           enabled={showFormulas}
                         >
                           <div
+                            id="plt-interactive-resistencia_isrm"
+                            tabIndex={-1}
                             aria-live="polite"
-                            className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-3 flex items-center justify-between gap-2 transition-colors cursor-help ${activeIsrm.surface}`}
+                            className={`h-[34px] rounded-lg border-[1.5px] border-dashed px-3 flex items-center justify-between gap-2 transition-colors cursor-help focus:outline-none ${activeIsrm.surface}`}
                           >
                             <span className="flex items-center gap-2 min-w-0">
                               <activeIsrm.Icon size={15} className="shrink-0" aria-hidden="true" />
@@ -1835,7 +1881,7 @@ export default function PltInteractiveRegistro({
 
                       {/* MISMO componente PltLithologySelector que Sección 2 (consistencia total) */}
                       {showSpecimenOverride && (
-                        <div id="plt-interactive-lito-specimen" className="rounded-xl">
+                        <div id="plt-interactive-lito-specimen" tabIndex={-1} className="rounded-xl focus:outline-none">
                           <PltLithologySelector
                             title={`Clasificación Litológica · Muestra ${activeRow.muestra || getNextAlphabetLetter([], selectedIdx)}`}
                             lito1={activeRow.litologia_1}
@@ -1845,6 +1891,7 @@ export default function PltInteractiveRegistro({
                             factorK={activeRow.factor_conversion_k}
                             proyecto={effectiveProject}
                             showFormulas={showFormulas}
+                            factorKInputId="plt-interactive-factor_conversion_k"
                             onChangeField={(k, v) => updateRowAt(selectedIdx, { [k]: v })}
                           />
                         </div>
