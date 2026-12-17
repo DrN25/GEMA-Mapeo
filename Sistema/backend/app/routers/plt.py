@@ -66,6 +66,8 @@ def _resolve_direccion_id(dir_str: Optional[str]) -> Optional[int]:
         return 2
     if cleaned in ("NA", "N/A"):
         return 3
+    if cleaned == "PAPE":
+        return 5
     return None
 
 
@@ -297,7 +299,15 @@ def _serialize_plt_rows(sql_rows: List[Any], db: Session) -> List[s.EnsayoPLTSav
 
     result: List[s.EnsayoPLTSaveSchema] = []
     for r in sql_rows:
-        dir_code = "Pa" if r.direccion_id == 1 else ("Pe" if r.direccion_id == 2 else ("NA" if r.direccion_id == 3 else ""))
+        dir_code = (
+            "Pa" if r.direccion_id == 1 else (
+                "Pe" if r.direccion_id == 2 else (
+                    "NA" if r.direccion_id == 3 else (
+                        "Pa/Pe" if r.direccion_id == 5 else ""
+                    )
+                )
+            )
+        )
         frac_code = _FRACTURA_CODE_MAP.get(r.tipo_fractura_id or 0, "")
 
         win_info = ventana_map.get(r.ventana_id) if r.ventana_id else None
@@ -424,6 +434,7 @@ def _apply_plt_filters(
     lito1: Optional[str] = None,
     tipo_litologico: Optional[str] = None,
     tipo_fractura: Optional[str] = None,
+    direccion: Optional[str] = None,
     isrm: Optional[str] = None,
     ucs_min: Optional[float] = None,
     ucs_max: Optional[float] = None,
@@ -462,7 +473,10 @@ def _apply_plt_filters(
             .filter(
                 or_(
                     models.Ventana.proyecto.ilike(f"%{proy_clean}%"),
-                    models.Ventana.sector_geotecnico_id.in_(sec_subq),
+                    and_(
+                        or_(models.Ventana.proyecto.is_(None), models.Ventana.proyecto == ""),
+                        models.Ventana.sector_geotecnico_id.in_(sec_subq),
+                    ),
                 )
             )
         )
@@ -568,6 +582,11 @@ def _apply_plt_filters(
             tf_id = _resolve_tipo_fractura_id(tf_up)
             if tf_id is not None:
                 query = query.filter(models.EnsayoPLT.tipo_fractura_id == tf_id)
+
+    if direccion and direccion.strip():
+        dir_id = _resolve_direccion_id(direccion)
+        if dir_id is not None:
+            query = query.filter(models.EnsayoPLT.direccion_id == dir_id)
 
     if isrm and isrm.strip():
         query = query.filter(_isrm_sql_filter(isrm))
@@ -956,7 +975,7 @@ def _apply_plt_sort(query: Any, sort_by: str, sort_dir: str):
 @router.get("/ensayos-plt/search", response_model=s.PltSearchResponseSchema)
 def search_ensayos_plt(
     page: int = Query(1, ge=1),
-    page_size: int = Query(50, ge=1, le=250),
+    page_size: int = Query(50, ge=1, le=500),
     q: Optional[str] = Query(None),
     proyecto: Optional[str] = Query(None),
     campana: Optional[str] = Query(None),
@@ -964,6 +983,7 @@ def search_ensayos_plt(
     lito1: Optional[str] = Query(None),
     tipo_litologico: Optional[str] = Query(None),
     tipo_fractura: Optional[str] = Query(None),
+    direccion: Optional[str] = Query(None),
     isrm: Optional[str] = Query(None),
     ucs_min: Optional[float] = Query(None),
     ucs_max: Optional[float] = Query(None),
@@ -987,6 +1007,7 @@ def search_ensayos_plt(
         lito1=lito1,
         tipo_litologico=tipo_litologico,
         tipo_fractura=tipo_fractura,
+        direccion=direccion,
         isrm=isrm,
         ucs_min=ucs_min,
         ucs_max=ucs_max,
@@ -1056,6 +1077,7 @@ def export_ensayos_plt_excel(
     lito1: Optional[str] = Query(None),
     tipo_litologico: Optional[str] = Query(None),
     tipo_fractura: Optional[str] = Query(None),
+    direccion: Optional[str] = Query(None),
     isrm: Optional[str] = Query(None),
     ucs_min: Optional[float] = Query(None),
     ucs_max: Optional[float] = Query(None),
@@ -1078,6 +1100,7 @@ def export_ensayos_plt_excel(
             lito1=lito1,
             tipo_litologico=tipo_litologico,
             tipo_fractura=tipo_fractura,
+            direccion=direccion,
             isrm=isrm,
             ucs_min=ucs_min,
             ucs_max=ucs_max,
@@ -1088,7 +1111,7 @@ def export_ensayos_plt_excel(
             solo_validos=solo_validos,
         )
         .order_by(desc(models.EnsayoPLT.ensayo_plt_id))
-        .limit(30000)
+        .limit(40000)
         .all()
     )
     items = _serialize_plt_rows(rows_orm, db)

@@ -397,14 +397,17 @@ def test_exporter_includes_intact_rock_m_section_and_formulas(tmp_path):
 
 
 def test_router_helpers_and_codigo_muestra_concat_without_underscore():
-    """El router resuelve fractura M/E/C, concatena {celda}{muestra} sin '_' y reconstruye celda legacy."""
+    """El router resuelve fractura M/E/C/M-E/E-M, dirección Pa/Pe/Pa/Pe/NA, concatena {celda}{muestra} sin '_'."""
     assert _resolve_tipo_fractura_id("M") == 1
     assert _resolve_tipo_fractura_id("E") == 2
     assert _resolve_tipo_fractura_id("C") == 3
-    assert _resolve_tipo_fractura_id("M-E") is None
+    assert _resolve_tipo_fractura_id("M-E") == 4
+    assert _resolve_tipo_fractura_id("E-M") == 5
+    assert _resolve_tipo_fractura_id("INVALIDA") is None
     assert _resolve_direccion_id("Pa") == 1
     assert _resolve_direccion_id("Pe") == 2
     assert _resolve_direccion_id("NA") == 3
+    assert _resolve_direccion_id("Pa/Pe") == 5
 
     from app import models as app_models
 

@@ -11,7 +11,9 @@ from sqlalchemy.pool import StaticPool
 
 from app import models
 from app.database import get_db
+from app.routers.catalogs import router as catalogs_router
 from app.routers.plt import router as plt_router
+from app.routers.ventanas import router as ventanas_router
 
 
 @pytest.fixture
@@ -44,8 +46,8 @@ def plt_client():
     now = datetime(2025, 5, 10, 12, 0, 0)
     with session_factory.begin() as db:
         db.add_all([
-            models.Campania(campania_id=5, nombre="Campaña 2024", fecha_registro=now),
-            models.Campania(campania_id=6, nombre="Campaña 2025", fecha_registro=now),
+            models.Campania(campania_id=5, nombre="Campaña 2024", estado="Activa", fecha_registro=now),
+            models.Campania(campania_id=6, nombre="Campaña 2025", estado="Activa", fecha_registro=now),
         ])
         db.add_all([
             models.SectorGeotecnico(sector_id=1, codigo="F5N", nombre="Fase 5 Norte", proyecto="Ferrobamba", fecha_registro=now),
@@ -64,6 +66,9 @@ def plt_client():
                 codigo_celda="AG5",
                 campania_id=6,
                 sector_geotecnico_id=1,
+                proyecto="Ferrobamba",
+                litologia1_id=2,
+                litologia2_id=1,
                 este_from=790000.0,
                 norte_from=8440000.0,
                 cota_from=4100.0,
@@ -173,6 +178,8 @@ def plt_client():
 
     app = FastAPI()
     app.include_router(plt_router, prefix="/api")
+    app.include_router(ventanas_router, prefix="/api")
+    app.include_router(catalogs_router, prefix="/api")
 
     def override_get_db():
         db = session_factory()
@@ -235,3 +242,23 @@ def test_export_excel_y_celda_no_colisiona_prefijos(plt_client: TestClient):
     assert "Resumen Roca Intacta (M)" in wb.sheetnames
     ws = wb["PLT Irregulares"]
     assert ws.max_row == 3  # cabecera + 2 filas Tipo M
+
+
+def test_picker_incluye_litologias_y_catalogs_campaigns_desde_bd(plt_client: TestClient):
+    res_picker = plt_client.get("/api/ventanas/picker")
+    assert res_picker.status_code == 200
+    items = res_picker.json()
+    assert len(items) == 1
+    assert items[0]["codigo"] == "AG5"
+    assert items[0]["proyecto"] == "Ferrobamba"
+    assert items[0]["lito1"] == "MZB"
+    assert items[0]["lito2"] == "LMT"
+    assert items[0]["lito3"] is None
+
+    res_cat = plt_client.get("/api/catalogs/all?proyecto=ferrobamba")
+    assert res_cat.status_code == 200
+    camps = res_cat.json()["campaigns"]
+    assert camps == [
+        {"id": 5, "label": "Campaña 2024"},
+        {"id": 6, "label": "Campaña 2025"},
+    ]

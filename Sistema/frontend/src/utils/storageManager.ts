@@ -92,21 +92,47 @@ export function removePendingPltCell(celda: string): void {
   }
 }
 
-/** Guarda (reemplaza) el delta de registros PLT importados de una celda. */
-export function savePltDelta(celda: string, rows: any[]): void {
+/** Guarda (reemplaza) el borrador/delta de registros PLT de una celda.
+ *  - mode='full': almacena la copia completa de trabajo (ediciones, altas y eliminaciones locales).
+ *  - mode='append': almacena solo filas nuevas pendientes de concatenar sobre lo que exista en BD.
+ */
+export function savePltDelta(celda: string, rows: any[], mode: 'full' | 'append' = 'append'): void {
   try {
-    localStorage.setItem(KEY_PLT_DELTA(celda), JSON.stringify(rows || []));
+    localStorage.setItem(
+      KEY_PLT_DELTA(celda),
+      JSON.stringify({ __pltMode: mode, rows: rows || [] })
+    );
   } catch {
     // ignorar: la persistencia nunca debe romper el flujo principal
   }
 }
 
-/** Delta de registros PLT importados pendientes de una celda (o []). */
+/** Modo del borrador PLT guardado en localStorage ('full' | 'append' | null). */
+export function getPltDeltaMode(celda: string): 'full' | 'append' | null {
+  try {
+    const raw = localStorage.getItem(KEY_PLT_DELTA(celda));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return 'append';
+    if (parsed && typeof parsed === 'object' && Array.isArray(parsed.rows)) {
+      return parsed.__pltMode === 'full' ? 'full' : 'append';
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/** Delta/borrador de registros PLT pendientes de una celda (o []). */
 export function getPltDelta(celda: string): any[] {
   try {
     const raw = localStorage.getItem(KEY_PLT_DELTA(celda));
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    if (Array.isArray(parsed)) return parsed;
+    if (parsed && typeof parsed === 'object' && Array.isArray(parsed.rows)) {
+      return parsed.rows;
+    }
+    return [];
   } catch {
     return [];
   }

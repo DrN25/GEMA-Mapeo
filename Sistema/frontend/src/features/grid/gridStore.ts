@@ -278,8 +278,8 @@ export const useGridStore = create<GridStoreState>((set, get) => ({
 
     const newRow: Record<string, any> = {
       [rowKey]: newId,
-      campana: parentRow?.campana || String(new Date().getFullYear()),
-      fecha_ensayo: parentRow?.fecha_ensayo || new Date().toISOString().split('T')[0],
+      campana: parentRow?.campana || '',
+      fecha_ensayo: parentRow?.fecha_ensayo || new Date().toLocaleDateString('en-CA'),
       ejecutado_por: parentRow?.ejecutado_por || '',
       tipo_ensayo: 'i',
       nivel: parentRow?.nivel ?? null,

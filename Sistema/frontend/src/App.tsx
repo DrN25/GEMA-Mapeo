@@ -44,7 +44,7 @@ import {
 } from './utils/proyectadas';
 import { apiFetch, confirmConnection, pingBackendFast, getAuthHeaders, onConnectionChange, getConnectionState, setConnectionState } from './utils/apiClient';
 import { CONNECTION_CONFIG } from './config/connection';
-import { evictSincronizadas, safeSetItem, addPendingCell, removePendingCell, getCachedCellRaw, canImport, addPendingPltCell, removePendingPltCell, getPendingPltCells, savePltDelta, getPltDelta, clearPltDelta } from './utils/storageManager';
+import { evictSincronizadas, safeSetItem, addPendingCell, removePendingCell, getCachedCellRaw, canImport, addPendingPltCell, removePendingPltCell, getPendingPltCells, savePltDelta, getPltDelta, getPltDeltaMode, clearPltDelta } from './utils/storageManager';
 import {
   discardLocalCell,
   getAllKnownCellNames,
@@ -159,6 +159,7 @@ function AppContent() {
 
   const [pltEnsayos, setPltEnsayos] = useState<any[]>([]);
   const [pltStandaloneCelda, setPltStandaloneCelda] = useState<string | null>(null);
+  const [pltStandaloneHeader, setPltStandaloneHeader] = useState<WindowHeader | null>(null);
   const pltSnapshotRef = useRef<any[]>([]);
   const [showFormulas, setShowFormulas] = useState<boolean>(true);
 
@@ -669,11 +670,12 @@ const [connectionLost, setConnectionLost] = useState(false);
   }, [activeWindow, dbSnapshotHash, pendingImports]);
 
   useEffect(() => {
+    if (pltStandaloneCelda) return;
     const targetCelda = activeWindow?.header?.celda?.trim()?.toUpperCase();
     if (targetCelda && loadedPltCeldaRef.current !== targetCelda) {
       fetchPltEnsayos(targetCelda, true);
     }
-  }, [activeWindow?.header?.celda]);
+  }, [activeWindow?.header?.celda, pltStandaloneCelda]);
 
   // Actualización reactiva del estado de sincronización (amarillo / verde)
   // hasPendingRef: espejo SIEMPRE actual del estado pendiente (ventana + PLT),
@@ -724,7 +726,8 @@ const [connectionLost, setConnectionLost] = useState(false);
     }
     const mappingAlerts = liveValidation.result?.issues || [];
     const dupAlerts = activeWindow ? validateWindowDuplicateCelda(activeWindow.header, qaqcExtraCtx) : [];
-    const pltQaQc = validatePltQAQC(pltEnsayos, activeWindow?.header ?? null);
+    const pltHeaderCtx = pltStandaloneCelda ? pltStandaloneHeader : (activeWindow?.header ?? null);
+    const pltQaQc = validatePltQAQC(pltEnsayos, pltHeaderCtx);
     const pltVacios = toVacioAlerts(validatePltEnsayosList(pltEnsayos));
     const pendingAlert: QaQcAlert[] = activeWindow && !liveValidation.result ? [{
       fieldId: 'header-celda',
@@ -747,7 +750,7 @@ const [connectionLost, setConnectionLost] = useState(false);
           : {}
       );
     }
-  }, [activeWindow, liveValidation.result, liveValidation.error, catalogsLoaded, pltEnsayos, qaqcExtraCtx]);
+  }, [activeWindow, pltStandaloneCelda, pltStandaloneHeader, liveValidation.result, liveValidation.error, catalogsLoaded, pltEnsayos, qaqcExtraCtx]);
 
   // Resetear el registro de campos "tocados" al cambiar de ventana activa
   useEffect(() => {
@@ -822,11 +825,12 @@ const [connectionLost, setConnectionLost] = useState(false);
         order_dir: 'desc',
       });
 
-      if (isGlobalSearch !== undefined) {
-        params.set('search_global', String(isGlobalSearch));
+      const af = advFilters || advancedFilters;
+      const hasExplicitSearch = Boolean((searchTerm && searchTerm.trim()) || af.celda.trim());
+      if (isGlobalSearch !== undefined || hasExplicitSearch) {
+        params.set('search_global', String(Boolean(isGlobalSearch) || hasExplicitSearch));
       }
 
-      const af = advFilters || advancedFilters;
       if (af.celda.trim()) params.set('q', af.celda.trim());
       if (af.sector.trim()) params.set('sector', af.sector.trim());
       if (af.rmr76 !== '') params.set('rmr76', String(Number(af.rmr76)));
@@ -916,7 +920,7 @@ const [connectionLost, setConnectionLost] = useState(false);
   const loadedPltCeldaRef = useRef<string | null>(null);
 
   const fetchPltEnsayos = async (celda?: string, force: boolean = false) => {
-    const targetCelda = (celda || activeWindow?.header?.celda || pltStandaloneCelda || "").trim().toUpperCase();
+    const targetCelda = (celda || pltStandaloneCelda || activeWindow?.header?.celda || "").trim().toUpperCase();
     if (!targetCelda) {
       setPltEnsayos([]);
       pltSnapshotRef.current = [];
@@ -937,7 +941,18 @@ const [connectionLost, setConnectionLost] = useState(false);
         // el snapshot queda SOLO con los de BD para que el diff los marque
         // como cambios pendientes (mismo modelo que el import de Mapeo).
         const delta = getPltDelta(targetCelda);
-        setPltEnsayos(delta.length > 0 ? [...computed, ...delta] : computed);
+        const deltaMode = getPltDeltaMode(targetCelda);
+        if (deltaMode === 'full') {
+          setPltEnsayos(delta.map((r: any) => applyPltFormulas(r)));
+        } else if (delta.length > 0) {
+          const seenIds = new Set(computed.map((r: any) => String(r?.id ?? '')));
+          const extras = delta
+            .filter((d: any) => !seenIds.has(String(d?.id ?? '')))
+            .map((r: any) => applyPltFormulas(r));
+          setPltEnsayos([...computed, ...extras]);
+        } else {
+          setPltEnsayos(computed);
+        }
         pltSnapshotRef.current = JSON.parse(JSON.stringify(computed));
         loadedPltCeldaRef.current = targetCelda;
         setDbOnline(true);
@@ -945,8 +960,14 @@ const [connectionLost, setConnectionLost] = useState(false);
     } catch (e) {
       console.warn("Failed to fetch PLT trials from database, checking localStorage.", e);
       setDbOnline(false);
+      const localDraft = getPltDelta(targetCelda);
+      const localMode = getPltDeltaMode(targetCelda);
       const cached = localStorage.getItem(`plt_ensayos_${targetCelda}`);
-      if (cached) {
+      if (localMode === 'full' || localDraft.length > 0) {
+        setPltEnsayos(localDraft.map((r: any) => applyPltFormulas(r)));
+        pltSnapshotRef.current = [];
+        loadedPltCeldaRef.current = targetCelda;
+      } else if (cached) {
         try {
           const parsed = JSON.parse(cached);
           const rows = parsed.rows || parsed || [];
@@ -966,14 +987,56 @@ const [connectionLost, setConnectionLost] = useState(false);
     }
   };
 
+  const handleSelectPltCell = async (celda: string) => {
+    const clean = (celda || '').trim().toUpperCase();
+    const mapeoCelda = activeWindow?.header?.celda?.trim()?.toUpperCase() || '';
+    if (!clean || (mapeoCelda && clean === mapeoCelda)) {
+      setPltStandaloneCelda(null);
+      setPltStandaloneHeader(null);
+      if (mapeoCelda) {
+        await fetchPltEnsayos(mapeoCelda, true);
+      } else {
+        setPltEnsayos([]);
+        pltSnapshotRef.current = [];
+        loadedPltCeldaRef.current = null;
+      }
+      return;
+    }
+
+    setPltStandaloneCelda(clean);
+    // Obtener cabecera referencial de la celda sin tocar activeWindow (Mapeo por Ventana)
+    let hdr: WindowHeader | null = null;
+    try {
+      const res = await fetch(`${API_BASE}/api/ventanas/${encodeURIComponent(clean)}`, { headers: getAuthHeaders() });
+      if (res.ok) {
+        const v = await res.json();
+        hdr = windowFromServerResponse(v).header;
+      }
+    } catch {
+      // ignore
+    }
+    if (!hdr) {
+      const cached = getCachedCellRaw(clean);
+      if (cached) {
+        try {
+          hdr = JSON.parse(cached)?.header ?? null;
+        } catch {
+          hdr = null;
+        }
+      }
+    }
+    setPltStandaloneHeader(hdr);
+    await fetchPltEnsayos(clean, true);
+  };
+
   const handlePltChange = (newRows: any[]) => {
     setPltEnsayos(newRows);
-    const celda = (activeWindow?.header?.celda || pltStandaloneCelda)?.trim()?.toUpperCase();
+    const celda = (pltStandaloneCelda || activeWindow?.header?.celda)?.trim()?.toUpperCase();
     if (celda) {
-      savePltDelta(celda, newRows);
       const snap = pltSnapshotRef.current;
       const isDirty = JSON.stringify(newRows) !== JSON.stringify(snap);
       if (isDirty) {
+        savePltDelta(celda, newRows, 'full');
         addPendingPltCell(celda);
       } else {
         clearPltDelta(celda);
@@ -996,16 +1059,19 @@ const [connectionLost, setConnectionLost] = useState(false);
     // y el resto del sistema (fetch BD, grilla) siempre trabaja con filas
     // computadas. Sin esto, las filas importadas nunca podrían guardarse.
     const computedRows = rows.map((r: any) => applyPltFormulas(r));
-    const isOtherCell = activeWindow?.header.celda !== celda;
-    if (isOtherCell) {
-      await handleSelectWindow(celda);
-      await fetchPltEnsayos(celda, true);
+    const clean = celda.trim().toUpperCase();
+    const activePltTarget = (pltStandaloneCelda || activeWindow?.header?.celda || '').trim().toUpperCase();
+    if (activePltTarget !== clean) {
+      await handleSelectPltCell(clean);
       setPltSubTab('registro');
       setCurrentView('plt_ensayos');
     }
-    setPltEnsayos(prev => [...prev, ...computedRows]);
-    savePltDelta(celda, [...getPltDelta(celda), ...computedRows]);
-    addPendingPltCell(celda);
+    setPltEnsayos(prev => {
+      const merged = [...prev, ...computedRows];
+      savePltDelta(clean, merged, 'full');
+      return merged;
+    });
+    addPendingPltCell(clean);
   };
 
   const handleSelectWindow = async (name: string, options?: { stayInPlt?: boolean }) => {
@@ -1107,6 +1173,7 @@ const [connectionLost, setConnectionLost] = useState(false);
 
         fetchPltEnsayos(name);
         setPltStandaloneCelda(null);
+        setPltStandaloneHeader(null);
         setDbOnline(true);
         if (!hasPendingRef.current) {
           setSyncStatus('synced');
@@ -1873,7 +1940,7 @@ const [connectionLost, setConnectionLost] = useState(false);
 
     // Guardado de Ensayos PLT para TODAS las celdas pendientes
     const pendingPltList = getPendingPltCells();
-    const activeCeldaNorm = (activeWindow?.header?.celda || pltStandaloneCelda)?.trim()?.toUpperCase();
+    const activeCeldaNorm = (pltStandaloneCelda || activeWindow?.header?.celda)?.trim()?.toUpperCase();
 
     if (activeCeldaNorm && JSON.stringify(pltEnsayos) !== JSON.stringify(pltSnapshotRef.current)) {
       if (!pendingPltList.includes(activeCeldaNorm)) {
@@ -2022,8 +2089,9 @@ const [connectionLost, setConnectionLost] = useState(false);
           clearPltDelta(c);
           removePendingPltCell(c);
         }
-        if (activeWindow?.header?.celda) {
-          fetchPltEnsayos(activeWindow.header.celda, true);
+        const reloadTarget = pltStandaloneCelda || activeWindow?.header?.celda;
+        if (reloadTarget) {
+          fetchPltEnsayos(reloadTarget, true);
         }
         // Descartar TODAS las coordenadas proyectadas (todas las celdas pendientes
         // más la celda activa). clearAllProyectadas() limpia el registro completo.
@@ -2041,6 +2109,18 @@ const [connectionLost, setConnectionLost] = useState(false);
     } else if (fieldId.startsWith('plt-')) {
       setPltSubTab('registro');
       setCurrentView('plt_ensayos');
+
+      const parsed = /^plt-(.+)-(\d+)$/.exec(fieldId);
+      const detail = {
+        fieldId,
+        colKey: parsed ? parsed[1] : fieldId.replace(/^plt-/, ''),
+        rowIndex: parsed ? Number(parsed[2]) : undefined,
+        openEditor: true,
+      };
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('gema:focus-plt-field', { detail }));
+      }, 140);
+      return;
     }
 
     setTimeout(() => {
@@ -2512,8 +2592,9 @@ const [connectionLost, setConnectionLost] = useState(false);
                 apiBase={RESOLVED_API_BASE}
                 pltEnsayos={pltEnsayos}
                 onChange={handlePltChange}
-                activeWindowCelda={activeWindow?.header.celda || pltStandaloneCelda || null}
-                activeHeader={activeWindow?.header || null}
+                activeWindowCelda={pltStandaloneCelda || activeWindow?.header.celda || null}
+                activeHeader={pltStandaloneCelda ? pltStandaloneHeader : (activeWindow?.header || null)}
+                activeMapeoCelda={activeWindow?.header?.celda || null}
                 alerts={alerts}
                 showFormulas={showFormulas}
                 darkMode={darkMode}
@@ -2523,7 +2604,10 @@ const [connectionLost, setConnectionLost] = useState(false);
                 onImportToCell={handlePltImport}
                 onOpenCell={async (celda) => {
                   setPltSubTab('registro');
-                  await handleSelectWindow(celda, { stayInPlt: true });
+                  await handleSelectPltCell(celda);
+                }}
+                onResetToMapeoCell={async () => {
+                  await handleSelectPltCell('');
                 }}
               />
             </div>

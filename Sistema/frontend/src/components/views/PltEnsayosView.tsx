@@ -1,29 +1,39 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import * as XLSX from 'xlsx';
 import {
-  Activity,
   Download,
   FileSpreadsheet,
   Layers,
   Plus,
   Search,
+  ShieldAlert,
+  Table2,
 } from 'lucide-react';
 import PltExcelImportModal from '../modals/PltExcelImportModal';
 import { VirtualizedGrid, type CellAlertInfo } from '../../features/grid';
 import PltResumenTab from '../../features/plt/PltResumenTab';
 import PltExplorerTab from '../../features/plt/PltExplorerTab';
 import PltQaqcTab from '../../features/plt/PltQaqcTab';
-import type { PltSearchParams } from '../../features/plt/pltApi';
+import PltInteractiveRegistro from '../../features/plt/PltInteractiveRegistro';
+import {
+  fetchVentanasPicker,
+  type PltPickerItem,
+  type PltSearchParams,
+} from '../../features/plt/pltApi';
+import type { PltSubTab } from '../Layout/Sidebar';
 import type { WindowHeader } from '../../utils/rmrCalculator';
 import type { QaQcAlert } from '../../utils/qaQcRules';
+import { getCampaniaYear } from '../../utils/campaniasCatalog';
 import {
   PLT_COLUMN_DEFS as COLS,
   ISRM_TABLE,
+  applyLitoCascade,
   applyPltFormulas,
+  formatPltCodigoMuestra,
   normalizeCeldaCode,
 } from '../../utils/geomecColumns';
 
-export type PltSubTab = 'resumen' | 'explorador' | 'registro' | 'qaqc';
+export type { PltSubTab };
 
 interface PltEnsayosViewProps {
   apiBase?: string;
@@ -31,16 +41,16 @@ interface PltEnsayosViewProps {
   onChange: (rows: any[]) => void;
   activeWindowCelda: string | null;
   activeHeader?: WindowHeader | null;
+  activeMapeoCelda?: string | null;
   alerts?: QaQcAlert[];
   showFormulas?: boolean;
   darkMode?: boolean;
   knownCells?: string[];
   activeSubTab?: PltSubTab;
   onSubTabChange?: (tab: PltSubTab) => void;
-  /** Handler único de import (App: agrega, persiste y cambia la vista si aplica). */
   onImportToCell?: (celda: string, rows: any[]) => void;
-  /** Abre una celda existente (o histórica de PLT) permaneciendo en la pestaña PLT. */
   onOpenCell?: (celda: string) => Promise<void> | void;
+  onResetToMapeoCell?: () => Promise<void> | void;
 }
 
 export default function PltEnsayosView({
@@ -49,14 +59,16 @@ export default function PltEnsayosView({
   onChange,
   activeWindowCelda,
   activeHeader = null,
+  activeMapeoCelda = null,
   alerts = [],
   showFormulas = true,
-  darkMode = true,
+  darkMode = false,
   knownCells = [],
   activeSubTab: controlledSubTab,
   onSubTabChange,
   onImportToCell,
   onOpenCell,
+  onResetToMapeoCell,
 }: PltEnsayosViewProps) {
   const [internalSubTab, setInternalSubTab] = useState<PltSubTab>('resumen');
   const activeSubTab = controlledSubTab ?? internalSubTab;
@@ -64,13 +76,85 @@ export default function PltEnsayosView({
     if (onSubTabChange) onSubTabChange(tab);
     else setInternalSubTab(tab);
   };
+
+  // Vista principal de Registro por Celda: interactiva (como LGG), con toggle a Tabla (+ QA/QC)
+  const [viewMode, setViewMode] = useState<'interactivo' | 'tabla'>('interactivo');
+  const [tableSubTab, setTableSubTab] = useState<'tabla' | 'qaqc'>('tabla');
+
   const [explorerPreset, setExplorerPreset] = useState<Partial<PltSearchParams> | null>(null);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
 
-  // Filtro rápido exclusivamente local para la grilla editable de la celda activa
+  // Picker global de todas las ventanas (~9,167 celdas de Ferrobamba + Chalcobamba)
+  const [pickerCells, setPickerCells] = useState<PltPickerItem[]>([]);
+  const [pickerLoading, setPickerLoading] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setPickerLoading(true);
+    fetchVentanasPicker(apiBase, controller.signal)
+      .then((items) => {
+        if (!controller.signal.aborted && Array.isArray(items) && items.length > 0) {
+          setPickerCells(items);
+        }
+      })
+      .catch(() => {
+        // No pisar pickerCells con knownCells: mergedPickerCells usa knownCells solo como fallback temporal
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setPickerLoading(false);
+      });
+    return () => controller.abort();
+  }, [apiBase, activeSubTab === 'registro' && pickerCells.length === 0]);
+
+  // Asegurar que las celdas conocidas locales también aparezcan si aún no están en BD
+  const mergedPickerCells = useMemo(() => {
+    if (pickerCells.length === 0) {
+      return knownCells.map((c) => ({ codigo: c, proyecto: null, sector: null, nivel: null }));
+    }
+    const existing = new Set(pickerCells.map((c) => c.codigo.toUpperCase()));
+    const extras: PltPickerItem[] = [];
+    for (const c of knownCells) {
+      const cu = c.trim().toUpperCase();
+      if (cu && !existing.has(cu)) {
+        existing.add(cu);
+        extras.push({ codigo: cu, proyecto: null, sector: null, nivel: null });
+      }
+    }
+    return extras.length > 0 ? [...extras, ...pickerCells] : pickerCells;
+  }, [pickerCells, knownCells]);
+
+  // Filtro rápido exclusivamente local para la grilla editable en Vista Tabla
   const [localSearch, setLocalSearch] = useState('');
   const [localFractura, setLocalFractura] = useState<'' | 'M' | 'E' | 'C'>('');
-  const [cellPickerInput, setCellPickerInput] = useState('');
+
+  useEffect(() => {
+    const onFocusPlt = (evt: Event) => {
+      const detail = (evt as CustomEvent<{ rowIndex?: number }>).detail;
+      if (!detail) return;
+      if (viewMode === 'tabla' && tableSubTab === 'qaqc') {
+        setTableSubTab('tabla');
+      }
+      if (typeof detail.rowIndex === 'number' && (localSearch || localFractura)) {
+        setLocalSearch('');
+        setLocalFractura('');
+      }
+    };
+    window.addEventListener('gema:focus-plt-field', onFocusPlt);
+    return () => window.removeEventListener('gema:focus-plt-field', onFocusPlt);
+  }, [viewMode, tableSubTab, localSearch, localFractura]);
+
+  const todayLocalIso = () => new Date().toLocaleDateString('en-CA');
+
+  const getNextAlphabeticalMuestra = (rows: any[]): string => {
+    const used = new Set(
+      rows.map((r) => String(r?.muestra || '').trim().toUpperCase()).filter(Boolean)
+    );
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    for (let i = 0; i < alphabet.length; i++) {
+      if (!used.has(alphabet[i])) return alphabet[i];
+    }
+    return 'Z';
+  };
 
   const createEmptyRow = (customId?: number, prefillCelda?: string, letter?: string) => {
     const celdaTarget = (prefillCelda || activeWindowCelda || '').trim().toUpperCase();
@@ -78,28 +162,44 @@ export default function PltEnsayosView({
       activeHeader && (!celdaTarget || normalizeCeldaCode(activeHeader.celda) === normalizeCeldaCode(celdaTarget))
         ? activeHeader
         : null;
+    const baseRef = pltEnsayos[0] ?? null;
     const muestraLetter = letter ? letter.trim().toUpperCase() : '';
     const hdrNivelRaw =
       hdr?.nivel !== undefined && hdr?.nivel !== null && String(hdr.nivel).trim() !== ''
         ? Number(hdr.nivel)
         : null;
+    const hdrCampaniaYear = hdr?.campania ? getCampaniaYear(hdr.campania) : null;
+    const pickerMatch = pickerCells.find(
+      (c) => c.codigo.toUpperCase() === celdaTarget
+    );
+    const proyectoTarget =
+      baseRef?.proyecto ||
+      (hdr as any)?.proyecto ||
+      pickerMatch?.proyecto ||
+      '';
 
-    return applyPltFormulas({
+    let draft: any = {
       id: customId || Date.now(),
-      campana: hdr?.campania || new Date().getFullYear(),
-      fecha_ensayo: new Date().toISOString().split('T')[0],
-      sector_geotecnico: hdr?.sect_geot || '',
-      ejecutado_por: '',
-      zona_mapeo: '',
+      campana: baseRef?.campana ?? hdrCampaniaYear ?? null,
+      fecha_ensayo: baseRef?.fecha_ensayo || todayLocalIso(),
+      proyecto: proyectoTarget || undefined,
+      sector_geotecnico: baseRef?.sector_geotecnico || hdr?.sect_geot || '',
+      ejecutado_por: baseRef?.ejecutado_por || '',
+      zona_mapeo: baseRef?.zona_mapeo || '',
       tipo_ensayo: 'i',
-      nivel: hdrNivelRaw !== null && Number.isFinite(hdrNivelRaw) ? hdrNivelRaw : null,
+      nivel:
+        baseRef?.nivel ??
+        (hdrNivelRaw !== null && Number.isFinite(hdrNivelRaw) ? hdrNivelRaw : null),
       celda_mapeo: celdaTarget,
       muestra: muestraLetter,
-      codigo_muestra: celdaTarget && muestraLetter ? `${celdaTarget}${muestraLetter}` : '',
-      litologia_1: hdr?.lito_1 || '',
-      litologia_2: hdr?.lito_2 || '',
-      litologia_3: hdr?.lito_3 || '',
-      tipo_litologico: '',
+      codigo_muestra: formatPltCodigoMuestra(celdaTarget, muestraLetter, {
+        proyecto: proyectoTarget,
+      }),
+      litologia_1: baseRef?.litologia_1 || hdr?.lito_1 || '',
+      litologia_2: baseRef?.litologia_2 || hdr?.lito_2 || '',
+      litologia_3: baseRef?.litologia_3 || hdr?.lito_3 || '',
+      tipo_litologico: baseRef?.tipo_litologico || '',
+      factor_conversion_k: baseRef?.factor_conversion_k ?? null,
       este: null,
       norte: null,
       elevacion: null,
@@ -108,25 +208,30 @@ export default function PltEnsayosView({
       ancho_w1: null,
       ancho_w2: null,
       fuerza_p: null,
+      // Catálogos propios del espécimen empiezan vacíos (sin preselección automática)
       direccion_rotura: '',
       tipo_fractura: '',
-      factor_conversion_k: null,
       observaciones: '',
       _dirty: true,
-    });
+    };
+
+    if (draft.litologia_1 && draft.factor_conversion_k === null) {
+      draft = applyLitoCascade('litologia_3', draft.litologia_3 || '', draft);
+    }
+
+    return applyPltFormulas(draft);
   };
 
   const handleAddRow = () => {
     const maxId = pltEnsayos.reduce((mx, r) => Math.max(mx, Number(r?.id) || 0), Date.now());
-    onChange([...pltEnsayos, createEmptyRow(maxId + 1)]);
+    const nextLetter = getNextAlphabeticalMuestra(pltEnsayos);
+    onChange([...pltEnsayos, createEmptyRow(maxId + 1, undefined, nextLetter)]);
   };
 
   const handleGenerate4Samples = () => {
     const targetCelda = (activeWindowCelda || activeHeader?.celda || '').trim().toUpperCase();
-    if (!targetCelda) {
-      alert('Seleccione o abra una celda antes de generar las 4 muestras A, B, C y D.');
-      return;
-    }
+    if (!targetCelda) return;
+
     const targetNorm = normalizeCeldaCode(targetCelda);
     const existingForCell = pltEnsayos.filter((r) => {
       const c = String(r?.celda_mapeo || '').trim();
@@ -136,10 +241,8 @@ export default function PltEnsayosView({
       existingForCell.map((r) => String(r?.muestra || '').trim().toUpperCase()).filter(Boolean)
     );
     const missingLetters = (['A', 'B', 'C', 'D'] as const).filter((l) => !existingLetters.has(l));
-    if (missingLetters.length === 0) {
-      alert(`La celda ${targetCelda} ya tiene registradas las 4 muestras obligatorias (A, B, C y D).`);
-      return;
-    }
+    if (missingLetters.length === 0) return;
+
     const baseId = pltEnsayos.reduce((mx, r) => Math.max(mx, Number(r?.id) || 0), Date.now());
     const newRows = missingLetters.map((letter, idx) =>
       createEmptyRow(baseId + idx + 1, targetCelda, letter)
@@ -253,12 +356,18 @@ export default function PltEnsayosView({
     return map;
   }, [alerts, pltEnsayos]);
 
+  const pltAlertsCount = useMemo(
+    () => alerts.filter((a) => a?.fieldId?.startsWith('plt-')).length,
+    [alerts]
+  );
+
   const handleOpenCellAndRegister = async (celda: string) => {
     const clean = celda.trim().toUpperCase();
     if (!clean) return;
     if (onOpenCell) {
       await onOpenCell(clean);
     }
+    setViewMode('interactivo');
     setActiveSubTab('registro');
   };
 
@@ -267,246 +376,261 @@ export default function PltEnsayosView({
     setActiveSubTab('explorador');
   };
 
-  const matchingKnownCells = useMemo(() => {
-    const q = cellPickerInput.trim().toUpperCase();
-    const sorted = [...knownCells].sort();
-    return (q ? sorted.filter((c) => c.toUpperCase().includes(q)) : sorted).slice(0, 12);
-  }, [knownCells, cellPickerInput]);
+  const handleGoToNewRegister = () => {
+    setViewMode('interactivo');
+    setActiveSubTab('registro');
+  };
 
   return (
     <div className="space-y-4 select-none animate-fade-in text-left">
-      {/* PESTAÑA 1: RESUMEN */}
+      {/* 1: RESUMEN */}
       {activeSubTab === 'resumen' && (
         <PltResumenTab
           apiBase={apiBase}
-          darkMode={darkMode}
           onExplore={handleExploreWithPreset}
           onOpenCell={handleOpenCellAndRegister}
+          onNewRegister={handleGoToNewRegister}
         />
       )}
 
-      {/* PESTAÑA 2: EXPLORADOR GLOBAL */}
+      {/* 2: CONSULTA GLOBAL */}
       {activeSubTab === 'explorador' && (
         <PltExplorerTab
           apiBase={apiBase}
           initialFilters={explorerPreset}
           onOpenCell={handleOpenCellAndRegister}
-          onGoToRegister={() => setActiveSubTab('registro')}
+          onGoToRegister={handleGoToNewRegister}
         />
       )}
 
-      {/* PESTAÑA 3: REGISTRO POR CELDA */}
+      {/* 3: REGISTRO POR CELDA (Interactivo por defecto, o Tabla + QA/QC) */}
       {activeSubTab === 'registro' && (
-        <div className="space-y-4">
-          {!activeWindowCelda ? (
-            <div className="glass-panel p-6 rounded-2xl border border-navy-800 max-w-2xl mx-auto space-y-4 text-center">
-              <div className="mx-auto w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-600 dark:text-violet-300">
-                <Layers size={22} />
-              </div>
-              <div>
-                <h3 className="text-sm font-black text-slate-100 uppercase tracking-wider">
-                  Selecciona o escribe una celda para registrar ensayos PLT
-                </h3>
-                <p className="text-xs text-slate-400 mt-1">
-                  El registro editable trabaja agrupado por celda (muestras A–D). También puedes abrir cualquier registro desde el Explorador Global o importar un Excel directamente.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <input
-                  type="text"
-                  placeholder="Código de celda (ej. AG57)..."
-                  value={cellPickerInput}
-                  onChange={(e) => setCellPickerInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && cellPickerInput.trim()) {
-                      handleOpenCellAndRegister(cellPickerInput);
-                    }
-                  }}
-                  className="bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-slate-100 font-mono uppercase w-60 outline-none"
-                />
+        viewMode === 'interactivo' ? (
+          <PltInteractiveRegistro
+            apiBase={apiBase}
+            pltEnsayos={pltEnsayos}
+            onChange={onChange}
+            activeWindowCelda={activeWindowCelda}
+            activeHeader={activeHeader}
+            activeMapeoCelda={activeMapeoCelda}
+            pickerCells={mergedPickerCells}
+            pickerLoading={pickerLoading}
+            alerts={alerts}
+            showFormulas={showFormulas}
+            darkMode={darkMode}
+            onSelectPltCell={(celda) => onOpenCell && onOpenCell(celda)}
+            onResetToMapeoCell={onResetToMapeoCell}
+            onSwitchToTable={(sub) => {
+              setTableSubTab(sub === 'qaqc' ? 'qaqc' : 'tabla');
+              setViewMode('tabla');
+            }}
+            onOpenImport={() => setIsImportModalOpen(true)}
+            onExportExcel={handleExportCellExcel}
+            onGenerate4Samples={handleGenerate4Samples}
+            onAddRow={handleAddRow}
+          />
+        ) : (
+          <div className="space-y-4">
+            {/* Barra superior de Vista Tabla (mismo patrón LggView: subtabs + botón Vista interactiva) */}
+            <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy-800 px-4 py-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  disabled={!cellPickerInput.trim()}
-                  onClick={() => handleOpenCellAndRegister(cellPickerInput)}
-                  className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold disabled:opacity-40"
+                  onClick={() => setTableSubTab('tabla')}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                    tableSubTab === 'tabla'
+                      ? 'bg-violet-600 text-white shadow-sm'
+                      : 'border border-navy-800 bg-navy-900 text-slate-300 hover:text-slate-100'
+                  }`}
                 >
-                  Cargar celda
+                  <Table2 size={13} />
+                  <span>Registro PLT ({activeWindowCelda || 'Sin celda'})</span>
                 </button>
+
                 <button
                   type="button"
-                  onClick={() => setIsImportModalOpen(true)}
-                  className="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-500/20 inline-flex items-center gap-1.5"
+                  onClick={() => setTableSubTab('qaqc')}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                    tableSubTab === 'qaqc'
+                      ? 'bg-violet-600 text-white shadow-sm'
+                      : 'border border-navy-800 bg-navy-900 text-slate-300 hover:text-slate-100'
+                  }`}
                 >
-                  <FileSpreadsheet size={14} />
-                  <span>Importar Excel</span>
-                </button>
-              </div>
-
-              {matchingKnownCells.length > 0 && (
-                <div className="pt-3 border-t border-navy-800">
-                  <div className="text-[11px] font-bold uppercase text-slate-400 mb-2">
-                    Celdas disponibles en el sistema
-                  </div>
-                  <div className="flex flex-wrap justify-center gap-1.5">
-                    {matchingKnownCells.map((c) => (
-                      <button
-                        key={c}
-                        type="button"
-                        onClick={() => handleOpenCellAndRegister(c)}
-                        className="px-2.5 py-1 rounded-lg bg-navy-900 border border-navy-800 hover:border-violet-500 text-xs font-mono font-bold text-slate-200 transition-colors"
-                      >
-                        {c}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          ) : (
-            <>
-              {/* Toolbar enfocado en captura de celda */}
-              <div className="glass-panel p-4 rounded-2xl border border-navy-800 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h2 className="text-xs font-black text-slate-100 uppercase tracking-widest flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-violet-500" />
-                    <span>Registro PLT · Celda {activeWindowCelda}</span>
-                  </h2>
-                  <span className="text-xs bg-navy-900 border border-navy-800 text-slate-300 font-bold px-3 py-1 rounded-full">
-                    {hasLocalFilter ? `${localFilteredRows.length} / ${pltEnsayos.length}` : pltEnsayos.length} ensayos
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setIsImportModalOpen(true)}
-                    className="px-3.5 py-2 bg-emerald-500/10 border border-emerald-500/40 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all"
-                  >
-                    <FileSpreadsheet size={14} />
-                    <span>Importar Excel</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleExportCellExcel}
-                    className="px-3.5 py-2 bg-emerald-500/10 border border-emerald-500/40 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all"
-                  >
-                    <Download size={14} />
-                    <span>Exportar Excel</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleGenerate4Samples}
-                    className="px-3.5 py-2 bg-cyan-500/10 border border-cyan-500/40 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all"
-                    title="Generar muestras obligatorias A, B, C y D para la celda activa"
-                  >
-                    <Plus size={14} />
-                    <span>Generar 4 muestras (A–D)</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleAddRow}
-                    className="px-3.5 py-2 bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-md transition-all"
-                  >
-                    <Plus size={14} />
-                    <span>Nueva Fila</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Barra rápida local (solo búsqueda dentro de la celda activa) */}
-              <div className="glass-panel px-4 py-2.5 rounded-xl border border-navy-800 flex flex-wrap items-center justify-between gap-3">
-                <div className="relative flex-1 min-w-[220px] max-w-sm">
-                  <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-                  <input
-                    type="text"
-                    placeholder="Filtrar en esta celda (muestra, código, lito)..."
-                    value={localSearch}
-                    onChange={(e) => setLocalSearch(e.target.value)}
-                    className="w-full bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none"
-                  />
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="text-[11px] font-bold text-slate-400 mr-1">Rotura:</span>
-                  {(['', 'M', 'E', 'C'] as const).map((code) => (
-                    <button
-                      key={code || 'ALL'}
-                      type="button"
-                      onClick={() => setLocalFractura(code)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
-                        localFractura === code
-                          ? 'bg-violet-600 border-violet-500 text-white'
-                          : 'bg-navy-900 border-navy-800 text-slate-300 hover:border-violet-500/50'
-                      }`}
-                    >
-                      {code === '' ? 'Todas' : code}
-                    </button>
-                  ))}
-                  {hasLocalFilter && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLocalSearch('');
-                        setLocalFractura('');
-                      }}
-                      className="ml-2 text-xs font-bold text-violet-600 dark:text-violet-400 hover:underline"
-                    >
-                      Limpiar
-                    </button>
+                  <ShieldAlert size={13} />
+                  <span>Análisis QA/QC</span>
+                  {pltAlertsCount > 0 && (
+                    <span className="rounded-full bg-rose-500 px-1.5 py-0.5 font-mono text-[10px] font-black text-white">
+                      {pltAlertsCount}
+                    </span>
                   )}
-                </div>
+                </button>
               </div>
 
-              {/* Grid Virtualizada Editable */}
-              <VirtualizedGrid
-                initialRecords={localFilteredRows}
-                rowKey="id"
-                height="620px"
-                defaultPageSize={50}
-                alertsByRowId={alertsByRowId}
-                rowIndexById={rowIndexById}
-                showFormulas={showFormulas}
-                onChange={(updatedRecords) => {
-                  if (!hasLocalFilter) {
-                    onChange(updatedRecords);
-                    return;
-                  }
-                  const currentFilteredIds = new Set(localFilteredRows.map((r) => r.id));
-                  const updatedIds = new Set(updatedRecords.map((r) => r.id));
-                  const updatedMap = new Map(updatedRecords.map((r) => [r.id, r]));
+              <button
+                type="button"
+                onClick={() => setViewMode('interactivo')}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-xs font-bold text-violet-700 transition-colors hover:bg-violet-500/20 dark:text-violet-300"
+              >
+                <Layers size={13} />
+                <span>Vista interactiva</span>
+              </button>
+            </div>
 
-                  const nextFull = pltEnsayos
-                    .filter((orig) => !currentFilteredIds.has(orig.id) || updatedIds.has(orig.id))
-                    .map((orig) => updatedMap.get(orig.id) || orig);
-
-                  for (const r of updatedRecords) {
-                    if (!pltEnsayos.some((orig) => orig.id === r.id)) {
-                      nextFull.push(r);
-                    }
-                  }
-                  onChange(nextFull);
-                }}
-                onDeleteRow={(deletedId) => {
-                  onChange(pltEnsayos.filter((r) => r.id !== deletedId));
+            {tableSubTab === 'qaqc' ? (
+              <PltQaqcTab
+                activeWindowCelda={activeWindowCelda}
+                pltEnsayos={pltEnsayos}
+                alerts={alerts}
+                onFocusRowInRegister={(rowIdx, fieldId) => {
+                  setTableSubTab('tabla');
+                  const parsed = fieldId ? /^plt-(.+)-(\d+)$/.exec(fieldId) : null;
+                  setTimeout(() => {
+                    window.dispatchEvent(
+                      new CustomEvent('gema:focus-plt-field', {
+                        detail: {
+                          fieldId: fieldId || (rowIdx !== undefined ? `plt-espesor_d-${rowIdx}` : ''),
+                          colKey: parsed ? parsed[1] : 'espesor_d',
+                          rowIndex: parsed ? Number(parsed[2]) : rowIdx,
+                          openEditor: true,
+                        },
+                      })
+                    );
+                  }, 60);
                 }}
               />
-            </>
-          )}
-        </div>
-      )}
+            ) : (
+              <>
+                <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy-800 p-3.5">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h2 className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-100">
+                      <span className="h-2.5 w-2.5 rounded-full bg-violet-500" />
+                      <span>Tabla PLT · Celda {activeWindowCelda || '—'}</span>
+                    </h2>
+                    <span className="rounded-full border border-navy-800 bg-navy-900 px-3 py-0.5 text-xs font-bold text-slate-300">
+                      {hasLocalFilter ? `${localFilteredRows.length} / ${pltEnsayos.length}` : pltEnsayos.length} ensayos
+                    </span>
+                  </div>
 
-      {/* PESTAÑA 4: QA/QC PLT */}
-      {activeSubTab === 'qaqc' && (
-        <PltQaqcTab
-          activeWindowCelda={activeWindowCelda}
-          pltEnsayos={pltEnsayos}
-          alerts={alerts}
-          onFocusRowInRegister={() => setActiveSubTab('registro')}
-        />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setIsImportModalOpen(true)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
+                    >
+                      <FileSpreadsheet size={13} />
+                      <span>Importar Excel</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleExportCellExcel}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
+                    >
+                      <Download size={13} />
+                      <span>Exportar Excel</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleGenerate4Samples}
+                      disabled={!activeWindowCelda}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-700 hover:bg-cyan-500/20 disabled:opacity-40 dark:text-cyan-300"
+                    >
+                      <Plus size={13} />
+                      <span>Generar 4 muestras (A–D)</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleAddRow}
+                      disabled={!activeWindowCelda}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-violet-500 disabled:opacity-40"
+                    >
+                      <Plus size={13} />
+                      <span>Nueva Fila</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy-800 px-4 py-2.5">
+                  <div className="relative min-w-[220px] max-w-sm flex-1">
+                    <Search size={13} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <input
+                      type="text"
+                      placeholder="Filtrar en esta celda (muestra, código, lito)..."
+                      value={localSearch}
+                      onChange={(e) => setLocalSearch(e.target.value)}
+                      className="w-full rounded-lg border border-navy-800 bg-navy-900 py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder-slate-500 outline-none focus:border-violet-500"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span className="mr-1 text-[11px] font-bold text-slate-400">Rotura:</span>
+                    {(['', 'M', 'E', 'C'] as const).map((code) => (
+                      <button
+                        key={code || 'ALL'}
+                        type="button"
+                        onClick={() => setLocalFractura(code)}
+                        className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                          localFractura === code
+                            ? 'border-violet-500 bg-violet-600 text-white'
+                            : 'border-navy-800 bg-navy-900 text-slate-300 hover:border-violet-500/50'
+                        }`}
+                      >
+                        {code === '' ? 'Todas' : code}
+                      </button>
+                    ))}
+                    {hasLocalFilter && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLocalSearch('');
+                          setLocalFractura('');
+                        }}
+                        className="ml-2 text-xs font-bold text-violet-600 hover:underline dark:text-violet-400"
+                      >
+                        Limpiar
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <VirtualizedGrid
+                  initialRecords={localFilteredRows}
+                  rowKey="id"
+                  height="600px"
+                  defaultPageSize={50}
+                  alertsByRowId={alertsByRowId}
+                  rowIndexById={rowIndexById}
+                  showFormulas={showFormulas}
+                  onChange={(updatedRecords) => {
+                    if (!hasLocalFilter) {
+                      onChange(updatedRecords);
+                      return;
+                    }
+                    const currentFilteredIds = new Set(localFilteredRows.map((r) => r.id));
+                    const updatedIds = new Set(updatedRecords.map((r) => r.id));
+                    const updatedMap = new Map(updatedRecords.map((r) => [r.id, r]));
+
+                    const nextFull = pltEnsayos
+                      .filter((orig) => !currentFilteredIds.has(orig.id) || updatedIds.has(orig.id))
+                      .map((orig) => updatedMap.get(orig.id) || orig);
+
+                    for (const r of updatedRecords) {
+                      if (!pltEnsayos.some((orig) => orig.id === r.id)) {
+                        nextFull.push(r);
+                      }
+                    }
+                    onChange(nextFull);
+                  }}
+                  onDeleteRow={(deletedId) => {
+                    onChange(pltEnsayos.filter((r) => r.id !== deletedId));
+                  }}
+                />
+              </>
+            )}
+          </div>
+        )
       )}
 
       {/* Importador Excel modular */}

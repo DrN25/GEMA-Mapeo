@@ -3,7 +3,7 @@ import { Home, Map, TrendingUp, Share2, Moon, Sun, FileSpreadsheet, Users, LogOu
 import { useAuth } from '../../auth/AuthContext';
 import { ChangePasswordModal } from '../modals/ChangePasswordModal';
 
-export type PltSubTab = 'resumen' | 'explorador' | 'registro' | 'qaqc';
+export type PltSubTab = 'resumen' | 'explorador' | 'registro';
 
 interface SidebarProps {
   currentView: string;
@@ -89,18 +89,14 @@ export default function Sidebar({
                     const isPltParent = item.id === 'plt_ensayos';
                     const pltChildren: { id: PltSubTab; label: string; icon: typeof BarChart3; badge?: string | number; badgeTone?: string }[] = [
                       { id: 'resumen', label: 'Resumen', icon: BarChart3 },
-                      { id: 'explorador', label: 'Explorador Global', icon: Search },
+                      { id: 'explorador', label: 'Consulta Global', icon: Search },
                       {
                         id: 'registro',
                         label: 'Registro por Celda',
                         icon: Layers,
-                        ...(selectedWindow ? { badge: selectedWindow, badgeTone: 'bg-violet-500/15 text-violet-700 dark:text-violet-300' } : {}),
-                      },
-                      {
-                        id: 'qaqc',
-                        label: 'QA/QC',
-                        icon: ShieldAlert,
-                        ...(pltAlertCount > 0 ? { badge: pltAlertCount, badgeTone: 'bg-rose-500 text-white' } : {}),
+                        ...(selectedWindow
+                          ? { badge: selectedWindow, badgeTone: 'bg-sky-500/15 text-sky-700 dark:text-sky-300' }
+                          : {}),
                       },
                     ];
 

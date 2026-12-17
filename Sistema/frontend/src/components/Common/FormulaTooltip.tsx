@@ -422,7 +422,7 @@ export const FORMULA_DEFS: Record<string, FormulaDef> = {
     plt_is_mpa: {
         title: "Índice Carga Puntual Is (MPa)",
         equation: "Is = P * 1000 / (De * 10)²",
-        description: "Índice de carga puntual no corregido en MPa calculated a partir de la fuerza de ruptura P (kN) y el diámetro equivalente.",
+        description: "Índice de carga puntual no corregido en MPa calculado a partir de la fuerza de ruptura P (kN) y el diámetro equivalente.",
         inputs: ["Fuerza P (kN)", COLUMN_NAMES.diametro_equivalente],
         calcExplanation: (params) => {
             if (!params) return "";
@@ -458,6 +458,18 @@ export const FORMULA_DEFS: Record<string, FormulaDef> = {
         description: "Clasifica la resistencia del macizo de roca intacta en los grados normalizados (R0 a R6) según el UCS estimado.",
         inputs: [COLUMN_NAMES.ucs],
         calcExplanation: (params) => `UCS: ${typeof params?.ucs === 'number' ? params.ucs.toFixed(2) : '—'} ➔ ISRM: ${params?.val ?? '—'}`
+    },
+    plt_factor_k: {
+        title: "Factor de Correlación K (UCS / Is50)",
+        equation: "K = Lookup(Litología 1/2/3, Proyecto)",
+        description: "Factor empírico heredado según la combinación litológica oficial y el proyecto (Ferrobamba / Chalcobamba) para estimar UCS a partir de Is(50). Rango normativo editable: 5 a 30.",
+        inputs: ["Lito 1", "Lito 2", "Lito 3", "Proyecto"],
+        calcExplanation: (params) => {
+            if (!params) return "";
+            const { l1, l2, l3, proyecto, val } = params;
+            const combo = [l1, l2, l3].filter(Boolean).join(' · ') || 'Sin litología';
+            return `${proyecto || 'Proyecto'} | ${combo} ➔ K = ${val ?? '—'}`;
+        }
     },
     utm_x_proj: {
         title: "Proyección UTM Este (X)",

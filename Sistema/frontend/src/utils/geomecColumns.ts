@@ -7,6 +7,7 @@ import {
     LITHOLOGY_CLASSIFICATION,
     resolveLithologyCascade
 } from '../utils/catalogData';
+import { CAMPANA_YEAR_OPTIONS } from './campaniasCatalog';
 import { getFieldPrecision, roundTo } from './numericPrecision';
 
 // 1. DICCIONARIO MAESTRO DE ETIQUETAS (SSOT ABSOLUTO)
@@ -283,8 +284,8 @@ export interface PltColumnConfig {
 }
 
 export const CAT_TIPO_LITOLOGICO = ["INTRUSIVOS", "SEDIMENTARIOS", "METAMORFICAS", "BRECHAS", "ENDOSKARN"];
-export const CAT_TIPO_FRACTURA = ["M", "E", "C"];
-export const CAT_DIRECCION_ROTURA = ["Pa", "Pe", "NA"];
+export const CAT_TIPO_FRACTURA = ["M", "E", "C", "M-E", "E-M"];
+export const CAT_DIRECCION_ROTURA = ["Pa", "Pe", "Pa/Pe", "NA"];
 
 export const ISRM_TABLE = [
     { indice: "R0", minUcs: 0.25, maxUcs: 1, denominacion: "Extremadamente débil" },
@@ -297,7 +298,7 @@ export const ISRM_TABLE = [
 ];
 
 export const PLT_COLUMN_DEFS: PltColumnConfig[] = [
-    { key: "campana", label: COLUMN_LABELS.campana, type: "select", width: 90, group: 1, required: true, options: ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027", "2028"], synonyms: ["campana", "campaña", "campana "] },
+    { key: "campana", label: COLUMN_LABELS.campana, type: "select", width: 90, group: 1, required: true, options: CAMPANA_YEAR_OPTIONS, synonyms: ["campana", "campaña", "campana "] },
     { key: "fecha_ensayo", label: COLUMN_LABELS.fecha_ensayo, type: "date", width: 120, group: 1, required: true, synonyms: ["fecha de ensayo", "fechaensayo", "fecha_ensayo", "fecha"] },
     { key: "ejecutado_por", label: COLUMN_LABELS.ejecutado_por, type: "text", width: 110, group: 1, required: true, synonyms: ["ejecutado por", "ejecutadopor", "ejecución de ensayo", "ejecucion de ensayo", "ejecutado"] },
     { key: "tipo_ensayo", label: COLUMN_LABELS.tipo_ensayo, type: "select", width: 100, group: 1, required: true, options: ["i"], synonyms: ["tipo_ensayo", "tipo de ensayo", "tipo ensayo", "tipo"] },
@@ -375,13 +376,39 @@ export function getIsrmClass(ucs: number | null) {
     return match ? { indice: match.indice, denominacion: match.denominacion } : null;
 }
 
+export function formatPltCodigoMuestra(
+    celda: any,
+    muestra: any,
+    opts?: { existingCode?: any; proyecto?: any; siblingUsesHyphen?: boolean }
+): string {
+    const c = String(celda || "").trim().toUpperCase();
+    const m = String(muestra || "").trim().toUpperCase();
+    if (!c) return m;
+    if (!m) return c;
+
+    const ex = opts?.existingCode !== null && opts?.existingCode !== undefined
+        ? String(opts.existingCode).trim()
+        : "";
+    if (ex) {
+        const exNorm = ex.replace(/[-_\s]/g, "").toUpperCase();
+        if (exNorm === `${c}${m}`) {
+            return ex;
+        }
+        if (ex.includes("_")) return `${c}_${m}`;
+    }
+
+    // Estándar unificado GEMA PLT para nuevas muestras: {CELDA}-{MUESTRA}
+    return `${c}-${m}`;
+}
+
 export function applyPltFormulas(row: any) {
     const r = { ...row };
     const num = (v: any) => (v !== null && v !== undefined && String(v).trim() !== "" && !isNaN(Number(v))) ? Number(v) : null;
 
-    const celdaStr = String(r.celda_mapeo || "").trim().toUpperCase();
-    const muestraStr = String(r.muestra || "").trim().toUpperCase();
-    r.codigo_muestra = celdaStr ? (muestraStr ? `${celdaStr}${muestraStr}` : celdaStr) : (muestraStr || "");
+    r.codigo_muestra = formatPltCodigoMuestra(r.celda_mapeo, r.muestra, {
+        existingCode: r.codigo_muestra,
+        proyecto: r.proyecto,
+    });
 
     const w1 = num(r.ancho_w1);
     const w2 = num(r.ancho_w2);
@@ -413,7 +440,9 @@ export function applyPltFormulas(row: any) {
         if (!hasExistingK && res.k !== null && res.k !== undefined) {
             r.factor_conversion_k = res.k;
         }
-        r.tipo_litologico = res.clase || "";
+        if (res.clase || LITHOLOGY_CLASSIFICATION.length > 0) {
+            r.tipo_litologico = res.clase || "";
+        }
     } else if (!r.tipo_litologico) {
         r.tipo_litologico = "";
     }

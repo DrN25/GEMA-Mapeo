@@ -15,6 +15,31 @@ import { getPltGridColumns } from './columnsDefinition';
 import { useGridStore } from './gridStore';
 import { FloatingEditor } from './FloatingEditor';
 import { FormulaTooltipTrigger } from '../../components/Common/FormulaTooltip';
+import { PltLithoBadge, PltUnitBadge } from '../plt/PltLithoBadge';
+import { ISRM_PALETTE } from '../plt/pltApi';
+import '../plt/pltStation.css';
+
+function getPltGroupHeaderClass(groupLabel?: string): string {
+  switch (groupLabel) {
+    case '#':
+    case 'Acciones':
+      return 'th-grid-sticky';
+    case 'Identificación de Muestra':
+      return 'th-grid-indigo';
+    case 'Coordenadas WGS84':
+      return 'th-grid-blue';
+    case 'Geometría del Bloque':
+      return 'th-grid-purple';
+    case 'Datos del Ensayo':
+      return 'th-grid-amber';
+    case 'Índice de Carga Puntual':
+      return 'th-grid-blue';
+    case 'Resistencia Intacta':
+      return 'th-grid-emerald';
+    default:
+      return 'th-grid-neutral';
+  }
+}
 
 export interface CellAlertInfo {
   severity: 'CRITICA' | 'ADVERTENCIA' | 'VACIO';
@@ -143,7 +168,7 @@ const GridHeader = React.memo<GridHeaderProps>(({
   }, [colWidths, onResizeCommit]);
 
   return (
-    <thead className="bg-navy-900 border-b border-navy-800 text-slate-300">
+    <thead className="border-b border-navy-800 text-[10px] font-extrabold uppercase tracking-wider">
       {headerGroups.map((headerGroup, gIdx) => (
         <tr key={headerGroup.id} className="h-7">
           {headerGroup.headers.map(header => {
@@ -158,8 +183,12 @@ const GridHeader = React.memo<GridHeaderProps>(({
             const isGroupLevel = gIdx === 0;
             const headerHeight = isGroupLevel ? 28 : 34;
             const topOffset = isGroupLevel ? 0 : 28;
+            const groupName = colDef?.group || (typeof header.column.columnDef.header === 'string' ? header.column.columnDef.header : '');
+            const themeCls = (isStickyLeft || isStickyRight)
+              ? 'th-grid-sticky'
+              : getPltGroupHeaderClass(groupName);
 
-            let stickyClasses = 'bg-navy-900 sticky select-none';
+            let stickyClasses = `${themeCls} sticky select-none`;
             let styleObj: React.CSSProperties = {
               top: topOffset,
               height: headerHeight,
@@ -197,7 +226,7 @@ const GridHeader = React.memo<GridHeaderProps>(({
                     {flexRender(header.column.columnDef.header, header.getContext())}
                   </span>
                   {colDef?.unit && (
-                    <span className="text-[10px] text-sky-400 font-normal ml-1">({colDef.unit})</span>
+                    <span className="text-[10px] opacity-80 font-normal ml-1">({colDef.unit})</span>
                   )}
                 </div>
 
@@ -205,10 +234,10 @@ const GridHeader = React.memo<GridHeaderProps>(({
                   <div
                     data-testid={`resize-handle-${header.id}`}
                     onPointerDown={(e) => handleStartResize(header, e)}
-                    className="absolute right-0 top-0 bottom-0 w-2.5 cursor-col-resize select-none hover:bg-sky-400/80 active:bg-sky-500 z-50 flex items-center justify-end group"
+                    className="absolute right-0 top-0 bottom-0 w-2.5 cursor-col-resize select-none hover:bg-cyan-400/80 active:bg-cyan-500 z-50 flex items-center justify-end group"
                     title={`Redimensionar columna ${colDef.header} (${colDef.minWidth ?? 45}px - ${colDef.maxWidth ?? 500}px)`}
                   >
-                    <div className="w-[1.5px] h-full bg-navy-700/60 group-hover:bg-sky-300" />
+                    <div className="w-[1.5px] h-full bg-navy-700/60 group-hover:bg-cyan-300" />
                   </div>
                 )}
               </th>
@@ -256,14 +285,13 @@ const GridRow = React.memo<GridRowProps>(({
   onInsertRowBelow,
   onDeleteRow
 }) => {
-  const isEven = virtualRow.index % 2 === 0;
-  const rowBg = isEven ? 'bg-navy-950/20' : 'bg-navy-900/10';
+  const isOdd = virtualRow.index % 2 === 1;
 
   return (
     <tr
       key={rowId}
       style={{ height: `${virtualRow.size}px` }}
-      className={`border-b border-navy-900/40 hover:bg-navy-900/30 group transition-colors ${rowBg}`}
+      className={`geotech-table-row border-b border-navy-800/50 group transition-colors ${isOdd ? 'geotech-row-odd' : ''}`}
     >
       {leafColumns.map(col => {
         const colKey = col.id;
@@ -306,7 +334,7 @@ const GridRow = React.memo<GridRowProps>(({
                 </button>
                 <button
                   onClick={() => onDeleteRow(rowId)}
-                  className="p-1 rounded bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500/20 hover:text-red-400 transition-colors select-none"
+                  className="plt-btn-rose p-1 rounded border transition-colors select-none cursor-pointer"
                   title="Eliminar ensayo PLT"
                 >
                   <Trash2 size={12} />
@@ -320,51 +348,97 @@ const GridRow = React.memo<GridRowProps>(({
         const displayVal = formatDisplayValue(rawVal, colDef);
 
         const isValidaCol = colKey === 'muestra_valida_longitud' || colKey === 'muestra_valida_ancho';
-        const formattedDisplay = isValidaCol ? (
-          rawVal === 'SÍ' ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-black bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 select-none">
+        let formattedDisplay: React.ReactNode = displayVal;
+        let semanticCellCls = '';
+
+        if (isValidaCol) {
+          formattedDisplay = rawVal === 'SÍ' ? (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-black bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 select-none">
               ✓ SÍ
             </span>
           ) : rawVal === 'NO' ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-black bg-rose-500/10 border border-rose-500/20 text-rose-400 select-none">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-black bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 select-none">
               ✗ NO
             </span>
           ) : (
-            <span className="text-slate-500 font-semibold select-none">—</span>
-          )
-        ) : (
-          displayVal
-        );
+            <span className="text-slate-400 font-semibold select-none">—</span>
+          );
+        } else if (colKey === 'litologia_1' || colKey === 'litologia_2' || colKey === 'litologia_3') {
+          formattedDisplay = (
+            <PltLithoBadge
+              code={rawVal}
+              proyecto={record.proyecto}
+              fallbackCode={colKey === 'litologia_3' ? (record.litologia_2 || record.litologia_1) : record.litologia_1}
+              grupo={record.tipo_litologico}
+              size="xs"
+            />
+          );
+        } else if (colKey === 'tipo_litologico') {
+          formattedDisplay = <PltUnitBadge grupo={rawVal} size="xs" />;
+        } else if (colKey === 'resistencia_isrm') {
+          const code = rawVal ? String(rawVal) : '';
+          if (code) {
+            const badge = (ISRM_PALETTE[code] || ISRM_PALETTE['Sin clase']).badge;
+            formattedDisplay = (
+              <span className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] font-extrabold ${badge}`}>
+                {code}
+              </span>
+            );
+          }
+        } else if (colKey === 'tipo_fractura' && rawVal) {
+          const rot = String(rawVal).trim().toUpperCase();
+          const cls =
+            rot === 'M'
+              ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+              : rot === 'E'
+              ? 'border-amber-500/35 bg-amber-500/15 text-amber-700 dark:text-amber-300'
+              : 'border-violet-500/35 bg-violet-500/15 text-violet-700 dark:text-violet-300';
+          formattedDisplay = (
+            <span className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] font-extrabold ${cls}`}>
+              {rawVal}
+            </span>
+          );
+        } else if (colKey === 'codigo_muestra') {
+          semanticCellCls = 'font-mono font-bold text-violet-700 dark:text-violet-300';
+        } else if (colKey === 'is_50') {
+          semanticCellCls = 'font-mono font-bold text-sky-700 dark:text-sky-300';
+        } else if (colKey === 'ucs') {
+          semanticCellCls = 'font-mono font-black text-amber-700 dark:text-amber-300';
+        } else if (colKey === 'fuerza_p') {
+          semanticCellCls = 'font-mono font-bold text-rose-700 dark:text-rose-300';
+        } else if (colKey === 'factor_conversion_k') {
+          semanticCellCls = 'font-mono font-bold text-amber-700 dark:text-amber-300';
+        }
 
         let stickyClasses = '';
         let stickyStyle: React.CSSProperties = {};
         if (isStickyLeft) {
-          stickyClasses = 'sticky z-10 bg-navy-950 group-hover:bg-navy-900 border-r-2 border-navy-800 font-bold';
+          stickyClasses = 'sticky z-10 bg-navy-950 border-r-2 border-navy-800 font-bold';
           stickyStyle = { left: `${leftOffset}px` };
         } else if (isStickyRight) {
-          stickyClasses = 'sticky z-10 bg-navy-950 group-hover:bg-navy-900 border-l-2 border-navy-800 text-slate-200';
+          stickyClasses = 'sticky z-10 bg-navy-950 border-l-2 border-navy-800 text-slate-200';
           stickyStyle = { right: `${rightOffset}px` };
         }
 
         const isReadOnly = colDef?.type === 'readonly';
         const activeRing = isActive
           ? isReadOnly
-            ? 'ring-2 ring-inset ring-amber-400/80 z-20 font-semibold bg-amber-500/10'
-            : 'ring-2 ring-inset ring-indigo-500/80 z-20 font-semibold bg-indigo-500/10'
+            ? 'plt-grid-cell-active-readonly'
+            : 'plt-grid-cell-active'
           : '';
 
         const lockedClasses = isReadOnly
-          ? 'bg-slate-900/40 text-slate-500 cursor-not-allowed select-none opacity-80'
-          : 'cursor-cell text-slate-200';
+          ? 'text-slate-400 cursor-default select-none'
+          : 'cursor-cell text-slate-100 font-semibold';
 
         const cellAlert = rowAlerts?.[colKey];
         let alertClasses = '';
         if (cellAlert?.severity === 'CRITICA') {
-          alertClasses = 'bg-red-500/15 text-red-200 ring-1 ring-inset ring-red-500/70';
+          alertClasses = 'plt-grid-alert-critica';
         } else if (cellAlert?.severity === 'VACIO') {
-          alertClasses = 'bg-violet-500/15 text-violet-200 ring-1 ring-inset ring-violet-500/70';
+          alertClasses = 'plt-grid-alert-vacio';
         } else if (cellAlert?.severity === 'ADVERTENCIA') {
-          alertClasses = 'bg-amber-500/15 text-amber-200 ring-1 ring-inset ring-amber-500/60';
+          alertClasses = 'plt-grid-alert-warn';
         }
 
         const formulaConfig = getPltFormulaConfig(colKey, record, rawVal);
@@ -393,7 +467,7 @@ const GridRow = React.memo<GridRowProps>(({
             onClick={(e) => onCellClick(virtualRow.index, colKey, e)}
             onDoubleClick={(e) => onCellDoubleClick(virtualRow.index, colKey, e)}
             style={stickyStyle}
-            className={`px-2 py-1.5 text-center truncate border-r border-b border-navy-800/60 select-none relative ${stickyClasses} ${lockedClasses} ${alertClasses} ${activeRing}`}
+            className={`px-2 py-1.5 text-center truncate border-r border-b border-navy-800/60 select-none relative ${stickyClasses} ${lockedClasses} ${semanticCellCls} ${alertClasses} ${activeRing}`}
           >
             {hasActiveFormula && formulaConfig ? (
               <FormulaTooltipTrigger
@@ -619,6 +693,48 @@ export const VirtualizedGrid: React.FC<VirtualizedGridProps> = ({
     onColumnResize?.(colId, newWidth);
   }, [onColumnResize]);
 
+  const ensureCellHorizontallyVisible = useCallback((cellEl: HTMLElement | null) => {
+    const container = containerRef.current;
+    if (!container || !cellEl) return;
+
+    let leftStickyWidth = 0;
+    let rightStickyWidth = 0;
+    for (const col of leafColumns) {
+      const meta: any = col.columnDef.meta;
+      const w = colWidths[col.id] || col.getSize();
+      if (meta?.isStickyLeft) leftStickyWidth += w;
+      else if (meta?.isStickyRight) rightStickyWidth += w;
+    }
+
+    const cRect = container.getBoundingClientRect();
+    const cellRect = cellEl.getBoundingClientRect();
+    const minLeft = cRect.left + leftStickyWidth + 4;
+    const maxRight = cRect.right - rightStickyWidth - 4;
+
+    if (cellRect.left < minLeft) {
+      container.scrollLeft -= (minLeft - cellRect.left);
+    } else if (cellRect.right > maxRight) {
+      container.scrollLeft += (cellRect.right - maxRight);
+    }
+  }, [leafColumns, colWidths]);
+
+  const moveActiveCell = useCallback((nextRowIdx: number, nextColKey: string) => {
+    if (nextRowIdx < 0 || nextRowIdx >= paginatedRowIds.length) return;
+    const rowId = paginatedRowIds[nextRowIdx];
+    if (rowId === undefined) return;
+    setActiveCell({ rowIdx: nextRowIdx, colKey: nextColKey, rowId });
+    rowVirtualizer.scrollToIndex(nextRowIdx, { align: 'auto' });
+
+    requestAnimationFrame(() => {
+      const container = containerRef.current;
+      if (!container) return;
+      const cellEl = container.querySelector(
+        `[data-testid="cell-${nextRowIdx}-${nextColKey}"]`
+      ) as HTMLElement | null;
+      if (cellEl) ensureCellHorizontallyVisible(cellEl);
+    });
+  }, [paginatedRowIds, setActiveCell, rowVirtualizer, ensureCellHorizontallyVisible]);
+
   // Editor flotante
   const openEditorForCell = useCallback((rowIdx: number, colKey: string) => {
     const colDef = gridColumns.find(c => c.id === colKey);
@@ -629,26 +745,39 @@ export const VirtualizedGrid: React.FC<VirtualizedGridProps> = ({
     const rec = getRowById(rowId);
     if (!rec) return;
 
-    if (containerRef.current) {
-      const cellEl = containerRef.current.querySelector(
+    rowVirtualizer.scrollToIndex(rowIdx, { align: 'auto' });
+
+    const tryMeasureAndOpen = (attemptsLeft: number) => {
+      const container = containerRef.current;
+      if (!container) return;
+      const cellEl = container.querySelector(
         `[data-testid="cell-${rowIdx}-${colKey}"]`
-      );
+      ) as HTMLElement | null;
 
       if (cellEl) {
-        const cRect = containerRef.current.getBoundingClientRect();
+        ensureCellHorizontallyVisible(cellEl);
+        const cRect = container.getBoundingClientRect();
         const cellRect = cellEl.getBoundingClientRect();
 
         setEditorPos({
-          top: cellRect.top - cRect.top + containerRef.current.scrollTop,
-          left: cellRect.left - cRect.left + containerRef.current.scrollLeft,
+          top: cellRect.top - cRect.top + container.scrollTop,
+          left: cellRect.left - cRect.left + container.scrollLeft,
           width: cellRect.width,
           height: cellRect.height
         });
+        startEditing({ rowIdx, colKey, rowId });
+        return;
       }
-    }
 
-    startEditing({ rowIdx, colKey, rowId });
-  }, [paginatedRowIds, gridColumns, getRowById, startEditing]);
+      if (attemptsLeft > 0) {
+        requestAnimationFrame(() => tryMeasureAndOpen(attemptsLeft - 1));
+      } else {
+        startEditing({ rowIdx, colKey, rowId });
+      }
+    };
+
+    tryMeasureAndOpen(3);
+  }, [paginatedRowIds, gridColumns, getRowById, startEditing, rowVirtualizer, ensureCellHorizontallyVisible]);
 
   const handleCellClick = useCallback((rowIdx: number, colKey: string) => {
     const rowId = paginatedRowIds[rowIdx];
@@ -658,11 +787,79 @@ export const VirtualizedGrid: React.FC<VirtualizedGridProps> = ({
       setEditorPos(null);
     }
     setActiveCell({ rowIdx, colKey, rowId });
-  }, [paginatedRowIds, isEditing, commitEditing, setActiveCell]);
+    requestAnimationFrame(() => {
+      const container = containerRef.current;
+      if (!container) return;
+      container.focus({ preventScroll: true });
+      const cellEl = container.querySelector(
+        `[data-testid="cell-${rowIdx}-${colKey}"]`
+      ) as HTMLElement | null;
+      if (cellEl) ensureCellHorizontallyVisible(cellEl);
+    });
+  }, [paginatedRowIds, isEditing, commitEditing, setActiveCell, ensureCellHorizontallyVisible]);
 
   const handleCellDoubleClick = useCallback((rowIdx: number, colKey: string) => {
     openEditorForCell(rowIdx, colKey);
   }, [openEditorForCell]);
+
+  // Enfoque programático desde alertas QA/QC o ValidationPanel
+  useEffect(() => {
+    const handleFocusPltEvent = (evt: Event) => {
+      const detail = (evt as CustomEvent<{ fieldId?: string; rowIndex?: number; colKey?: string; openEditor?: boolean }>).detail;
+      if (!detail) return;
+      const targetOrigIdx = typeof detail.rowIndex === 'number' ? detail.rowIndex : 0;
+      const targetColKey = detail.colKey || 'espesor_d';
+
+      let globalIdx = -1;
+      if (rowIndexById) {
+        globalIdx = rowIds.findIndex((id) => rowIndexById.get(id) === targetOrigIdx);
+      }
+      if (globalIdx === -1 && targetOrigIdx >= 0 && targetOrigIdx < rowIds.length) {
+        globalIdx = targetOrigIdx;
+      }
+      if (globalIdx === -1) return;
+
+      const targetPage = Math.floor(globalIdx / pageSize) + 1;
+      const localRowIdx = globalIdx % pageSize;
+      const targetRowId = rowIds[globalIdx];
+
+      if (targetPage !== validPage) {
+        setCurrentPage(targetPage);
+      }
+
+      const executeFocus = (attemptsLeft: number) => {
+        const container = containerRef.current;
+        if (!container) return;
+        container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        setActiveCell({ rowIdx: localRowIdx, colKey: targetColKey, rowId: targetRowId });
+        rowVirtualizer.scrollToIndex(localRowIdx, { align: 'center' });
+
+        requestAnimationFrame(() => {
+          const cellEl = container.querySelector(
+            `[data-testid="cell-${localRowIdx}-${targetColKey}"]`
+          ) as HTMLElement | null;
+          if (cellEl) {
+            ensureCellHorizontallyVisible(cellEl);
+            container.focus({ preventScroll: true });
+            cellEl.classList.add('plt-focus-pulse');
+            setTimeout(() => cellEl.classList.remove('plt-focus-pulse'), 1800);
+            if (detail.openEditor !== false) {
+              openEditorForCell(localRowIdx, targetColKey);
+            }
+            return;
+          }
+          if (attemptsLeft > 0) {
+            setTimeout(() => executeFocus(attemptsLeft - 1), 40);
+          }
+        });
+      };
+
+      requestAnimationFrame(() => executeFocus(6));
+    };
+
+    window.addEventListener('gema:focus-plt-field', handleFocusPltEvent);
+    return () => window.removeEventListener('gema:focus-plt-field', handleFocusPltEvent);
+  }, [rowIds, rowIndexById, pageSize, validPage, setActiveCell, rowVirtualizer, ensureCellHorizontallyVisible, openEditorForCell]);
 
   // Navegación por teclado (Flechas y Tab/Shift+Tab)
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -675,37 +872,33 @@ export const VirtualizedGrid: React.FC<VirtualizedGridProps> = ({
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       if (rowIdx < paginatedRowIds.length - 1) {
-        const nextId = paginatedRowIds[rowIdx + 1];
-        setActiveCell({ rowIdx: rowIdx + 1, colKey, rowId: nextId });
+        moveActiveCell(rowIdx + 1, colKey);
       }
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (rowIdx > 0) {
-        const nextId = paginatedRowIds[rowIdx - 1];
-        setActiveCell({ rowIdx: rowIdx - 1, colKey, rowId: nextId });
+        moveActiveCell(rowIdx - 1, colKey);
       }
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
       if (colIdx < leafColumns.length - 1) {
-        setActiveCell({ rowIdx, colKey: leafColumns[colIdx + 1].id, rowId: activeCell.rowId });
+        moveActiveCell(rowIdx, leafColumns[colIdx + 1].id);
       }
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
       if (colIdx > 0) {
-        setActiveCell({ rowIdx, colKey: leafColumns[colIdx - 1].id, rowId: activeCell.rowId });
+        moveActiveCell(rowIdx, leafColumns[colIdx - 1].id);
       }
     } else if (e.key === 'Tab') {
       e.preventDefault();
       const dir = e.shiftKey ? -1 : 1;
       const nextIdx = colIdx + dir;
       if (nextIdx >= 0 && nextIdx < leafColumns.length) {
-        setActiveCell({ rowIdx, colKey: leafColumns[nextIdx].id, rowId: activeCell.rowId });
+        moveActiveCell(rowIdx, leafColumns[nextIdx].id);
       } else if (dir === 1 && rowIdx < paginatedRowIds.length - 1) {
-        // Wrap a la siguiente fila
-        setActiveCell({ rowIdx: rowIdx + 1, colKey: leafColumns[1].id, rowId: paginatedRowIds[rowIdx + 1] });
+        moveActiveCell(rowIdx + 1, leafColumns[1].id);
       } else if (dir === -1 && rowIdx > 0) {
-        // Wrap a la fila anterior
-        setActiveCell({ rowIdx: rowIdx - 1, colKey: leafColumns[leafColumns.length - 2].id, rowId: paginatedRowIds[rowIdx - 1] });
+        moveActiveCell(rowIdx - 1, leafColumns[leafColumns.length - 2].id);
       }
     } else if (e.key === 'Enter') {
       e.preventDefault();
@@ -719,19 +912,21 @@ export const VirtualizedGrid: React.FC<VirtualizedGridProps> = ({
     const colIdx = leafColumns.findIndex(c => c.id === colKey);
 
     if (direction === 'down' && rowIdx < paginatedRowIds.length - 1) {
-      setActiveCell({ rowIdx: rowIdx + 1, colKey, rowId: paginatedRowIds[rowIdx + 1] });
+      moveActiveCell(rowIdx + 1, colKey);
+    } else if (direction === 'up' && rowIdx > 0) {
+      moveActiveCell(rowIdx - 1, colKey);
     } else if (direction === 'right') {
       if (colIdx < leafColumns.length - 1) {
-        setActiveCell({ rowIdx, colKey: leafColumns[colIdx + 1].id, rowId: activeCell.rowId });
+        moveActiveCell(rowIdx, leafColumns[colIdx + 1].id);
       } else if (rowIdx < paginatedRowIds.length - 1) {
-        setActiveCell({ rowIdx: rowIdx + 1, colKey: leafColumns[1].id, rowId: paginatedRowIds[rowIdx + 1] });
+        moveActiveCell(rowIdx + 1, leafColumns[1].id);
       }
     } else if (direction === 'left') {
       if (colIdx > 0) {
-        setActiveCell({ rowIdx, colKey: leafColumns[colIdx - 1].id, rowId: activeCell.rowId });
+        moveActiveCell(rowIdx, leafColumns[colIdx - 1].id);
       }
     }
-  }, [activeCell, leafColumns, paginatedRowIds, setActiveCell]);
+  }, [activeCell, leafColumns, paginatedRowIds, moveActiveCell]);
 
   const handleInsertRow = useCallback((rowIdx: number) => {
     const actualGlobalIdx = (validPage - 1) * pageSize + rowIdx;
@@ -749,7 +944,7 @@ export const VirtualizedGrid: React.FC<VirtualizedGridProps> = ({
   const headerGroups = useMemo(() => table.getHeaderGroups(), [table]);
 
   return (
-    <div className="relative w-full border border-navy-800 rounded-xl overflow-hidden bg-navy-950 font-sans shadow-2xl flex flex-col">
+    <div className="plt-grid-shell relative w-full border rounded-xl overflow-hidden font-sans shadow-2xl flex flex-col">
       <div
         ref={containerRef}
         tabIndex={0}

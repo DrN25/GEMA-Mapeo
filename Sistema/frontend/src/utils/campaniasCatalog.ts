@@ -11,10 +11,35 @@ export interface CampaniaItem {
   label: string;
 }
 
-// Compatibility name retained for existing selectors. Values come from Python.
+// Array reactivo poblado dinámicamente desde /catalogs/all -> dbo.Campañas.
 export const CAMPANAS_HARDCODED: CampaniaItem[] = [];
+// Lista dinámica de años de campaña extraída de BD (ej. ['2019', ..., '2026']), sin hardcodeos hasta 2028.
+export const CAMPANA_YEAR_OPTIONS: string[] = [];
+
 export function initCampaignCatalog(items: CampaniaItem[]) {
   CAMPANAS_HARDCODED.splice(0, CAMPANAS_HARDCODED.length, ...items);
+
+  const years = Array.from(
+    new Set(
+      items
+        .map((c) => {
+          const m = String(c.label || '').match(/(\d{4})/);
+          return m ? m[1] : null;
+        })
+        .filter((y): y is string => Boolean(y))
+    )
+  ).sort((a, b) => Number(b) - Number(a));
+  CAMPANA_YEAR_OPTIONS.splice(0, CAMPANA_YEAR_OPTIONS.length, ...years);
+}
+
+/** Devuelve años disponibles desde BD, incorporando un valor histórico extra si existiera en fila. */
+export function getCampaignYearOptions(extraYear?: string | number | null): string[] {
+  const base = CAMPANA_YEAR_OPTIONS.length > 0 ? [...CAMPANA_YEAR_OPTIONS] : [];
+  if (extraYear !== undefined && extraYear !== null && String(extraYear).trim() !== '') {
+    const clean = String(extraYear).trim();
+    if (!base.includes(clean)) base.unshift(clean);
+  }
+  return base;
 }
 
 /** Devuelve el año de una campaña dado su ID, o null si no se conoce. */

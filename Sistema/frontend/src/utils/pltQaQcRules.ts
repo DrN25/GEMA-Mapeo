@@ -121,19 +121,19 @@ export const PLT_QAQC_RULE_REGISTRY: Record<string, PltQaQcRuleDef> = {
   PLT_TIPO_FRACTURA_INVALIDO: {
     id: 'PLT_TIPO_FRACTURA_INVALIDO',
     severity: 'CRITICA',
-    description: 'Tipo de fractura debe ser M (matriz), E (estructura) o C (combinada).',
+    description: 'Tipo de fractura debe ser M, E, C, M-E o E-M.',
   },
   PLT_DIRECCION_ROTURA_INVALIDA: {
     id: 'PLT_DIRECCION_ROTURA_INVALIDA',
     severity: 'CRITICA',
-    description: 'Dirección de rotura debe ser Pa, Pe, NA o N/A.',
+    description: 'Dirección de rotura debe ser Pa, Pe, Pa/Pe, NA o N/A.',
   },
 };
 
 const VALID_MUESTRAS = ['A', 'B', 'C', 'D'] as const;
 const VALID_MUESTRAS_SET = new Set<string>(VALID_MUESTRAS);
-const VALID_FRACTURA_SET = new Set<string>(['M', 'E', 'C']);
-const VALID_DIRECCION_SET = new Set<string>(['PA', 'PE', 'NA', 'N/A']);
+const VALID_FRACTURA_SET = new Set<string>(['M', 'E', 'C', 'M-E', 'E-M']);
+const VALID_DIRECCION_SET = new Set<string>(['PA', 'PE', 'PA/PE', 'NA', 'N/A']);
 
 const isBlankVal = (v: any): boolean => {
   if (v === undefined || v === null) return true;
@@ -323,30 +323,31 @@ export function validatePltQAQC(
     const rowBelongsToActiveHeader =
       Boolean(activeHeader) && (!normCelda || !hdrCeldaNorm || normCelda === hdrCeldaNorm);
 
-    // 1. Muestra individual (A, B, C o D)
+    // 1. Muestra individual (A, B, C, D estándar o secuencia alfabética E..Z)
     const muestraRaw = String(row?.muestra ?? '').trim();
     const muestraUp = muestraRaw.toUpperCase();
-    if (muestraRaw && !VALID_MUESTRAS_SET.has(muestraUp)) {
+    if (muestraRaw && !/^[A-Z]$/.test(muestraUp)) {
       alerts.push({
         fieldId: `plt-muestra-${i}`,
         type: 'CRITICA',
         ruleId: 'PLT_MUESTRA_INVALIDA',
         section: SECTION,
-        message: `PLT Fila ${i + 1}: Muestra '${muestraRaw}' inválida. Solo se permiten las 4 opciones A, B, C o D.`,
+        message: `PLT Fila ${i + 1}: Muestra '${muestraRaw}' inválida. Use letras secuenciales (A, B, C, D...).`,
       });
     }
 
-    // 2. Código de muestra sin guión ({celda}{muestra}, ej. AG57A)
+    // 2. Código de muestra congruente con celda + muestra (acepta {celda}-{muestra} y {celda}{muestra})
     const codMuestraRaw = String(row?.codigo_muestra ?? '').trim();
     if (rawCelda && muestraUp && codMuestraRaw) {
-      const expectedCod = `${rawCelda.toUpperCase()}${muestraUp}`;
-      if (codMuestraRaw.toUpperCase() !== expectedCod) {
+      const codClean = codMuestraRaw.replace(/[-_\s]/g, '').toUpperCase();
+      const expectedClean = `${rawCelda.toUpperCase()}${muestraUp}`;
+      if (codClean !== expectedClean) {
         alerts.push({
           fieldId: `plt-codigo_muestra-${i}`,
           type: 'CRITICA',
           ruleId: 'PLT_CODIGO_MUESTRA_SIN_GUION',
           section: SECTION,
-          message: `PLT Fila ${i + 1}: Código de muestra '${codMuestraRaw}' debe concatenar celda + muestra sin separadores ('${expectedCod}').`,
+          message: `PLT Fila ${i + 1}: Código '${codMuestraRaw}' no coincide con celda '${rawCelda.toUpperCase()}' y muestra '${muestraUp}'.`,
         });
       }
     }
@@ -624,21 +625,25 @@ export function validatePltQAQC(
     const uniqueValid = new Set(validLetters);
     const missing = VALID_MUESTRAS.filter(m => !uniqueValid.has(m));
 
-    if (indices.length !== 4 || uniqueValid.size !== 4) {
-      let msg = '';
-      if (indices.length < 4) {
-        msg = `Celda ${display}: Debe registrar obligatoriamente las 4 muestras A, B, C y D (actual: ${indices.length}; faltan: ${missing.join(', ')}).`;
-      } else if (indices.length > 4) {
-        msg = `Celda ${display}: Posee ${indices.length} registros; solo se permiten exactamente 4 muestras obligatorias (A, B, C y D).`;
-      } else {
-        msg = `Celda ${display}: Las 4 muestras de la celda deben ser obligatoriamente A, B, C y D (faltan: ${missing.join(', ')}).`;
-      }
+    if (indices.length < 4 || uniqueValid.size < 4) {
+      const msg =
+        indices.length < 4
+          ? `Celda ${display}: Registra ${indices.length} de 4 muestras estándar A–D (faltan: ${missing.join(', ')}).`
+          : `Celda ${display}: Faltan letras estándar A–D (faltan: ${missing.join(', ')}).`;
       alerts.push({
         fieldId: `plt-muestra-${indices[0]}`,
         type: 'CRITICA',
         ruleId: 'PLT_MUESTRAS_CANTIDAD_ABCD',
         section: SECTION,
         message: msg,
+      });
+    } else if (indices.length > 4) {
+      alerts.push({
+        fieldId: `plt-muestra-${indices[4]}`,
+        type: 'ADVERTENCIA',
+        ruleId: 'PLT_MUESTRAS_CANTIDAD_ABCD',
+        section: SECTION,
+        message: `Celda ${display}: Posee ${indices.length} muestras (estándar por celda: 4 muestras A–D).`,
       });
     } else if (
       letters[0] !== 'A' ||

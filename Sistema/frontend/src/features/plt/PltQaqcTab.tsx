@@ -6,7 +6,7 @@ interface PltQaqcTabProps {
   activeWindowCelda: string | null;
   pltEnsayos: Record<string, any>[];
   alerts: QaQcAlert[];
-  onFocusRowInRegister: (rowIndex?: number) => void;
+  onFocusRowInRegister: (rowIndex?: number, fieldId?: string) => void;
 }
 
 export default function PltQaqcTab({
@@ -121,8 +121,8 @@ export default function PltQaqcTab({
 
                 <button
                   type="button"
-                  onClick={() => onFocusRowInRegister(rowIdx)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/30 text-violet-700 dark:text-violet-300 text-xs font-bold hover:bg-violet-500/20 shrink-0"
+                  onClick={() => onFocusRowInRegister(rowIdx, al.fieldId)}
+                  className="plt-btn-sky inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-bold shrink-0 cursor-pointer"
                 >
                   <span>Corregir en Registro</span>
                   <ArrowRight size={13} />

@@ -3,7 +3,11 @@ app/routers/catalogs.py
 Endpoint REST que expone todos los catálogos geomecánicos al frontend.
 Fuente única de verdad — cualquier cambio en core/catalogs.py se refleja aquí.
 """
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app import models
 
 from app.core.catalogs import (
     # Catálogos display enriquecidos
@@ -38,7 +42,10 @@ def get_projects():
 
 
 @router.get("/catalogs/all")
-def get_all_catalogs(proyecto: str = Query("ferrobamba")):
+def get_all_catalogs(
+    proyecto: str = Query("ferrobamba"),
+    db: Session = Depends(get_db),
+):
     """
     Retorna todos los catálogos geomecánicos en un único response.
     El frontend carga este endpoint al iniciar o al alternar de proyecto geológico.
@@ -47,8 +54,28 @@ def get_all_catalogs(proyecto: str = Query("ferrobamba")):
     lito_colores, lito_validacion = build_display_catalogs(catalog_proj)
 
     from app.validation.context import CAMPAIGNS
+    campaigns_list = [{"id": cid, "label": f"Campaña {year}"} for cid, year in CAMPAIGNS]
+    if isinstance(db, Session):
+        try:
+            db_camps = (
+                db.query(models.Campania)
+                .filter(models.Campania.estado == "Activa")
+                .order_by(models.Campania.nombre.asc(), models.Campania.campania_id.asc())
+                .all()
+            )
+            if db_camps:
+                campaigns_list = [
+                    {
+                        "id": c.campania_id,
+                        "label": str(c.nombre).strip() if c.nombre else f"Campaña {c.campania_id}",
+                    }
+                    for c in db_camps
+                ]
+        except Exception:
+            pass
+
     return {
-        "campaigns": [{"id": id, "label": f"Campaña {year}"} for id, year in CAMPAIGNS],
+        "campaigns": campaigns_list,
         "proyecto":             proyecto,
         # Tablas de display para CatalogsView
         "resistencia":          RESISTENCIA_DISPLAY_CATALOG,

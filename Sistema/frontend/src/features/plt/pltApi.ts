@@ -120,6 +120,7 @@ export interface PltSearchParams {
   lito1?: string;
   tipo_litologico?: string;
   tipo_fractura?: string;
+  direccion?: string;
   isrm?: string;
   ucs_min?: string;
   ucs_max?: string;
@@ -159,16 +160,71 @@ export const LITHOLOGY_UNIT_PALETTE: Record<string, { label: string; bar: string
   ENDOSKARN: { label: 'Endoskarn', bar: 'bg-purple-600 dark:bg-purple-400', hex: '#9333ea' },
 };
 
-export const ISRM_PALETTE: Record<string, { bar: string; hex: string; badge: string }> = {
-  Suelo: { bar: 'bg-slate-400', hex: '#94a3b8', badge: 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/30' },
-  R0: { bar: 'bg-rose-500', hex: '#f43f5e', badge: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' },
-  R1: { bar: 'bg-orange-500', hex: '#f97316', badge: 'bg-orange-500/15 text-orange-700 dark:text-orange-300 border-orange-500/30' },
-  R2: { bar: 'bg-amber-500', hex: '#f59e0b', badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30' },
-  R3: { bar: 'bg-yellow-500', hex: '#eab308', badge: 'bg-yellow-500/15 text-yellow-700 dark:text-yellow-300 border-yellow-500/30' },
-  R4: { bar: 'bg-emerald-500', hex: '#10b981', badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
-  R5: { bar: 'bg-cyan-500', hex: '#06b6d4', badge: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/30' },
-  R6: { bar: 'bg-indigo-500', hex: '#6366f1', badge: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30' },
-  'Sin clase': { bar: 'bg-slate-500', hex: '#64748b', badge: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20' },
+// Paleta ISRM alineada al estándar cromático de Logueo LGG (R0/R1 rojo, R2 naranja, R3 ámbar, R4 lima, R5/R6 esmeralda)
+export const ISRM_PALETTE: Record<string, { bar: string; hex: string; badge: string; surface: string; tone: 'danger' | 'orange' | 'amber' | 'lime' | 'emerald' | 'neutral' }> = {
+  Suelo: {
+    bar: 'bg-slate-500',
+    hex: '#64748b',
+    badge: 'bg-slate-600 text-white border-slate-500 shadow-xs',
+    surface: 'plt-computed-neutral',
+    tone: 'neutral',
+  },
+  R0: {
+    bar: 'bg-red-600',
+    hex: '#ef4444',
+    badge: 'bg-red-600 text-white border-red-500 shadow-xs',
+    surface: 'plt-computed-red',
+    tone: 'danger',
+  },
+  R1: {
+    bar: 'bg-red-500',
+    hex: '#f87171',
+    badge: 'bg-red-600 text-white border-red-500 shadow-xs',
+    surface: 'plt-computed-red',
+    tone: 'danger',
+  },
+  R2: {
+    bar: 'bg-orange-500',
+    hex: '#fb923c',
+    badge: 'bg-orange-700 text-white border-orange-500 shadow-xs',
+    surface: 'plt-computed-orange',
+    tone: 'orange',
+  },
+  R3: {
+    bar: 'bg-amber-500',
+    hex: '#f59e0b',
+    badge: 'bg-amber-700 text-white border-amber-500 shadow-xs',
+    surface: 'plt-computed-amber',
+    tone: 'amber',
+  },
+  R4: {
+    bar: 'bg-lime-500',
+    hex: '#84cc16',
+    badge: 'bg-lime-700 text-white border-lime-500 shadow-xs',
+    surface: 'plt-computed-lime',
+    tone: 'lime',
+  },
+  R5: {
+    bar: 'bg-emerald-500',
+    hex: '#10b981',
+    badge: 'bg-emerald-700 text-white border-emerald-500 shadow-xs',
+    surface: 'plt-computed-emerald',
+    tone: 'emerald',
+  },
+  R6: {
+    bar: 'bg-emerald-700',
+    hex: '#059669',
+    badge: 'bg-emerald-800 text-white border-emerald-600 shadow-xs',
+    surface: 'plt-computed-emerald',
+    tone: 'emerald',
+  },
+  'Sin clase': {
+    bar: 'bg-slate-500',
+    hex: '#64748b',
+    badge: 'plt-computed-neutral',
+    surface: 'plt-computed-neutral',
+    tone: 'neutral',
+  },
 };
 
 function buildQuery(params: Record<string, any>): string {
@@ -233,4 +289,28 @@ export async function downloadPltFilteredExcel(
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
+}
+
+export interface PltPickerItem {
+  codigo: string;
+  proyecto: string | null;
+  sector: string | null;
+  nivel: string | null;
+  lito1?: string | null;
+  lito2?: string | null;
+  lito3?: string | null;
+}
+
+export async function fetchVentanasPicker(
+  apiBase: string,
+  signal?: AbortSignal
+): Promise<PltPickerItem[]> {
+  const res = await fetch(`${apiBase}/api/ventanas/picker`, {
+    headers: getAuthHeaders(),
+    signal,
+  });
+  if (!res.ok) {
+    throw new Error(`Error ${res.status} al cargar lista de ventanas`);
+  }
+  return res.json();
 }

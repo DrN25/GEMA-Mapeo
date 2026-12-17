@@ -12,10 +12,12 @@ import {
   getLito2Options,
   getLito3Options,
   getIsrmClass,
+  formatPltCodigoMuestra,
   CAT_DIRECCION_ROTURA,
   CAT_TIPO_FRACTURA
 } from '../../../utils/geomecColumns';
 import { LITHOLOGY_CLASSIFICATION, resolveLithologyCascade } from '../../../utils/catalogData';
+import { CAMPANA_YEAR_OPTIONS } from '../../../utils/campaniasCatalog';
 import { resolveExpectedKStrict } from '../../../utils/pltQaQcRules';
 import { roundTo } from '../../../utils/numericPrecision';
 
@@ -28,14 +30,10 @@ const numOrNull = (v: any): number | null => {
   return Number.isFinite(n) ? n : null;
 };
 
-export const CAMPANA_OPTIONS = [
-  '2019', '2020', '2021', '2022', '2023',
-  '2024', '2025', '2026', '2027', '2028'
-];
+export const CAMPANA_OPTIONS = CAMPANA_YEAR_OPTIONS;
 
-export const LITO1_OPTIONS = Array.from(
-  new Set(LITHOLOGY_CLASSIFICATION.map(item => item.unidad))
-).sort();
+export const getLito1Options = () =>
+  Array.from(new Set(LITHOLOGY_CLASSIFICATION.map(item => item.unidad))).sort();
 
 export const PLT_SCHEMA: ColumnSchema[] = [
   // =========================================================================
@@ -65,9 +63,14 @@ export const PLT_SCHEMA: ColumnSchema[] = [
     module: 'plt',
     defaultWidth: 95,
     minWidth: 80,
-    options: CAMPANA_OPTIONS,
+    getDynamicOptions: (row: Record<string, any>) => {
+      const base = [...CAMPANA_YEAR_OPTIONS];
+      const cur = row?.campana !== null && row?.campana !== undefined ? String(row.campana).trim() : '';
+      if (cur && !base.includes(cur)) base.unshift(cur);
+      return base;
+    },
     emptyPolicy: 'block',
-    hint: 'Año de la campaña'
+    hint: 'Año de la campaña (desde BD)'
   }),
   dateColumn({
     id: 'fecha_ensayo',
@@ -139,24 +142,24 @@ export const PLT_SCHEMA: ColumnSchema[] = [
     module: 'plt',
     defaultWidth: 80,
     minWidth: 60,
-    options: ['A', 'B', 'C', 'D'],
+    options: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
     emptyPolicy: 'block',
     customValidators: [
       (val: any, row: Record<string, any>) => {
         const s = String(val || '').trim().toUpperCase();
-        if (!['A', 'B', 'C', 'D'].includes(s)) {
+        if (!/^[A-Z]$/.test(s)) {
           return {
             rowId: Number(row.id || row.idd || 0),
             field: 'muestra',
             type: 'CRÍTICO',
-            message: `Muestra '${val}' inválida: solo se permiten A, B, C o D`,
+            message: `Muestra '${val}' inválida: use letras secuenciales (A, B, C, D...)`,
             value: val
           };
         }
         return null;
       }
     ],
-    hint: 'Letra de muestra obligatoria (A, B, C o D)'
+    hint: 'Letra secuencial de muestra (estándar A, B, C, D)'
   }),
   calculatedColumn({
     id: 'codigo_muestra',
@@ -167,11 +170,11 @@ export const PLT_SCHEMA: ColumnSchema[] = [
     defaultWidth: 125,
     minWidth: 95,
     format: (val: any) => (val === null || val === undefined ? '' : String(val)),
-    calculate: (row: Record<string, any>) => {
-      const c = String(row.celda_mapeo || '').trim().toUpperCase();
-      const m = String(row.muestra || '').trim().toUpperCase();
-      return c ? (m ? `${c}${m}` : c) : (m || '');
-    },
+    calculate: (row: Record<string, any>) =>
+      formatPltCodigoMuestra(row.celda_mapeo, row.muestra, {
+        existingCode: row.codigo_muestra,
+        proyecto: row.proyecto
+      }),
     hint: 'Generado automáticamente: {Celda}{Muestra} (sin guion)'
   }),
   selectColumn({
@@ -182,7 +185,7 @@ export const PLT_SCHEMA: ColumnSchema[] = [
     module: 'plt',
     defaultWidth: 100,
     minWidth: 80,
-    options: LITO1_OPTIONS,
+    getDynamicOptions: () => getLito1Options(),
     emptyPolicy: 'block',
     hint: 'Unidad litológica principal'
   }),

@@ -758,6 +758,47 @@ def get_all_celdas(db: Session = Depends(get_db)):
     return sorted({r[0] for r in rows if r[0]})
 
 
+@router.get("/ventanas/picker")
+def get_ventanas_picker(db: Session = Depends(get_db)):
+    """Lista compacta de ventanas (codigo, proyecto, sector, nivel, litologias) para pickers interactivos."""
+    sec_rows = db.query(models.SectorGeotecnico.sector_id, models.SectorGeotecnico.codigo).all()
+    sec_map = {sid: cod for sid, cod in sec_rows if sid is not None}
+    lito_rows = db.query(models.Litologia.litologia_id, models.Litologia.codigo).all()
+    lito_map = {lid: str(cod).strip() for lid, cod in lito_rows if lid is not None and cod}
+    rows = (
+        db.query(
+            models.Ventana.codigo_celda,
+            models.Ventana.proyecto,
+            models.Ventana.sector_geotecnico_id,
+            models.Ventana.nivel,
+            models.Ventana.litologia1_id,
+            models.Ventana.litologia2_id,
+            models.Ventana.litologia3_id,
+        )
+        .order_by(models.Ventana.codigo_celda.asc())
+        .all()
+    )
+    out = []
+    seen = set()
+    for cod, proy, sec_id, nivel, l1_id, l2_id, l3_id in rows:
+        if not cod:
+            continue
+        cu = str(cod).strip()
+        if cu in seen:
+            continue
+        seen.add(cu)
+        out.append({
+            "codigo": cu,
+            "proyecto": str(proy).strip() if proy else None,
+            "sector": sec_map.get(sec_id) if sec_id is not None else None,
+            "nivel": str(nivel).strip() if nivel is not None else None,
+            "lito1": lito_map.get(l1_id) if l1_id is not None else None,
+            "lito2": lito_map.get(l2_id) if l2_id is not None else None,
+            "lito3": lito_map.get(l3_id) if l3_id is not None else None,
+        })
+    return out
+
+
 @router.get("/ventanas/{codigo}", response_model=schemas.VentanaResponseSchema)
 def get_ventana(codigo: str, db: Session = Depends(get_db)):
     code_up = codigo.strip().upper()

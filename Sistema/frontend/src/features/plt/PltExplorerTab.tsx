@@ -1,22 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ArrowDown,
-  ArrowUp,
-  ArrowUpDown,
   ChevronLeft,
   ChevronRight,
+  Database,
   Download,
-  ExternalLink,
-  Loader2,
+  Filter,
+  Plus,
   RotateCcw,
   Search,
 } from 'lucide-react';
 import { ISRM_TABLE } from '../../utils/geomecColumns';
+import PltGlobalTable from './PltGlobalTable';
 import {
   downloadPltFilteredExcel,
   fetchPltResumen,
   fetchPltSearch,
-  ISRM_PALETTE,
   type PltResumenData,
   type PltSearchParams,
   type PltSearchResponse,
@@ -39,11 +37,17 @@ const EMPTY_DRAFT = {
   lito1: '',
   tipo_litologico: '',
   tipo_fractura: '',
+  direccion: '',
   isrm: '',
   ucs_min: '',
   ucs_max: '',
+  fecha_desde: '',
+  fecha_hasta: '',
   solo_validos: false,
 };
+
+const fieldCls =
+  'w-full rounded-lg border border-navy-700/70 bg-navy-900/40 px-2.5 py-1.5 text-xs font-semibold text-slate-100 placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-violet-500/50';
 
 export default function PltExplorerTab({
   apiBase,
@@ -59,7 +63,8 @@ export default function PltExplorerTab({
     sort_dir: 'desc',
   });
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(50);
+  const [pageSize, setPageSize] = useState(100);
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   const [catalogs, setCatalogs] = useState<PltResumenData['catalogs'] | null>(null);
   const [response, setResponse] = useState<PltSearchResponse | null>(null);
@@ -67,7 +72,6 @@ export default function PltExplorerTab({
   const [exporting, setExporting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Sincronizar si el usuario llega haciendo clic en un gráfico/KPI del Resumen
   useEffect(() => {
     if (!initialFilters) return;
     const merged = { ...EMPTY_DRAFT, ...initialFilters };
@@ -145,30 +149,43 @@ export default function PltExplorerTab({
     }
   };
 
-  const renderSortIcon = (col: string) => {
-    if (applied.sort_by !== col) return <ArrowUpDown size={12} className="opacity-40" />;
-    return applied.sort_dir === 'asc'
-      ? <ArrowUp size={12} className="text-violet-500" />
-      : <ArrowDown size={12} className="text-violet-500" />;
-  };
-
   const items = response?.items ?? [];
   const kpis = response?.kpis;
 
+  const projectOptions = catalogs?.proyectos?.length
+    ? catalogs.proyectos
+    : ['Ferrobamba', 'Chalcobamba'];
+
+  const activeAdvancedCount = [
+    draft.lito1,
+    draft.tipo_litologico,
+    draft.tipo_fractura,
+    draft.direccion,
+    draft.isrm,
+    draft.ucs_min,
+    draft.ucs_max,
+    draft.fecha_desde,
+    draft.fecha_hasta,
+  ].filter(Boolean).length;
+
   return (
-    <div className="space-y-4 animate-fade-in select-none text-left">
-      {/* Cabecera */}
-      <div className="glass-panel p-4 rounded-2xl border border-navy-800 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h3 className="text-sm font-black text-slate-100 uppercase tracking-wider flex items-center gap-2">
-            <Search size={16} className="text-violet-600 dark:text-violet-400" />
-            <span>Explorador Global de Ensayos PLT Irregulares</span>
-          </h3>
-          <p className="text-xs text-slate-400 mt-0.5">
-            {response
-              ? `Mostrando ${items.length} de ${fmtInt.format(response.total_filtered)} coincidencias (Total en BD: ${fmtInt.format(response.total_global)})`
-              : 'Búsqueda directa en SQL Server (sin límite por celda activa)'}
-          </p>
+    <div className="space-y-4 animate-fade-in select-none text-left view-dashboard">
+      {/* Cabecera limpia estilo GeotechPage / Especiales */}
+      <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy-800 px-4 py-3.5 shadow-sm">
+        <div className="flex items-center gap-3">
+          <span className="rounded-lg border border-violet-500/30 bg-violet-500/10 p-2 text-violet-700 dark:text-violet-300">
+            <Database size={18} aria-hidden="true" />
+          </span>
+          <div>
+            <h2 className="text-base font-black tracking-wide text-slate-100">
+              Consulta Global PLT
+            </h2>
+            <p className="text-xs font-mono text-slate-400">
+              {response
+                ? `${fmtInt.format(response.total_filtered)} coincidencias · ${fmtInt.format(response.total_global)} en BD`
+                : 'Cargando catálogo global…'}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -176,193 +193,269 @@ export default function PltExplorerTab({
             type="button"
             onClick={handleExport}
             disabled={exporting || (response?.total_filtered ?? 0) === 0}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/10 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-all disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-500/20 disabled:opacity-45 dark:text-emerald-300"
           >
-            {exporting ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
-            <span>Exportar Excel filtrado</span>
+            <Download size={13} />
+            <span>{exporting ? 'Exportando…' : 'Exportar Excel'}</span>
           </button>
 
           <button
             type="button"
             onClick={onGoToRegister}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-violet-500/10 border border-violet-500/40 text-violet-700 dark:text-violet-300 hover:bg-violet-500/20 transition-all"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500"
           >
-            <span>Ir a Registro por Celda</span>
+            <Plus size={14} />
+            <span>Nuevo Registro</span>
           </button>
         </div>
       </div>
 
-      {/* Consola de Filtros Server-Side (2 filas limpias) */}
+      {/* Consola compacta de filtros */}
       <form
         onSubmit={handleSearch}
-        className="glass-panel p-4 rounded-2xl border border-navy-800 space-y-3"
+        className="glass-panel rounded-xl border border-navy-800 p-4 space-y-3"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 items-end">
+          <div className="lg:col-span-4 space-y-1">
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Código / Celda / Zona / Ejecutor
             </label>
             <input
               type="text"
-              placeholder="Ej: AG57, F5, Muestra..."
+              placeholder="Ej: AG57, IK1, C1_13..."
               value={draft.q}
               onChange={(e) => setDraft({ ...draft, q: e.target.value })}
-              className="w-full bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-xl px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 font-semibold outline-none"
+              className={fieldCls}
             />
           </div>
 
-          {/* Filtro de Proyecto comentado temporalmente hasta migrar Chalcobamba
-          <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+          <div className="lg:col-span-2 space-y-1">
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Proyecto
             </label>
             <select
               value={draft.proyecto}
               onChange={(e) => setDraft({ ...draft, proyecto: e.target.value })}
-              className="w-full bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-xl px-3 py-1.5 text-xs text-slate-100 font-semibold outline-none"
+              className={fieldCls}
             >
-              <option value="">Todos los proyectos</option>
-              {(catalogs?.proyectos?.length ? catalogs.proyectos : ['Ferrobamba', 'Chalcobamba']).map((p) => (
+              <option value="">Todos</option>
+              {projectOptions.map((p) => (
                 <option key={p} value={p}>{p}</option>
               ))}
             </select>
           </div>
-          */}
 
-          <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+          <div className="lg:col-span-2 space-y-1">
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Campaña
             </label>
             <select
               value={draft.campana}
               onChange={(e) => setDraft({ ...draft, campana: e.target.value })}
-              className="w-full bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-xl px-3 py-1.5 text-xs text-slate-100 font-semibold outline-none"
+              className={fieldCls}
             >
-              <option value="">Todas las campañas</option>
+              <option value="">Todas</option>
               {(catalogs?.campanas ?? []).map((c) => (
                 <option key={c.id} value={c.anio}>{c.nombre}</option>
               ))}
             </select>
           </div>
 
-          <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-              Sector / Zona de muestreo
+          <div className="lg:col-span-2 space-y-1">
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              Sector
             </label>
             <input
               type="text"
-              placeholder="Ej: FASE 5 NORTE..."
+              placeholder="Ej: NW1_B, CW, S1..."
               value={draft.sector}
               onChange={(e) => setDraft({ ...draft, sector: e.target.value })}
-              className="w-full bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-xl px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 font-semibold outline-none"
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 items-end">
-          <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-              Litología 1
-            </label>
-            <select
-              value={draft.lito1}
-              onChange={(e) => setDraft({ ...draft, lito1: e.target.value })}
-              className="w-full bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-xl px-2.5 py-1.5 text-xs text-slate-100 font-semibold outline-none"
-            >
-              <option value="">Todas</option>
-              {(catalogs?.litologias ?? []).map((l) => (
-                <option key={l} value={l}>{l}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-              Tipo de Rotura
-            </label>
-            <select
-              value={draft.tipo_fractura}
-              onChange={(e) => setDraft({ ...draft, tipo_fractura: e.target.value })}
-              className="w-full bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-xl px-2.5 py-1.5 text-xs text-slate-100 font-semibold outline-none"
-            >
-              <option value="">Todos (M / E / C / M-E / E-M)</option>
-              <option value="M">M — Matriz (Roca Intacta)</option>
-              <option value="E">E — Estructura</option>
-              <option value="C">C — Combinada</option>
-              <option value="M-E">M-E — Mixta Matriz-Estructura</option>
-              <option value="E-M">E-M — Mixta Estructura-Matriz</option>
-              <option value="SIN">Sin clasificar</option>
-            </select>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-              Clase ISRM
-            </label>
-            <select
-              value={draft.isrm}
-              onChange={(e) => setDraft({ ...draft, isrm: e.target.value })}
-              className="w-full bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-xl px-2.5 py-1.5 text-xs text-slate-100 font-semibold outline-none"
-            >
-              <option value="">Todas</option>
-              {ISRM_TABLE.map((r) => (
-                <option key={r.indice} value={r.indice}>
-                  {r.indice} — {r.denominacion}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-              UCS Mín (MPa)
-            </label>
-            <input
-              type="text"
-              inputMode="decimal"
-              placeholder="Desde"
-              value={draft.ucs_min}
-              onChange={(e) => setDraft({ ...draft, ucs_min: e.target.value.replace(/[^0-9.]/g, '') })}
-              className="w-full bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-xl px-2.5 py-1.5 text-xs text-slate-100 font-mono outline-none"
+              className={fieldCls}
             />
           </div>
 
-          <div className="space-y-1">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-              UCS Máx (MPa)
-            </label>
-            <input
-              type="text"
-              inputMode="decimal"
-              placeholder="Hasta"
-              value={draft.ucs_max}
-              onChange={(e) => setDraft({ ...draft, ucs_max: e.target.value.replace(/[^0-9.]/g, '') })}
-              className="w-full bg-navy-900 border border-navy-800 focus:border-violet-500 rounded-xl px-2.5 py-1.5 text-xs text-slate-100 font-mono outline-none"
-            />
-          </div>
-
-          <div className="flex items-center gap-2">
+          <div className="lg:col-span-2 flex items-center gap-1.5">
             <button
               type="submit"
-              className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black bg-violet-600 hover:bg-violet-500 text-white shadow-md transition-all active:scale-95"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-violet-500"
             >
               <Search size={13} />
               <span>Buscar</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowAdvanced((v) => !v)}
+              title="Filtros avanzados"
+              className={`relative rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-colors ${
+                showAdvanced || activeAdvancedCount > 0
+                  ? 'border-violet-500/50 bg-violet-500/15 text-violet-700 dark:text-violet-300'
+                  : 'border-navy-800 bg-navy-900 text-slate-300 hover:text-slate-100'
+              }`}
+            >
+              <Filter size={13} />
+              {activeAdvancedCount > 0 && (
+                <span className="ml-1 font-mono text-[10px]">{activeAdvancedCount}</span>
+              )}
+            </button>
+
             <button
               type="button"
               onClick={handleClear}
               title="Limpiar filtros"
-              className="p-2 rounded-xl border border-navy-800 bg-navy-900 text-slate-300 hover:text-slate-100 transition-all"
+              className="rounded-lg border border-navy-800 bg-navy-900 p-1.5 text-slate-300 transition-colors hover:text-slate-100"
             >
-              <RotateCcw size={14} />
+              <RotateCcw size={13} />
             </button>
           </div>
         </div>
 
-        {/* Fila inferior: checkbox validez geométrica + KPIs de búsqueda */}
-        <div className="pt-2.5 border-t border-navy-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <label className="inline-flex items-center gap-2 cursor-pointer font-semibold text-slate-300">
+        {showAdvanced && (
+          <div className="grid grid-cols-2 gap-3 border-t border-navy-800/80 pt-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="space-y-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Litología 1
+              </label>
+              <select
+                value={draft.lito1}
+                onChange={(e) => setDraft({ ...draft, lito1: e.target.value })}
+                className={fieldCls}
+              >
+                <option value="">Todas</option>
+                {(catalogs?.litologias ?? []).map((l) => (
+                  <option key={l} value={l}>{l}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Unidad Litológica
+              </label>
+              <select
+                value={draft.tipo_litologico}
+                onChange={(e) => setDraft({ ...draft, tipo_litologico: e.target.value })}
+                className={fieldCls}
+              >
+                <option value="">Todas</option>
+                <option value="INTRUSIVOS">Intrusivos</option>
+                <option value="SEDIMENTARIAS">Sedimentarias</option>
+                <option value="METAMORFICAS">Metamórficas</option>
+                <option value="BRECHAS">Brechas</option>
+                <option value="ENDOSKARN">Endoskarn</option>
+              </select>
+            </div>
+
+            <div className="space-y-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Tipo de Rotura
+              </label>
+              <select
+                value={draft.tipo_fractura}
+                onChange={(e) => setDraft({ ...draft, tipo_fractura: e.target.value })}
+                className={fieldCls}
+              >
+                <option value="">Todos</option>
+                <option value="M">M — Matriz</option>
+                <option value="E">E — Estructura</option>
+                <option value="C">C — Combinada</option>
+                <option value="M-E">M-E — Mixta</option>
+                <option value="E-M">E-M — Mixta</option>
+                <option value="SIN">Sin clasificar</option>
+              </select>
+            </div>
+
+            <div className="space-y-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Dirección Rotura
+              </label>
+              <select
+                value={draft.direccion}
+                onChange={(e) => setDraft({ ...draft, direccion: e.target.value })}
+                className={fieldCls}
+              >
+                <option value="">Todas</option>
+                <option value="NA">NA</option>
+                <option value="Pa">Pa — Paralela</option>
+                <option value="Pe">Pe — Perpendicular</option>
+                <option value="Pa/Pe">Pa/Pe — Mixta</option>
+              </select>
+            </div>
+
+            <div className="space-y-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Clase ISRM
+              </label>
+              <select
+                value={draft.isrm}
+                onChange={(e) => setDraft({ ...draft, isrm: e.target.value })}
+                className={fieldCls}
+              >
+                <option value="">Todas</option>
+                {ISRM_TABLE.map((r) => (
+                  <option key={r.indice} value={r.indice}>
+                    {r.indice} — {r.denominacion}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                UCS Mín (MPa)
+              </label>
+              <input
+                type="text"
+                inputMode="decimal"
+                placeholder="Desde"
+                value={draft.ucs_min}
+                onChange={(e) => setDraft({ ...draft, ucs_min: e.target.value.replace(/[^0-9.]/g, '') })}
+                className={`${fieldCls} font-mono`}
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                UCS Máx (MPa)
+              </label>
+              <input
+                type="text"
+                inputMode="decimal"
+                placeholder="Hasta"
+                value={draft.ucs_max}
+                onChange={(e) => setDraft({ ...draft, ucs_max: e.target.value.replace(/[^0-9.]/g, '') })}
+                className={`${fieldCls} font-mono`}
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Fecha Desde
+              </label>
+              <input
+                type="date"
+                value={draft.fecha_desde}
+                onChange={(e) => setDraft({ ...draft, fecha_desde: e.target.value })}
+                className={`${fieldCls} font-mono`}
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Fecha Hasta
+              </label>
+              <input
+                type="date"
+                value={draft.fecha_hasta}
+                onChange={(e) => setDraft({ ...draft, fecha_hasta: e.target.value })}
+                className={`${fieldCls} font-mono`}
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-navy-800/80 pt-2.5 text-xs">
+          <label className="inline-flex cursor-pointer items-center gap-2 font-semibold text-slate-300">
             <input
               type="checkbox"
               checked={Boolean(draft.solo_validos)}
@@ -378,16 +471,16 @@ export default function PltExplorerTab({
               }}
               className="rounded border-navy-700 text-violet-600 focus:ring-violet-500"
             />
-            <span>Solo muestras geométricamente válidas (L ≥ D y 0,3W &lt; D &lt; W)</span>
+            <span>Solo geométricamente válidas</span>
           </label>
 
           {kpis && (
             <div className="flex flex-wrap items-center gap-4 font-mono text-[11px]">
               <span className="text-slate-400">
-                Tipo M: <strong className="text-emerald-700 dark:text-emerald-400">{fmtInt.format(kpis.tipo_m_count)}</strong>
+                Matriz (M): <strong className="text-emerald-700 dark:text-emerald-400">{fmtInt.format(kpis.tipo_m_count)}</strong>
               </span>
               <span className="text-slate-400">
-                Geom. Válidas: <strong className="text-cyan-700 dark:text-cyan-400">{fmtInt.format(kpis.geom_valid_count)}</strong>
+                Válidas: <strong className="text-cyan-700 dark:text-cyan-400">{fmtInt.format(kpis.geom_valid_count)}</strong>
               </span>
               <span className="text-slate-400">
                 Is(50) M: <strong className="text-sky-700 dark:text-sky-300">{kpis.is50_avg_m ?? '—'} MPa</strong>
@@ -395,202 +488,75 @@ export default function PltExplorerTab({
               <span className="text-slate-400">
                 UCS M: <strong className="text-amber-700 dark:text-amber-300">{kpis.ucs_avg_m ?? '—'} MPa</strong>
               </span>
-              <span className="text-slate-400">
-                Zonas: <strong className="text-slate-100">{fmtInt.format(kpis.zonas_count)}</strong>
-              </span>
             </div>
           )}
         </div>
       </form>
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+        <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs font-semibold text-rose-700 dark:text-rose-300">
           {error}
         </div>
       )}
 
-      {/* Tabla paginada en servidor */}
-      <div className="glass-panel rounded-2xl border border-navy-800 overflow-hidden">
-        <div className="overflow-x-auto max-h-[560px]">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead className="sticky top-0 z-10 bg-navy-900 border-b border-navy-800 text-slate-400 uppercase text-[10px] font-extrabold tracking-wider">
-              <tr>
-                <th className="py-2.5 px-3">
-                  <button type="button" onClick={() => handleSort('codigo_muestra')} className="inline-flex items-center gap-1 hover:text-slate-100">
-                    <span>Código Muestra</span>
-                    {renderSortIcon('codigo_muestra')}
-                  </button>
-                </th>
-                <th className="py-2.5 px-2.5">Celda</th>
-                <th className="py-2.5 px-2.5">Campaña</th>
-                <th className="py-2.5 px-2.5">
-                  <button type="button" onClick={() => handleSort('fecha_ensayo')} className="inline-flex items-center gap-1 hover:text-slate-100">
-                    <span>Fecha</span>
-                    {renderSortIcon('fecha_ensayo')}
-                  </button>
-                </th>
-                <th className="py-2.5 px-2.5">Zona / Sector</th>
-                <th className="py-2.5 px-2.5">Lito 1</th>
-                <th className="py-2.5 px-2.5 text-center">Rot.</th>
-                <th className="py-2.5 px-2.5 text-right">D / W (cm)</th>
-                <th className="py-2.5 px-2.5 text-right">P (kN)</th>
-                <th className="py-2.5 px-2.5 text-right">
-                  <button type="button" onClick={() => handleSort('is_50')} className="inline-flex items-center gap-1 ml-auto hover:text-slate-100">
-                    <span>Is(50)</span>
-                    {renderSortIcon('is_50')}
-                  </button>
-                </th>
-                <th className="py-2.5 px-2.5 text-right">
-                  <button type="button" onClick={() => handleSort('ucs')} className="inline-flex items-center gap-1 ml-auto hover:text-slate-100">
-                    <span>UCS (MPa)</span>
-                    {renderSortIcon('ucs')}
-                  </button>
-                </th>
-                <th className="py-2.5 px-2.5 text-center">ISRM</th>
-                <th className="py-2.5 px-2.5 text-center">Validez L / W</th>
-                <th className="py-2.5 px-3 text-right">Acción</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-navy-800/60 text-slate-200">
-              {loading && (
-                <tr>
-                  <td colSpan={14} className="py-12 text-center text-xs text-slate-400">
-                    <span className="inline-flex items-center gap-2">
-                      <Loader2 size={16} className="animate-spin text-violet-500" />
-                      <span>Consultando SQL Server…</span>
-                    </span>
-                  </td>
-                </tr>
-              )}
-              {!loading && items.length === 0 && (
-                <tr>
-                  <td colSpan={14} className="py-12 text-center text-xs text-slate-400">
-                    No hay ensayos PLT que coincidan con los filtros aplicados.
-                  </td>
-                </tr>
-              )}
-              {!loading && items.map((row) => {
-                const isrmCode = row.resistencia_isrm || 'Sin clase';
-                const badgeCls = (ISRM_PALETTE[isrmCode] || ISRM_PALETTE['Sin clase']).badge;
-                const rot = row.tipo_fractura || '—';
-                const rotCls =
-                  rot === 'M'
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
-                    : rot === 'E'
-                    ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
-                    : rot === 'C'
-                    ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30'
-                    : 'bg-slate-500/10 text-slate-500 border-slate-500/20';
-                const targetCell = row.celda_mapeo || row.codigo_muestra || '';
-                const vL = row.muestra_valida_longitud;
-                const vA = row.muestra_valida_ancho;
-                const bothOk = vL === 'SÍ' && vA === 'SÍ';
+      {/* Grilla virtualizada TanStack */}
+      <PltGlobalTable
+        items={items}
+        loading={loading}
+        sortBy={applied.sort_by || 'id'}
+        sortDir={(applied.sort_dir as 'asc' | 'desc') || 'desc'}
+        onSort={handleSort}
+        onOpenCell={onOpenCell}
+        height="540px"
+      />
 
-                return (
-                  <tr key={row.id ?? `${row.codigo_muestra}-${row.fecha_ensayo}`} className="hover:bg-navy-900/45 transition-colors">
-                    <td className="py-2 px-3 font-mono font-bold text-violet-700 dark:text-violet-300 whitespace-nowrap">
-                      {row.codigo_muestra || '—'}
-                    </td>
-                    <td className="py-2 px-2.5 font-mono text-slate-300 whitespace-nowrap">
-                      {row.celda_mapeo || '—'}
-                    </td>
-                    <td className="py-2 px-2.5 text-slate-300">{row.campana ?? '—'}</td>
-                    <td className="py-2 px-2.5 font-mono text-slate-400 whitespace-nowrap">{row.fecha_ensayo || '—'}</td>
-                    <td className="py-2 px-2.5 max-w-[160px] truncate" title={row.zona_mapeo || row.sector_geotecnico || ''}>
-                      {row.zona_mapeo || row.sector_geotecnico || '—'}
-                    </td>
-                    <td className="py-2 px-2.5 font-mono font-bold">{row.litologia_1 || '—'}</td>
-                    <td className="py-2 px-2.5 text-center">
-                      <span className={`inline-block px-2 py-0.5 rounded border text-[10px] font-extrabold ${rotCls}`}>
-                        {rot}
-                      </span>
-                    </td>
-                    <td className="py-2 px-2.5 text-right font-mono text-slate-300 whitespace-nowrap">
-                      {row.espesor_d ?? '—'} / {row.ancho_w ?? '—'}
-                    </td>
-                    <td className="py-2 px-2.5 text-right font-mono">{row.fuerza_p ?? '—'}</td>
-                    <td className="py-2 px-2.5 text-right font-mono font-semibold text-sky-700 dark:text-sky-300">
-                      {typeof row.is_50 === 'number' ? row.is_50.toFixed(2) : '—'}
-                    </td>
-                    <td className="py-2 px-2.5 text-right font-mono font-bold text-amber-700 dark:text-amber-300">
-                      {typeof row.ucs === 'number' ? row.ucs.toFixed(1) : '—'}
-                    </td>
-                    <td className="py-2 px-2.5 text-center">
-                      <span className={`inline-block px-2 py-0.5 rounded border text-[10px] font-bold ${badgeCls}`}>
-                        {isrmCode}
-                      </span>
-                    </td>
-                    <td className="py-2 px-2.5 text-center font-mono text-[10px]">
-                      <span className={bothOk ? 'text-emerald-700 dark:text-emerald-400 font-bold' : 'text-amber-700 dark:text-amber-400 font-bold'}>
-                        {vL || '—'} / {vA || '—'}
-                      </span>
-                    </td>
-                    <td className="py-2 px-3 text-right whitespace-nowrap">
-                      <button
-                        type="button"
-                        disabled={!targetCell}
-                        onClick={() => targetCell && onOpenCell(targetCell)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-300 text-[11px] font-bold hover:bg-sky-500/20 transition-colors disabled:opacity-40"
-                      >
-                        <span>Abrir</span>
-                        <ExternalLink size={11} />
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Paginación */}
-        {response && (
-          <div className="px-4 py-3 border-t border-navy-800 bg-navy-900/40 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 text-slate-400">
-              <span>Filas por página:</span>
-              <select
-                value={pageSize}
-                onChange={(e) => {
-                  setPageSize(Number(e.target.value));
-                  setPage(1);
-                }}
-                className="bg-navy-900 border border-navy-800 rounded-lg px-2 py-1 text-xs font-bold text-slate-100"
-              >
-                {[50, 100, 250].map((sz) => (
-                  <option key={sz} value={sz}>{sz}</option>
-                ))}
-              </select>
-              <span className="ml-2 font-mono">
-                Total filtrado: <strong className="text-slate-100">{fmtInt.format(response.total_filtered)}</strong>
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                disabled={page <= 1 || loading}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-navy-800 bg-navy-900 text-slate-200 font-bold disabled:opacity-40"
-              >
-                <ChevronLeft size={14} />
-                <span>Anterior</span>
-              </button>
-              <span className="font-mono text-xs font-bold text-slate-300 px-2">
-                Página {response.page} de {response.total_pages}
-              </span>
-              <button
-                type="button"
-                disabled={page >= response.total_pages || loading}
-                onClick={() => setPage((p) => Math.min(response.total_pages, p + 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-navy-800 bg-navy-900 text-slate-200 font-bold disabled:opacity-40"
-              >
-                <span>Siguiente</span>
-                <ChevronRight size={14} />
-              </button>
-            </div>
+      {/* Paginación en servidor */}
+      {response && (
+        <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy-800 px-4 py-2.5 text-xs">
+          <div className="flex items-center gap-2 text-slate-400">
+            <span>Filas por página</span>
+            <select
+              value={pageSize}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+                setPage(1);
+              }}
+              className="rounded-lg border border-navy-800 bg-navy-900 px-2 py-1 text-xs font-bold text-slate-100"
+            >
+              {[50, 100, 250, 500].map((sz) => (
+                <option key={sz} value={sz}>{sz}</option>
+              ))}
+            </select>
+            <span className="ml-2 font-mono">
+              {fmtInt.format(response.total_filtered)} registros
+            </span>
           </div>
-        )}
-      </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={page <= 1 || loading}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="inline-flex items-center gap-1 rounded-lg border border-navy-800 bg-navy-900 px-3 py-1.5 font-bold text-slate-200 disabled:opacity-40"
+            >
+              <ChevronLeft size={14} />
+              <span>Anterior</span>
+            </button>
+            <span className="px-2 font-mono text-xs font-bold text-slate-300">
+              {response.page} / {response.total_pages}
+            </span>
+            <button
+              type="button"
+              disabled={page >= response.total_pages || loading}
+              onClick={() => setPage((p) => Math.min(response.total_pages, p + 1))}
+              className="inline-flex items-center gap-1 rounded-lg border border-navy-800 bg-navy-900 px-3 py-1.5 font-bold text-slate-200 disabled:opacity-40"
+            >
+              <span>Siguiente</span>
+              <ChevronRight size={14} />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

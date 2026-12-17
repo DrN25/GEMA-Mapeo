@@ -59,7 +59,7 @@ export let GSI_ESTRUCTURA_CATALOG: Record<string, { termino: string; desc: strin
 };
 
 export interface ResolvedKResult {
-  k: number;
+  k: number | null;
   lito1: string;
   lito2: string;
   lito3: string;
@@ -116,14 +116,14 @@ export function resolveLithologyCascade(
         clase: exactMatch ? exactMatch.grupo : "SEDIMENTARIOS"
       };
     } else {
-      const lookupK = lookupPltKOnly(m2022, "NR") || 10.0;
+      const lookupK = lookupPltKOnly(m2022, "NR");
       const exactMatch = LITHOLOGY_CLASSIFICATION.find(item => item.litologia.toUpperCase() === m2022 && item.codigo.toUpperCase() === "NR");
       return {
         k: lookupK,
-        lito1: cleanL1 || fallbackLito1 || "LMT",
+        lito1: cleanL1 || fallbackLito1 || "",
         lito2: m2022,
         lito3: "NR",
-        clase: exactMatch ? exactMatch.grupo : "SEDIMENTARIOS"
+        clase: exactMatch ? exactMatch.grupo : ""
       };
     }
   }
@@ -143,26 +143,31 @@ export function resolveLithologyCascade(
     }
   }
 
-  const foundK = lookupPltKOnly(finalL2, finalL3);
+  const foundK = finalL2 ? lookupPltKOnly(finalL2, finalL3) : null;
 
-  const exactMatch = LITHOLOGY_CLASSIFICATION.find(item => {
-    const itemL2 = item.litologia.toUpperCase();
-    const itemL3 = item.codigo.toUpperCase();
-    const normItemL3 = (itemL3 === "-" || itemL3 === "NR" || !itemL3) ? "NR" : itemL3;
-    const searchL3 = (finalL3 === "-" || finalL3 === "NR" || !finalL3) ? "NR" : finalL3;
-    return itemL2 === finalL2 && normItemL3 === searchL3;
-  }) || LITHOLOGY_CLASSIFICATION.find(item => {
-    return item.litologia.toUpperCase() === finalL2 && item.codigo.toUpperCase() === "VARIOS";
-  }) || LITHOLOGY_CLASSIFICATION.find(item => {
-    return item.litologia.toUpperCase() === finalL2 && (item.codigo.toUpperCase() === "NR" || item.codigo.toUpperCase() === "-");
-  });
+  const exactMatch = finalL2
+    ? (LITHOLOGY_CLASSIFICATION.find(item => {
+        const itemL2 = item.litologia.toUpperCase();
+        const itemL3 = item.codigo.toUpperCase();
+        const normItemL3 = (itemL3 === "-" || itemL3 === "NR" || !itemL3) ? "NR" : itemL3;
+        const searchL3 = (finalL3 === "-" || finalL3 === "NR" || !finalL3) ? "NR" : finalL3;
+        const l1Ok = isShifted || !cleanL1 || item.unidad.toUpperCase() === cleanL1;
+        return l1Ok && itemL2 === finalL2 && normItemL3 === searchL3;
+      }) || LITHOLOGY_CLASSIFICATION.find(item => {
+        const l1Ok = isShifted || !cleanL1 || item.unidad.toUpperCase() === cleanL1;
+        return l1Ok && item.litologia.toUpperCase() === finalL2 && item.codigo.toUpperCase() === "VARIOS";
+      }) || LITHOLOGY_CLASSIFICATION.find(item => {
+        const l1Ok = isShifted || !cleanL1 || item.unidad.toUpperCase() === cleanL1;
+        return l1Ok && item.litologia.toUpperCase() === finalL2 && (item.codigo.toUpperCase() === "NR" || item.codigo.toUpperCase() === "-");
+      }))
+    : undefined;
 
   return {
-    k: foundK !== null ? foundK : 10.0,
-    lito1: exactMatch?.grupo === "ENDOSKARN" ? "Intrusivo" : (isShifted ? (exactMatch ? exactMatch.unidad : "LMT") : l1),
+    k: foundK !== null ? foundK : null,
+    lito1: exactMatch?.grupo === "ENDOSKARN" ? "Intrusivo" : (isShifted ? (exactMatch ? exactMatch.unidad : "") : l1),
     lito2: isShifted ? cleanL1 : (l2 || ""),
     lito3: isShifted ? cleanL2 : (l3 || ""),
-    clase: exactMatch ? exactMatch.grupo : (isShifted ? "METAMORFICAS" : "INTRUSIVOS")
+    clase: exactMatch ? exactMatch.grupo : ""
   };
 }
 

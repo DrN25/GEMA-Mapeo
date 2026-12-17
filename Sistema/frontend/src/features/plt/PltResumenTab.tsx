@@ -9,6 +9,7 @@ import {
   Layers,
   MapPin,
   Pickaxe,
+  Plus,
   Ruler,
   Shield,
 } from 'lucide-react';
@@ -22,12 +23,14 @@ import {
   type PltUnidadBucket,
   type PltZonaBucket,
 } from './pltApi';
+import { PltLithoBadge } from './PltLithoBadge';
 
 interface PltResumenTabProps {
   apiBase: string;
   darkMode?: boolean;
   onExplore: (preset?: Partial<PltSearchParams>) => void;
   onOpenCell: (celda: string) => void;
+  onNewRegister?: () => void;
 }
 
 const fmtInt = new Intl.NumberFormat('es-PE');
@@ -405,9 +408,9 @@ export default function PltResumenTab({
   apiBase,
   onExplore,
   onOpenCell,
+  onNewRegister,
 }: PltResumenTabProps) {
-  // const [proyecto, setProyecto] = useState('');
-  const proyecto = '';
+  const [proyecto, setProyecto] = useState('');
   const [campana, setCampana] = useState('');
   const [result, setResult] = useState<{ key: string; data: PltResumenData | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -480,14 +483,12 @@ export default function PltResumenTab({
     [data]
   );
 
-  /* Selector de proyecto deshabilitado temporalmente (todos los registros actuales son de Ferrobamba)
   const projectOptions = useMemo(() => {
     const base = data?.catalogs?.proyectos?.length ? data.catalogs.proyectos : ['Ferrobamba', 'Chalcobamba'];
     return base.filter((p) => p === 'Ferrobamba' || p === 'Chalcobamba').length
       ? base
       : ['Ferrobamba', 'Chalcobamba'];
   }, [data]);
-  */
 
   return (
     <div className="space-y-6 select-none w-full animate-fade-in text-left view-dashboard">
@@ -506,7 +507,7 @@ export default function PltResumenTab({
             <select
               value={campana}
               onChange={(e) => setCampana(e.target.value)}
-              className="min-w-28 rounded-lg border border-navy-800 bg-navy-900 px-2.5 py-1.5 text-xs font-semibold text-slate-100 outline-none focus:border-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500"
+              className="min-w-28 rounded-lg border border-navy-700/70 bg-navy-900/40 px-2.5 py-1.5 text-xs font-semibold text-slate-100 focus:outline-none focus:ring-1 focus:ring-violet-500/50"
             >
               <option value="">Todas</option>
               {(data?.catalogs.campanas ?? []).map((c) => (
@@ -517,13 +518,12 @@ export default function PltResumenTab({
             </select>
           </label>
 
-          {/* Selector de Proyecto comentado temporalmente hasta migrar Chalcobamba
           <label className="flex items-center gap-2 text-sm font-semibold text-slate-300">
             <span>Proyecto</span>
             <select
               value={proyecto}
               onChange={(e) => setProyecto(e.target.value)}
-              className="min-w-32 rounded-lg border border-navy-800 bg-navy-900 px-2.5 py-1.5 text-xs font-semibold text-slate-100 outline-none focus:border-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500"
+              className="min-w-32 rounded-lg border border-navy-700/70 bg-navy-900/40 px-2.5 py-1.5 text-xs font-semibold text-slate-100 focus:outline-none focus:ring-1 focus:ring-violet-500/50"
             >
               <option value="">Todos</option>
               {projectOptions.map((p) => (
@@ -533,7 +533,17 @@ export default function PltResumenTab({
               ))}
             </select>
           </label>
-          */}
+
+          {onNewRegister && (
+            <button
+              type="button"
+              onClick={onNewRegister}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500"
+            >
+              <Plus size={14} aria-hidden="true" />
+              <span>Nuevo Registro</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -724,8 +734,15 @@ export default function PltResumenTab({
               <span className="mt-1 block text-[13px] font-bold leading-snug text-slate-200">
                 Unidad predominante
               </span>
-              <span className="mt-0.5 block text-[11px] text-slate-400">
-                {unitPred?.lito_top ? `Lito top: ${unitPred.lito_top} · ${fmtInt.format(unitPred.ensayos)}` : 'Sin clasificar'}
+              <span className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-400">
+                {unitPred?.lito_top ? (
+                  <>
+                    <PltLithoBadge code={unitPred.lito_top} proyecto={proyecto} grupo={unitPred.grupo} size="xs" />
+                    <span>· {fmtInt.format(unitPred.ensayos)}</span>
+                  </>
+                ) : (
+                  'Sin clasificar'
+                )}
               </span>
             </span>
             <span className="block w-full">
@@ -914,23 +931,23 @@ export default function PltResumenTab({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] table-fixed border-collapse text-left text-xs">
+          <table className="w-full min-w-[780px] table-fixed border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-navy-800 bg-navy-900/80 text-[11px] uppercase tracking-wider text-slate-400">
-                <th className="w-[15%] whitespace-nowrap px-3 py-2.5">Celda de Mapeo</th>
-                <th className="w-[17%] whitespace-nowrap px-3 py-2.5">Código Muestra</th>
-                <th className="w-[13%] whitespace-nowrap px-3 py-2.5 text-center">Is(50)</th>
-                <th className="w-[13%] whitespace-nowrap px-3 py-2.5 text-center">UCS</th>
-                <th className="w-[16%] whitespace-nowrap px-3 py-2.5">Sector</th>
-                {/* <th className="w-[14%] whitespace-nowrap px-3 py-2.5">Proyecto</th> */}
-                <th className="w-[12%] whitespace-nowrap px-3 py-2.5 text-center">Campaña</th>
-                <th className="w-[14%] whitespace-nowrap px-3 py-2.5 text-right">Acción</th>
+                <th className="w-[13%] whitespace-nowrap px-3 py-2.5">Celda de Mapeo</th>
+                <th className="w-[15%] whitespace-nowrap px-3 py-2.5">Código Muestra</th>
+                <th className="w-[11%] whitespace-nowrap px-3 py-2.5 text-center">Is(50)</th>
+                <th className="w-[11%] whitespace-nowrap px-3 py-2.5 text-center">UCS</th>
+                <th className="w-[14%] whitespace-nowrap px-3 py-2.5">Sector</th>
+                <th className="w-[13%] whitespace-nowrap px-3 py-2.5">Proyecto</th>
+                <th className="w-[10%] whitespace-nowrap px-3 py-2.5 text-center">Campaña</th>
+                <th className="w-[13%] whitespace-nowrap px-3 py-2.5 text-right">Acción</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-navy-900 font-sans text-slate-300">
               {loading && (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-400">
+                  <td colSpan={8} className="py-8 text-center text-slate-400">
                     Cargando muestras recientes…
                   </td>
                 </tr>
@@ -940,8 +957,20 @@ export default function PltResumenTab({
                 return (
                   <tr key={rec.id ?? rec.codigo_muestra} className="transition-colors hover:bg-navy-900/40">
                     <td className="truncate whitespace-nowrap px-3 py-2.5 font-bold text-slate-100">{rec.celda_mapeo || '—'}</td>
-                    <td className="truncate whitespace-nowrap px-3 py-2.5 font-mono font-semibold text-violet-700 dark:text-violet-300">
-                      {rec.codigo_muestra || '—'}
+                    <td className="whitespace-nowrap px-3 py-2.5">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="truncate font-mono font-semibold text-violet-700 dark:text-violet-300">
+                          {rec.codigo_muestra || '—'}
+                        </span>
+                        {rec.litologia_1 && (
+                          <PltLithoBadge
+                            code={rec.litologia_1}
+                            proyecto={rec.proyecto}
+                            grupo={rec.tipo_litologico}
+                            size="xs"
+                          />
+                        )}
+                      </div>
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-center font-mono tabular-nums text-sky-700 dark:text-sky-300">
                       {typeof rec.is_50 === 'number' ? `${rec.is_50.toFixed(2)} MPa` : '—'}
@@ -950,7 +979,7 @@ export default function PltResumenTab({
                       {typeof rec.ucs === 'number' ? `${rec.ucs.toFixed(1)} MPa` : '—'}
                     </td>
                     <td className="truncate whitespace-nowrap px-3 py-2.5 font-mono text-slate-300">{rec.sector_geotecnico || '—'}</td>
-                    {/* <td className="truncate whitespace-nowrap px-3 py-2.5 text-slate-400">{rec.proyecto || '—'}</td> */}
+                    <td className="truncate whitespace-nowrap px-3 py-2.5 text-slate-400">{rec.proyecto || '—'}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-center font-mono text-slate-400">{rec.campana ?? '—'}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-right">
                       <button
@@ -968,7 +997,7 @@ export default function PltResumenTab({
               })}
               {!loading && !(data?.recientes?.length) && (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-500">
+                  <td colSpan={8} className="py-8 text-center text-slate-500">
                     No se encontraron registros en la base de datos.
                   </td>
                 </tr>
