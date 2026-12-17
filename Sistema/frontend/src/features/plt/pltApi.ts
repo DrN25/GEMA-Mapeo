@@ -113,6 +113,7 @@ export interface PltResumenData {
 export interface PltSearchParams {
   page: number;
   page_size: number;
+  celda?: string;
   q?: string;
   proyecto?: string;
   campana?: string;

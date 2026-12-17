@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   useReactTable,
   getCoreRowModel,
@@ -14,8 +14,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { ISRM_PALETTE } from './pltApi';
-import { PltLithoBadge, PltUnitBadge } from './PltLithoBadge';
-import './pltStation.css';
+import { GRID_HEADER_TONE, getLithologyCellStyle } from '../../components/Common/grid/gridTheme';
 
 export interface PltGlobalTableProps {
   items: Record<string, any>[];
@@ -24,34 +23,39 @@ export interface PltGlobalTableProps {
   sortDir: 'asc' | 'desc';
   onSort: (colKey: string) => void;
   onOpenCell: (celda: string) => void;
-  height?: string | number;
+  darkMode?: boolean;
+  resetWidthsTrigger?: number;
+  onWidthsCustomizedChange?: (customized: boolean) => void;
 }
 
-const WIDTHS_STORAGE_KEY = 'gema_plt_global_col_widths_v1';
+const ROW_HEIGHT_PX = 36;
+const WIDTHS_STORAGE_KEY = 'gema_plt_global_col_widths_v2';
 
 const DEFAULT_WIDTHS: Record<string, number> = {
-  codigo_muestra: 135,
-  celda_mapeo: 95,
+  codigo_muestra: 128,
+  celda_mapeo: 94,
   proyecto: 112,
-  campana: 84,
+  campana: 88,
   fecha_ensayo: 102,
-  zona: 155,
-  litologia_1: 90,
-  litologia_2: 90,
-  litologia_3: 98,
-  tipo_litologico: 138,
-  espesor_d: 72,
-  longitud_l: 72,
-  ancho_w: 72,
-  fuerza_p: 78,
-  direccion_rotura: 68,
-  tipo_fractura: 74,
-  is_50: 84,
-  factor_conversion_k: 68,
-  ucs: 88,
-  resistencia_isrm: 72,
-  validez: 88,
-  accion: 92,
+  ejecutado_por: 92,
+  zona: 150,
+  litologia_1: 86,
+  litologia_2: 86,
+  litologia_3: 92,
+  tipo_litologico: 132,
+  espesor_d: 78,
+  longitud_l: 78,
+  ancho_w: 78,
+  fuerza_p: 86,
+  direccion_rotura: 84,
+  tipo_fractura: 92,
+  is_50: 94,
+  factor_conversion_k: 82,
+  ucs: 92,
+  resistencia_isrm: 80,
+  validez: 86,
+  observaciones: 200,
+  accion: 88,
 };
 
 function loadSavedWidths(): Record<string, number> {
@@ -64,6 +68,12 @@ function loadSavedWidths(): Record<string, number> {
   return { ...DEFAULT_WIDTHS };
 }
 
+interface GlobalColMeta {
+  sticky?: 'left' | 'right';
+  headerTone: string;
+  getCellStyle?: (row: Record<string, any>) => { backgroundColor: string; color: string } | undefined;
+}
+
 export default function PltGlobalTable({
   items,
   loading,
@@ -71,240 +81,356 @@ export default function PltGlobalTable({
   sortDir,
   onSort,
   onOpenCell,
-  height = '540px',
+  darkMode = true,
+  resetWidthsTrigger = 0,
+  onWidthsCustomizedChange,
 }: PltGlobalTableProps) {
   const [colWidths, setColWidths] = useState<Record<string, number>>(loadSavedWidths);
+  const [selectedRowIdx, setSelectedRowIdx] = useState<number | null>(null);
   const parentRef = useRef<HTMLDivElement>(null);
 
-  const startResize = (e: React.MouseEvent, colId: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const startX = e.pageX;
-    const startW = colWidths[colId] ?? 100;
+  useEffect(() => {
+    if (resetWidthsTrigger <= 0) return;
+    setColWidths({ ...DEFAULT_WIDTHS });
+    try {
+      localStorage.removeItem(WIDTHS_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+  }, [resetWidthsTrigger]);
 
-    const onMove = (ev: MouseEvent) => {
-      const nextW = Math.max(56, Math.min(420, startW + (ev.pageX - startX)));
-      setColWidths((prev) => {
-        const updated = { ...prev, [colId]: nextW };
-        try {
-          localStorage.setItem(WIDTHS_STORAGE_KEY, JSON.stringify(updated));
-        } catch {
-          // ignore
-        }
-        return updated;
-      });
-    };
-
-    const onUp = () => {
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onUp);
-    };
-
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onUp);
-  };
-
-  const renderSort = (colKey: string, label: string, alignRight = false) => {
-    const active = sortBy === colKey;
-    const Icon = !active ? ArrowUpDown : sortDir === 'asc' ? ArrowUp : ArrowDown;
-    return (
-      <button
-        type="button"
-        onClick={() => onSort(colKey)}
-        className={`inline-flex w-full items-center gap-1 hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 ${
-          alignRight ? 'justify-end' : 'justify-start'
-        }`}
-      >
-        <span className="truncate">{label}</span>
-        <Icon size={11} className={active ? 'shrink-0 text-violet-500' : 'shrink-0 opacity-40'} />
-      </button>
+  useEffect(() => {
+    if (!onWidthsCustomizedChange) return;
+    const isCustom = Object.keys(DEFAULT_WIDTHS).some(
+      (k) => colWidths[k] !== DEFAULT_WIDTHS[k]
     );
-  };
+    onWidthsCustomizedChange(isCustom);
+  }, [colWidths, onWidthsCustomizedChange]);
 
-  const columns = useMemo<ColumnDef<Record<string, any>>[]>(
-    () => [
+  useEffect(() => {
+    setSelectedRowIdx((prev) => {
+      if (prev === null) return null;
+      if (items.length === 0) return null;
+      return Math.min(prev, items.length - 1);
+    });
+  }, [items.length]);
+
+  const startResize = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>, colId: string) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const startX = e.clientX;
+      const startW = colWidths[colId] ?? 100;
+      const handleEl = e.currentTarget;
+
+      try {
+        handleEl.setPointerCapture(e.pointerId);
+      } catch {
+        // noop
+      }
+
+      const colEl = document.getElementById(`plt-global-col-${colId}`);
+      const thEl = handleEl.closest('th') as HTMLElement | null;
+      let nextWidth = startW;
+
+      const onMove = (ev: PointerEvent) => {
+        nextWidth = Math.max(56, Math.min(460, Math.round(startW + (ev.clientX - startX))));
+        if (colEl) colEl.style.width = `${nextWidth}px`;
+        if (thEl) {
+          thEl.style.width = `${nextWidth}px`;
+          thEl.style.minWidth = `${nextWidth}px`;
+          thEl.style.maxWidth = `${nextWidth}px`;
+        }
+      };
+
+      const onUp = (ev: PointerEvent) => {
+        handleEl.removeEventListener('pointermove', onMove);
+        handleEl.removeEventListener('pointerup', onUp);
+        try {
+          handleEl.releasePointerCapture(ev.pointerId);
+        } catch {
+          // noop
+        }
+        setColWidths((prev) => {
+          const updated = { ...prev, [colId]: nextWidth };
+          try {
+            localStorage.setItem(WIDTHS_STORAGE_KEY, JSON.stringify(updated));
+          } catch {
+            // ignore
+          }
+          return updated;
+        });
+      };
+
+      handleEl.addEventListener('pointermove', onMove);
+      handleEl.addEventListener('pointerup', onUp);
+    },
+    [colWidths]
+  );
+
+  const renderSort = useCallback(
+    (colKey: string, label: string) => {
+      const active = sortBy === colKey;
+      const Icon = !active ? ArrowUpDown : sortDir === 'asc' ? ArrowUp : ArrowDown;
+      return (
+        <button
+          type="button"
+          onClick={() => onSort(colKey)}
+          title={`Ordenar por ${label}`}
+          className="inline-flex w-full items-center justify-center gap-1 text-center uppercase hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 cursor-pointer"
+        >
+          <span className="leading-tight whitespace-normal break-words text-center">{label}</span>
+          <Icon
+            size={11}
+            className={active ? 'shrink-0 text-violet-400' : 'shrink-0 opacity-45'}
+          />
+        </button>
+      );
+    },
+    [onSort, sortBy, sortDir]
+  );
+
+  const columns = useMemo<ColumnDef<Record<string, any>, any>[]>(() => {
+    const stickyHeader = GRID_HEADER_TONE.sticky;
+    const neutralHeader = GRID_HEADER_TONE.neutral;
+    const indigoHeader = GRID_HEADER_TONE.indigo;
+    const blueHeader = GRID_HEADER_TONE.blue;
+    const purpleHeader = GRID_HEADER_TONE.purple;
+    const amberHeader = GRID_HEADER_TONE.amber;
+    const emeraldHeader = GRID_HEADER_TONE.emerald;
+
+    return [
       {
         id: 'codigo_muestra',
-        header: () => renderSort('codigo_muestra', 'Muestra'),
+        meta: { sticky: 'left', headerTone: stickyHeader } satisfies GlobalColMeta,
+        header: () => renderSort('codigo_muestra', 'Código Muestra'),
         cell: ({ row }) => (
-          <span className="block truncate font-mono font-bold text-violet-700 dark:text-violet-300">
+          <div className="truncate text-center font-mono font-black text-violet-400">
             {row.original.codigo_muestra || '—'}
-          </span>
-        ),
-      },
-      {
-        id: 'celda_mapeo',
-        header: 'Celda',
-        cell: ({ row }) => (
-          <span className="block truncate font-mono font-bold text-slate-100">
-            {row.original.celda_mapeo || '—'}
-          </span>
-        ),
-      },
-      {
-        id: 'proyecto',
-        header: 'Proyecto',
-        cell: ({ row }) => {
-          const p = row.original.proyecto;
-          if (!p) return <span className="text-slate-500">—</span>;
-          const isChb = String(p).toLowerCase().includes('chalco');
-          return (
-            <span
-              className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-bold ${
-                isChb
-                  ? 'border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300'
-                  : 'border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300'
-              }`}
-            >
-              {p}
-            </span>
-          );
-        },
-      },
-      {
-        id: 'campana',
-        header: 'Campaña',
-        cell: ({ row }) => (
-          <div className="text-center">
-            <span className="inline-block rounded border border-sky-500/25 bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-sky-700 dark:text-sky-300">
-              {row.original.campana ?? '—'}
-            </span>
           </div>
         ),
       },
       {
-        id: 'fecha_ensayo',
-        header: () => renderSort('fecha_ensayo', 'Fecha'),
+        id: 'celda_mapeo',
+        meta: { headerTone: neutralHeader } satisfies GlobalColMeta,
+        header: () => <span>Celda</span>,
         cell: ({ row }) => (
-          <span className="block font-mono text-slate-400">
-            {row.original.fecha_ensayo || '—'}
-          </span>
+          <div className="truncate text-center font-mono font-bold text-slate-100">
+            {row.original.celda_mapeo || '—'}
+          </div>
         ),
       },
       {
-        id: 'zona',
-        header: 'Sector / Zona',
+        id: 'proyecto',
+        meta: { headerTone: indigoHeader } satisfies GlobalColMeta,
+        header: () => <span>Proyecto</span>,
         cell: ({ row }) => {
-          const txt = row.original.sector_geotecnico || row.original.zona_mapeo || '—';
-          return (
-            <span className="block truncate text-slate-300" title={row.original.zona_mapeo || txt}>
-              {txt}
-            </span>
-          );
-        },
-      },
-      {
-        id: 'litologia_1',
-        header: 'Lito 1',
-        cell: ({ row }) => (
-          <PltLithoBadge
-            code={row.original.litologia_1}
-            proyecto={row.original.proyecto}
-            grupo={row.original.tipo_litologico}
-            size="xs"
-          />
-        ),
-      },
-      {
-        id: 'litologia_2',
-        header: 'Lito 2',
-        cell: ({ row }) => (
-          <PltLithoBadge
-            code={row.original.litologia_2}
-            proyecto={row.original.proyecto}
-            fallbackCode={row.original.litologia_1}
-            grupo={row.original.tipo_litologico}
-            size="xs"
-          />
-        ),
-      },
-      {
-        id: 'litologia_3',
-        header: 'Lito 3',
-        cell: ({ row }) => (
-          <PltLithoBadge
-            code={row.original.litologia_3}
-            proyecto={row.original.proyecto}
-            fallbackCode={row.original.litologia_2 || row.original.litologia_1}
-            grupo={row.original.tipo_litologico}
-            size="xs"
-          />
-        ),
-      },
-      {
-        id: 'tipo_litologico',
-        header: 'Unidad',
-        cell: ({ row }) => (
-          <PltUnitBadge grupo={row.original.tipo_litologico} size="xs" />
-        ),
-      },
-      {
-        id: 'espesor_d',
-        header: () => <span className="block text-right">D (cm)</span>,
-        cell: ({ row }) => (
-          <span className="block text-right font-mono tabular-nums text-slate-300">
-            {typeof row.original.espesor_d === 'number' ? row.original.espesor_d.toFixed(2) : '—'}
-          </span>
-        ),
-      },
-      {
-        id: 'longitud_l',
-        header: () => <span className="block text-right">L (cm)</span>,
-        cell: ({ row }) => (
-          <span className="block text-right font-mono tabular-nums text-slate-300">
-            {typeof row.original.longitud_l === 'number' ? row.original.longitud_l.toFixed(2) : '—'}
-          </span>
-        ),
-      },
-      {
-        id: 'ancho_w',
-        header: () => <span className="block text-right">W (cm)</span>,
-        cell: ({ row }) => (
-          <span className="block text-right font-mono tabular-nums text-slate-300">
-            {typeof row.original.ancho_w === 'number' ? row.original.ancho_w.toFixed(2) : '—'}
-          </span>
-        ),
-      },
-      {
-        id: 'fuerza_p',
-        header: () => renderSort('fuerza_p', 'P (kN)', true),
-        cell: ({ row }) => (
-          <span className="block text-right font-mono font-bold tabular-nums text-rose-700 dark:text-rose-300">
-            {typeof row.original.fuerza_p === 'number' ? row.original.fuerza_p.toFixed(2) : '—'}
-          </span>
-        ),
-      },
-      {
-        id: 'direccion_rotura',
-        header: () => <span className="block text-center">Dir.</span>,
-        cell: ({ row }) => {
-          const d = row.original.direccion_rotura;
-          if (!d) return <span className="block text-center text-slate-400">—</span>;
+          const p = row.original.proyecto;
+          if (!p) return <div className="text-center text-slate-400">—</div>;
+          const isChb = String(p).toLowerCase().includes('chalco');
           return (
             <div className="text-center">
-              <span className="inline-block rounded border border-sky-500/25 bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-sky-700 dark:text-sky-300">
-                {d}
+              <span
+                className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-bold ${
+                  isChb
+                    ? 'border-cyan-500/35 bg-cyan-500/10 text-cyan-300'
+                    : 'border-indigo-500/35 bg-indigo-500/10 text-indigo-300'
+                }`}
+              >
+                {p}
               </span>
             </div>
           );
         },
       },
       {
-        id: 'tipo_fractura',
-        header: () => <span className="block text-center">Rot.</span>,
+        id: 'campana',
+        meta: { headerTone: neutralHeader } satisfies GlobalColMeta,
+        header: () => renderSort('campana', 'Campaña'),
+        cell: ({ row }) => (
+          <div className="text-center font-mono font-semibold text-slate-200">
+            {row.original.campana ?? '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'fecha_ensayo',
+        meta: { headerTone: neutralHeader } satisfies GlobalColMeta,
+        header: () => renderSort('fecha_ensayo', 'Fecha'),
+        cell: ({ row }) => (
+          <div className="text-center font-mono text-slate-300">
+            {row.original.fecha_ensayo || '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'ejecutado_por',
+        meta: { headerTone: neutralHeader } satisfies GlobalColMeta,
+        header: () => <span>Ejecutado por</span>,
+        cell: ({ row }) => (
+          <div className="truncate text-center font-semibold text-slate-200">
+            {row.original.ejecutado_por || '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'zona',
+        meta: { headerTone: neutralHeader } satisfies GlobalColMeta,
+        header: () => <span>Sector / Zona</span>,
         cell: ({ row }) => {
-          const rot = row.original.tipo_fractura || '—';
+          const txt = row.original.sector_geotecnico || row.original.zona_mapeo || '—';
+          return (
+            <div className="truncate text-center text-slate-300" title={row.original.zona_mapeo || txt}>
+              {txt}
+            </div>
+          );
+        },
+      },
+      {
+        id: 'litologia_1',
+        meta: {
+          headerTone: purpleHeader,
+          getCellStyle: (r) =>
+            getLithologyCellStyle(r.litologia_1, darkMode, {
+              nullable: true,
+              proyecto: r.proyecto,
+            }),
+        } satisfies GlobalColMeta,
+        header: () => <span>Lito 1</span>,
+        cell: ({ row }) => (
+          <div className="truncate text-center font-mono font-bold">
+            {row.original.litologia_1 || '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'litologia_2',
+        meta: {
+          headerTone: purpleHeader,
+          getCellStyle: (r) =>
+            getLithologyCellStyle(r.litologia_2, darkMode, {
+              nullable: true,
+              proyecto: r.proyecto,
+            }),
+        } satisfies GlobalColMeta,
+        header: () => <span>Lito 2</span>,
+        cell: ({ row }) => (
+          <div className="truncate text-center font-mono font-bold">
+            {row.original.litologia_2 || '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'litologia_3',
+        meta: {
+          headerTone: purpleHeader,
+          getCellStyle: (r) =>
+            getLithologyCellStyle(r.litologia_3, darkMode, {
+              nullable: true,
+              treatDashAsEmpty: true,
+              proyecto: r.proyecto,
+            }),
+        } satisfies GlobalColMeta,
+        header: () => <span>Lito 3</span>,
+        cell: ({ row }) => (
+          <div className="truncate text-center font-mono font-bold">
+            {row.original.litologia_3 || '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'tipo_litologico',
+        meta: {
+          headerTone: purpleHeader,
+          getCellStyle: (r) =>
+            getLithologyCellStyle(r.tipo_litologico, darkMode, {
+              nullable: true,
+              proyecto: r.proyecto,
+            }),
+        } satisfies GlobalColMeta,
+        header: () => <span>Tipo Litológico</span>,
+        cell: ({ row }) => (
+          <div className="truncate text-center text-[11px] font-bold">
+            {row.original.tipo_litologico || '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'espesor_d',
+        meta: { headerTone: indigoHeader } satisfies GlobalColMeta,
+        header: () => renderSort('espesor_d', 'D (cm)'),
+        cell: ({ row }) => (
+          <div className="text-center font-mono tabular-nums text-slate-200">
+            {typeof row.original.espesor_d === 'number' ? row.original.espesor_d.toFixed(2) : '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'longitud_l',
+        meta: { headerTone: indigoHeader } satisfies GlobalColMeta,
+        header: () => renderSort('longitud_l', 'L (cm)'),
+        cell: ({ row }) => (
+          <div className="text-center font-mono tabular-nums text-slate-200">
+            {typeof row.original.longitud_l === 'number' ? row.original.longitud_l.toFixed(2) : '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'ancho_w',
+        meta: { headerTone: indigoHeader } satisfies GlobalColMeta,
+        header: () => renderSort('ancho_w', 'W (cm)'),
+        cell: ({ row }) => (
+          <div className="text-center font-mono tabular-nums text-slate-200">
+            {typeof row.original.ancho_w === 'number' ? row.original.ancho_w.toFixed(2) : '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'fuerza_p',
+        meta: { headerTone: amberHeader } satisfies GlobalColMeta,
+        header: () => renderSort('fuerza_p', 'P (kN)'),
+        cell: ({ row }) => {
+          const p = row.original.fuerza_p;
+          const num = typeof p === 'number' ? p : null;
+          const cls =
+            num !== null && num > 60
+              ? 'text-rose-400 font-black'
+              : num !== null && num > 55
+              ? 'text-amber-400 font-black'
+              : 'text-rose-500 dark:text-rose-300 font-bold';
+          return (
+            <div className={`text-center font-mono tabular-nums ${cls}`}>
+              {num !== null ? num.toFixed(2) : '—'}
+            </div>
+          );
+        },
+      },
+      {
+        id: 'direccion_rotura',
+        meta: { headerTone: amberHeader } satisfies GlobalColMeta,
+        header: () => <span>Dir. Rotura</span>,
+        cell: ({ row }) => (
+          <div className="text-center font-mono font-semibold text-slate-200">
+            {row.original.direccion_rotura || '—'}
+          </div>
+        ),
+      },
+      {
+        id: 'tipo_fractura',
+        meta: { headerTone: amberHeader } satisfies GlobalColMeta,
+        header: () => renderSort('tipo_fractura', 'Tipo Fractura'),
+        cell: ({ row }) => {
+          const rot = String(row.original.tipo_fractura || '').trim().toUpperCase();
+          if (!rot) return <div className="text-center text-slate-400">—</div>;
           const cls =
             rot === 'M'
-              ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+              ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-400'
               : rot === 'E'
-              ? 'border-amber-500/30 bg-amber-500/15 text-amber-700 dark:text-amber-300'
-              : rot === 'C'
-              ? 'border-violet-500/30 bg-violet-500/15 text-violet-700 dark:text-violet-300'
-              : 'border-slate-500/20 bg-slate-500/10 text-slate-500';
+              ? 'bg-amber-500/10 border-amber-500/35 text-amber-400'
+              : 'bg-violet-500/10 border-violet-500/35 text-violet-400';
           return (
             <div className="text-center">
-              <span className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-extrabold ${cls}`}>
+              <span className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] font-black ${cls}`}>
                 {rot}
               </span>
             </div>
@@ -313,73 +439,96 @@ export default function PltGlobalTable({
       },
       {
         id: 'is_50',
-        header: () => renderSort('is_50', 'Is(50)', true),
+        meta: { headerTone: blueHeader } satisfies GlobalColMeta,
+        header: () => renderSort('is_50', 'Is(50) (MPa)'),
         cell: ({ row }) => (
-          <span className="block text-right font-mono font-semibold tabular-nums text-sky-700 dark:text-sky-300">
+          <div className="text-center font-mono font-bold tabular-nums text-sky-400">
             {typeof row.original.is_50 === 'number' ? row.original.is_50.toFixed(2) : '—'}
-          </span>
+          </div>
         ),
       },
       {
         id: 'factor_conversion_k',
-        header: () => <span className="block text-right">K</span>,
+        meta: { headerTone: emeraldHeader } satisfies GlobalColMeta,
+        header: () => renderSort('factor_conversion_k', 'Factor K'),
         cell: ({ row }) => (
-          <span className="block text-right font-mono font-bold tabular-nums text-amber-700 dark:text-amber-300">
+          <div className="text-center font-mono font-bold tabular-nums text-amber-500 dark:text-amber-300">
             {typeof row.original.factor_conversion_k === 'number'
               ? row.original.factor_conversion_k.toFixed(2)
               : '—'}
-          </span>
+          </div>
         ),
       },
       {
         id: 'ucs',
-        header: () => renderSort('ucs', 'UCS (MPa)', true),
+        meta: { headerTone: emeraldHeader } satisfies GlobalColMeta,
+        header: () => renderSort('ucs', 'UCS (MPa)'),
         cell: ({ row }) => (
-          <span className="block text-right font-mono font-bold tabular-nums text-amber-700 dark:text-amber-300">
+          <div className="text-center font-mono font-black tabular-nums text-emerald-400">
             {typeof row.original.ucs === 'number' ? row.original.ucs.toFixed(1) : '—'}
-          </span>
+          </div>
         ),
       },
       {
         id: 'resistencia_isrm',
-        header: () => <span className="block text-center">ISRM</span>,
+        meta: { headerTone: emeraldHeader } satisfies GlobalColMeta,
+        header: () => <span>ISRM</span>,
         cell: ({ row }) => {
-          const code = row.original.resistencia_isrm || 'Sin clase';
-          const badge = (ISRM_PALETTE[code] || ISRM_PALETTE['Sin clase']).badge;
+          const val = row.original.resistencia_isrm;
+          const pal = ISRM_PALETTE[String(val || 'Sin clase')] || ISRM_PALETTE['Sin clase'];
           return (
             <div className="text-center">
-              <span className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-bold ${badge}`}>
-                {code}
-              </span>
+              {val ? (
+                <span className={`inline-block rounded border px-2 py-0.5 font-mono text-[10px] font-black ${pal.badge}`}>
+                  {val}
+                </span>
+              ) : (
+                <span className="text-slate-400">—</span>
+              )}
             </div>
           );
         },
       },
       {
         id: 'validez',
-        header: () => <span className="block text-center">Val. L / W</span>,
+        meta: { headerTone: blueHeader } satisfies GlobalColMeta,
+        header: () => <span>Val. L / W</span>,
         cell: ({ row }) => {
           const vL = row.original.muestra_valida_longitud;
           const vA = row.original.muestra_valida_ancho;
           const ok = vL === 'SÍ' && vA === 'SÍ';
           return (
-            <span
-              className={`block text-center font-mono text-[10px] font-bold ${
-                ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'
+            <div
+              className={`text-center font-mono text-[11px] font-bold ${
+                ok ? 'text-emerald-400' : 'text-amber-400'
               }`}
             >
               {vL || '—'} / {vA || '—'}
-            </span>
+            </div>
           );
         },
       },
       {
+        id: 'observaciones',
+        meta: { headerTone: neutralHeader } satisfies GlobalColMeta,
+        header: () => <span>Observaciones</span>,
+        cell: ({ row }) => (
+          <div
+            className="truncate text-left text-slate-300"
+            title={row.original.observaciones || undefined}
+          >
+            {row.original.observaciones || '—'}
+          </div>
+        ),
+      },
+      {
         id: 'accion',
-        header: () => <span className="block text-right">Acción</span>,
+        meta: { sticky: 'right', headerTone: stickyHeader } satisfies GlobalColMeta,
+        header: () => <span>Acciones</span>,
         cell: ({ row }) => {
           const target = row.original.celda_mapeo || '';
           return (
-            <div className="text-right">
+            <div className="flex items-center justify-center">
               <button
                 type="button"
                 disabled={!target}
@@ -387,7 +536,8 @@ export default function PltGlobalTable({
                   e.stopPropagation();
                   if (target) onOpenCell(target);
                 }}
-                className="plt-btn-sky inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold transition-colors disabled:opacity-35 cursor-pointer"
+                title={target ? `Abrir celda ${target} en Registro` : 'Sin celda asignada'}
+                className="inline-flex items-center gap-1 rounded-lg border border-violet-500/35 bg-violet-500/10 px-2 py-1 text-[11px] font-bold text-violet-300 transition-colors hover:bg-violet-500/20 disabled:opacity-35 cursor-pointer"
               >
                 <span>Abrir</span>
                 <ExternalLink size={10} />
@@ -396,9 +546,8 @@ export default function PltGlobalTable({
           );
         },
       },
-    ],
-    [onOpenCell, onSort, sortBy, sortDir]
-  );
+    ];
+  }, [darkMode, onOpenCell, renderSort]);
 
   const table = useReactTable({
     data: items,
@@ -410,8 +559,8 @@ export default function PltGlobalTable({
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => 36,
-    overscan: 12,
+    estimateSize: () => ROW_HEIGHT_PX,
+    overscan: 14,
   });
 
   const totalWidth = useMemo(
@@ -430,14 +579,14 @@ export default function PltGlobalTable({
       : 0;
 
   return (
-    <div className="plt-grid-shell relative overflow-hidden rounded-xl border shadow-2xl">
+    <div className="relative flex-1 flex flex-col min-h-0 overflow-hidden border border-navy-800/80 rounded-xl bg-navy-950 shadow-2xl">
       {loading && (
         <div
           role="status"
-          className="absolute inset-0 z-30 flex items-center justify-center bg-navy-950/60 backdrop-blur-[1px]"
+          className="pointer-events-none absolute inset-0 z-50 flex items-center justify-center bg-navy-950/45 backdrop-blur-[1px]"
         >
-          <span className="inline-flex items-center gap-2 rounded-xl border border-navy-800 bg-navy-900 px-4 py-2 text-xs font-bold text-slate-200 shadow-lg">
-            <Loader2 size={15} className="animate-spin text-cyan-400" />
+          <span className="inline-flex items-center gap-2 rounded-xl border border-navy-800 bg-navy-900/95 px-4 py-2 text-xs font-bold text-slate-200 shadow-lg">
+            <Loader2 size={15} className="animate-spin text-violet-400" />
             <span>Consultando base de datos…</span>
           </span>
         </div>
@@ -445,87 +594,185 @@ export default function PltGlobalTable({
 
       <div
         ref={parentRef}
-        style={{ height: typeof height === 'number' ? `${height}px` : height }}
-        className="w-full overflow-auto"
+        tabIndex={0}
+        data-testid="plt-global-grid"
+        className="flex-1 overflow-auto relative min-h-[240px] focus:outline-none"
       >
         <table
-          style={{ width: `${totalWidth}px` }}
-          className="table-fixed border-collapse text-left text-xs"
-        >
-          <thead className="sticky top-0 z-20 border-b border-navy-800 text-[10px] font-extrabold uppercase tracking-wider">
-            {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id}>
-                {hg.headers.map((header) => {
-                  const w = colWidths[header.column.id] ?? 100;
-                  return (
-                    <th
-                      key={header.id}
-                      style={{ width: `${w}px` }}
-                      className="th-grid-neutral relative select-none border-r border-navy-800/70 px-2.5 py-2.5 last:border-r-0"
-                    >
+          className="geotech-grid-table border-separate text-xs text-left"
+        style={{
+          borderSpacing: 0,
+          tableLayout: 'fixed',
+          width: `${totalWidth}px`,
+          minWidth: '100%',
+        }}
+      >
+        <colgroup>
+          {table.getAllLeafColumns().map((col) => {
+            const w = colWidths[col.id] ?? 100;
+            return (
+              <col
+                key={col.id}
+                id={`plt-global-col-${col.id}`}
+                style={{ width: `${w}px` }}
+              />
+            );
+          })}
+        </colgroup>
+
+        <thead className="sticky top-0 z-30 font-bold uppercase tracking-wider text-center select-none text-xs">
+          {table.getHeaderGroups().map((hg) => (
+            <tr key={hg.id}>
+              {hg.headers.map((header) => {
+                const colId = header.column.id;
+                const w = colWidths[colId] ?? 100;
+                const meta = header.column.columnDef.meta as GlobalColMeta | undefined;
+                const isStickyLeft = meta?.sticky === 'left';
+                const isStickyRight = meta?.sticky === 'right';
+
+                const thStyle: React.CSSProperties = {
+                  width: `${w}px`,
+                  minWidth: `${w}px`,
+                  maxWidth: `${w}px`,
+                  position: 'sticky',
+                  top: 0,
+                  backgroundColor: 'rgb(var(--navy-900))',
+                  zIndex: isStickyLeft || isStickyRight ? 40 : 25,
+                  boxShadow: isStickyLeft
+                    ? 'inset -1px 0 0 0 var(--grid-sticky-border), inset 0 -1px 0 0 var(--grid-sticky-border), 2px 0 6px -2px rgba(0, 0, 0, 0.35)'
+                    : isStickyRight
+                    ? 'inset 1px 0 0 0 var(--grid-sticky-border), inset 0 -1px 0 0 var(--grid-sticky-border), -2px 0 6px -2px rgba(0, 0, 0, 0.35)'
+                    : 'inset -1px 0 0 0 var(--grid-cell-border), inset 0 -1px 0 0 var(--grid-sticky-border)',
+                };
+                if (isStickyLeft) thStyle.left = 0;
+                if (isStickyRight) thStyle.right = 0;
+
+                return (
+                  <th
+                    key={header.id}
+                    style={thStyle}
+                    className={`relative align-middle text-center ${meta?.headerTone || GRID_HEADER_TONE.neutral}`}
+                  >
+                    <div className="px-2 py-1.5 min-h-[48px] flex items-center justify-center text-center leading-tight whitespace-normal break-words">
                       {flexRender(header.column.columnDef.header, header.getContext())}
+                    </div>
+
+                    {colId !== 'accion' && (
                       <div
-                        onMouseDown={(e) => startResize(e, header.column.id)}
-                        className="absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize hover:bg-cyan-400/70"
+                        onPointerDown={(e) => startResize(e, colId)}
+                        className="absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize hover:bg-cyan-500/60 bg-navy-800/30 z-40 transition-colors"
                         title="Arrastrar para ajustar ancho"
                       />
-                    </th>
-                  );
-                })}
-              </tr>
-            ))}
-          </thead>
+                    )}
+                  </th>
+                );
+              })}
+            </tr>
+          ))}
+        </thead>
 
-          <tbody className="divide-y divide-navy-800/50 text-slate-200">
-            {!loading && rows.length === 0 && (
-              <tr>
-                <td colSpan={columns.length} className="py-14 text-center text-xs text-slate-400">
-                  No se encontraron ensayos PLT para los filtros seleccionados.
-                </td>
-              </tr>
-            )}
-
-            {paddingTop > 0 && (
-              <tr>
-                <td colSpan={columns.length} style={{ height: `${paddingTop}px` }} />
-              </tr>
-            )}
-
-            {virtualRows.map((vr) => {
-              const row = rows[vr.index];
-              const target = row.original.celda_mapeo || '';
-              return (
-                <tr
-                  key={row.id}
-                  data-index={vr.index}
-                  onDoubleClick={() => target && onOpenCell(target)}
-                  className={`geotech-table-row h-[36px] transition-colors ${
-                    vr.index % 2 === 1 ? 'geotech-row-odd' : ''
-                  }`}
-                >
-                  {row.getVisibleCells().map((cell) => {
-                    const w = colWidths[cell.column.id] ?? 100;
-                    return (
-                      <td
-                        key={cell.id}
-                        style={{ width: `${w}px` }}
-                        className="overflow-hidden border-r border-navy-800/40 px-2.5 py-1.5 last:border-r-0"
-                      >
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </td>
-                    );
-                  })}
+        <tbody>
+          {!loading && rows.length === 0 ? (
+            <tr>
+              <td
+                colSpan={columns.length}
+                className="py-14 text-center text-xs font-semibold text-slate-400 italic"
+              >
+                No se encontraron ensayos PLT para los filtros seleccionados.
+              </td>
+            </tr>
+          ) : (
+            <>
+              {paddingTop > 0 && (
+                <tr aria-hidden="true" style={{ height: `${paddingTop}px` }}>
+                  <td colSpan={columns.length} style={{ height: `${paddingTop}px`, padding: 0, border: 0 }} />
                 </tr>
-              );
-            })}
+              )}
 
-            {paddingBottom > 0 && (
-              <tr>
-                <td colSpan={columns.length} style={{ height: `${paddingBottom}px` }} />
-              </tr>
-            )}
-          </tbody>
-        </table>
+              {virtualRows.map((vr) => {
+                const row = rows[vr.index];
+                if (!row) return null;
+                const target = row.original.celda_mapeo || '';
+                const isSelected = selectedRowIdx === vr.index;
+
+                return (
+                  <tr
+                    key={row.id}
+                    data-row-index={vr.index}
+                    onClick={() => setSelectedRowIdx(vr.index)}
+                    onDoubleClick={() => target && onOpenCell(target)}
+                    style={{ height: `${ROW_HEIGHT_PX}px` }}
+                    className={`geotech-table-row border-b border-navy-900/60 text-slate-100 font-medium group cursor-pointer ${
+                      isSelected ? 'geotech-row-selected' : ''
+                    }`}
+                  >
+                    {row.getVisibleCells().map((cell) => {
+                      const colId = cell.column.id;
+                      const meta = cell.column.columnDef.meta as GlobalColMeta | undefined;
+                      const isStickyLeft = meta?.sticky === 'left';
+                      const isStickyRight = meta?.sticky === 'right';
+                      const isStickyAny = isStickyLeft || isStickyRight;
+
+                      const customStyle = meta?.getCellStyle ? meta.getCellStyle(row.original) : undefined;
+                      const tdStyle: React.CSSProperties = {
+                        boxShadow: isStickyLeft
+                          ? 'inset -1px 0 0 0 var(--grid-sticky-border), inset 0 -1px 0 0 var(--grid-cell-border), 2px 0 6px -2px rgba(0, 0, 0, 0.25)'
+                          : isStickyRight
+                          ? 'inset 1px 0 0 0 var(--grid-sticky-border), inset 0 -1px 0 0 var(--grid-cell-border), -2px 0 6px -2px rgba(0, 0, 0, 0.25)'
+                          : 'inset -1px 0 0 0 var(--grid-cell-border), inset 0 -1px 0 0 var(--grid-cell-border)',
+                      };
+
+                      if (isStickyLeft) {
+                        tdStyle.position = 'sticky';
+                        tdStyle.left = 0;
+                        tdStyle.zIndex = 10;
+                      } else if (isStickyRight) {
+                        tdStyle.position = 'sticky';
+                        tdStyle.right = 0;
+                        tdStyle.zIndex = 10;
+                      }
+
+                      if (customStyle?.backgroundColor) {
+                        tdStyle.background = customStyle.backgroundColor;
+                      } else if (isStickyAny) {
+                        tdStyle.background = isSelected
+                          ? darkMode
+                            ? 'rgb(15, 23, 42)'
+                            : 'rgb(241, 245, 249)'
+                          : 'rgb(var(--navy-950))';
+                      } else if (isSelected) {
+                        tdStyle.background = 'rgba(148, 163, 184, 0.08)';
+                      }
+
+                      if (customStyle?.color) {
+                        tdStyle.color = customStyle.color;
+                      }
+
+                      return (
+                        <td
+                          key={cell.id}
+                          style={tdStyle}
+                          className={`px-2 py-1 align-middle text-xs overflow-hidden ${
+                            isStickyAny ? 'bg-navy-950' : ''
+                          }`}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+
+              {paddingBottom > 0 && (
+                <tr aria-hidden="true" style={{ height: `${paddingBottom}px` }}>
+                  <td colSpan={columns.length} style={{ height: `${paddingBottom}px`, padding: 0, border: 0 }} />
+                </tr>
+              )}
+            </>
+          )}
+        </tbody>
+      </table>
       </div>
     </div>
   );

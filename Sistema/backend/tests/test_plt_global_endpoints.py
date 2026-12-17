@@ -228,6 +228,17 @@ def test_search_paginado_y_filtros_combinados(plt_client: TestClient):
     assert pbody["total_filtered"] == 1
     assert pbody["items"][0]["codigo_muestra"] == "AG57A"
 
+    res_all = plt_client.get("/api/ensayos-plt/search?page_size=0&sort_by=ucs&sort_dir=desc")
+    assert res_all.status_code == 200
+    abody = res_all.json()
+    assert abody["total_pages"] == 1
+    assert len(abody["items"]) == 3
+
+    res_celda = plt_client.get("/api/ensayos-plt/search?celda=AG5")
+    assert res_celda.status_code == 200
+    cbody = res_celda.json()
+    assert {r["codigo_muestra"] for r in cbody["items"]} == {"AG5A", "AG5B"}
+
 
 def test_export_excel_y_celda_no_colisiona_prefijos(plt_client: TestClient):
     res_cell = plt_client.get("/api/ensayos-plt?celda=AG5")

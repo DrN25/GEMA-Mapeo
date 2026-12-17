@@ -115,9 +115,9 @@ export default function PltEnsayosView({
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [showExtraAssayModal, setShowExtraAssayModal] = useState(false);
 
-  // Avisar a App.tsx si estamos en modo tabla full-height (igual a Logueo GeotechModuleLayout)
+  // Avisar a App.tsx si estamos en modo tabla full-height (Vista Tabla o Consulta Global)
   useEffect(() => {
-    onTableModeChange?.(activeSubTab === 'registro' && viewMode === 'tabla');
+    onTableModeChange?.((activeSubTab === 'registro' && viewMode === 'tabla') || activeSubTab === 'explorador');
     return () => onTableModeChange?.(false);
   }, [activeSubTab, viewMode, onTableModeChange]);
 
@@ -126,7 +126,7 @@ export default function PltEnsayosView({
   const [pickerLoading, setPickerLoading] = useState(false);
 
   useEffect(() => {
-    if (activeSubTab !== 'registro' || pickerCells.length > 0) return;
+    if ((activeSubTab !== 'registro' && activeSubTab !== 'explorador') || pickerCells.length > 0) return;
     const controller = new AbortController();
     setPickerLoading(true);
     fetchVentanasPicker(apiBase, controller.signal)
@@ -627,7 +627,7 @@ export default function PltEnsayosView({
       ? enrichedFilteredRows.findIndex((r) => r.originalIndex === selectedRowIndex)
       : null;
 
-  const isTableViewActive = activeSubTab === 'registro' && viewMode === 'tabla';
+  const isTableViewActive = (activeSubTab === 'registro' && viewMode === 'tabla') || activeSubTab === 'explorador';
 
   return (
     <div
@@ -651,6 +651,9 @@ export default function PltEnsayosView({
       {activeSubTab === 'explorador' && (
         <PltExplorerTab
           apiBase={apiBase}
+          darkMode={darkMode}
+          pickerCells={mergedPickerCells}
+          pickerLoading={pickerLoading}
           initialFilters={explorerPreset}
           onOpenCell={handleOpenCellAndRegister}
           onGoToRegister={handleGoToNewRegister}

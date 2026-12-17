@@ -229,6 +229,12 @@ def _extract_id_label_pairs(rows: Any) -> List[Tuple[int, Any]]:
     return pairs
 
 
+def _iter_chunks(items: Any, size: int = 800):
+    seq = list(items)
+    for i in range(0, len(seq), size):
+        yield seq[i : i + size]
+
+
 def _serialize_plt_rows(sql_rows: List[Any], db: Session) -> List[s.EnsayoPLTSaveSchema]:
     """Convierte filas ORM de plt.EnsayoPLT en esquemas API resolviendo catálogos y VentanaID en lote."""
     if not sql_rows:
@@ -252,47 +258,51 @@ def _serialize_plt_rows(sql_rows: List[Any], db: Session) -> List[s.EnsayoPLTSav
 
     ventana_map: Dict[int, Tuple[str, Optional[int], Optional[str]]] = {}
     if ventana_ids:
-        for vid, code, v_sec_id, v_proy in (
-            db.query(
-                models.Ventana.ventana_id,
-                models.Ventana.codigo_celda,
-                models.Ventana.sector_geotecnico_id,
-                models.Ventana.proyecto,
-            )
-            .filter(models.Ventana.ventana_id.in_(ventana_ids))
-            .all()
-        ):
-            ventana_map[vid] = (code, v_sec_id, v_proy)
-            if isinstance(v_sec_id, int):
-                sector_ids.add(v_sec_id)
+        for chunk in _iter_chunks(ventana_ids):
+            for vid, code, v_sec_id, v_proy in (
+                db.query(
+                    models.Ventana.ventana_id,
+                    models.Ventana.codigo_celda,
+                    models.Ventana.sector_geotecnico_id,
+                    models.Ventana.proyecto,
+                )
+                .filter(models.Ventana.ventana_id.in_(chunk))
+                .all()
+            ):
+                ventana_map[vid] = (code, v_sec_id, v_proy)
+                if isinstance(v_sec_id, int):
+                    sector_ids.add(v_sec_id)
 
     lito_map: Dict[int, str] = {}
     if lito_ids:
-        for lid, code in _extract_id_label_pairs(
-            db.query(models.Litologia.litologia_id, models.Litologia.codigo)
-            .filter(models.Litologia.litologia_id.in_(lito_ids))
-            .all()
-        ):
-            lito_map[lid] = code
+        for chunk in _iter_chunks(lito_ids):
+            for lid, code in _extract_id_label_pairs(
+                db.query(models.Litologia.litologia_id, models.Litologia.codigo)
+                .filter(models.Litologia.litologia_id.in_(chunk))
+                .all()
+            ):
+                lito_map[lid] = code
 
     sector_map: Dict[int, Tuple[str, Optional[str]]] = {}
     if sector_ids:
-        for sid, code, s_proy in (
-            db.query(models.SectorGeotecnico.sector_id, models.SectorGeotecnico.codigo, models.SectorGeotecnico.proyecto)
-            .filter(models.SectorGeotecnico.sector_id.in_(sector_ids))
-            .all()
-        ):
-            if isinstance(sid, int):
-                sector_map[sid] = (code, s_proy)
+        for chunk in _iter_chunks(sector_ids):
+            for sid, code, s_proy in (
+                db.query(models.SectorGeotecnico.sector_id, models.SectorGeotecnico.codigo, models.SectorGeotecnico.proyecto)
+                .filter(models.SectorGeotecnico.sector_id.in_(chunk))
+                .all()
+            ):
+                if isinstance(sid, int):
+                    sector_map[sid] = (code, s_proy)
 
     campana_map: Dict[int, str] = {}
     if campana_ids:
-        for cid, nombre in _extract_id_label_pairs(
-            db.query(models.Campania.campania_id, models.Campania.nombre)
-            .filter(models.Campania.campania_id.in_(campana_ids))
-            .all()
-        ):
-            campana_map[cid] = str(_extract_year_label(nombre, cid))
+        for chunk in _iter_chunks(campana_ids):
+            for cid, nombre in _extract_id_label_pairs(
+                db.query(models.Campania.campania_id, models.Campania.nombre)
+                .filter(models.Campania.campania_id.in_(chunk))
+                .all()
+            ):
+                campana_map[cid] = str(_extract_year_label(nombre, cid))
 
     fk_catalog = _load_factor_k_catalog(db)
     isrm_id_catalog = _load_res_isrm_catalog(db)
@@ -427,6 +437,7 @@ def _apply_plt_filters(
     query: Any,
     db: Session,
     *,
+    celda: Optional[str] = None,
     q: Optional[str] = None,
     proyecto: Optional[str] = None,
     campana: Optional[str] = None,
@@ -446,19 +457,17 @@ def _apply_plt_filters(
 ):
     query = query.filter(models.EnsayoPLT.origen_plt == "IRREGULAR")
 
+    if celda and celda.strip():
+        query = query.filter(_build_cell_clause(db, celda.strip().upper()))
+
     if q and q.strip():
         term = f"%{q.strip()}%"
-        win_q_subq = (
-            db.query(models.Ventana.ventana_id)
-            .filter(models.Ventana.codigo_celda.ilike(term))
-        )
         query = query.filter(
             or_(
                 models.EnsayoPLT.codigo_muestra.ilike(term),
                 models.EnsayoPLT.zona_muestreo.ilike(term),
                 models.EnsayoPLT.nro_muestra.ilike(term),
                 models.EnsayoPLT.ejecucion_ensayo.ilike(term),
-                models.EnsayoPLT.ventana_id.in_(win_q_subq),
             )
         )
 
@@ -964,9 +973,15 @@ def _apply_plt_sort(query: Any, sort_by: str, sort_dir: str):
         "id": models.EnsayoPLT.ensayo_plt_id,
         "fecha_ensayo": models.EnsayoPLT.fecha_ensayo,
         "codigo_muestra": models.EnsayoPLT.codigo_muestra,
-        "ucs": models.EnsayoPLT.ucs_mpa,
-        "is_50": models.EnsayoPLT.is50_mpa,
+        "campana": models.EnsayoPLT.campania_id,
+        "espesor_d": models.EnsayoPLT.espesor_d_cm,
+        "longitud_l": models.EnsayoPLT.longitud_l_cm,
+        "ancho_w": models.EnsayoPLT.ancho_w_cm,
         "fuerza_p": models.EnsayoPLT.fuerza_p_kn,
+        "tipo_fractura": models.EnsayoPLT.tipo_fractura_id,
+        "is_50": models.EnsayoPLT.is50_mpa,
+        "factor_conversion_k": models.EnsayoPLT.factor_k_valor,
+        "ucs": models.EnsayoPLT.ucs_mpa,
     }
     col = sort_cols.get(sort_by, models.EnsayoPLT.ensayo_plt_id)
     return query.order_by(col.asc() if sort_dir == "asc" else col.desc())
@@ -975,7 +990,8 @@ def _apply_plt_sort(query: Any, sort_by: str, sort_dir: str):
 @router.get("/ensayos-plt/search", response_model=s.PltSearchResponseSchema)
 def search_ensayos_plt(
     page: int = Query(1, ge=1),
-    page_size: int = Query(50, ge=1, le=500),
+    page_size: int = Query(100, ge=0, le=50000),
+    celda: Optional[str] = Query(None),
     q: Optional[str] = Query(None),
     proyecto: Optional[str] = Query(None),
     campana: Optional[str] = Query(None),
@@ -1000,6 +1016,7 @@ def search_ensayos_plt(
     filtered_q = _apply_plt_filters(
         db.query(models.EnsayoPLT),
         db,
+        celda=celda,
         q=q,
         proyecto=proyecto,
         campana=campana,
@@ -1040,20 +1057,28 @@ def search_ensayos_plt(
     ).first()
 
     total_filtered = int(agg[0] or 0) if agg else 0
-    total_pages = max(1, (total_filtered + page_size - 1) // page_size)
-    safe_page = min(page, total_pages)
+    sorted_q = _apply_plt_sort(filtered_q, sort_by, sort_dir)
 
-    sql_rows = (
-        _apply_plt_sort(filtered_q, sort_by, sort_dir)
-        .offset((safe_page - 1) * page_size)
-        .limit(page_size)
-        .all()
-    )
+    if page_size == 0:
+        total_pages = 1
+        safe_page = 1
+        sql_rows = sorted_q.all()
+        resp_page_size = len(sql_rows)
+    else:
+        total_pages = max(1, (total_filtered + page_size - 1) // page_size)
+        safe_page = min(page, total_pages)
+        sql_rows = (
+            sorted_q
+            .offset((safe_page - 1) * page_size)
+            .limit(page_size)
+            .all()
+        )
+        resp_page_size = page_size
 
     return s.PltSearchResponseSchema(
         items=_serialize_plt_rows(sql_rows, db),
         page=safe_page,
-        page_size=page_size,
+        page_size=resp_page_size,
         total_filtered=total_filtered,
         total_pages=total_pages,
         total_global=int(total_global),
@@ -1070,6 +1095,7 @@ def search_ensayos_plt(
 
 @router.get("/ensayos-plt/export")
 def export_ensayos_plt_excel(
+    celda: Optional[str] = Query(None),
     q: Optional[str] = Query(None),
     proyecto: Optional[str] = Query(None),
     campana: Optional[str] = Query(None),
@@ -1093,6 +1119,7 @@ def export_ensayos_plt_excel(
         _apply_plt_filters(
             db.query(models.EnsayoPLT),
             db,
+            celda=celda,
             q=q,
             proyecto=proyecto,
             campana=campana,

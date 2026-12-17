@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { ChevronDown, Search } from 'lucide-react';
+import { ChevronDown, Search, X } from 'lucide-react';
 import type { PltPickerItem } from './pltApi';
 import { PltLithoBadge } from './PltLithoBadge';
 
@@ -7,7 +7,12 @@ interface PltCellPickerProps {
   cells: PltPickerItem[];
   selectedCelda: string | null;
   loading?: boolean;
+  label?: string;
+  labelClassName?: string;
+  inputClassName?: string;
   placeholder?: string;
+  allowClear?: boolean;
+  filterMode?: boolean;
   headerAction?: React.ReactNode;
   onSelect: (celda: string) => void;
 }
@@ -16,7 +21,12 @@ export default function PltCellPicker({
   cells,
   selectedCelda,
   loading = false,
+  label = 'Celda / Ventana de mapeo',
+  labelClassName = 'block text-[11px] font-bold uppercase tracking-wide text-slate-400',
+  inputClassName = 'plt-input-surface w-full min-w-0 rounded-lg border py-1.5 pl-8 pr-8 font-mono text-xs font-bold placeholder:font-sans placeholder:text-xs placeholder:font-normal placeholder:normal-case focus:outline-none focus:ring-1 focus:ring-sky-500/50 [&::-webkit-search-cancel-button]:appearance-none',
   placeholder = 'Buscar celda (ej. AG57, WW3, C1)...',
+  allowClear = false,
+  filterMode = false,
   headerAction,
   onSelect,
 }: PltCellPickerProps) {
@@ -144,11 +154,8 @@ export default function PltCellPicker({
   return (
     <div ref={pickerRef} className="relative z-40 min-w-0 space-y-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <label
-          htmlFor={id}
-          className="block text-[11px] font-bold uppercase tracking-wide text-slate-400"
-        >
-          Celda / Ventana de mapeo
+        <label htmlFor={id} className={labelClassName}>
+          {label}
         </label>
         {headerAction}
       </div>
@@ -178,14 +185,29 @@ export default function PltCellPicker({
             if (!open) setOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          className="plt-input-surface w-full min-w-0 rounded-lg border py-1.5 pl-8 pr-8 font-mono text-xs font-bold placeholder:font-sans placeholder:text-xs placeholder:font-normal placeholder:normal-case focus:outline-none focus:ring-1 focus:ring-sky-500/50 [&::-webkit-search-cancel-button]:appearance-none"
+          className={inputClassName}
         />
+        {allowClear && selectedCelda && (
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-label="Limpiar celda seleccionada"
+            onClick={() => {
+              onSelect('');
+              setQuery('');
+              setOpen(false);
+            }}
+            className="absolute right-7 rounded p-0.5 text-slate-400 hover:text-slate-100 cursor-pointer"
+          >
+            <X size={12} />
+          </button>
+        )}
         <button
           type="button"
           tabIndex={-1}
           aria-label="Abrir listado de celdas"
           onClick={() => (open ? setOpen(false) : openList())}
-          className="absolute right-1.5 rounded p-1 text-slate-400 hover:text-slate-100"
+          className="absolute right-1.5 rounded p-1 text-slate-400 hover:text-slate-100 cursor-pointer"
         >
           <ChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
@@ -231,7 +253,7 @@ export default function PltCellPicker({
                 className="plt-picker-item flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-semibold text-sky-600 dark:text-sky-400 cursor-pointer"
               >
                 <span>
-                  Abrir o crear ensayos para celda{' '}
+                  {filterMode ? 'Filtrar por celda ' : 'Abrir o crear ensayos para celda '}
                   <strong className="font-mono">{term}</strong>
                 </span>
               </button>

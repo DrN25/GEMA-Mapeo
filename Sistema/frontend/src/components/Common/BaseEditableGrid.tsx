@@ -59,17 +59,17 @@ function getHeaderStyle<T>(
     backgroundColor: 'rgb(var(--navy-900))',
     zIndex: isStickyLeft || isStickyRight ? 40 : 25,
     boxShadow:
-      'inset -1px 0 0 0 rgba(148, 163, 184, 0.16), inset 0 -1px 0 0 rgba(148, 163, 184, 0.18)',
+      'inset -1px 0 0 0 var(--grid-cell-border), inset 0 -1px 0 0 var(--grid-sticky-border)',
   };
 
   if (isStickyLeft) {
     style.left = stickyLayout.leftByCol[k];
     style.boxShadow =
-      'inset -1px 0 0 0 rgba(148, 163, 184, 0.22), inset 0 -1px 0 0 rgba(148, 163, 184, 0.22), 2px 0 6px -2px rgba(0, 0, 0, 0.35)';
+      'inset -1px 0 0 0 var(--grid-sticky-border), inset 0 -1px 0 0 var(--grid-sticky-border), 2px 0 6px -2px rgba(0, 0, 0, 0.35)';
   } else if (isStickyRight) {
     style.right = stickyLayout.rightByCol[k];
     style.boxShadow =
-      'inset 1px 0 0 0 rgba(148, 163, 184, 0.22), inset 0 -1px 0 0 rgba(148, 163, 184, 0.22), -2px 0 6px -2px rgba(0, 0, 0, 0.35)';
+      'inset 1px 0 0 0 var(--grid-sticky-border), inset 0 -1px 0 0 var(--grid-sticky-border), -2px 0 6px -2px rgba(0, 0, 0, 0.35)';
   }
 
   return style;
@@ -92,17 +92,17 @@ function getCellTdStyle<T>(
 
   const style: React.CSSProperties = {};
   let borderShadow =
-    'inset -1px 0 0 0 rgba(148, 163, 184, 0.10), inset 0 -1px 0 0 rgba(148, 163, 184, 0.10)';
+    'inset -1px 0 0 0 var(--grid-cell-border), inset 0 -1px 0 0 var(--grid-cell-border)';
 
   if (isStickyLeft) {
     borderShadow =
-      'inset -1px 0 0 0 rgba(148, 163, 184, 0.16), inset 0 -1px 0 0 rgba(148, 163, 184, 0.10), 1px 0 0 0 rgba(148, 163, 184, 0.16)';
+      'inset -1px 0 0 0 var(--grid-sticky-border), inset 0 -1px 0 0 var(--grid-cell-border), 1px 0 0 0 var(--grid-sticky-border)';
     style.position = 'sticky';
     style.left = stickyLayout.leftByCol[k];
     style.zIndex = isActiveCell ? 15 : 10;
   } else if (isStickyRight) {
     borderShadow =
-      'inset 1px 0 0 0 rgba(148, 163, 184, 0.16), inset 0 -1px 0 0 rgba(148, 163, 184, 0.10), -1px 0 0 0 rgba(148, 163, 184, 0.16)';
+      'inset 1px 0 0 0 var(--grid-sticky-border), inset 0 -1px 0 0 var(--grid-cell-border), -1px 0 0 0 var(--grid-sticky-border)';
     style.position = 'sticky';
     style.right = stickyLayout.rightByCol[k];
     style.zIndex = isActiveCell ? 15 : 10;
@@ -802,7 +802,7 @@ export default function BaseEditableGrid<T>({
       )}
 
       <table
-        className="border-separate text-xs text-left"
+        className="geotech-grid-table border-separate text-xs text-left"
         style={{
           borderSpacing: 0,
           tableLayout: 'fixed',

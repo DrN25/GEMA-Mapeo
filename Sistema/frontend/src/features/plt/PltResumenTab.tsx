@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState, type ReactNode } from 'react';
+import React, { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Activity,
   BarChart3,
@@ -414,6 +414,23 @@ export default function PltResumenTab({
   const [campana, setCampana] = useState('');
   const [result, setResult] = useState<{ key: string; data: PltResumenData | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [focusedChart, setFocusedChart] = useState<'isrm' | 'unit' | null>(null);
+  const isrmChartRef = useRef<HTMLDivElement>(null);
+  const unitChartRef = useRef<HTMLDivElement>(null);
+
+  const focusChartSection = (target: 'isrm' | 'unit') => {
+    const el = target === 'isrm' ? isrmChartRef.current : unitChartRef.current;
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.focus({ preventScroll: true });
+    setFocusedChart(target);
+  };
+
+  useEffect(() => {
+    if (!focusedChart) return;
+    const timer = window.setTimeout(() => setFocusedChart(null), 1800);
+    return () => window.clearTimeout(timer);
+  }, [focusedChart]);
 
   const filterKey = `${proyecto}::${campana}`;
 
@@ -666,7 +683,8 @@ export default function PltResumenTab({
           {/* 3. ISRM Predominante + espectro R0..R6 */}
           <button
             type="button"
-            onClick={() => isrmPred && onExplore({ ...basePreset, tipo_fractura: 'M', isrm: isrmPred.indice })}
+            onClick={() => focusChartSection('isrm')}
+            title="Enfocar gráfico de clases ISRM"
             className="glass-panel group flex min-h-36 cursor-pointer flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-4 text-left transition-all hover:border-emerald-500/40 hover:bg-navy-900/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 active:scale-[0.98]"
           >
             <span className="flex w-full items-center justify-between gap-2">
@@ -716,7 +734,8 @@ export default function PltResumenTab({
           {/* 4. Unidad Litológica Predominante + composición con colores Logueo */}
           <button
             type="button"
-            onClick={() => unitPred && onExplore({ ...basePreset, tipo_litologico: unitPred.grupo })}
+            onClick={() => focusChartSection('unit')}
+            title="Enfocar gráfico de tipo litológico"
             className="glass-panel group flex min-h-36 cursor-pointer flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-4 text-left transition-all hover:border-rose-500/40 hover:bg-navy-900/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 active:scale-[0.98]"
           >
             <span className="flex w-full items-center justify-between gap-2">
@@ -869,43 +888,59 @@ export default function PltResumenTab({
 
       {/* Gráficos fila 2: Tipo Litológico (colores UI naturales) e ISRM */}
       <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
-        <ChartCard
-          title="Distribución"
-          subtitle="Ensayos por tipo litológico"
-          icon={<Layers size={18} className="text-sky-700 dark:text-sky-300" />}
+        <div
+          ref={unitChartRef}
+          tabIndex={-1}
+          className={`h-full rounded-xl transition-all duration-300 focus:outline-none ${
+            focusedChart === 'unit' ? 'ring-2 ring-sky-500/80 shadow-[0_0_24px_rgba(14,165,233,0.22)]' : ''
+          }`}
         >
-          {unitRows.length ? (
-            <HorizontalBarChart
-              rows={unitRows}
-              axisLabel="Ensayos"
-              onSelectRow={(grupoKey) => onExplore({ ...basePreset, tipo_litologico: grupoKey })}
-              getTooltip={(row: any) => {
-                const parts = [`${row.label} · ${fmtInt.format(row.value)} (${row.pct}%)`];
-                if (row.ucsProm != null) parts.push(`UCS prom. ${row.ucsProm} MPa`);
-                if (row.litoTop) parts.push(`Lito top: ${row.litoTop}`);
-                return parts.join(' · ');
-              }}
-            />
-          ) : (
-            <ChartStatus loading={loading} available={Boolean(data?.por_unidad)} />
-          )}
-        </ChartCard>
+          <ChartCard
+            title="Distribución"
+            subtitle="Ensayos por tipo litológico"
+            icon={<Layers size={18} className="text-sky-700 dark:text-sky-300" />}
+          >
+            {unitRows.length ? (
+              <HorizontalBarChart
+                rows={unitRows}
+                axisLabel="Ensayos"
+                onSelectRow={(grupoKey) => onExplore({ ...basePreset, tipo_litologico: grupoKey })}
+                getTooltip={(row: any) => {
+                  const parts = [`${row.label} · ${fmtInt.format(row.value)} (${row.pct}%)`];
+                  if (row.ucsProm != null) parts.push(`UCS prom. ${row.ucsProm} MPa`);
+                  if (row.litoTop) parts.push(`Lito top: ${row.litoTop}`);
+                  return parts.join(' · ');
+                }}
+              />
+            ) : (
+              <ChartStatus loading={loading} available={Boolean(data?.por_unidad)} />
+            )}
+          </ChartCard>
+        </div>
 
-        <ChartCard
-          title="Distribución"
-          subtitle="Clases de resistencia ISRM (Tipo M)"
-          icon={<Shield size={18} className="text-amber-600 dark:text-amber-300" />}
+        <div
+          ref={isrmChartRef}
+          tabIndex={-1}
+          className={`h-full rounded-xl transition-all duration-300 focus:outline-none ${
+            focusedChart === 'isrm' ? 'ring-2 ring-emerald-500/80 shadow-[0_0_24px_rgba(16,185,129,0.22)]' : ''
+          }`}
         >
-          {data?.por_isrm?.length ? (
-            <IsrmColumnChart
-              data={data.por_isrm.filter((b) => b.indice !== 'Suelo' || b.ensayos > 0)}
-              totalM={totalM}
-              onSelectIsrm={(indice) => onExplore({ ...basePreset, tipo_fractura: 'M', isrm: indice })}
-            />
-          ) : (
-            <ChartStatus loading={loading} available={Boolean(data?.por_isrm)} />
-          )}
-        </ChartCard>
+          <ChartCard
+            title="Distribución"
+            subtitle="Clases de resistencia ISRM (Tipo M)"
+            icon={<Shield size={18} className="text-amber-600 dark:text-amber-300" />}
+          >
+            {data?.por_isrm?.length ? (
+              <IsrmColumnChart
+                data={data.por_isrm.filter((b) => b.indice !== 'Suelo' || b.ensayos > 0)}
+                totalM={totalM}
+                onSelectIsrm={(indice) => onExplore({ ...basePreset, tipo_fractura: 'M', isrm: indice })}
+              />
+            ) : (
+              <ChartStatus loading={loading} available={Boolean(data?.por_isrm)} />
+            )}
+          </ChartCard>
+        </div>
       </div>
 
       {/* Tabla inferior: Muestras Geotécnicas Recientes */}
