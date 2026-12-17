@@ -110,7 +110,7 @@ export default function StructurePlot({
 
     const scaleX = PW / spanX;
     const scaleY = PH / spanY;
-    const scale = Math.min(scaleX, scaleY) * zoom;
+    const scale = Math.min(scaleX, scaleY) * 0.86 * zoom;
 
     return {
       scale,
@@ -636,7 +636,7 @@ export default function StructurePlot({
                       </FormulaTooltipTrigger>
                     </td>
                     <td className="py-2 px-3 text-center font-mono text-violet-300 bg-violet-500/5">
-                      <FormulaTooltipTrigger formulaId="alpha_angle" params={{ val: cj.alpha, este_to: parseLocaleFloat(header?.este_to), este_from: parseLocaleFloat(header?.este_from), cota_to: parseLocaleFloat(header?.cota_to), cota_from: parseLocaleFloat(header?.cota_from) }} position="top" enabled={showFormulas}>
+                      <FormulaTooltipTrigger formulaId="alpha_angle" params={{ val: cj.alpha, este_to: parseLocaleFloat(header?.este_to), este_from: parseLocaleFloat(header?.este_from), norte_to: parseLocaleFloat(header?.norte_to), norte_from: parseLocaleFloat(header?.norte_from), cota_to: parseLocaleFloat(header?.cota_to), cota_from: parseLocaleFloat(header?.cota_from) }} position="top" enabled={showFormulas}>
                         <span>{formatNumber6(cj.alpha)}&deg;</span>
                       </FormulaTooltipTrigger>
                     </td>

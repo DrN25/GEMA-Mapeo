@@ -137,7 +137,10 @@ def test_export_single_ventana_basic():
     assert "=INDIRECT(" in str(ws_bd["C2"].value)
     assert ws_bd["BJ2"].value == 15
     assert "=INDIRECT(" in str(ws_bd["BK2"].value)
-    assert "=BK2*COS(BL2)+F2" in str(ws_bd["BN2"].value)
+    assert "ATAN2(K2-G2,J2-F2)" in str(ws_bd["BL2"].value)
+    assert "=BK2*SIN(BL2)+F2" in str(ws_bd["BN2"].value)
+    assert "=BK2*COS(BL2)+G2" in str(ws_bd["BO2"].value)
+    assert "=BK2*SIN(BM2)+H2" in str(ws_bd["BP2"].value)
 
     # Fila Hija (Fila 3)
     assert str(ws_bd["C3"].value) == "=C2"

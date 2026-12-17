@@ -119,12 +119,6 @@ def get_rqd_rating(rqd_pct):
         
     return {"r89": r89, "r76": r76}
 
-def acot(val: float) -> float:
-    if val == 0:
-        return math.pi / 2
-    atan_val = math.atan(1.0 / val)
-    return math.pi + atan_val if val < 0 else atan_val
-
 def calculate_geomechanics(header, discontinuidades, rmr_input):
     h_ini_x = header.get("este_ini")
     h_ini_y = header.get("norte_ini")
@@ -149,8 +143,13 @@ def calculate_geomechanics(header, discontinuidades, rmr_input):
         dz = float(h_fin_z - h_ini_z)
         scan_len = math.sqrt(dx**2 + dy**2 + dz**2)
         if scan_len > 0:
-            teta = acot(dy / dx) if dx != 0 else (math.pi / 2 if dy >= 0 else 1.5 * math.pi)
-            alfa = 0.0 if dz == 0 else acot(dx / dz)
+            # Azimut horario desde Norte en [0, 2π) y plunge respecto a la horizontal en [-π/2, π/2]
+            largo_2d = math.hypot(dx, dy)
+            if dx != 0 or dy != 0:
+                teta = math.atan2(dx, dy)
+                if teta < 0:
+                    teta += 2.0 * math.pi
+            alfa = math.atan2(dz, largo_2d) if (largo_2d > 0 or dz != 0) else 0.0
             
         if largo is None or largo == 0:
             largo = scan_len
@@ -195,9 +194,10 @@ def calculate_geomechanics(header, discontinuidades, rmr_input):
         dist = row.get("dist")
         wx, wy, wz = 0.0, 0.0, 0.0
         if has_coords and dist is not None:
-            wx = float(dist) * math.sin(teta) + float(h_ini_x)
-            wy = float(dist) * math.cos(teta) + float(h_ini_y)
-            wz = float(dist) * math.cos(teta) * math.sin(alfa) + float(h_ini_z)
+            d_val = float(dist)
+            wx = d_val * math.sin(teta) + float(h_ini_x)
+            wy = d_val * math.cos(teta) + float(h_ini_y)
+            wz = d_val * math.sin(alfa) + float(h_ini_z)
             
         rows_calculated.append({
             "row": row, "alt_r89": alt_rating["r89"], "alt_r76": alt_rating["r76"],

@@ -251,14 +251,15 @@ export function calculateWindowGeomec(header: WindowHeader, joints: JointRow[]):
       ? header.dipdir_talud
       : (az_hole + 90) % 360);
 
-  const acot = (val: number) => {
-    if (val === 0) return Math.PI / 2;
-    const atanVal = Math.atan(1 / val);
-    return val < 0 ? Math.PI + atanVal : atanVal;
-  };
-
-  const theta_rad = dx === 0 ? (dy >= 0 ? 0 : Math.PI) : acot(dy / dx);
-  const alpha_rad = dz === 0 ? 0 : acot(dx / dz);
+  // Azimut del scanline θ en [0, 2π) (desde el Norte, horario) y plunge α en [-π/2, π/2]
+  // atan2(dx, dy) evita el sesgo de acot(dy/dx) que invertía 180° las ventanas hacia el Oeste (dx < 0).
+  const largo2d = Math.hypot(dx, dy);
+  let theta_rad = 0;
+  if (dx !== 0 || dy !== 0) {
+    theta_rad = Math.atan2(dx, dy);
+    if (theta_rad < 0) theta_rad += 2 * Math.PI;
+  }
+  const alpha_rad = (largo2d > 0 || dz !== 0) ? Math.atan2(dz, largo2d) : 0;
 
   const theta_deg = (theta_rad * 180) / Math.PI;
   const alpha_deg = (alpha_rad * 180) / Math.PI;
@@ -269,7 +270,7 @@ export function calculateWindowGeomec(header: WindowHeader, joints: JointRow[]):
 
     const x = dist * Math.sin(theta_rad) + (header.este_from ?? 0);
     const y = dist * Math.cos(theta_rad) + (header.norte_from ?? 0);
-    const z = dist * Math.cos(theta_rad) * Math.sin(alpha_rad) + (header.cota_from ?? 0);
+    const z = dist * Math.sin(alpha_rad) + (header.cota_from ?? 0);
 
     const inBounds = dist >= 0 && dist <= largo;
 

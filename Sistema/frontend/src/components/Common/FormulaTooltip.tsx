@@ -489,35 +489,37 @@ export const FORMULA_DEFS: Record<string, FormulaDef> = {
     },
     utm_z_proj: {
         title: "Proyección UTM Cota (Z)",
-        equation: "Z = Distancia * cos(θ) * sin(α) + Cota_FROM",
-        description: "Calcula la cota o elevación (Z) de la discontinuidad proyectada.",
-        inputs: ["Distancia", "Ángulo θ", "Ángulo α", "Cota FROM"],
-        calcExplanation: (params) => `Z = ${params?.dist?.toFixed(3) ?? '—'} * cos(${params?.theta?.toFixed(2) ?? '—'}°) * sin(${params?.alpha?.toFixed(2) ?? '—'}°) + ${params?.cota_from?.toFixed(2) ?? '—'} = ${params?.val?.toFixed(6) ?? '—'}`
+        equation: "Z = Distancia * sin(α) + Cota_FROM",
+        description: "Calcula la cota o elevación (Z) de la discontinuidad proyectada a lo largo de la inclinación vertical del scanline 3D.",
+        inputs: ["Distancia", "Ángulo α", "Cota FROM"],
+        calcExplanation: (params) => `Z = ${typeof params?.dist === 'number' ? params.dist.toFixed(3) : '—'} * sin(${typeof params?.alpha === 'number' ? params.alpha.toFixed(2) : '—'}°) + ${typeof params?.cota_from === 'number' ? params.cota_from.toFixed(2) : '—'} = ${typeof params?.val === 'number' ? params.val.toFixed(6) : '—'}`
     },
     theta_angle: {
-        title: "Ángulo de Proyección θ (Azimut Aparente)",
-        equation: "θ = acot((Norte_TO - Norte_FROM) / (Este_TO - Este_FROM))",
-        description: "Representa la dirección azimutal aparente en planta (ángulo horizontal) del scanline 3D calculado a partir de las coordenadas del extremo de inicio (FROM) y fin (TO).",
+        title: "Ángulo de Proyección θ (Azimut 0–360°)",
+        equation: "θ = atan2(Este_TO - Este_FROM, Norte_TO - Norte_FROM) mod 360°",
+        description: "Representa la dirección azimutal en planta (horario desde el Norte, 0° a 360°) del scanline 3D en los cuatro cuadrantes.",
         inputs: ["Este (FROM/TO)", "Norte (FROM/TO)"],
         calcExplanation: (params) => {
             if (!params) return "";
             const { norte_to, norte_from, este_to, este_from, val } = params;
             const dy = (norte_to ?? 0) - (norte_from ?? 0);
             const dx = (este_to ?? 0) - (este_from ?? 0);
-            return `θ = acot((${norte_to?.toFixed(2)} - ${norte_from?.toFixed(2)}) / (${este_to?.toFixed(2)} - ${este_from?.toFixed(2)})) = acot(${dy.toFixed(2)} / ${dx.toFixed(2)}) = ${val?.toFixed(6)}°`;
+            return `θ = atan2(${dx.toFixed(2)}, ${dy.toFixed(2)}) mod 360° = ${typeof val === 'number' ? val.toFixed(6) : '—'}°`;
         }
     },
     alpha_angle: {
-        title: "Ángulo de Proyección α (Plunge Aparente)",
-        equation: "α = acot((Este_TO - Este_FROM) / (Cota_TO - Cota_FROM))",
-        description: "Representa el plunge o inclinación vertical aparente del scanline 3D respecto al plano horizontal de referencia.",
-        inputs: ["Este (FROM/TO)", "Cota (FROM/TO)"],
+        title: "Ángulo de Proyección α (Inclinación vertical)",
+        equation: "α = atan2(Cota_TO - Cota_FROM, √(ΔEste² + ΔNorte²))",
+        description: "Representa la inclinación vertical del scanline 3D respecto al plano horizontal de referencia (-90° a +90°).",
+        inputs: ["Este (FROM/TO)", "Norte (FROM/TO)", "Cota (FROM/TO)"],
         calcExplanation: (params) => {
             if (!params) return "";
-            const { este_to, este_from, cota_to, cota_from, val } = params;
+            const { este_to, este_from, norte_to, norte_from, cota_to, cota_from, val } = params;
             const dx = (este_to ?? 0) - (este_from ?? 0);
+            const dy = (norte_to ?? 0) - (norte_from ?? 0);
             const dz = (cota_to ?? 0) - (cota_from ?? 0);
-            return `α = acot((${este_to?.toFixed(2)} - ${este_from?.toFixed(2)}) / (${cota_to?.toFixed(2)} - ${cota_from?.toFixed(2)})) = acot(${dx.toFixed(2)} / ${dz.toFixed(2)}) = ${val?.toFixed(6)}°`;
+            const d2d = Math.hypot(dx, dy);
+            return `α = atan2(${dz.toFixed(2)}, ${d2d.toFixed(2)}) = ${typeof val === 'number' ? val.toFixed(6) : '—'}°`;
         }
     },
     largo: {

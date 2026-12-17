@@ -867,11 +867,11 @@ def _populate_sheet_bd(ws_bd: Worksheet, ventanas_meta: List[Dict[str, Any]]):
             # =================================================================
             ws_bd[f"BJ{r}"] = struct_v_row
             ws_bd[f"BK{r}"] = f'=INDIRECT("\'" & "ventana" & "\'!B"&BJ{r})'
-            ws_bd[f"BL{r}"] = f'=_xlfn.ACOT((K{r}-G{r})/(J{r}-F{r}))'
-            ws_bd[f"BM{r}"] = f'=IF(L{r}=H{r},0,_xlfn.ACOT((J{r}-F{r})/(L{r}-H{r})))'
-            ws_bd[f"BN{r}"] = f'=BK{r}*COS(BL{r})+F{r}'
-            ws_bd[f"BO{r}"] = f'=BK{r}*SIN(BL{r})+G{r}'
-            ws_bd[f"BP{r}"] = f'=BK{r}*COS(BL{r})*SIN(BM{r})+H{r}'
+            ws_bd[f"BL{r}"] = f'=IF(AND(J{r}=F{r},K{r}=G{r}),0,MOD(ATAN2(K{r}-G{r},J{r}-F{r}),2*PI()))'
+            ws_bd[f"BM{r}"] = f'=IF(AND(J{r}=F{r},K{r}=G{r},L{r}=H{r}),0,ATAN2(SQRT((J{r}-F{r})^2+(K{r}-G{r})^2),L{r}-H{r}))'
+            ws_bd[f"BN{r}"] = f'=BK{r}*SIN(BL{r})+F{r}'
+            ws_bd[f"BO{r}"] = f'=BK{r}*COS(BL{r})+G{r}'
+            ws_bd[f"BP{r}"] = f'=BK{r}*SIN(BM{r})+H{r}'
             ws_bd[f"BQ{r}"] = f'=INDIRECT("\'" & "ventana" & "\'!C"&BJ{r})'
             ws_bd[f"BR{r}"] = f'=INDIRECT("\'" & "ventana" & "\'!D"&BJ{r})'
             ws_bd[f"BS{r}"] = f'=INDIRECT("\'" & "ventana" & "\'!E"&BJ{r})'
