@@ -1,5 +1,5 @@
-import React from 'react';
-import { Layers, Activity, ShieldCheck, CheckCircle2, AlertTriangle, AlertOctagon, Shuffle, AlertCircle } from 'lucide-react';
+import { Layers, Activity, ShieldCheck } from 'lucide-react';
+import { KpiCard } from '../../../components/ui/KpiCard';
 
 interface PltKpiMetricsProps {
     kpis: any;
@@ -43,44 +43,27 @@ export default function PltKpiMetrics({
             {/* REVISIÓN GENERAL / FAMILIA 1 */}
             {kpis.familia1 && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-5 space-y-2 relative overflow-hidden">
-                        <div className="flex justify-between items-center text-slate-400">
-                            <span className="text-xs font-black uppercase tracking-wider">Total Ensayos / Muestras</span>
-                            <Layers size={16} className="text-cyan-400" />
-                        </div>
-                        <span className="text-3xl font-black text-slate-100 font-mono tracking-tight block">
-                            {kpis.familia1.total_registros?.toLocaleString() ?? 0}
-                        </span>
-                        <p className="text-xs text-slate-500 font-semibold">
-                            Total de muestras evaluadas en la planilla
-                        </p>
-                    </div>
-
-                    <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-5 space-y-2 relative overflow-hidden">
-                        <div className="flex justify-between items-center text-slate-400">
-                            <span className="text-xs font-black uppercase tracking-wider">Celdas de Mapeo</span>
-                            <Activity size={16} className="text-cyan-400" />
-                        </div>
-                        <span className="text-3xl font-black text-slate-100 font-mono tracking-tight block">
-                            {kpis.familia1.total_celdas?.toLocaleString() ?? 0}
-                        </span>
-                        <p className="text-xs text-slate-500 font-semibold">
-                            Estaciones de ensayo independientes
-                        </p>
-                    </div>
-
-                    <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-5 space-y-2 relative overflow-hidden">
-                        <div className="flex justify-between items-center text-slate-400">
-                            <span className="text-xs font-black uppercase tracking-wider">Muestras / Celda Promedio</span>
-                            <Layers size={16} className="text-cyan-400" />
-                        </div>
-                        <span className="text-3xl font-black text-slate-100 font-mono tracking-tight block">
-                            {kpis.familia1.promedio_muestras_por_celda ?? 4}
-                        </span>
-                        <p className="text-xs text-slate-500 font-semibold">
-                            Razón estándar esperada: 4.0 (A-B-C-D)
-                        </p>
-                    </div>
+                    <KpiCard
+                        tone="cyan"
+                        label="Total Ensayos / Muestras"
+                        value={kpis.familia1.total_registros?.toLocaleString() ?? 0}
+                        subtitle="Total de muestras evaluadas en la planilla"
+                        icon={<Layers size={20} />}
+                    />
+                    <KpiCard
+                        tone="sky"
+                        label="Celdas de Mapeo"
+                        value={kpis.familia1.total_celdas?.toLocaleString() ?? 0}
+                        subtitle="Estaciones de ensayo independientes"
+                        icon={<Activity size={20} />}
+                    />
+                    <KpiCard
+                        tone="indigo"
+                        label="Muestras / Celda Promedio"
+                        value={kpis.familia1.promedio_muestras_por_celda ?? 4}
+                        subtitle="Razón estándar esperada: 4.0 (A-B-C-D)"
+                        icon={<Layers size={20} />}
+                    />
                 </div>
             )}
 
@@ -94,61 +77,45 @@ export default function PltKpiMetrics({
                         </span>
                     </h3>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                        <div className="bg-emerald-500/5 border border-emerald-500/20 p-4 rounded-xl text-center shadow-inner">
-                            <span className="text-xs font-black text-slate-500 uppercase block">Campos OK</span>
-                            <span className="text-2xl font-black text-emerald-500 dark:text-emerald-400 block mt-2 font-mono">
-                                {kpis.familia2.total_correctos?.toLocaleString() ?? 0}
-                            </span>
-                            <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 block mt-2 bg-emerald-500/15 border border-emerald-500/30 py-0.5 rounded">
-                                {pctFieldsCorrectos}%
-                            </span>
-                        </div>
-
-                        <button
+                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <KpiCard
+                            tone="emerald"
+                            layout="compact"
+                            label="Campos OK"
+                            value={kpis.familia2.total_correctos?.toLocaleString() ?? 0}
+                            accentValue
+                            headerRight={`${pctFieldsCorrectos}%`}
+                        />
+                        <KpiCard
+                            tone="yellow"
+                            layout="compact"
+                            label="Campos Vacíos"
+                            value={kpis.familia2.total_vacios?.toLocaleString() ?? 0}
+                            accentValue
+                            headerRight={`${pctFieldsVacios}%`}
+                            active={filterTipo === 'VACIO'}
                             onClick={() => onFilterTipo('VACIO')}
-                            className={`border p-4 rounded-xl text-center transition-all ${
-                                filterTipo === 'VACIO' ? 'bg-yellow-500/15 border-yellow-500 shadow-md' : 'bg-yellow-500/5 border-yellow-500/20 hover:bg-yellow-500/10'
-                            }`}
-                        >
-                            <span className="text-xs font-black text-slate-500 uppercase block">Campos Vacíos</span>
-                            <span className="text-2xl font-black text-yellow-500 block mt-2 font-mono">
-                                {kpis.familia2.total_vacios?.toLocaleString() ?? 0}
-                            </span>
-                            <span className="text-xs font-extrabold text-yellow-500 block mt-2 bg-yellow-500/15 border border-yellow-500/30 py-0.5 rounded">
-                                {pctFieldsVacios}%
-                            </span>
-                        </button>
-
-                        <button
+                        />
+                        <KpiCard
+                            tone="orange"
+                            layout="compact"
+                            label="Advertencias"
+                            value={kpis.familia2.total_advertencias?.toLocaleString() ?? 0}
+                            accentValue
+                            headerRight={`${pctFieldsAdvs}%`}
+                            active={filterTipo === 'ADVERTENCIA'}
                             onClick={() => onFilterTipo('ADVERTENCIA')}
-                            className={`border p-4 rounded-xl text-center transition-all ${
-                                filterTipo === 'ADVERTENCIA' ? 'bg-orange-500/15 border-orange-500 shadow-md' : 'bg-orange-500/5 border-orange-500/20 hover:bg-orange-500/10'
-                            }`}
-                        >
-                            <span className="text-xs font-black text-slate-500 uppercase block">Advertencias</span>
-                            <span className="text-2xl font-black text-orange-500 block mt-2 font-mono">
-                                {kpis.familia2.total_advertencias?.toLocaleString() ?? 0}
-                            </span>
-                            <span className="text-xs font-extrabold text-orange-500 block mt-2 bg-orange-500/10 border border-orange-500/20 py-1 rounded">
-                                {pctFieldsAdvs}%
-                            </span>
-                        </button>
-
-                        <button
+                        />
+                        <KpiCard
+                            tone="rose"
+                            layout="compact"
+                            label="Alertas Críticas"
+                            value={kpis.familia2.total_alertas?.toLocaleString() ?? 0}
+                            accentValue
+                            headerRight={`${pctFieldsAlertas}%`}
+                            active={filterTipo === 'ALERTA'}
                             onClick={() => onFilterTipo('ALERTA')}
-                            className={`border p-4 rounded-xl text-center transition-all ${
-                                filterTipo === 'ALERTA' ? 'bg-red-500/15 border-red-500 shadow-md' : 'bg-red-500/5 border-red-500/20 hover:bg-red-500/10'
-                            }`}
-                        >
-                            <span className="text-xs font-black text-slate-500 uppercase block">Alertas Críticas</span>
-                            <span className="text-2xl font-black text-red-500 block mt-2 font-mono">
-                                {kpis.familia2.total_alertas?.toLocaleString() ?? 0}
-                            </span>
-                            <span className="text-xs font-extrabold text-red-500 block mt-2 bg-red-500/15 border border-red-500/30 py-0.5 rounded">
-                                {pctFieldsAlertas}%
-                            </span>
-                        </button>
+                        />
                     </div>
                 </div>
             )}
@@ -163,46 +130,39 @@ export default function PltKpiMetrics({
                         </span>
                     </h3>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                        <div className="bg-emerald-500/5 border border-emerald-500/20 p-4 rounded-xl text-center">
-                            <span className="text-xs font-black text-slate-500 uppercase block">Filas Sin Errores</span>
-                            <span className="text-2xl font-black text-emerald-500 dark:text-emerald-400 block mt-2 font-mono">
-                                {kpis.familia3.registros_correctos?.toLocaleString() ?? 0}
-                            </span>
-                            <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 block mt-2 bg-emerald-500/15 border border-emerald-500/30 py-0.5 rounded">
-                                {pctFilasCorrectas}%
-                            </span>
-                        </div>
-
-                        <div className="bg-yellow-500/5 border border-yellow-500/20 p-4 rounded-xl text-center">
-                            <span className="text-xs font-black text-slate-500 uppercase block">Filas con Vacíos</span>
-                            <span className="text-2xl font-black text-yellow-500 block mt-2 font-mono">
-                                {kpis.familia3.registros_vacio?.toLocaleString() ?? 0}
-                            </span>
-                            <span className="text-xs font-extrabold text-yellow-500 block mt-2 bg-yellow-500/15 border border-yellow-500/30 py-0.5 rounded">
-                                {pctFilasVacias}%
-                            </span>
-                        </div>
-
-                        <div className="bg-orange-500/5 border border-orange-500/20 p-4 rounded-xl text-center">
-                            <span className="text-xs font-black text-slate-500 uppercase block">Filas con Advs</span>
-                            <span className="text-2xl font-black text-orange-500 block mt-2 font-mono">
-                                {kpis.familia3.registros_advertencia?.toLocaleString() ?? 0}
-                            </span>
-                            <span className="text-xs font-extrabold text-orange-500 block mt-2 bg-orange-500/15 border border-orange-500/30 py-0.5 rounded">
-                                {pctFilasAdvs}%
-                            </span>
-                        </div>
-
-                        <div className="bg-red-500/5 border border-red-500/20 p-4 rounded-xl text-center">
-                            <span className="text-xs font-black text-slate-500 uppercase block">Filas con Alertas</span>
-                            <span className="text-2xl font-black text-red-500 block mt-2 font-mono">
-                                {kpis.familia3.registros_alerta?.toLocaleString() ?? 0}
-                            </span>
-                            <span className="text-xs font-extrabold text-red-500 block mt-2 bg-red-500/15 border border-red-500/30 py-0.5 rounded">
-                                {pctFilasAlertas}%
-                            </span>
-                        </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <KpiCard
+                            tone="emerald"
+                            layout="compact"
+                            label="Filas Sin Errores"
+                            value={kpis.familia3.registros_correctos?.toLocaleString() ?? 0}
+                            accentValue
+                            headerRight={`${pctFilasCorrectas}%`}
+                        />
+                        <KpiCard
+                            tone="yellow"
+                            layout="compact"
+                            label="Filas con Vacíos"
+                            value={kpis.familia3.registros_vacio?.toLocaleString() ?? 0}
+                            accentValue
+                            headerRight={`${pctFilasVacias}%`}
+                        />
+                        <KpiCard
+                            tone="orange"
+                            layout="compact"
+                            label="Filas con Advs"
+                            value={kpis.familia3.registros_advertencia?.toLocaleString() ?? 0}
+                            accentValue
+                            headerRight={`${pctFilasAdvs}%`}
+                        />
+                        <KpiCard
+                            tone="rose"
+                            layout="compact"
+                            label="Filas con Alertas"
+                            value={kpis.familia3.registros_alerta?.toLocaleString() ?? 0}
+                            accentValue
+                            headerRight={`${pctFilasAlertas}%`}
+                        />
                     </div>
                 </div>
             )}
@@ -221,70 +181,56 @@ export default function PltKpiMetrics({
                     </h3>
 
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                        <button
+                        <KpiCard
+                            tone="emerald"
+                            layout="compact"
+                            label="Correctas (4/4)"
+                            value={integ.correctas_abcd ?? 0}
+                            accentValue
+                            headerRight={`${((integ.correctas_abcd || 0) / totalCeldas * 100).toFixed(1)}%`}
+                            active={filterSecuencia === 'CORRECTO'}
                             onClick={() => onFilterSecuencia && onFilterSecuencia(filterSecuencia === 'CORRECTO' ? '' : 'CORRECTO')}
-                            className={`p-3 rounded-xl border text-center transition-all ${
-                                filterSecuencia === 'CORRECTO' ? 'bg-emerald-500/20 border-emerald-500 shadow-md' : 'bg-emerald-500/5 border-emerald-500/20 hover:bg-emerald-500/10'
-                            }`}
-                        >
-                            <span className="text-[10px] font-black text-slate-400 uppercase block">Correctas (4/4)</span>
-                            <span className="text-xl font-black text-emerald-500 dark:text-emerald-400 block mt-1 font-mono">{integ.correctas_abcd ?? 0}</span>
-                            <span className="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 block mt-1 bg-emerald-500/15 py-0.5 rounded">
-                                {((integ.correctas_abcd || 0) / totalCeldas * 100).toFixed(1)}%
-                            </span>
-                        </button>
-
-                        <button
+                        />
+                        <KpiCard
+                            tone="yellow"
+                            layout="compact"
+                            label="En Desorden"
+                            value={integ.desorden_abcd ?? 0}
+                            accentValue
+                            headerRight={`${((integ.desorden_abcd || 0) / totalCeldas * 100).toFixed(1)}%`}
+                            active={filterSecuencia === 'DESORDEN'}
                             onClick={() => onFilterSecuencia && onFilterSecuencia(filterSecuencia === 'DESORDEN' ? '' : 'DESORDEN')}
-                            className={`p-3 rounded-xl border text-center transition-all ${
-                                filterSecuencia === 'DESORDEN' ? 'bg-yellow-500/20 border-yellow-500 shadow-md' : 'bg-yellow-500/5 border-yellow-500/20 hover:bg-yellow-500/10'
-                            }`}
-                        >
-                            <span className="text-[10px] font-black text-slate-400 uppercase block">En Desorden</span>
-                            <span className="text-xl font-black text-yellow-500 block mt-1 font-mono">{integ.desorden_abcd ?? 0}</span>
-                            <span className="text-[10px] font-extrabold text-yellow-500 block mt-1 bg-yellow-500/15 py-0.5 rounded">
-                                {((integ.desorden_abcd || 0) / totalCeldas * 100).toFixed(1)}%
-                            </span>
-                        </button>
-
-                        <button
+                        />
+                        <KpiCard
+                            tone="orange"
+                            layout="compact"
+                            label="Incompletas (< 4)"
+                            value={integ.incompletas_abcd ?? 0}
+                            accentValue
+                            headerRight={`${((integ.incompletas_abcd || 0) / totalCeldas * 100).toFixed(1)}%`}
+                            active={filterSecuencia === 'INCOMPLETA'}
                             onClick={() => onFilterSecuencia && onFilterSecuencia(filterSecuencia === 'INCOMPLETA' ? '' : 'INCOMPLETA')}
-                            className={`p-3 rounded-xl border text-center transition-all ${
-                                filterSecuencia === 'INCOMPLETA' ? 'bg-orange-500/20 border-orange-500 shadow-md' : 'bg-orange-500/5 border-orange-500/20 hover:bg-orange-500/10'
-                            }`}
-                        >
-                            <span className="text-[10px] font-black text-slate-400 uppercase block">Incompletas (&lt; 4)</span>
-                            <span className="text-xl font-black text-orange-500 block mt-1 font-mono">{integ.incompletas_abcd ?? 0}</span>
-                            <span className="text-[10px] font-extrabold text-orange-500 block mt-1 bg-orange-500/15 py-0.5 rounded">
-                                {((integ.incompletas_abcd || 0) / totalCeldas * 100).toFixed(1)}%
-                            </span>
-                        </button>
-
-                        <button
+                        />
+                        <KpiCard
+                            tone="violet"
+                            layout="compact"
+                            label="Excedentes (> 4)"
+                            value={integ.excedentes_abcd ?? 0}
+                            accentValue
+                            headerRight={`${((integ.excedentes_abcd || 0) / totalCeldas * 100).toFixed(1)}%`}
+                            active={filterSecuencia === 'EXCEDENTE'}
                             onClick={() => onFilterSecuencia && onFilterSecuencia(filterSecuencia === 'EXCEDENTE' ? '' : 'EXCEDENTE')}
-                            className={`p-3 rounded-xl border text-center transition-all ${
-                                filterSecuencia === 'EXCEDENTE' ? 'bg-rose-500/20 border-rose-500 shadow-md' : 'bg-rose-500/5 border-rose-500/20 hover:bg-rose-500/10'
-                            }`}
-                        >
-                            <span className="text-[10px] font-black text-slate-400 uppercase block">Excedentes (&gt; 4)</span>
-                            <span className="text-xl font-black text-rose-500 block mt-1 font-mono">{integ.excedentes_abcd ?? 0}</span>
-                            <span className="text-[10px] font-extrabold text-rose-500 block mt-1 bg-rose-500/15 py-0.5 rounded">
-                                {((integ.excedentes_abcd || 0) / totalCeldas * 100).toFixed(1)}%
-                            </span>
-                        </button>
-
-                        <button
+                        />
+                        <KpiCard
+                            tone="rose"
+                            layout="compact"
+                            label="Anómalas (#ERR)"
+                            value={integ.anomalas_abcd ?? 0}
+                            accentValue
+                            headerRight={`${((integ.anomalas_abcd || 0) / totalCeldas * 100).toFixed(1)}%`}
+                            active={filterSecuencia === 'ANOMALA'}
                             onClick={() => onFilterSecuencia && onFilterSecuencia(filterSecuencia === 'ANOMALA' ? '' : 'ANOMALA')}
-                            className={`p-3 rounded-xl border text-center transition-all ${
-                                filterSecuencia === 'ANOMALA' ? 'bg-red-500/20 border-red-500 shadow-md' : 'bg-red-500/5 border-red-500/20 hover:bg-red-500/10'
-                            }`}
-                        >
-                            <span className="text-[10px] font-black text-slate-400 uppercase block">Anómalas (#ERR)</span>
-                            <span className="text-xl font-black text-red-500 block mt-1 font-mono">{integ.anomalas_abcd ?? 0}</span>
-                            <span className="text-[10px] font-extrabold text-red-500 block mt-1 bg-red-500/15 py-0.5 rounded">
-                                {((integ.anomalas_abcd || 0) / totalCeldas * 100).toFixed(1)}%
-                            </span>
-                        </button>
+                        />
                     </div>
                 </div>
             )}

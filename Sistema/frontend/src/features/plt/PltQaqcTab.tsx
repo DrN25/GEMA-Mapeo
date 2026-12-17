@@ -23,6 +23,7 @@ import { normalizeSeverityKey, type QaqcSeverityFilter } from '../../utils/qaqcH
 import { applyPltFormulas, ISRM_TABLE } from '../../utils/geomecColumns';
 import { ISRM_PALETTE } from './pltApi';
 import { PltLithoBadge } from './PltLithoBadge';
+import { KpiCard } from '../../components/ui/KpiCard';
 
 interface PltQaqcTabProps {
   activeWindowCelda: string | null;
@@ -576,21 +577,22 @@ export default function PltQaqcTab({
 
   return (
     <div className="space-y-5 pb-8 text-left select-none animate-fade-in">
-      {/* 1. KPIs por celda (diseño consistente con PltResumenTab) */}
+      {/* 1. KPIs por celda (componente unificado) */}
       <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
         {/* KPI 1: Muestras A-D */}
-        <article className="glass-panel flex min-h-32 flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-3.5 text-left">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-violet-700 px-2 py-1 text-[11px] font-extrabold text-white">
-              <Layers size={13} /> Muestras
-            </span>
-            <span className="font-mono text-[11px] font-bold text-slate-400">A–D</span>
-          </div>
-          <div>
-            <div className="font-mono text-2xl font-black text-slate-100 tabular-nums leading-tight">
-              {analysis.total} <span className="text-xs font-bold text-slate-400">/ 4</span>
-            </div>
-            <div className="mt-1 flex flex-wrap gap-1">
+        <KpiCard
+          tone="violet"
+          layout="stack"
+          className="min-h-32"
+          icon={<Layers size={13} />}
+          badgeLabel="Muestras"
+          label="Muestras A-D"
+          headerRight="A–D"
+          value={analysis.total}
+          unit="/ 4"
+          subtitle={`${analysis.intactCount} Tipo M · ${analysis.nonIntactCount} E/C/otro`}
+          footer={
+            <div className="flex flex-wrap gap-1">
               {(['A', 'B', 'C', 'D'] as const).map((letter) => {
                 const ok = analysis.presentLetters.has(letter);
                 return (
@@ -607,163 +609,151 @@ export default function PltQaqcTab({
                 );
               })}
             </div>
-          </div>
-          <div className="text-[11px] font-medium text-slate-400">
-            {analysis.intactCount} Tipo M · {analysis.nonIntactCount} E/C/otro
-          </div>
-        </article>
+          }
+        />
 
         {/* KPI 2: Validez ASTM */}
-        <article className="glass-panel flex min-h-32 flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-3.5 text-left">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-emerald-700 px-2 py-1 text-[11px] font-extrabold text-white">
-              <Ruler size={13} /> Validez ASTM
-            </span>
-            <span className="font-mono text-[11px] font-bold text-slate-400">
-              {analysis.bothValid}/{analysis.total}
-            </span>
-          </div>
-          <div>
-            <div className="font-mono text-2xl font-black text-slate-100 tabular-nums leading-tight">
-              {analysis.bothValidPct.toFixed(0)}%
+        <KpiCard
+          tone="emerald"
+          layout="stack"
+          className="min-h-32"
+          icon={<Ruler size={13} />}
+          badgeLabel="Validez ASTM"
+          label="Validez ASTM"
+          headerRight={`${analysis.bothValid}/${analysis.total}`}
+          value={`${analysis.bothValidPct.toFixed(0)}%`}
+          footer={
+            <div className="space-y-1.5">
+              <div className="gema-kpi-track h-1.5 w-full rounded-full overflow-hidden">
+                <div
+                  className="gema-kpi-fill h-full rounded-full transition-all duration-500"
+                  style={{ width: `${analysis.bothValidPct}%` }}
+                />
+              </div>
+              <div className="gema-kpi-sub font-mono text-[11px]">
+                L≥D: {analysis.valL}/{analysis.total} · 0.3W&lt;D&lt;W: {analysis.valA}/{analysis.total}
+              </div>
             </div>
-            <div className="mt-1.5 h-1.5 w-full rounded-full bg-slate-800/75 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-emerald-600 transition-all duration-500"
-                style={{ width: `${analysis.bothValidPct}%` }}
-              />
-            </div>
-          </div>
-          <div className="font-mono text-[11px] text-slate-400">
-            L≥D: {analysis.valL}/{analysis.total} · 0.3W&lt;D&lt;W: {analysis.valA}/{analysis.total}
-          </div>
-        </article>
+          }
+        />
 
         {/* KPI 3: Carga P (kN) */}
-        <article className="glass-panel flex min-h-32 flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-3.5 text-left">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-700 px-2 py-1 text-[11px] font-extrabold text-white">
-              <Scale size={13} /> Carga P
-            </span>
-            <span className="font-mono text-[11px] font-bold text-slate-400">kN</span>
-          </div>
-          <div>
-            <div className="font-mono text-2xl font-black text-slate-100 tabular-nums leading-tight">
-              {analysis.pStats.avg !== null ? analysis.pStats.avg.toFixed(2) : '—'}
-            </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
-              {analysis.pOver60 > 0
-                ? `${analysis.pOver60} sobre 60 kN`
-                : analysis.pWarn55 > 0
-                ? `${analysis.pWarn55} en 55–60 kN`
-                : 'Promedio celda'}
-            </div>
-          </div>
-          <RangeLocatorBar
-            min={analysis.pStats.min}
-            max={analysis.pStats.max}
-            avg={analysis.pStats.avg}
-            accentBar="bg-amber-600 dark:bg-amber-500"
-            accentPin="bg-amber-500 dark:bg-amber-300"
-            decimals={1}
-          />
-        </article>
+        <KpiCard
+          tone="amber"
+          layout="stack"
+          className="min-h-32"
+          icon={<Scale size={13} />}
+          badgeLabel="Carga P"
+          label="Carga P"
+          headerRight="kN"
+          value={analysis.pStats.avg !== null ? analysis.pStats.avg.toFixed(2) : '—'}
+          subtitle={
+            analysis.pOver60 > 0
+              ? `${analysis.pOver60} sobre 60 kN`
+              : analysis.pWarn55 > 0
+              ? `${analysis.pWarn55} en 55–60 kN`
+              : 'Promedio celda'
+          }
+          footer={
+            <RangeLocatorBar
+              min={analysis.pStats.min}
+              max={analysis.pStats.max}
+              avg={analysis.pStats.avg}
+              accentBar="bg-amber-600 dark:bg-amber-500"
+              accentPin="bg-amber-500 dark:bg-amber-300"
+              decimals={1}
+            />
+          }
+        />
 
         {/* KPI 4: Is(50) Tipo M */}
-        <article className="glass-panel flex min-h-32 flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-3.5 text-left">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-sky-700 px-2 py-1 text-[11px] font-extrabold text-white">
-              <Activity size={13} /> Is(50) M
-            </span>
-            <span className="font-mono text-[11px] font-bold text-slate-400">MPa</span>
-          </div>
-          <div>
-            <div className="font-mono text-2xl font-black text-slate-100 tabular-nums leading-tight">
-              {analysis.is50Stats.avg !== null ? analysis.is50Stats.avg.toFixed(2) : '—'}
-            </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
-              Factor K: {analysis.kStats.avg !== null ? analysis.kStats.avg.toFixed(2) : '—'}
-            </div>
-          </div>
-          <RangeLocatorBar
-            min={analysis.is50Stats.min}
-            max={analysis.is50Stats.max}
-            avg={analysis.is50Stats.avg}
-            accentBar="bg-sky-600 dark:bg-sky-500"
-            accentPin="bg-sky-500 dark:bg-sky-300"
-            decimals={2}
-          />
-        </article>
+        <KpiCard
+          tone="sky"
+          layout="stack"
+          className="min-h-32"
+          icon={<Activity size={13} />}
+          badgeLabel="Is(50) M"
+          label="Is(50) M"
+          headerRight="MPa"
+          value={analysis.is50Stats.avg !== null ? analysis.is50Stats.avg.toFixed(2) : '—'}
+          subtitle={`Factor K: ${analysis.kStats.avg !== null ? analysis.kStats.avg.toFixed(2) : '—'}`}
+          footer={
+            <RangeLocatorBar
+              min={analysis.is50Stats.min}
+              max={analysis.is50Stats.max}
+              avg={analysis.is50Stats.avg}
+              accentBar="bg-sky-600 dark:bg-sky-500"
+              accentPin="bg-sky-500 dark:bg-sky-300"
+              decimals={2}
+            />
+          }
+        />
 
         {/* KPI 5: UCS Tipo M */}
-        <article className="glass-panel flex min-h-32 flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-3.5 text-left">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-cyan-700 px-2 py-1 text-[11px] font-extrabold text-white">
-              <Pickaxe size={13} /> UCS M
-            </span>
-            <span className="font-mono text-[11px] font-bold text-slate-400">MPa</span>
-          </div>
-          <div>
-            <div className="font-mono text-2xl font-black text-slate-100 tabular-nums leading-tight">
-              {analysis.ucsStats.avg !== null ? analysis.ucsStats.avg.toFixed(1) : '—'}
-            </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
+        <KpiCard
+          tone="cyan"
+          layout="stack"
+          className="min-h-32"
+          icon={<Pickaxe size={13} />}
+          badgeLabel="UCS M"
+          label="UCS M"
+          headerRight="MPa"
+          value={analysis.ucsStats.avg !== null ? analysis.ucsStats.avg.toFixed(1) : '—'}
+          subtitle={
+            <>
               Med: {analysis.ucsStats.median !== null ? analysis.ucsStats.median.toFixed(1) : '—'} · CV:{' '}
               {analysis.ucsStats.cv !== null ? `${analysis.ucsStats.cv.toFixed(0)}%` : '—'}
-            </div>
-          </div>
-          <RangeLocatorBar
-            min={analysis.ucsStats.min}
-            max={analysis.ucsStats.max}
-            avg={analysis.ucsStats.avg}
-            accentBar="bg-cyan-600 dark:bg-cyan-400"
-            accentPin="bg-cyan-500 dark:bg-cyan-300"
-            decimals={1}
-          />
-        </article>
+            </>
+          }
+          footer={
+            <RangeLocatorBar
+              min={analysis.ucsStats.min}
+              max={analysis.ucsStats.max}
+              avg={analysis.ucsStats.avg}
+              accentBar="bg-cyan-600 dark:bg-cyan-400"
+              accentPin="bg-cyan-500 dark:bg-cyan-300"
+              decimals={1}
+            />
+          }
+        />
 
         {/* KPI 6: Alertas QA/QC */}
-        <article className="glass-panel flex min-h-32 flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-3.5 text-left">
-          <div className="flex items-center justify-between gap-2">
-            <span
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] font-extrabold text-white ${
-                analysis.alertSummary.CRITICA > 0
-                  ? 'bg-red-700'
-                  : pltAlerts.length > 0
-                  ? 'bg-amber-700'
-                  : 'bg-emerald-700'
-              }`}
-            >
-              <AlertTriangle size={13} /> Alertas
-            </span>
-            <span className="font-mono text-[11px] font-bold text-slate-400">QA/QC</span>
-          </div>
-          <div>
-            <div className="font-mono text-2xl font-black text-slate-100 tabular-nums leading-tight">
-              {pltAlerts.length}
+        <KpiCard
+          tone={
+            analysis.alertSummary.CRITICA > 0
+              ? 'rose'
+              : pltAlerts.length > 0
+              ? 'amber'
+              : 'emerald'
+          }
+          layout="stack"
+          className="min-h-32"
+          icon={<AlertTriangle size={13} />}
+          badgeLabel="Alertas"
+          label="Alertas"
+          headerRight="QA/QC"
+          value={pltAlerts.length}
+          subtitle={pltAlerts.length === 0 ? 'Celda conforme' : `${activeWindowCelda}`}
+          footer={
+            <div className="flex flex-wrap gap-1 font-mono text-[10px] font-bold">
+              {analysis.alertSummary.CRITICA > 0 && (
+                <span className="rounded px-1.5 py-0.5 bg-red-700 text-white">
+                  {analysis.alertSummary.CRITICA} crít.
+                </span>
+              )}
+              {analysis.alertSummary.VACIO > 0 && (
+                <span className="rounded px-1.5 py-0.5 bg-violet-700 text-white">
+                  {analysis.alertSummary.VACIO} vac.
+                </span>
+              )}
+              {analysis.alertSummary.ADVERTENCIA > 0 && (
+                <span className="rounded px-1.5 py-0.5 bg-amber-700 text-white">
+                  {analysis.alertSummary.ADVERTENCIA} avis.
+                </span>
+              )}
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
-              {pltAlerts.length === 0 ? 'Celda conforme' : `${activeWindowCelda}`}
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-1 font-mono text-[10px] font-bold">
-            {analysis.alertSummary.CRITICA > 0 && (
-              <span className="rounded px-1.5 py-0.5 bg-red-700 text-white">
-                {analysis.alertSummary.CRITICA} crít.
-              </span>
-            )}
-            {analysis.alertSummary.VACIO > 0 && (
-              <span className="rounded px-1.5 py-0.5 bg-violet-700 text-white">
-                {analysis.alertSummary.VACIO} vac.
-              </span>
-            )}
-            {analysis.alertSummary.ADVERTENCIA > 0 && (
-              <span className="rounded px-1.5 py-0.5 bg-amber-700 text-white">
-                {analysis.alertSummary.ADVERTENCIA} avis.
-              </span>
-            )}
-          </div>
-        </article>
+          }
+        />
       </div>
 
       {/* 2. Gráficos de anillo + comparativa por probeta + parámetros */}

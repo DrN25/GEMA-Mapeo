@@ -29,6 +29,7 @@ import SaveResultModal from './components/modals/SaveResultModal';
 import SaveErrorModal from './components/modals/SaveErrorModal';
 import RenameCellModal from './components/modals/RenameCellModal';
 import ExcelExportModal from './components/modals/ExcelExportModal';
+import { KpiCard } from './components/ui/KpiCard';
 
 import { fastHashObject, canonicalEqual } from './utils/hashUtils';
 import { getStoredDarkMode, persistTheme } from './utils/theme';
@@ -2419,23 +2420,26 @@ const [connectionLost, setConnectionLost] = useState(false);
                   <div className="grid grid-cols-1 lg:grid-cols-10 gap-6 select-none text-left animate-fade-in">
 
                     {/* Card 1: PROMEDIOS DE ESPACIAMIENTO */}
-                    <div className="lg:col-span-3 glass-panel p-6 rounded-xl border border-navy-800 bg-navy-950/20 flex flex-col justify-between">
-                      <div>
-                        <h3 className="text-sm font-black text-slate-100 uppercase tracking-widest border-b border-navy-900 pb-2.5 flex items-center justify-between gap-2">
-                          <span className="flex items-center gap-2">
-                            <BarChart3 size={16} className="text-slate-400" />
-                            <span>PROMEDIOS DE ESPACIAMIENTO</span>
-                          </span>
-                          <span className="text-[10px] bg-orange-500/10 border border-orange-500/30 text-orange-400 font-extrabold px-2.5 py-0.5 rounded-lg uppercase tracking-wider">
-                            {activeFamiliesList.length} FAMILIAS
-                          </span>
-                        </h3>
-                        <p className="text-xs text-slate-400 mt-2 font-semibold">
-                          Promedio aritmético simple de los registros por familia: <code className="text-slate-400/80">Î£(esp) / N</code>
-                        </p>
-                      </div>
-
-                      <div className="mt-4 overflow-y-auto pr-1 max-h-[175px] space-y-2.5">
+                    <KpiCard
+                      tone="orange"
+                      layout="stack"
+                      className="lg:col-span-3 p-5"
+                      icon={<BarChart3 size={15} />}
+                      label="Promedios de Espaciamiento"
+                      headerRight={
+                        <span className="gema-kpi-chip text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wider">
+                          {activeFamiliesList.length} FAMILIAS
+                        </span>
+                      }
+                      value={`${activeFamiliesList.length} ${activeFamiliesList.length === 1 ? 'familia' : 'familias'}`}
+                      valueClassName="!text-lg !font-sans"
+                      subtitle={
+                        <>
+                          Promedio aritmético simple por familia: <code>Σ(esp) / N</code>
+                        </>
+                      }
+                    >
+                      <div className="mt-3 overflow-y-auto pr-1 max-h-[175px] space-y-2">
                         {activeFamiliesList.map((famId) => {
                           const val = calculated?.familias_spacing[famId];
                           const displayVal = val !== undefined && val !== null ? val.toFixed(4) + ' m' : 'Sin datos';
@@ -2444,7 +2448,7 @@ const [connectionLost, setConnectionLost] = useState(false);
                           return (
                             <div
                               key={famId}
-                              className={`flex items-center justify-between p-3 rounded-lg hover:brightness-110 transition-all ${style.container}`}
+                              className={`flex items-center justify-between p-2.5 rounded-lg hover:brightness-110 transition-all ${style.container}`}
                             >
                               <div className="flex items-center gap-2">
                                 <span className={`w-2.5 h-2.5 rounded-full ${style.dot} shrink-0`} />
@@ -2457,69 +2461,63 @@ const [connectionLost, setConnectionLost] = useState(false);
                           );
                         })}
                       </div>
-                    </div>
+                    </KpiCard>
 
                     {/* Card 2: ÍNDICE VOLUMÉTRICO */}
-                    <div className="lg:col-span-2 glass-panel p-6 rounded-xl border border-navy-800 bg-navy-950/20 flex flex-col justify-between">
-                      <div>
-                        <h3 className="text-sm font-black text-slate-100 uppercase tracking-widest border-b border-navy-900 pb-2.5 flex items-center gap-2">
-                          <Layers size={16} className="text-yellow-500/80" />
-                          <span>ÍNDICE VOLUMÉTRICO</span>
-                        </h3>
-                        <p className="text-xs text-slate-400 mt-2 font-semibold">
-                          Conteo de discontinuidades volumétricas (Jv).
-                        </p>
-                      </div>
-
-                      <div className="my-4 border border-yellow-500/30 bg-yellow-500/5 rounded-xl p-6 flex flex-col items-center justify-center relative overflow-hidden text-center min-h-[110px]">
-                        <span className="text-3xl font-black font-mono tracking-tight text-yellow-500">
-                          {calculated ? calculated.jv.toFixed(4) : '—'}
-                        </span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider mt-1 text-slate-400">JTS / M³</span>
-                        <Layers size={24} className="text-yellow-500/10 absolute right-4 top-1/2 -translate-y-1/2 shrink-0 stroke-[1.5]" />
-                      </div>
-
-                      <div className="mt-auto border border-yellow-500/20 bg-yellow-500/5 rounded-lg py-2 px-3 text-center">
-                        <span className="text-xs font-extrabold text-yellow-500 uppercase tracking-widest">
-                          {calculated ? getJvClassification(calculated.jv) : '—'}
-                        </span>
-                      </div>
-                    </div>
+                    <KpiCard
+                      tone="amber"
+                      layout="stack"
+                      className="lg:col-span-2 p-5"
+                      icon={<Layers size={15} />}
+                      label="Índice Volumétrico"
+                      headerRight="Jv"
+                      value={calculated ? calculated.jv.toFixed(4) : '—'}
+                      unit="JTS / M³"
+                      accentValue
+                      valueClassName="!text-3xl my-2"
+                      subtitle="Conteo de discontinuidades volumétricas (Jv)."
+                      footer={
+                        <div className="gema-kpi-chip rounded-lg py-2 px-3 text-center">
+                          <span className="text-xs font-extrabold uppercase tracking-widest">
+                            {calculated ? getJvClassification(calculated.jv) : '—'}
+                          </span>
+                        </div>
+                      }
+                    />
 
                     {/* Card 3: RQD ESTIMADO */}
-                    <div className="lg:col-span-5 glass-panel p-6 rounded-xl border border-navy-800 bg-navy-950/20 flex flex-col justify-between shadow-lg relative overflow-hidden group">
-                      <div>
-                        <h3 className="text-sm font-black text-slate-100 uppercase tracking-widest border-b border-navy-900 pb-2.5 flex items-center gap-2">
-                          <Gauge size={16} className="text-sky-400" />
-                          <span>RQD ESTIMADO</span>
-                        </h3>
-                        <p className="text-xs text-slate-400 mt-2 font-semibold">
-                          Cálculo empírico según fórmula de Palmström: <code className="text-sky-400 font-bold bg-navy-900/60 px-1 py-0.5 rounded">115 - 3.3 · Jv</code>
-                        </p>
-                      </div>
-
-                      <div className="my-4 border border-sky-500/30 bg-sky-500/5 rounded-xl p-6 flex flex-col items-center justify-center relative overflow-hidden text-center min-h-[110px]">
-                        <span className="text-3xl font-black font-mono tracking-tight text-sky-400">
-                          {calculated ? calculated.rqd_est.toFixed(2) : '—'}
-                        </span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider mt-1 text-slate-400">RQD ESTIMADO</span>
-                        <Gauge size={24} className="text-sky-500/10 absolute right-4 top-1/2 -translate-y-1/2 shrink-0 stroke-[1.5]" />
-                      </div>
-
-                      <div className="space-y-3 mt-auto">
-                        <div className="w-full bg-navy-950 rounded-full h-2.5 border border-navy-900 overflow-hidden">
-                          <div
-                            className="h-full rounded-full transition-all duration-500 bg-sky-500 shadow-[0_0_10px_rgba(56,189,248,0.4)]"
-                            style={{ width: `${calculated ? calculated.rqd_est : 0}%` }}
-                          />
+                    <KpiCard
+                      tone="sky"
+                      layout="stack"
+                      className="lg:col-span-5 p-5"
+                      icon={<Gauge size={15} />}
+                      label="RQD Estimado"
+                      headerRight="Palmström"
+                      value={calculated ? calculated.rqd_est.toFixed(2) : '—'}
+                      unit="%"
+                      accentValue
+                      valueClassName="!text-3xl my-2"
+                      subtitle={
+                        <>
+                          Fórmula empírica de Palmström: <code className="font-bold">115 - 3.3 · Jv</code>
+                        </>
+                      }
+                      footer={
+                        <div className="space-y-2.5">
+                          <div className="gema-kpi-track w-full rounded-full h-2.5 overflow-hidden">
+                            <div
+                              className="gema-kpi-fill h-full rounded-full transition-all duration-500"
+                              style={{ width: `${Math.min(100, Math.max(0, calculated ? calculated.rqd_est : 0))}%` }}
+                            />
+                          </div>
+                          <div className="gema-kpi-sub flex justify-between text-[10px] font-extrabold uppercase tracking-wider px-0.5">
+                            <span>MALA</span>
+                            <span>REGULAR</span>
+                            <span>EXCELENTE</span>
+                          </div>
                         </div>
-                        <div className="flex justify-between text-[10px] text-slate-400 font-extrabold uppercase tracking-wider px-0.5">
-                          <span>MALA</span>
-                          <span>REGULAR</span>
-                          <span>EXCELENTE</span>
-                        </div>
-                      </div>
-                    </div>
+                      }
+                    />
 
                   </div>
                 );

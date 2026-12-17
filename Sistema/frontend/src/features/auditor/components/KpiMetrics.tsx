@@ -1,4 +1,5 @@
 import { Map, Layers, Activity, AlertTriangle } from 'lucide-react';
+import { KpiCard } from '../../../components/ui/KpiCard';
 
 interface KpiMetricsProps {
     kpis: any;
@@ -39,79 +40,58 @@ export default function KpiMetrics({
     // Variante simplificada: SOLO 4 KPIs
     if (variant === 'simplified') {
         return (
-            <div className="rounded-xl border border-cyan-500/10 bg-navy-900/50 p-5 shadow-md">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {/* KPI 1: Estaciones Evaluadas */}
-                    <div className="flex items-center justify-between p-2">
-                        <div className="space-y-1">
-                            <span className="text-xs font-black text-slate-400 uppercase tracking-widest block">Estaciones Evaluadas</span>
-                            <span className="text-3xl font-black text-cyan-400 font-mono block mt-1">
-                                {numCeldasPadre.toLocaleString()}
-                            </span>
-                            <span className="text-xs text-slate-500 font-semibold block">{periodLabel}</span>
-                        </div>
-                        <div className="p-3 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-xl">
-                            <Map size={24} />
-                        </div>
-                    </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <KpiCard
+                    tone="cyan"
+                    label="Estaciones Evaluadas"
+                    value={numCeldasPadre.toLocaleString()}
+                    subtitle={periodLabel}
+                    accentValue
+                    icon={<Map size={22} />}
+                />
 
-                    {/* KPI 2: Estructuras Registradas */}
-                    <div className="flex items-center justify-between p-2 border-t sm:border-t-0 sm:border-l border-navy-850 pt-4 sm:pt-0 sm:pl-6">
-                        <div className="space-y-1">
-                            <span className="text-xs font-black text-slate-400 uppercase block tracking-wider">Estructuras Registradas</span>
-                            <span className="text-3xl font-black text-cyan-400 font-mono block mt-1">
-                                {totalDiscontinuidades.toLocaleString()}
-                            </span>
-                            <span className="text-xs text-slate-500 font-semibold block">{periodLabel}</span>
-                        </div>
-                        <div className="p-3 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-xl">
-                            <Layers size={24} />
-                        </div>
-                    </div>
+                <KpiCard
+                    tone="sky"
+                    label="Estructuras Registradas"
+                    value={totalDiscontinuidades.toLocaleString()}
+                    subtitle={periodLabel}
+                    accentValue
+                    icon={<Layers size={22} />}
+                />
 
-                    {/* KPI 3: Metros Totales Mapeados */}
-                    <div className="flex items-center justify-between p-2 border-t lg:border-t-0 lg:border-l border-navy-850 pt-4 lg:pt-0 lg:pl-6">
-                        <div className="space-y-1">
-                            <span className="text-xs font-black text-slate-400 uppercase block tracking-wider">Metros Totales Mapeados</span>
-                            <span className="text-3xl font-black text-cyan-400 font-mono block mt-1">
-                                {totalMetrosMapped.toLocaleString()} <span className="text-xs text-slate-500 font-semibold">m</span>
-                            </span>
-                            <span className="text-xs text-slate-500 font-semibold block">{periodLabel}</span>
-                        </div>
-                        <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl">
-                            <Activity size={24} />
-                        </div>
-                    </div>
+                <KpiCard
+                    tone="emerald"
+                    label="Metros Totales Mapeados"
+                    value={totalMetrosMapped.toLocaleString()}
+                    unit="m"
+                    subtitle={periodLabel}
+                    accentValue
+                    icon={<Activity size={22} />}
+                />
 
-                    {/* KPI 4: Total Inconsistencias con sus 3 categorías */}
-                    <div className="flex flex-col justify-between p-2 border-t sm:border-t-0 lg:border-l border-navy-850 pt-4 lg:pt-0 lg:pl-6">
-                        <div className="flex items-center justify-between">
-                            <div className="space-y-1">
-                                <span className="text-xs font-black text-slate-400 uppercase block tracking-wider">Total Inconsistencias</span>
-                                <span className="text-3xl font-black text-rose-400 font-mono block mt-1">
-                                    {totalInconsistencias.toLocaleString()}
-                                </span>
-                            </div>
-                            <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-xl">
-                                <AlertTriangle size={24} />
-                            </div>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-1.5 mt-3 pt-2 border-t border-navy-800">
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-red-500/15 border border-red-500/30 text-red-400">
+                <KpiCard
+                    tone="rose"
+                    label="Total Inconsistencias"
+                    value={totalInconsistencias.toLocaleString()}
+                    accentValue
+                    icon={<AlertTriangle size={22} />}
+                    footer={
+                        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-500/20">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-red-500/15 border border-red-500/30 text-red-500 dark:text-red-400">
                                 <span>Alertas Críticas:</span>
                                 <span>{totalAlertas.toLocaleString()}</span>
                             </span>
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-orange-500/15 border border-orange-500/30 text-orange-400">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-orange-500/15 border border-orange-500/30 text-orange-600 dark:text-orange-400">
                                 <span>Advertencias:</span>
                                 <span>{totalAdvertencias.toLocaleString()}</span>
                             </span>
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-yellow-500/15 border border-yellow-500/30 text-yellow-400">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-yellow-500/15 border border-yellow-500/30 text-yellow-700 dark:text-yellow-400">
                                 <span>Campos Vacíos:</span>
                                 <span>{totalVacios.toLocaleString()}</span>
                             </span>
                         </div>
-                    </div>
-                </div>
+                    }
+                />
             </div>
         );
     }
@@ -128,45 +108,32 @@ export default function KpiMetrics({
         <div className="space-y-6">
             {/* MONITOR KPIS METRICAS GENERALES */}
             {kpis.familia1 && (
-                <div className="rounded-xl border border-cyan-500/10 bg-navy-900/50 p-5 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-md">
-                    <div className="flex items-center justify-between p-2">
-                        <div className="space-y-1">
-                            <span className="text-xs font-black text-slate-500 uppercase tracking-widest block">Estaciones Evaluadas</span>
-                            <span className="text-3xl font-black text-cyan-400 font-mono block mt-1">
-                                {numCeldasPadre.toLocaleString()}
-                            </span>
-                            <span className="text-xs text-slate-500 font-semibold block">{periodLabel}</span>
-                        </div>
-                        <div className="p-3 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-xl">
-                            <Map size={24} />
-                        </div>
-                    </div>
-
-                    <div className="flex items-center justify-between p-2 border-l border-navy-850 pl-6">
-                        <div className="space-y-1">
-                            <span className="text-xs font-black text-slate-500 uppercase block tracking-wider">Estructuras Registradas</span>
-                            <span className="text-3xl font-black text-cyan-400 font-mono block mt-1">
-                                {totalDiscontinuidades.toLocaleString()}
-                            </span>
-                            <span className="text-xs text-slate-500 font-semibold block">{periodLabel}</span>
-                        </div>
-                        <div className="p-3 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-xl">
-                            <Layers size={24} />
-                        </div>
-                    </div>
-
-                    <div className="flex items-center justify-between p-2 border-l border-navy-850 pl-6">
-                        <div className="space-y-1">
-                            <span className="text-xs font-black text-slate-500 uppercase block tracking-wider">Metros Mapeados Totales</span>
-                            <span className="text-3xl font-black text-cyan-400 font-mono block mt-1">
-                                {totalMetrosMapped.toLocaleString()} <span className="text-xs text-slate-500 font-semibold">m</span>
-                            </span>
-                            <span className="text-xs text-slate-500 font-semibold block">{periodLabel}</span>
-                        </div>
-                        <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl">
-                            <Activity size={24} />
-                        </div>
-                    </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <KpiCard
+                        tone="cyan"
+                        label="Estaciones Evaluadas"
+                        value={numCeldasPadre.toLocaleString()}
+                        subtitle={periodLabel}
+                        accentValue
+                        icon={<Map size={22} />}
+                    />
+                    <KpiCard
+                        tone="sky"
+                        label="Estructuras Registradas"
+                        value={totalDiscontinuidades.toLocaleString()}
+                        subtitle={periodLabel}
+                        accentValue
+                        icon={<Layers size={22} />}
+                    />
+                    <KpiCard
+                        tone="emerald"
+                        label="Metros Mapeados Totales"
+                        value={totalMetrosMapped.toLocaleString()}
+                        unit="m"
+                        subtitle={periodLabel}
+                        accentValue
+                        icon={<Activity size={22} />}
+                    />
                 </div>
             )}
 
@@ -182,50 +149,45 @@ export default function KpiMetrics({
                             </span>
                         </h3>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                            <div className="bg-emerald-500/5 border border-emerald-500/20 p-4 rounded-xl text-center shadow-inner">
-                                <span className="text-xs font-black text-slate-500 uppercase block">Campos OK</span>
-                                <span className="text-2xl font-black text-emerald-500 dark:text-emerald-400 block mt-2 font-mono">{kpis.familia2.total_correctos.toLocaleString()}</span>
-                                <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 block mt-2 bg-emerald-500/15 border border-emerald-500/30 py-0.5 rounded">
-                                    {pctFieldsCorrectos}%
-                                </span>
-                            </div>
-
-                            <button
+                        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <KpiCard
+                                tone="emerald"
+                                layout="compact"
+                                label="Campos OK"
+                                value={kpis.familia2.total_correctos.toLocaleString()}
+                                accentValue
+                                headerRight={`${pctFieldsCorrectos}%`}
+                            />
+                            <KpiCard
+                                tone="yellow"
+                                layout="compact"
+                                label="Campos Vacíos"
+                                value={kpis.familia2.total_vacios.toLocaleString()}
+                                accentValue
+                                headerRight={`${pctFieldsVacios}%`}
+                                active={filterTipo === 'VACIO'}
                                 onClick={() => onFilterTipo('VACIO')}
-                                className={`border p-4 rounded-xl text-center transition-all ${filterTipo === 'VACIO' ? 'bg-yellow-500/15 border-yellow-500' : 'bg-yellow-500/5 border-yellow-500/20 hover:bg-yellow-500/10'
-                                    }`}
-                            >
-                                <span className="text-xs font-black text-slate-500 uppercase block">Campos Vacíos</span>
-                                <span className="text-2xl font-black text-yellow-500 block mt-2 font-mono">{kpis.familia2.total_vacios.toLocaleString()}</span>
-                                <span className="text-xs font-extrabold text-yellow-500 block mt-2 bg-yellow-500/15 border border-yellow-500/30 py-0.5 rounded">
-                                    {pctFieldsVacios}%
-                                </span>
-                            </button>
-
-                            <button
+                            />
+                            <KpiCard
+                                tone="orange"
+                                layout="compact"
+                                label="Advertencias"
+                                value={kpis.familia2.total_advertencias.toLocaleString()}
+                                accentValue
+                                headerRight={`${pctFieldsAdvs}%`}
+                                active={filterTipo === 'ADVERTENCIA'}
                                 onClick={() => onFilterTipo('ADVERTENCIA')}
-                                className={`border p-4 rounded-xl text-center transition-all ${filterTipo === 'ADVERTENCIA' ? 'bg-orange-500/15 border-orange-500' : 'bg-orange-500/5 border-orange-500/20 hover:bg-orange-500/10'
-                                    }`}
-                            >
-                                <span className="text-xs font-black text-slate-500 uppercase block">Advertencias</span>
-                                <span className="text-2xl font-black text-orange-500 block mt-2 font-mono">{kpis.familia2.total_advertencias.toLocaleString()}</span>
-                                <span className="text-xs font-extrabold text-orange-500 block mt-2 bg-orange-500/10 border border-orange-500/20 py-1 rounded">
-                                    {pctFieldsAdvs}%
-                                </span>
-                            </button>
-
-                            <button
+                            />
+                            <KpiCard
+                                tone="rose"
+                                layout="compact"
+                                label="Alertas"
+                                value={kpis.familia2.total_alertas.toLocaleString()}
+                                accentValue
+                                headerRight={`${pctFieldsAlertas}%`}
+                                active={filterTipo === 'ALERTA'}
                                 onClick={() => onFilterTipo('ALERTA')}
-                                className={`border p-4 rounded-xl text-center transition-all ${filterTipo === 'ALERTA' ? 'bg-red-500/15 border-red-500' : 'bg-red-500/5 border-red-500/20 hover:bg-red-500/10'
-                                    }`}
-                            >
-                                <span className="text-xs font-black text-slate-500 uppercase block">Alertas</span>
-                                <span className="text-2xl font-black text-red-500 block mt-2 font-mono">{kpis.familia2.total_alertas.toLocaleString()}</span>
-                                <span className="text-xs font-extrabold text-red-500 block mt-2 bg-red-500/15 border border-red-500/30 py-0.5 rounded">
-                                    {pctFieldsAlertas}%
-                                </span>
-                            </button>
+                            />
                         </div>
                     </div>
                 )}
@@ -240,38 +202,39 @@ export default function KpiMetrics({
                             </span>
                         </h3>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                            <div className="bg-emerald-500/5 border border-emerald-500/20 p-4 rounded-xl text-center">
-                                <span className="text-xs font-black text-slate-500 uppercase block">Filas Correctas</span>
-                                <span className="text-2xl font-black text-emerald-500 dark:text-emerald-400 block mt-2 font-mono">{kpis.familia3.discontinuidades_correctas.toLocaleString()}</span>
-                                <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 block mt-2 bg-emerald-500/15 border border-emerald-500/30 py-0.5 rounded">
-                                    {pctDiscsCorrectas}%
-                                </span>
-                            </div>
-
-                            <div className="bg-yellow-500/5 border border-yellow-500/20 p-4 rounded-xl text-center">
-                                <span className="text-xs font-black text-slate-500 uppercase block">Filas con Vacíos</span>
-                                <span className="text-2xl font-black text-yellow-500 block mt-2 font-mono">{kpis.familia3.discontinuidades_vacios.toLocaleString()}</span>
-                                <span className="text-xs font-extrabold text-yellow-500 block mt-2 bg-yellow-500/15 border border-yellow-500/30 py-0.5 rounded">
-                                    {pctDiscsVacias}%
-                                </span>
-                            </div>
-
-                            <div className="bg-orange-500/5 border border-orange-500/20 p-4 rounded-xl text-center">
-                                <span className="text-xs font-black text-slate-500 uppercase block">Filas con Advs</span>
-                                <span className="text-2xl font-black text-orange-500 block mt-2 font-mono">{kpis.familia3.discontinuidades_advertencias.toLocaleString()}</span>
-                                <span className="text-xs font-extrabold text-orange-500 block mt-2 bg-orange-500/15 border border-orange-500/30 py-0.5 rounded">
-                                    {pctDiscsAdvs}%
-                                </span>
-                            </div>
-
-                            <div className="bg-red-500/5 border border-red-500/20 p-4 rounded-xl text-center">
-                                <span className="text-xs font-black text-slate-500 uppercase block">Filas con Alertas</span>
-                                <span className="text-2xl font-black text-red-500 block mt-2 font-mono">{kpis.familia3.discontinuidades_alertas.toLocaleString()}</span>
-                                <span className="text-xs font-extrabold text-red-500 block mt-2 bg-red-500/15 border border-red-500/30 py-0.5 rounded">
-                                    {pctDiscsAlertas}%
-                                </span>
-                            </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <KpiCard
+                                tone="emerald"
+                                layout="compact"
+                                label="Filas Correctas"
+                                value={kpis.familia3.discontinuidades_correctas.toLocaleString()}
+                                accentValue
+                                headerRight={`${pctDiscsCorrectas}%`}
+                            />
+                            <KpiCard
+                                tone="yellow"
+                                layout="compact"
+                                label="Filas con Vacíos"
+                                value={kpis.familia3.discontinuidades_vacios.toLocaleString()}
+                                accentValue
+                                headerRight={`${pctDiscsVacias}%`}
+                            />
+                            <KpiCard
+                                tone="orange"
+                                layout="compact"
+                                label="Filas con Advs"
+                                value={kpis.familia3.discontinuidades_advertencias.toLocaleString()}
+                                accentValue
+                                headerRight={`${pctDiscsAdvs}%`}
+                            />
+                            <KpiCard
+                                tone="rose"
+                                layout="compact"
+                                label="Filas con Alertas"
+                                value={kpis.familia3.discontinuidades_alertas.toLocaleString()}
+                                accentValue
+                                headerRight={`${pctDiscsAlertas}%`}
+                            />
                         </div>
                     </div>
                 )}

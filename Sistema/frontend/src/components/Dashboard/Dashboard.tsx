@@ -6,6 +6,7 @@ import { getAllKnownCellNames } from '../../utils/cellRegistry';
 import CellFilters, { type AdvancedFiltersState } from './CellFilters';
 import CellTable from './CellTable';
 import PaginationControl from '../Common/PaginationControl';
+import { KpiCard } from '../ui/KpiCard';
 
 export interface WindowSummary {
   name: string;
@@ -164,62 +165,60 @@ export default function Dashboard({
         />
 
         {/* KPIs contextuales */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-          <div className="glass-panel p-5 rounded-xl border border-navy-800 bg-navy-950/20 flex items-center justify-between shadow-lg">
-            <div className="space-y-1">
-              <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Rango activo</span>
-              <span className="text-base font-black text-slate-100 block">{filterLabel}</span>
-              <span className="text-[10px] font-bold text-violet-400 block leading-none">{formatDate(dateObj)}</span>
-            </div>
-            <Calendar size={22} className="text-indigo-500/40" />
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+          <KpiCard
+            tone="violet"
+            label="Rango activo"
+            value={filterLabel}
+            valueClassName="!text-base !font-sans"
+            subtitle={formatDate(dateObj)}
+            icon={<Calendar size={19} />}
+          />
 
-          <div className="glass-panel p-5 rounded-xl border border-navy-800 bg-navy-950/20 flex items-center justify-between shadow-lg">
-            <div className="space-y-1">
-              <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Total Celdas</span>
-              <span className="text-xl font-black text-slate-100 block">{(kpis?.celdas_count || 0).toLocaleString()}</span>
-              <span className="text-[10px] font-bold text-slate-400 block leading-none">{kpiSubset}</span>
-            </div>
-            <LayoutGrid size={22} className="text-indigo-500/40" />
-          </div>
+          <KpiCard
+            tone="cyan"
+            label="Total Celdas"
+            value={(kpis?.celdas_count || 0).toLocaleString()}
+            subtitle={kpiSubset}
+            icon={<LayoutGrid size={19} />}
+          />
 
-          <div className="glass-panel p-5 rounded-xl border border-navy-800 bg-navy-950/20 flex items-center justify-between shadow-lg">
-            <div className="space-y-1">
-              <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Avance Escaneado</span>
-              <span className="text-xl font-black text-slate-100 block">{(kpis?.largo_total_m || 0).toFixed(1)} m</span>
-              <span className="text-[10px] font-bold text-emerald-400 block leading-none">Longitud total</span>
-            </div>
-            <Map size={22} className="text-emerald-500/40 animate-pulse" />
-          </div>
+          <KpiCard
+            tone="emerald"
+            label="Avance Escaneado"
+            value={(kpis?.largo_total_m || 0).toFixed(1)}
+            unit="m"
+            subtitle="Longitud total"
+            accentValue
+            icon={<Map size={19} />}
+          />
 
-          <div className="glass-panel p-5 rounded-xl border border-navy-800 bg-navy-950/20 flex items-center justify-between shadow-lg">
-            <div className="space-y-1">
-              <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">RMR Promedio</span>
-              <span className="text-xl font-black text-indigo-400 block">{kpis?.rmr_76_promedio !== null ? kpis?.rmr_76_promedio?.toFixed(1) : '—'}</span>
-              <span className="text-[10px] font-bold text-indigo-400 block leading-none">RMR 76</span>
-            </div>
-            <TrendingUp size={22} className="text-indigo-400/40" />
-          </div>
+          <KpiCard
+            tone="amber"
+            label="RMR 76 Promedio"
+            value={kpis?.rmr_76_promedio !== null ? kpis?.rmr_76_promedio?.toFixed(1) : '—'}
+            subtitle="Bieniawski '76"
+            accentValue
+            icon={<TrendingUp size={19} />}
+          />
 
-          <div className="glass-panel p-5 rounded-xl border border-navy-800 bg-navy-950/20 flex items-center justify-between shadow-lg">
-            <div className="space-y-1">
-              <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">RMR Promedio</span>
-              <span className="text-xl font-black text-indigo-400 block">{kpis?.rmr_89_promedio !== null ? kpis?.rmr_89_promedio?.toFixed(1) : '—'}</span>
-              <span className="text-[10px] font-bold text-indigo-400 block leading-none">RMR 89</span>
-            </div>
-            <TrendingUp size={22} className="text-indigo-400/40" />
-          </div>
+          <KpiCard
+            tone="indigo"
+            label="RMR 89 Promedio"
+            value={kpis?.rmr_89_promedio !== null ? kpis?.rmr_89_promedio?.toFixed(1) : '—'}
+            subtitle="Bieniawski '89"
+            accentValue
+            icon={<TrendingUp size={19} />}
+          />
 
-          <div className="glass-panel p-5 rounded-xl border border-navy-800 bg-navy-950/20 flex items-center justify-between shadow-lg">
-            <div className="space-y-1">
-              <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Último Mapeador</span>
-              <span className="text-base font-black text-slate-200 block truncate max-w-[130px]">
-                {kpis?.mapeador_mas_reciente || 'N/A'}
-              </span>
-              <span className="text-[10px] font-bold text-slate-400 block leading-none">Responsable más reciente</span>
-            </div>
-            <User size={22} className="text-indigo-500/40" />
-          </div>
+          <KpiCard
+            tone="sky"
+            label="Último Mapeador"
+            value={kpis?.mapeador_mas_reciente || 'N/A'}
+            valueClassName="!text-base !font-sans"
+            subtitle="Responsable más reciente"
+            icon={<User size={19} />}
+          />
         </div>
 
         {/* Tabla de Celdas y Paginación */}

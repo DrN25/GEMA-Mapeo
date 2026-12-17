@@ -24,6 +24,7 @@ import {
   type PltZonaBucket,
 } from './pltApi';
 import { PltLithoBadge } from './PltLithoBadge';
+import { KpiCard, KpiHeroCard } from '../../components/ui/KpiCard';
 
 interface PltResumenTabProps {
   apiBase: string;
@@ -571,37 +572,25 @@ export default function PltResumenTab({
       )}
 
       {/* Hero Card clickable -> Explorador Global */}
-      <button
-        type="button"
+      <KpiHeroCard
+        tone="violet"
         onClick={() => onExplore(basePreset)}
-        className="glass-panel group flex w-full flex-wrap items-center justify-between gap-4 rounded-xl border border-navy-800 border-l-4 border-l-violet-500 px-4 py-4 text-left transition-colors hover:border-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 sm:px-6"
-      >
-        <span className="flex items-center gap-3 sm:gap-4">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-violet-500/15 text-violet-700 dark:text-violet-200">
-            <Database size={23} aria-hidden="true" />
-          </span>
-          <span>
-            <span className="block text-base font-black leading-tight text-slate-100 sm:text-lg">
-              Total de ensayos
-            </span>
-            <span className="mt-1 block text-xs font-medium text-slate-400">
-              {loading
-                ? 'Cargando resumen…'
-                : `${data?.cobertura.campanas ?? 0} campañas · ${fmtInt.format(data?.cobertura.ventanas ?? 0)} ventanas vinculadas`}
-            </span>
-          </span>
-        </span>
-        <span className="flex items-center gap-2">
-          <strong className="text-lg font-black tabular-nums text-slate-100 sm:text-xl">
-            {data ? fmtInt.format(totalAll) : '—'}
-          </strong>
+        icon={<Database size={22} aria-hidden="true" />}
+        title="Total de ensayos"
+        subtitle={
+          loading
+            ? 'Cargando resumen…'
+            : `${data?.cobertura.campanas ?? 0} campañas · ${fmtInt.format(data?.cobertura.ventanas ?? 0)} ventanas vinculadas`
+        }
+        value={data ? fmtInt.format(totalAll) : '—'}
+        trailing={
           <ChevronRight
             size={19}
-            className="text-slate-400 transition-transform group-hover:translate-x-0.5"
+            className="gema-kpi-sub transition-transform group-hover:translate-x-0.5"
             aria-hidden="true"
           />
-        </span>
-      </button>
+        }
+      />
 
       {/* Fila de 6 KPIs clave con estructura tipo AssayTypeCards */}
       <div className="space-y-3">
@@ -621,233 +610,225 @@ export default function PltResumenTab({
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
           {/* 1. Is(50) Promedio + locator min..max */}
-          <article className="glass-panel flex min-h-36 flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-4 text-left">
-            <span className="flex w-full items-center justify-between gap-2">
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-sky-700 px-2 py-1.5 text-xs font-extrabold text-white">
-                <Activity size={14} aria-hidden="true" /> Is(50)
-              </span>
-              <span className="font-mono text-xs font-bold text-slate-400">MPa</span>
-            </span>
-            <span className="block">
-              <span className="block font-mono text-2xl font-black leading-tight text-slate-100">
-                {data?.metricas_tipo_m.is50_prom != null ? data.metricas_tipo_m.is50_prom.toFixed(2) : '—'}
-              </span>
-              <span className="mt-1 block text-[13px] font-bold leading-snug text-slate-200">
-                Is(50) promedio
-              </span>
-              <span className="mt-0.5 block text-[11px] text-slate-400">
-                Factor K prom.: {data?.metricas_tipo_m.factor_k_prom ?? '—'}
-              </span>
-            </span>
-            <RangeLocatorBar
-              min={data?.metricas_tipo_m.is50_min}
-              max={data?.metricas_tipo_m.is50_max}
-              avg={data?.metricas_tipo_m.is50_prom}
-              accentBar="bg-sky-600 dark:bg-sky-500"
-              accentPin="bg-sky-500 dark:bg-sky-300"
-              decimals={2}
-            />
-          </article>
+          <KpiCard
+            tone="sky"
+            layout="stack"
+            className="min-h-36"
+            icon={<Activity size={13} aria-hidden="true" />}
+            badgeLabel="Is(50)"
+            label="Is(50) promedio"
+            headerRight="MPa"
+            value={data?.metricas_tipo_m.is50_prom != null ? data.metricas_tipo_m.is50_prom.toFixed(2) : '—'}
+            subtitle={
+              <>
+                <span className="block font-bold text-slate-200">Is(50) promedio</span>
+                <span className="block text-[11px] opacity-85">
+                  Factor K prom.: {data?.metricas_tipo_m.factor_k_prom ?? '—'}
+                </span>
+              </>
+            }
+            footer={
+              <RangeLocatorBar
+                min={data?.metricas_tipo_m.is50_min}
+                max={data?.metricas_tipo_m.is50_max}
+                avg={data?.metricas_tipo_m.is50_prom}
+                accentBar="bg-sky-600 dark:bg-sky-500"
+                accentPin="bg-sky-500 dark:bg-sky-300"
+                decimals={2}
+              />
+            }
+          />
 
           {/* 2. UCS Promedio + locator min..max */}
-          <article className="glass-panel flex min-h-36 flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-4 text-left">
-            <span className="flex w-full items-center justify-between gap-2">
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-700 px-2 py-1.5 text-xs font-extrabold text-white">
-                <Gauge size={14} aria-hidden="true" /> UCS
-              </span>
-              <span className="font-mono text-xs font-bold text-slate-400">
-                {data?.metricas_tipo_m.ucs_cv != null ? `CV ${data.metricas_tipo_m.ucs_cv}%` : 'MPa'}
-              </span>
-            </span>
-            <span className="block">
-              <span className="block font-mono text-2xl font-black leading-tight text-slate-100">
-                {data?.metricas_tipo_m.ucs_prom != null ? data.metricas_tipo_m.ucs_prom.toFixed(1) : '—'}
-              </span>
-              <span className="mt-1 block text-[13px] font-bold leading-snug text-slate-200">
-                UCS promedio (M)
-              </span>
-              <span className="mt-0.5 block text-[11px] text-slate-400">
-                Mediana: {data?.metricas_tipo_m.ucs_mediana ?? '—'} MPa
-              </span>
-            </span>
-            <RangeLocatorBar
-              min={data?.metricas_tipo_m.ucs_min}
-              max={data?.metricas_tipo_m.ucs_max}
-              avg={data?.metricas_tipo_m.ucs_prom}
-              accentBar="bg-amber-600 dark:bg-amber-500"
-              accentPin="bg-amber-500 dark:bg-amber-300"
-              decimals={0}
-            />
-          </article>
+          <KpiCard
+            tone="amber"
+            layout="stack"
+            className="min-h-36"
+            icon={<Gauge size={13} aria-hidden="true" />}
+            badgeLabel="UCS"
+            label="UCS promedio (M)"
+            headerRight={data?.metricas_tipo_m.ucs_cv != null ? `CV ${data.metricas_tipo_m.ucs_cv}%` : 'MPa'}
+            value={data?.metricas_tipo_m.ucs_prom != null ? data.metricas_tipo_m.ucs_prom.toFixed(1) : '—'}
+            subtitle={
+              <>
+                <span className="block font-bold text-slate-200">UCS promedio (M)</span>
+                <span className="block text-[11px] opacity-85">
+                  Mediana: {data?.metricas_tipo_m.ucs_mediana ?? '—'} MPa
+                </span>
+              </>
+            }
+            footer={
+              <RangeLocatorBar
+                min={data?.metricas_tipo_m.ucs_min}
+                max={data?.metricas_tipo_m.ucs_max}
+                avg={data?.metricas_tipo_m.ucs_prom}
+                accentBar="bg-amber-600 dark:bg-amber-500"
+                accentPin="bg-amber-500 dark:bg-amber-300"
+                decimals={0}
+              />
+            }
+          />
 
           {/* 3. ISRM Predominante + espectro R0..R6 */}
-          <button
-            type="button"
+          <KpiCard
+            tone="emerald"
+            layout="stack"
+            className="min-h-36"
             onClick={() => focusChartSection('isrm')}
             title="Enfocar gráfico de clases ISRM"
-            className="glass-panel group flex min-h-36 cursor-pointer flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-4 text-left transition-all hover:border-emerald-500/40 hover:bg-navy-900/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 active:scale-[0.98]"
-          >
-            <span className="flex w-full items-center justify-between gap-2">
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-emerald-700 px-2 py-1.5 text-xs font-extrabold text-white">
-                <Shield size={14} aria-hidden="true" /> ISRM
+            icon={<Shield size={13} aria-hidden="true" />}
+            badgeLabel="ISRM"
+            label="Resistencia predominante"
+            headerRight={isrmPred ? `${isrmPred.pct}%` : '—'}
+            value={isrmPred ? isrmPred.indice : '—'}
+            subtitle={
+              <>
+                <span className="block font-bold text-slate-200">Resistencia predominante</span>
+                <span className="block text-[11px] opacity-85">
+                  {isrmPred ? `${isrmPred.denominacion} · ${fmtInt.format(isrmPred.ensayos)}` : 'Sin datos'}
+                </span>
+              </>
+            }
+            footer={
+              <span className="block w-full">
+                <span className="gema-kpi-track flex h-1.5 w-full overflow-hidden rounded-full" aria-hidden="true">
+                  {(data?.por_isrm ?? [])
+                    .filter((b) => b.indice !== 'Suelo')
+                    .map((b) => {
+                      const share = totalM > 0 ? (b.ensayos / totalM) * 100 : 0;
+                      if (share <= 0) return null;
+                      const palette = ISRM_PALETTE[b.indice] || ISRM_PALETTE['Sin clase'];
+                      return (
+                        <span
+                          key={b.indice}
+                          className={`h-full ${palette.bar}`}
+                          style={{ width: `${share}%` }}
+                        />
+                      );
+                    })}
+                </span>
+                <span className="gema-kpi-sub mt-1 flex items-center justify-between font-mono text-[10px]">
+                  <span>R0</span>
+                  <span>R3</span>
+                  <span>R6</span>
+                </span>
               </span>
-              <span className="font-mono text-xs font-bold text-slate-400">
-                {isrmPred ? `${isrmPred.pct}%` : '—'}
-              </span>
-            </span>
-            <span className="block">
-              <span className="block font-mono text-2xl font-black leading-tight text-slate-100">
-                {isrmPred ? isrmPred.indice : '—'}
-              </span>
-              <span className="mt-1 block text-[13px] font-bold leading-snug text-slate-200">
-                Resistencia predominante
-              </span>
-              <span className="mt-0.5 block text-[11px] text-slate-400">
-                {isrmPred ? `${isrmPred.denominacion} · ${fmtInt.format(isrmPred.ensayos)}` : 'Sin datos'}
-              </span>
-            </span>
-            <span className="block w-full">
-              <span className="flex h-1.5 w-full overflow-hidden rounded-full bg-navy-900" aria-hidden="true">
-                {(data?.por_isrm ?? [])
-                  .filter((b) => b.indice !== 'Suelo')
-                  .map((b) => {
-                    const share = totalM > 0 ? (b.ensayos / totalM) * 100 : 0;
-                    if (share <= 0) return null;
-                    const palette = ISRM_PALETTE[b.indice] || ISRM_PALETTE['Sin clase'];
+            }
+          />
+
+          {/* 4. Unidad Litológica Predominante */}
+          <KpiCard
+            tone="rose"
+            layout="stack"
+            className="min-h-36"
+            onClick={() => focusChartSection('unit')}
+            title="Enfocar gráfico de tipo litológico"
+            icon={<Pickaxe size={13} aria-hidden="true" />}
+            badgeLabel="ROCA"
+            label="Unidad predominante"
+            headerRight={unitPred ? `${unitPred.pct}%` : '—'}
+            value={unitPred ? unitPred.grupo : '—'}
+            valueClassName="!text-lg tracking-tight"
+            subtitle={
+              <>
+                <span className="block font-bold text-slate-200">Unidad predominante</span>
+                <span className="mt-0.5 flex items-center gap-1.5 text-[11px]">
+                  {unitPred?.lito_top ? (
+                    <>
+                      <PltLithoBadge code={unitPred.lito_top} proyecto={proyecto} grupo={unitPred.grupo} size="xs" />
+                      <span>· {fmtInt.format(unitPred.ensayos)}</span>
+                    </>
+                  ) : (
+                    'Sin clasificar'
+                  )}
+                </span>
+              </>
+            }
+            footer={
+              <span className="block w-full">
+                <span className="gema-kpi-track flex h-1.5 w-full overflow-hidden rounded-full" aria-hidden="true">
+                  {unitsList.map((u) => {
+                    const pal = LITHOLOGY_UNIT_PALETTE[u.grupo];
                     return (
                       <span
-                        key={b.indice}
-                        className={`h-full ${palette.bar}`}
-                        style={{ width: `${share}%` }}
+                        key={u.grupo}
+                        className={`h-full ${pal?.bar ?? 'bg-slate-500'}`}
+                        style={{ width: `${u.pct}%` }}
                       />
                     );
                   })}
+                </span>
+                <span className="gema-kpi-sub mt-1 block truncate font-mono text-[10px]">
+                  {unitsList.slice(0, 3).map((u) => `${u.grupo.slice(0, 4)} ${u.pct}%`).join(' · ')}
+                </span>
               </span>
-              <span className="mt-1 flex items-center justify-between font-mono text-[10px] text-slate-400">
-                <span>R0</span>
-                <span>R3</span>
-                <span>R6</span>
-              </span>
-            </span>
-          </button>
-
-          {/* 4. Unidad Litológica Predominante + composición con colores Logueo */}
-          <button
-            type="button"
-            onClick={() => focusChartSection('unit')}
-            title="Enfocar gráfico de tipo litológico"
-            className="glass-panel group flex min-h-36 cursor-pointer flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-4 text-left transition-all hover:border-rose-500/40 hover:bg-navy-900/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 active:scale-[0.98]"
-          >
-            <span className="flex w-full items-center justify-between gap-2">
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-rose-700 px-2 py-1.5 text-xs font-extrabold text-white">
-                <Pickaxe size={14} aria-hidden="true" /> ROCA
-              </span>
-              <span className="font-mono text-xs font-bold text-slate-400">
-                {unitPred ? `${unitPred.pct}%` : '—'}
-              </span>
-            </span>
-            <span className="block">
-              <span className="block truncate font-mono text-lg font-black leading-tight tracking-tight text-slate-100">
-                {unitPred ? unitPred.grupo : '—'}
-              </span>
-              <span className="mt-1 block text-[13px] font-bold leading-snug text-slate-200">
-                Unidad predominante
-              </span>
-              <span className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-400">
-                {unitPred?.lito_top ? (
-                  <>
-                    <PltLithoBadge code={unitPred.lito_top} proyecto={proyecto} grupo={unitPred.grupo} size="xs" />
-                    <span>· {fmtInt.format(unitPred.ensayos)}</span>
-                  </>
-                ) : (
-                  'Sin clasificar'
-                )}
-              </span>
-            </span>
-            <span className="block w-full">
-              <span className="flex h-1.5 w-full overflow-hidden rounded-full bg-navy-900" aria-hidden="true">
-                {unitsList.map((u) => {
-                  const pal = LITHOLOGY_UNIT_PALETTE[u.grupo];
-                  return (
-                    <span
-                      key={u.grupo}
-                      className={`h-full ${pal?.bar ?? 'bg-slate-500'}`}
-                      style={{ width: `${u.pct}%` }}
-                    />
-                  );
-                })}
-              </span>
-              <span className="mt-1 block truncate font-mono text-[10px] text-slate-400">
-                {unitsList.slice(0, 3).map((u) => `${u.grupo.slice(0, 4)} ${u.pct}%`).join(' · ')}
-              </span>
-            </span>
-          </button>
+            }
+          />
 
           {/* 5. Ancho W Promedio + locator min..max */}
-          <article className="glass-panel flex min-h-36 flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-4 text-left">
-            <span className="flex w-full items-center justify-between gap-2">
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-cyan-800 px-2 py-1.5 text-xs font-extrabold text-white">
-                <Ruler size={14} aria-hidden="true" /> ANCHO W
-              </span>
-              <span className="font-mono text-xs font-bold text-slate-400">cm</span>
-            </span>
-            <span className="block">
-              <span className="block font-mono text-2xl font-black leading-tight text-slate-100">
-                {data?.geometria?.w_prom != null ? data.geometria.w_prom.toFixed(2) : '—'}
-              </span>
-              <span className="mt-1 block text-[13px] font-bold leading-snug text-slate-200">
-                Ancho W promedio
-              </span>
-              <span className="mt-0.5 block text-[11px] text-slate-400">
-                Espesor D prom.: {data?.geometria?.d_prom != null ? `${data.geometria.d_prom.toFixed(2)} cm` : '—'}
-              </span>
-            </span>
-            <RangeLocatorBar
-              min={data?.geometria?.w_min}
-              max={data?.geometria?.w_max}
-              avg={data?.geometria?.w_prom}
-              accentBar="bg-cyan-700 dark:bg-cyan-500"
-              accentPin="bg-cyan-600 dark:bg-cyan-300"
-              decimals={1}
-            />
-          </article>
+          <KpiCard
+            tone="cyan"
+            layout="stack"
+            className="min-h-36"
+            icon={<Ruler size={13} aria-hidden="true" />}
+            badgeLabel="ANCHO W"
+            label="Ancho W promedio"
+            headerRight="cm"
+            value={data?.geometria?.w_prom != null ? data.geometria.w_prom.toFixed(2) : '—'}
+            subtitle={
+              <>
+                <span className="block font-bold text-slate-200">Ancho W promedio</span>
+                <span className="block text-[11px] opacity-85">
+                  Espesor D prom.: {data?.geometria?.d_prom != null ? `${data.geometria.d_prom.toFixed(2)} cm` : '—'}
+                </span>
+              </>
+            }
+            footer={
+              <RangeLocatorBar
+                min={data?.geometria?.w_min}
+                max={data?.geometria?.w_max}
+                avg={data?.geometria?.w_prom}
+                accentBar="bg-cyan-700 dark:bg-cyan-500"
+                accentPin="bg-cyan-600 dark:bg-cyan-300"
+                decimals={1}
+              />
+            }
+          />
 
           {/* 6. Cobertura de Ventanas + Sectores */}
-          <button
-            type="button"
+          <KpiCard
+            tone="violet"
+            layout="stack"
+            className="min-h-36"
             onClick={() => onExplore(basePreset)}
-            className="glass-panel group flex min-h-36 cursor-pointer flex-col justify-between gap-2 rounded-xl border border-navy-800 bg-navy-950/25 p-4 text-left transition-all hover:border-violet-500/40 hover:bg-navy-900/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 active:scale-[0.98]"
-          >
-            <span className="flex w-full items-center justify-between gap-2">
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-violet-700 px-2 py-1.5 text-xs font-extrabold text-white">
-                <MapPin size={14} aria-hidden="true" /> COBERTURA
+            icon={<MapPin size={13} aria-hidden="true" />}
+            badgeLabel="COBERTURA"
+            label="Ventanas con PLT"
+            headerRight={`${pctVinculado}%`}
+            value={data ? fmtInt.format(data.cobertura.ventanas ?? 0) : '—'}
+            subtitle={
+              <>
+                <span className="block font-bold text-slate-200">Ventanas con PLT</span>
+                <span className="block text-[11px] opacity-85">
+                  {data?.cobertura.sectores ?? 0} sectores · {data?.cobertura.litologias ?? 0} litologías
+                </span>
+              </>
+            }
+            footer={
+              <span className="block w-full">
+                <span className="gema-kpi-track block h-1.5 w-full overflow-hidden rounded-full" aria-hidden="true">
+                  <span
+                    className="gema-kpi-fill block h-full rounded-full transition-all duration-500"
+                    style={{ width: `${Math.min(100, pctVinculado)}%` }}
+                  />
+                </span>
+                <span className="gema-kpi-sub mt-1 flex items-center justify-between font-mono text-[10px]">
+                  <span>{fmtInt.format(vinculados)} vinc.</span>
+                  <span>{fmtInt.format(Math.max(0, totalAll - vinculados))} s/v</span>
+                </span>
               </span>
-              <span className="font-mono text-xs font-bold text-slate-400">{pctVinculado}%</span>
-            </span>
-            <span className="block">
-              <span className="block font-mono text-2xl font-black leading-tight text-slate-100">
-                {data ? fmtInt.format(data.cobertura.ventanas ?? 0) : '—'}
-              </span>
-              <span className="mt-1 block text-[13px] font-bold leading-snug text-slate-200">
-                Ventanas con PLT
-              </span>
-              <span className="mt-0.5 block text-[11px] text-slate-400">
-                {data?.cobertura.sectores ?? 0} sectores · {data?.cobertura.litologias ?? 0} litologías
-              </span>
-            </span>
-            <span className="block w-full">
-              <span className="block h-1.5 w-full overflow-hidden rounded-full bg-navy-900" aria-hidden="true">
-                <span
-                  className="block h-full rounded-full bg-violet-600 transition-all duration-500 dark:bg-violet-400"
-                  style={{ width: `${Math.min(100, pctVinculado)}%` }}
-                />
-              </span>
-              <span className="mt-1 flex items-center justify-between font-mono text-[10px] text-slate-400">
-                <span>{fmtInt.format(vinculados)} vinc.</span>
-                <span>{fmtInt.format(Math.max(0, totalAll - vinculados))} s/v</span>
-              </span>
-            </span>
-          </button>
+            }
+          />
         </div>
       </div>
 
