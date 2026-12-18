@@ -24,6 +24,7 @@ from app import models, schemas as s
 from app.auth.dependencies import require_role
 from app.core.audit import apply_audit
 from app.core.catalogs import LITHOLOGY_CLASSIFICATION
+from app.core.catalog_cache import get_cached_catalog, set_if_changed
 from app.database import get_db
 
 router = APIRouter()
@@ -125,24 +126,30 @@ def _normalize_grupo_lito(raw: Optional[str], lito_code: Optional[str] = None) -
 
 def _load_factor_k_catalog(db: Session) -> Dict[int, Tuple[Optional[str], Optional[float]]]:
     """Lee cat.FactorK_PLT si existe en la BD (tolera SQLite en tests unitarios)."""
-    try:
-        rows = db.execute(text("SELECT FactorK_ID, UnidadGeotecnica, FactorK, Lito1 FROM cat.FactorK_PLT")).all()
-        out: Dict[int, Tuple[Optional[str], Optional[float]]] = {}
-        for fk_id, ug, val, lito1 in rows:
-            if fk_id is not None:
-                out[int(fk_id)] = (_normalize_grupo_lito(ug, lito1), float(val) if val is not None else None)
-        return out
-    except SQLAlchemyError:
-        return {}
+    def _loader():
+        try:
+            rows = db.execute(text("SELECT FactorK_ID, UnidadGeotecnica, FactorK, Lito1 FROM cat.FactorK_PLT")).all()
+            out: Dict[int, Tuple[Optional[str], Optional[float]]] = {}
+            for fk_id, ug, val, lito1 in rows:
+                if fk_id is not None:
+                    out[int(fk_id)] = (_normalize_grupo_lito(ug, lito1), float(val) if val is not None else None)
+            return out
+        except SQLAlchemyError:
+            return {}
+
+    return get_cached_catalog(db, "plt_factor_k_catalog", _loader)
 
 
 def _load_res_isrm_catalog(db: Session) -> Dict[int, str]:
     """Lee cat.ResistenciaISRM si existe en la BD (tolera SQLite en tests unitarios)."""
-    try:
-        rows = db.execute(text("SELECT ResistenciaISRM_ID, Codigo FROM cat.ResistenciaISRM")).all()
-        return {int(rid): str(cod).strip() for rid, cod in rows if rid is not None and cod}
-    except SQLAlchemyError:
-        return dict(_ISRM_ID_TO_CODE)
+    def _loader():
+        try:
+            rows = db.execute(text("SELECT ResistenciaISRM_ID, Codigo FROM cat.ResistenciaISRM")).all()
+            return {int(rid): str(cod).strip() for rid, cod in rows if rid is not None and cod}
+        except SQLAlchemyError:
+            return dict(_ISRM_ID_TO_CODE)
+
+    return get_cached_catalog(db, "plt_res_isrm_catalog", _loader)
 
 
 def _parse_bool_validation(val: Any) -> Optional[bool]:
@@ -273,36 +280,51 @@ def _serialize_plt_rows(sql_rows: List[Any], db: Session) -> List[s.EnsayoPLTSav
                 if isinstance(v_sec_id, int):
                     sector_ids.add(v_sec_id)
 
-    lito_map: Dict[int, str] = {}
-    if lito_ids:
-        for chunk in _iter_chunks(lito_ids):
-            for lid, code in _extract_id_label_pairs(
-                db.query(models.Litologia.litologia_id, models.Litologia.codigo)
-                .filter(models.Litologia.litologia_id.in_(chunk))
-                .all()
-            ):
-                lito_map[lid] = code
+    lito_map: Dict[int, str] = (
+        get_cached_catalog(
+            db,
+            "rev:litologias",
+            lambda: {
+                lid: code
+                for lid, code in _extract_id_label_pairs(
+                    db.query(models.Litologia.litologia_id, models.Litologia.codigo).all()
+                )
+            },
+        )
+        if lito_ids
+        else {}
+    )
 
-    sector_map: Dict[int, Tuple[str, Optional[str]]] = {}
-    if sector_ids:
-        for chunk in _iter_chunks(sector_ids):
-            for sid, code, s_proy in (
-                db.query(models.SectorGeotecnico.sector_id, models.SectorGeotecnico.codigo, models.SectorGeotecnico.proyecto)
-                .filter(models.SectorGeotecnico.sector_id.in_(chunk))
-                .all()
-            ):
-                if isinstance(sid, int):
-                    sector_map[sid] = (code, s_proy)
+    sector_map: Dict[int, Tuple[str, Optional[str]]] = (
+        get_cached_catalog(
+            db,
+            "plt_sector_map",
+            lambda: {
+                sid: (code, s_proy)
+                for sid, code, s_proy in (
+                    db.query(models.SectorGeotecnico.sector_id, models.SectorGeotecnico.codigo, models.SectorGeotecnico.proyecto).all()
+                )
+                if isinstance(sid, int)
+            },
+        )
+        if sector_ids
+        else {}
+    )
 
-    campana_map: Dict[int, str] = {}
-    if campana_ids:
-        for chunk in _iter_chunks(campana_ids):
-            for cid, nombre in _extract_id_label_pairs(
-                db.query(models.Campania.campania_id, models.Campania.nombre)
-                .filter(models.Campania.campania_id.in_(chunk))
-                .all()
-            ):
-                campana_map[cid] = str(_extract_year_label(nombre, cid))
+    campana_map: Dict[int, str] = (
+        get_cached_catalog(
+            db,
+            "plt_campana_map",
+            lambda: {
+                cid: str(_extract_year_label(nombre, cid))
+                for cid, nombre in _extract_id_label_pairs(
+                    db.query(models.Campania.campania_id, models.Campania.nombre).all()
+                )
+            },
+        )
+        if campana_ids
+        else {}
+    )
 
     fk_catalog = _load_factor_k_catalog(db)
     isrm_id_catalog = _load_res_isrm_catalog(db)
@@ -1232,18 +1254,36 @@ def save_ensayos_plt(
         v_objs = db.query(models.Ventana).filter(models.Ventana.codigo_celda.in_(affected_celdas)).all()
         ventana_map = {v.codigo_celda: v.ventana_id for v in v_objs}
 
-    existing_db_rows = []
-    for celda_clean in affected_celdas:
-        q = db.query(models.EnsayoPLT).filter(
-            models.EnsayoPLT.origen_plt == "IRREGULAR",
-            _build_cell_clause(db, celda_clean),
+    existing_db_rows: List[models.EnsayoPLT] = []
+    if affected_celdas:
+        cell_clauses = [_build_cell_clause(db, c) for c in affected_celdas]
+        existing_db_rows = (
+            db.query(models.EnsayoPLT)
+            .filter(
+                models.EnsayoPLT.origen_plt == "IRREGULAR",
+                or_(*cell_clauses),
+            )
+            .all()
         )
-        existing_db_rows.extend(q.all())
+
+    existing_by_id: Dict[int, models.EnsayoPLT] = {
+        r.ensayo_plt_id: r for r in existing_db_rows if r.ensayo_plt_id is not None
+    }
+    extra_ids = [
+        d.id
+        for d in data
+        if d.id and isinstance(d.id, int) and d.id < 1000000000 and d.id not in existing_by_id
+    ]
+    if extra_ids:
+        for chunk in _iter_chunks(extra_ids):
+            for row in db.query(models.EnsayoPLT).filter(models.EnsayoPLT.ensayo_plt_id.in_(chunk)).all():
+                existing_by_id[row.ensayo_plt_id] = row
 
     from app.routers.ventanas import GEMACatalogResolver
 
     resolver = GEMACatalogResolver(db)
     processed_rows = []
+    added_new = False
 
     for d in data:
         celda_clean = d.celda_mapeo.strip().upper() if d.celda_mapeo and d.celda_mapeo.strip() else ""
@@ -1274,7 +1314,7 @@ def save_ensayos_plt(
 
         sql_row = None
         if d.id and isinstance(d.id, int) and d.id < 1000000000:
-            sql_row = db.query(models.EnsayoPLT).filter_by(ensayo_plt_id=d.id).first()
+            sql_row = existing_by_id.get(d.id)
 
         dir_id = _resolve_direccion_id(d.direccion_rotura)
         frac_id = _resolve_tipo_fractura_id(d.tipo_fractura)
@@ -1282,6 +1322,12 @@ def save_ensayos_plt(
         is_valid_l = _parse_bool_validation(d.muestra_valida_longitud)
         is_valid_w = _parse_bool_validation(d.muestra_valida_ancho)
         ejecutado_val = d.ejecutado_por.strip() if d.ejecutado_por and str(d.ejecutado_por).strip() else None
+        zona_val = d.zona_mapeo if d.zona_mapeo and str(d.zona_mapeo).strip() else None
+        isrm_val = d.resistencia_isrm or d.denominacion_isrm or None
+        obs_val = d.observaciones if d.observaciones and str(d.observaciones).strip() else None
+        nro_m_val = d.muestra if d.muestra and str(d.muestra).strip() else None
+        tipo_lito_val = d.tipo_litologico if d.tipo_litologico and str(d.tipo_litologico).strip() else None
+        nivel_val = str(d.nivel).strip() if d.nivel is not None and str(d.nivel).strip() else None
 
         if not sql_row:
             sql_row = models.EnsayoPLT(
@@ -1298,7 +1344,7 @@ def save_ensayos_plt(
                 factor_k_valor=d.factor_conversion_k,
                 fecha_ensayo=d.fecha_ensayo,
                 ejecucion_ensayo=ejecutado_val,
-                zona_muestreo=d.zona_mapeo if d.zona_mapeo and str(d.zona_mapeo).strip() else None,
+                zona_muestreo=zona_val,
                 coordenada_este=d.este,
                 coordenada_norte=d.norte,
                 elevacion=d.elevacion,
@@ -1315,56 +1361,60 @@ def save_ensayos_plt(
                 is_mpa=d.is_mpa,
                 is50_mpa=d.is_50,
                 ucs_mpa=d.ucs,
-                denominacion_isrm=d.resistencia_isrm or d.denominacion_isrm or None,
-                observaciones=d.observaciones if d.observaciones and str(d.observaciones).strip() else None,
+                denominacion_isrm=isrm_val,
+                observaciones=obs_val,
                 origen_plt="IRREGULAR",
-                nro_muestra=d.muestra if d.muestra and str(d.muestra).strip() else None,
-                tipo_litologico=d.tipo_litologico if d.tipo_litologico and str(d.tipo_litologico).strip() else None,
-                nivel=str(d.nivel).strip() if d.nivel is not None and str(d.nivel).strip() else None,
+                nro_muestra=nro_m_val,
+                tipo_litologico=tipo_lito_val,
+                nivel=nivel_val,
             )
             apply_audit(sql_row, current_user, is_new=True)
             db.add(sql_row)
+            added_new = True
         else:
-            apply_audit(sql_row, current_user, is_new=False)
-            sql_row.codigo_muestra = codigo_m
-            sql_row.campania_id = campania_id
-            sql_row.litologia1_id = lito1_id
-            sql_row.litologia2_id = lito2_id
-            sql_row.litologia3_id = lito3_id
-            sql_row.sector_geotecnico_id = sector_id
-            sql_row.ventana_id = v_id
-            sql_row.direccion_id = dir_id
-            sql_row.tipo_fractura_id = frac_id
-            sql_row.factor_k_valor = d.factor_conversion_k
-            sql_row.fecha_ensayo = d.fecha_ensayo
-            sql_row.ejecucion_ensayo = ejecutado_val
-            sql_row.zona_muestreo = d.zona_mapeo if d.zona_mapeo and str(d.zona_mapeo).strip() else None
-            sql_row.coordenada_este = d.este
-            sql_row.coordenada_norte = d.norte
-            sql_row.elevacion = d.elevacion
-            sql_row.espesor_d_cm = d.espesor_d
-            sql_row.longitud_l_cm = d.longitud_l
-            sql_row.ancho_w1_cm = d.ancho_w1
-            sql_row.ancho_w2_cm = d.ancho_w2
-            sql_row.ancho_w_cm = d.ancho_w
-            sql_row.muestra_valida_long = is_valid_l
-            sql_row.muestra_valida_ancho = is_valid_w
-            sql_row.fuerza_p_kn = d.fuerza_p
-            sql_row.diametro_equiv_cm = d.diametro_equivalente
-            sql_row.factor_f = d.f
-            sql_row.is_mpa = d.is_mpa
-            sql_row.is50_mpa = d.is_50
-            sql_row.ucs_mpa = d.ucs
-            sql_row.denominacion_isrm = d.resistencia_isrm or d.denominacion_isrm or None
-            sql_row.observaciones = d.observaciones if d.observaciones and str(d.observaciones).strip() else None
-            sql_row.nro_muestra = d.muestra if d.muestra and str(d.muestra).strip() else None
-            sql_row.tipo_litologico = d.tipo_litologico if d.tipo_litologico and str(d.tipo_litologico).strip() else None
-            sql_row.nivel = str(d.nivel).strip() if d.nivel is not None and str(d.nivel).strip() else None
+            row_changed = False
+            row_changed |= set_if_changed(sql_row, "codigo_muestra", codigo_m)
+            row_changed |= set_if_changed(sql_row, "campania_id", campania_id)
+            row_changed |= set_if_changed(sql_row, "litologia1_id", lito1_id)
+            row_changed |= set_if_changed(sql_row, "litologia2_id", lito2_id)
+            row_changed |= set_if_changed(sql_row, "litologia3_id", lito3_id)
+            row_changed |= set_if_changed(sql_row, "sector_geotecnico_id", sector_id)
+            row_changed |= set_if_changed(sql_row, "ventana_id", v_id)
+            row_changed |= set_if_changed(sql_row, "direccion_id", dir_id)
+            row_changed |= set_if_changed(sql_row, "tipo_fractura_id", frac_id)
+            row_changed |= set_if_changed(sql_row, "factor_k_valor", d.factor_conversion_k, numeric=True)
+            row_changed |= set_if_changed(sql_row, "fecha_ensayo", d.fecha_ensayo)
+            row_changed |= set_if_changed(sql_row, "ejecucion_ensayo", ejecutado_val)
+            row_changed |= set_if_changed(sql_row, "zona_muestreo", zona_val)
+            row_changed |= set_if_changed(sql_row, "coordenada_este", d.este, numeric=True)
+            row_changed |= set_if_changed(sql_row, "coordenada_norte", d.norte, numeric=True)
+            row_changed |= set_if_changed(sql_row, "elevacion", d.elevacion, numeric=True)
+            row_changed |= set_if_changed(sql_row, "espesor_d_cm", d.espesor_d, numeric=True)
+            row_changed |= set_if_changed(sql_row, "longitud_l_cm", d.longitud_l, numeric=True)
+            row_changed |= set_if_changed(sql_row, "ancho_w1_cm", d.ancho_w1, numeric=True)
+            row_changed |= set_if_changed(sql_row, "ancho_w2_cm", d.ancho_w2, numeric=True)
+            row_changed |= set_if_changed(sql_row, "ancho_w_cm", d.ancho_w, numeric=True)
+            row_changed |= set_if_changed(sql_row, "muestra_valida_long", is_valid_l)
+            row_changed |= set_if_changed(sql_row, "muestra_valida_ancho", is_valid_w)
+            row_changed |= set_if_changed(sql_row, "fuerza_p_kn", d.fuerza_p, numeric=True)
+            row_changed |= set_if_changed(sql_row, "diametro_equiv_cm", d.diametro_equivalente, numeric=True)
+            row_changed |= set_if_changed(sql_row, "factor_f", d.f, numeric=True)
+            row_changed |= set_if_changed(sql_row, "is_mpa", d.is_mpa, numeric=True)
+            row_changed |= set_if_changed(sql_row, "is50_mpa", d.is_50, numeric=True)
+            row_changed |= set_if_changed(sql_row, "ucs_mpa", d.ucs, numeric=True)
+            row_changed |= set_if_changed(sql_row, "denominacion_isrm", isrm_val)
+            row_changed |= set_if_changed(sql_row, "observaciones", obs_val)
+            row_changed |= set_if_changed(sql_row, "nro_muestra", nro_m_val)
+            row_changed |= set_if_changed(sql_row, "tipo_litologico", tipo_lito_val)
+            row_changed |= set_if_changed(sql_row, "nivel", nivel_val)
+            if row_changed:
+                apply_audit(sql_row, current_user, is_new=False)
 
         processed_rows.append(sql_row)
 
-    # Asignar EnsayoPLT_ID generados por SQL Server a las nuevas filas
-    db.flush()
+    # Asignar EnsayoPLT_ID generados por SQL Server solo cuando hubo nuevas inserciones
+    if added_new:
+        db.flush()
 
     incoming_ids = {r.ensayo_plt_id for r in processed_rows if r.ensayo_plt_id}
 

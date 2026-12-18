@@ -25,6 +25,7 @@ from sqlalchemy import func, or_, case
 from app.database import get_db
 from app import models, schemas, calculator
 from app.core.catalogs import LITHOLOGY_CLASSIFICATION
+from app.core.catalog_cache import get_cached_catalog, invalidate_catalog, set_if_changed
 from app.core.audit import apply_audit
 from app.auth.dependencies import require_role
 
@@ -52,14 +53,26 @@ class GEMACatalogResolver:
     def _load(self, model_cls, pk_attr: str, code_attr: str, cache_key: str) -> Dict[str, int]:
         if cache_key in self._cache:
             return self._cache[cache_key]
-        rows = self.db.query(model_cls).all()
-        m = {}
-        for r in rows:
-            k = str(getattr(r, code_attr)).strip().upper()
-            v = getattr(r, pk_attr)
-            m[k] = v
+        m = get_cached_catalog(
+            self.db,
+            f"fwd:{cache_key}",
+            lambda: {
+                str(getattr(r, code_attr)).strip().upper(): getattr(r, pk_attr)
+                for r in self.db.query(model_cls).all()
+            },
+        )
         self._cache[cache_key] = m
         return m
+
+    def reverse_map(self, model_cls, pk_attr: str, code_attr: str, cache_key: str) -> Dict[int, Any]:
+        return get_cached_catalog(
+            self.db,
+            f"rev:{cache_key}",
+            lambda: {
+                getattr(r, pk_attr): getattr(r, code_attr)
+                for r in self.db.query(model_cls).all()
+            },
+        )
 
     # ==================== GRUPO A: NULL si no existe ====================
 
@@ -136,8 +149,8 @@ class GEMACatalogResolver:
         )
         self.db.add(nuevo)
         self.db.flush()
-        # Actualizar cache
-        m[code_up] = nuevo.sector_id
+        invalidate_catalog(self.db, "fwd:sectores", "rev:sectores", "plt_sector_map")
+        self._cache.pop("sectores", None)
         return nuevo.sector_id
 
     def geotecnico_id(self, codigo: Optional[str]) -> Optional[int]:
@@ -152,27 +165,40 @@ class GEMACatalogResolver:
         )
         self.db.add(nuevo)
         self.db.flush()
-        m[code_up] = nuevo.geotecnico_id
+        invalidate_catalog(self.db, "fwd:geotecnicos", "rev:geotecnicos")
+        self._cache.pop("geotecnicos", None)
         return nuevo.geotecnico_id
 
     # ==================== CAMPAÑAS ====================
 
+    def _campanias_rows(self):
+        return get_cached_catalog(
+            self.db,
+            "campanias_rows",
+            lambda: [
+                (r.campania_id, (r.nombre or "").lower())
+                for r in self.db.query(models.Campania).all()
+            ],
+        )
+
     def resolve_campania_id(self, value: Any) -> Optional[int]:
-        if not value: return None
+        if not value:
+            return None
         val_str = str(value).strip().lower()
+        rows = self._campanias_rows()
         try:
             val_int = int(val_str)
-            row = self.db.query(models.Campania).filter_by(campania_id=val_int).first()
-            if row: return row.campania_id
+            for cid, _ in rows:
+                if cid == val_int:
+                    return cid
         except ValueError:
             pass
         # Buscar por coincidencia de año o texto (ej. 2021 -> Campaña 2021)
-        for row in self.db.query(models.Campania).all():
-            if val_str in row.nombre.lower():
-                return row.campania_id
+        for cid, nombre in rows:
+            if val_str in nombre:
+                return cid
         # Fallback a Campaña 2026 (7) o primera disponible
-        first_c = self.db.query(models.Campania).first()
-        return first_c.campania_id if first_c else 1
+        return rows[0][0] if rows else 1
 
     def campania_id(self, value: Any) -> bool:
         return self.resolve_campania_id(value) is not None
@@ -184,7 +210,11 @@ class GEMACatalogResolver:
 
 def serialize_ventana(v: models.Ventana, db: Session) -> schemas.VentanaResponseSchema:
     resolver = GEMACatalogResolver(db)
-    tipos_map = {t.tipo_estructura_id: t.codigo for t in db.query(models.TipoEstructura).all()}
+    tipos_map = resolver.reverse_map(models.TipoEstructura, "tipo_estructura_id", "codigo", "tipos_estructura")
+    litos_rev = resolver.reverse_map(models.Litologia, "litologia_id", "codigo", "litologias")
+    unidades_rev = resolver.reverse_map(models.UnidadLitologica, "unidad_id", "codigo", "unidades")
+    sectores_rev = resolver.reverse_map(models.SectorGeotecnico, "sector_id", "codigo", "sectores")
+    geotecnicos_rev = resolver.reverse_map(models.Geotecnico, "geotecnico_id", "nombre", "geotecnicos")
 
     def _to_int(val):
         if val is None:
@@ -202,27 +232,10 @@ def serialize_ventana(v: models.Ventana, db: Session) -> schemas.VentanaResponse
         except (ValueError, TypeError):
             return None
 
-    def _reverse(model_cls, id_val, code_attr):
-        if not id_val:
-            return None
-        pk_col = None
-        for c in model_cls.__table__.columns:
-            if c.primary_key:
-                pk_col = c
-                break
-        if pk_col is None:
-            return None
-        obj = db.query(model_cls).filter(pk_col == id_val).first()
-        return getattr(obj, code_attr) if obj else None
-
-    def _reverse_sector(id_val):
-        """Reverse lookup de sector, retorna el código exacto (incluyendo PENDIENTE)."""
-        return _reverse(models.SectorGeotecnico, id_val, "codigo")
-
-    lito1_code = _reverse(models.Litologia, v.litologia1_id, "codigo")
-    lito2_code = _reverse(models.Litologia, v.litologia2_id, "codigo")
-    lito3_code = _reverse(models.Litologia, v.litologia3_id, "codigo")
-    unidad_code = _reverse(models.UnidadLitologica, v.unidad_litologica_id, "codigo")
+    lito1_code = litos_rev.get(v.litologia1_id) if v.litologia1_id else None
+    lito2_code = litos_rev.get(v.litologia2_id) if v.litologia2_id else None
+    lito3_code = litos_rev.get(v.litologia3_id) if v.litologia3_id else None
+    unidad_code = unidades_rev.get(v.unidad_litologica_id) if v.unidad_litologica_id else None
     if unidad_code:
         u_up = unidad_code.strip().upper()
         syns = {
@@ -330,7 +343,7 @@ def serialize_ventana(v: models.Ventana, db: Session) -> schemas.VentanaResponse
     return schemas.VentanaResponseSchema(
         codigo=v.codigo_celda,
         campania=v.campania_id,
-        sector_geotecnico=_reverse_sector(v.sector_geotecnico_id),
+        sector_geotecnico=sectores_rev.get(v.sector_geotecnico_id) if v.sector_geotecnico_id else None,
         fecha_mapeo=v.fecha_mapeo,
         nivel=v.nivel,
         este_ini=float(v.este_from), norte_ini=float(v.norte_from), cota_ini=float(v.cota_from),
@@ -349,7 +362,7 @@ def serialize_ventana(v: models.Ventana, db: Session) -> schemas.VentanaResponse
         alteracion=v.alteracion if hasattr(v, 'alteracion') and v.alteracion is not None else getattr(v, 'altura_mapeo', None),
         altura_mapeo=v.alteracion if hasattr(v, 'alteracion') and v.alteracion is not None else getattr(v, 'altura_mapeo', None),
         fase=v.fase,
-        mapeador=_reverse(models.Geotecnico, v.geotecnico_id, "nombre"),
+        mapeador=geotecnicos_rev.get(v.geotecnico_id) if v.geotecnico_id else None,
         rmr_input=rmr_input,
         agua_r76=_to_float(v.condicion_agua_valor_rmr76),
         agua_r89=_to_float(v.condicion_agua_valor_rmr89),
@@ -386,7 +399,14 @@ def _safe_distancia_celda(value) -> Optional[float]:
         return None
 
 
-def calculate_and_persist_subratings(db: Session, v: models.Ventana):
+def calculate_and_persist_subratings(
+    db: Session,
+    v: models.Ventana,
+    *,
+    estructuras: Optional[List[models.EstructuraGeologica]] = None,
+    tipos_map: Optional[Dict[int, str]] = None,
+    flush_db: bool = True,
+):
     """Hybrid Cache Writable: recalcular sub-ratings en backend y persistir."""
     try:
         ix = float(v.este_from or 0)
@@ -418,15 +438,24 @@ def calculate_and_persist_subratings(db: Session, v: models.Ventana):
     # v.discontinuidades): esta puede quedar cacheada vacía cuando los objetos
     # se insertan después de haberla accedido (celdas nuevas) y el cálculo
     # RMR/RQD/espaciamiento terminaría en 0 silenciosamente.
-    estructuras = db.query(models.EstructuraGeologica).filter(
-        models.EstructuraGeologica.ventana_id == v.ventana_id
-    ).all()
+    estructuras = (
+        estructuras
+        if estructuras is not None
+        else db.query(models.EstructuraGeologica)
+        .filter(models.EstructuraGeologica.ventana_id == v.ventana_id)
+        .all()
+    )
+    if tipos_map is None:
+        tipos_map = get_cached_catalog(
+            db,
+            "rev:tipos_estructura",
+            lambda: {
+                t.tipo_estructura_id: t.codigo
+                for t in db.query(models.TipoEstructura).all()
+            },
+        )
     for e in estructuras:
-        tipo_codigo = None
-        if e.tipo_estructura_id:
-            tipo_obj = db.query(models.TipoEstructura).filter_by(tipo_estructura_id=e.tipo_estructura_id).first()
-            if tipo_obj:
-                tipo_codigo = tipo_obj.codigo
+        tipo_codigo = tipos_map.get(e.tipo_estructura_id) if e.tipo_estructura_id else None
         rows_data.append({
             "fam": e.familia_id,
             "dist": float(e.distancia_estructura) if e.distancia_estructura is not None else None,
@@ -450,50 +479,52 @@ def calculate_and_persist_subratings(db: Session, v: models.Ventana):
 
     res = calculator.calculate_geomechanics(header_data, rows_data, rmr_input)
 
-    v.condicion_agua_valor_rmr76 = res["agua_r76"]
-    v.condicion_agua_valor_rmr89 = res["agua_r89"]
-    v.resistencia_estimada_valor_rmr76 = res["resist_r76"]
-    v.resistencia_estimada_valor_rmr89 = res["resist_r89"]
-    v.rqd_valor_rmr76 = res["rqd_r76"]
-    v.rqd_valor_rmr89 = res["rqd_r89"]
+    set_if_changed(v, "condicion_agua_valor_rmr76", res["agua_r76"], numeric=True)
+    set_if_changed(v, "condicion_agua_valor_rmr89", res["agua_r89"], numeric=True)
+    set_if_changed(v, "resistencia_estimada_valor_rmr76", res["resist_r76"], numeric=True)
+    set_if_changed(v, "resistencia_estimada_valor_rmr89", res["resist_r89"], numeric=True)
+    set_if_changed(v, "rqd_valor_rmr76", res["rqd_r76"], numeric=True)
+    set_if_changed(v, "rqd_valor_rmr89", res["rqd_r89"], numeric=True)
     frec_frac = round((1.0 / res["espac_prom"]) + 1.0, 2) if res.get("espac_prom") and res["espac_prom"] > 0 else 0.0
-    v.frecuencia_fracturamiento_rmr76 = frec_frac
-    v.frecuencia_fracturamiento_rmr89 = frec_frac
-    v.espaciamiento_promedio_rmr76 = res["espac_prom"]
-    v.espaciamiento_promedio_rmr89 = res["espac_prom"]
-    v.espaciamiento_valor_rmr76 = res["spacing_r76"]
-    v.espaciamiento_valor_rmr89 = res["spacing_r89"]
-    v.condicion_discontinuidad_valor_rmr76 = res["condisc_r76"]
-    v.condicion_discontinuidad_valor_rmr89 = res["condisc_r89"]
-    v.rmr76_total = res["rmr_76"]
-    v.rmr89_total = res["rmr_89"]
+    set_if_changed(v, "frecuencia_fracturamiento_rmr76", frec_frac, numeric=True)
+    set_if_changed(v, "frecuencia_fracturamiento_rmr89", frec_frac, numeric=True)
+    set_if_changed(v, "espaciamiento_promedio_rmr76", res["espac_prom"], numeric=True)
+    set_if_changed(v, "espaciamiento_promedio_rmr89", res["espac_prom"], numeric=True)
+    set_if_changed(v, "espaciamiento_valor_rmr76", res["spacing_r76"], numeric=True)
+    set_if_changed(v, "espaciamiento_valor_rmr89", res["spacing_r89"], numeric=True)
+    set_if_changed(v, "condicion_discontinuidad_valor_rmr76", res["condisc_r76"], numeric=True)
+    set_if_changed(v, "condicion_discontinuidad_valor_rmr89", res["condisc_r89"], numeric=True)
+    set_if_changed(v, "rmr76_total", res["rmr_76"], numeric=True)
+    set_if_changed(v, "rmr89_total", res["rmr_89"], numeric=True)
     if res["espac_prom"]:
-        v.tamano_bloques_rmr76 = res["espac_prom"] ** 3
-        v.tamano_bloques_rmr89 = res["espac_prom"] ** 3
+        bloque = res["espac_prom"] ** 3
+        set_if_changed(v, "tamano_bloques_rmr76", bloque, numeric=True)
+        set_if_changed(v, "tamano_bloques_rmr89", bloque, numeric=True)
     if v.distancia_celda is None and res.get("largo_m"):
         safe_largo = _safe_distancia_celda(res["largo_m"])
         if safe_largo is not None:
-            v.distancia_celda = safe_largo
+            set_if_changed(v, "distancia_celda", safe_largo, numeric=True)
 
     for r_calc, e in zip(res["rows"], estructuras):
-        e.valor_alteracion_cd76 = r_calc["alt_r76"]
-        e.valor_alteracion_cd89 = r_calc["alt_r89"]
-        e.valor_relleno_cd76 = r_calc["relleno_r76"]
-        e.valor_relleno_cd89 = r_calc["relleno_r89"]
-        e.continuidad_cd76 = r_calc["cont_r76"]
-        e.continuidad_cd89 = r_calc["cont_r89"]
-        e.abertura_cd76 = r_calc["aber_r76"]
-        e.abertura_cd89 = r_calc["aber_r89"]
-        e.rugosidad_cd76 = r_calc["rug_r76"]
-        e.rugosidad_cd89 = r_calc["rug_r89"]
-        e.valor_condicion_cd76 = r_calc["v76"]
-        e.valor_condicion_cd89 = r_calc["v89"]
-        e.teta = math.degrees(r_calc["teta"]) if r_calc["teta"] else None
-        e.alfa = math.degrees(r_calc["alfa"]) if r_calc["alfa"] else None
-        e.x = r_calc["wx"]
-        e.y = r_calc["wy"]
-        e.z = r_calc["wz"]
-    db.flush()
+        set_if_changed(e, "valor_alteracion_cd76", r_calc["alt_r76"], numeric=True)
+        set_if_changed(e, "valor_alteracion_cd89", r_calc["alt_r89"], numeric=True)
+        set_if_changed(e, "valor_relleno_cd76", r_calc["relleno_r76"], numeric=True)
+        set_if_changed(e, "valor_relleno_cd89", r_calc["relleno_r89"], numeric=True)
+        set_if_changed(e, "continuidad_cd76", r_calc["cont_r76"], numeric=True)
+        set_if_changed(e, "continuidad_cd89", r_calc["cont_r89"], numeric=True)
+        set_if_changed(e, "abertura_cd76", r_calc["aber_r76"], numeric=True)
+        set_if_changed(e, "abertura_cd89", r_calc["aber_r89"], numeric=True)
+        set_if_changed(e, "rugosidad_cd76", r_calc["rug_r76"], numeric=True)
+        set_if_changed(e, "rugosidad_cd89", r_calc["rug_r89"], numeric=True)
+        set_if_changed(e, "valor_condicion_cd76", r_calc["v76"], numeric=True)
+        set_if_changed(e, "valor_condicion_cd89", r_calc["v89"], numeric=True)
+        set_if_changed(e, "teta", math.degrees(r_calc["teta"]) if r_calc["teta"] else None, numeric=True)
+        set_if_changed(e, "alfa", math.degrees(r_calc["alfa"]) if r_calc["alfa"] else None, numeric=True)
+        set_if_changed(e, "x", r_calc["wx"], numeric=True)
+        set_if_changed(e, "y", r_calc["wy"], numeric=True)
+        set_if_changed(e, "z", r_calc["wz"], numeric=True)
+    if flush_db:
+        db.flush()
 
 
 # ============================================================================
@@ -972,45 +1003,63 @@ def save_ventana(
             return None
         return val
 
-    v = db.query(models.Ventana).filter_by(codigo_celda=code_up).first()
+    v = (
+        db.query(models.Ventana)
+        .options(selectinload(models.Ventana.discontinuidades))
+        .filter_by(codigo_celda=code_up)
+        .first()
+    )
+    is_new_v = v is None
+    v_changed = is_new_v
+    raw_alt_zona = data.alteracion or data.altura_mapeo or data.alteracion_codigo
+    alt_zona_val = raw_alt_zona.lower().strip() if raw_alt_zona else None
+    safe_dist = _safe_distancia_celda(data.distancia_celda)
+    altura_val = data.altura if data.altura is not None else data.altura_m
+    dip_val = data.dip if data.dip is not None else data.dip_hw
+    az_val = data.azimut_hole if data.azimut_hole is not None else data.az_hw
+    intemp_val = data.intemperismo or data.intemperismo_codigo
+
     if v:
-        v.campania_id = campania_id
-        v.sector_geotecnico_id = sector_id
-        v.fecha_mapeo = data.fecha_mapeo
-        v.nivel = data.nivel
-        v.este_from = data.este_ini; v.norte_from = data.norte_ini; v.cota_from = data.cota_ini
-        v.este_to = data.este_fin; v.norte_to = data.norte_fin; v.cota_to = data.cota_fin
-        v.distancia_celda = _safe_distancia_celda(data.distancia_celda)
-        v.altura = data.altura if data.altura is not None else data.altura_m
-        v.dip = data.dip if data.dip is not None else data.dip_hw
-        v.azimut_hole = data.azimut_hole if data.azimut_hole is not None else data.az_hw
-        v.dip_talud = data.dip_talud; v.dip_dir_talud = data.dipdir_talud
-        v.litologia1_id = lito1_id; v.litologia2_id = lito2_id; v.litologia3_id = lito3_id
-        v.unidad_litologica_id = unidad_id
-        raw_alt_zona = data.alteracion or data.altura_mapeo or data.alteracion_codigo
-        v.grado_intemperismo = data.intemperismo or data.intemperismo_codigo
-        v.alteracion = raw_alt_zona.lower().strip() if raw_alt_zona else None
-        v.fase = data.fase
-        v.geotecnico_id = geotecnico_id
-        apply_audit(v, current_user, is_new=False)
-        db.flush()
+        v_changed |= set_if_changed(v, "campania_id", campania_id)
+        v_changed |= set_if_changed(v, "sector_geotecnico_id", sector_id)
+        v_changed |= set_if_changed(v, "fecha_mapeo", data.fecha_mapeo)
+        v_changed |= set_if_changed(v, "nivel", data.nivel)
+        v_changed |= set_if_changed(v, "este_from", data.este_ini, numeric=True)
+        v_changed |= set_if_changed(v, "norte_from", data.norte_ini, numeric=True)
+        v_changed |= set_if_changed(v, "cota_from", data.cota_ini, numeric=True)
+        v_changed |= set_if_changed(v, "este_to", data.este_fin, numeric=True)
+        v_changed |= set_if_changed(v, "norte_to", data.norte_fin, numeric=True)
+        v_changed |= set_if_changed(v, "cota_to", data.cota_fin, numeric=True)
+        v_changed |= set_if_changed(v, "distancia_celda", safe_dist, numeric=True)
+        v_changed |= set_if_changed(v, "altura", altura_val, numeric=True)
+        v_changed |= set_if_changed(v, "dip", dip_val, numeric=True)
+        v_changed |= set_if_changed(v, "azimut_hole", az_val, numeric=True)
+        v_changed |= set_if_changed(v, "dip_talud", data.dip_talud, numeric=True)
+        v_changed |= set_if_changed(v, "dip_dir_talud", data.dipdir_talud, numeric=True)
+        v_changed |= set_if_changed(v, "litologia1_id", lito1_id)
+        v_changed |= set_if_changed(v, "litologia2_id", lito2_id)
+        v_changed |= set_if_changed(v, "litologia3_id", lito3_id)
+        v_changed |= set_if_changed(v, "unidad_litologica_id", unidad_id)
+        v_changed |= set_if_changed(v, "grado_intemperismo", intemp_val)
+        v_changed |= set_if_changed(v, "alteracion", alt_zona_val)
+        v_changed |= set_if_changed(v, "fase", data.fase)
+        v_changed |= set_if_changed(v, "geotecnico_id", geotecnico_id)
     else:
-        raw_alt_zona = data.alteracion or data.altura_mapeo or data.alteracion_codigo
         v = models.Ventana(
             codigo_celda=code_up, campania_id=campania_id,
             sector_geotecnico_id=sector_id,
             fecha_mapeo=data.fecha_mapeo, nivel=data.nivel,
             este_from=data.este_ini, norte_from=data.norte_ini, cota_from=data.cota_ini,
             este_to=data.este_fin, norte_to=data.norte_fin, cota_to=data.cota_fin,
-            distancia_celda=_safe_distancia_celda(data.distancia_celda),
-            altura=data.altura if data.altura is not None else data.altura_m,
-            dip=data.dip if data.dip is not None else data.dip_hw,
-            azimut_hole=data.azimut_hole if data.azimut_hole is not None else data.az_hw,
+            distancia_celda=safe_dist,
+            altura=altura_val,
+            dip=dip_val,
+            azimut_hole=az_val,
             dip_talud=data.dip_talud, dip_dir_talud=data.dipdir_talud,
             litologia1_id=lito1_id, litologia2_id=lito2_id, litologia3_id=lito3_id,
             unidad_litologica_id=unidad_id,
-            grado_intemperismo=data.intemperismo or data.intemperismo_codigo,
-            alteracion=raw_alt_zona.lower().strip() if raw_alt_zona else None,
+            grado_intemperismo=intemp_val,
+            alteracion=alt_zona_val,
             fase=data.fase,
             geotecnico_id=geotecnico_id,
         )
@@ -1019,21 +1068,23 @@ def save_ventana(
         db.flush()
 
     if data.rmr_input:
-        v.condicion_agua_rmr76 = data.rmr_input.agua_codigo
-        v.condicion_agua_rmr89 = data.rmr_input.agua_codigo
-        v.dureza_rmr76 = data.rmr_input.resistencia_codigo
-        v.dureza_rmr89 = data.rmr_input.resistencia_codigo
-        v.gsi_visual_rmr76 = data.rmr_input.gsi_visual
-        v.gsi_visual_rmr89 = data.rmr_input.gsi_visual
-        v.control_estructural_rmr76 = str(data.rmr_input.control_estructural) if data.rmr_input.control_estructural is not None else None
-        v.control_estructural_rmr89 = str(data.rmr_input.control_estructural) if data.rmr_input.control_estructural is not None else None
-        v.efectos_voladura_rmr76 = str(data.rmr_input.efectos_voladura) if data.rmr_input.efectos_voladura is not None else None
-        v.efectos_voladura_rmr89 = str(data.rmr_input.efectos_voladura) if data.rmr_input.efectos_voladura is not None else None
-        v.gsi_superficie = data.rmr_input.gsi_superficie
-        v.gsi_estructura = data.rmr_input.gsi_estructura
-        v.ucs_mpa = data.rmr_input.ucs_mpa
-        v.is50_mpa = data.rmr_input.is50_mpa
-        v.comentarios = data.rmr_input.comentario
+        ctrl_val = str(data.rmr_input.control_estructural) if data.rmr_input.control_estructural is not None else None
+        vol_val = str(data.rmr_input.efectos_voladura) if data.rmr_input.efectos_voladura is not None else None
+        v_changed |= set_if_changed(v, "condicion_agua_rmr76", data.rmr_input.agua_codigo)
+        v_changed |= set_if_changed(v, "condicion_agua_rmr89", data.rmr_input.agua_codigo)
+        v_changed |= set_if_changed(v, "dureza_rmr76", data.rmr_input.resistencia_codigo)
+        v_changed |= set_if_changed(v, "dureza_rmr89", data.rmr_input.resistencia_codigo)
+        v_changed |= set_if_changed(v, "gsi_visual_rmr76", data.rmr_input.gsi_visual, numeric=True)
+        v_changed |= set_if_changed(v, "gsi_visual_rmr89", data.rmr_input.gsi_visual, numeric=True)
+        v_changed |= set_if_changed(v, "control_estructural_rmr76", ctrl_val)
+        v_changed |= set_if_changed(v, "control_estructural_rmr89", ctrl_val)
+        v_changed |= set_if_changed(v, "efectos_voladura_rmr76", vol_val)
+        v_changed |= set_if_changed(v, "efectos_voladura_rmr89", vol_val)
+        v_changed |= set_if_changed(v, "gsi_superficie", data.rmr_input.gsi_superficie)
+        v_changed |= set_if_changed(v, "gsi_estructura", data.rmr_input.gsi_estructura)
+        v_changed |= set_if_changed(v, "ucs_mpa", data.rmr_input.ucs_mpa, numeric=True)
+        v_changed |= set_if_changed(v, "is50_mpa", data.rmr_input.is50_mpa, numeric=True)
+        v_changed |= set_if_changed(v, "comentarios", data.rmr_input.comentario)
 
     def clean_relleno(val):
         if not val or val in ("-1", "-1.0"):
@@ -1046,6 +1097,8 @@ def save_ventana(
     existing_map = {e.estructura_id: e for e in v.discontinuidades}
     existing_by_num = {e.numero_estructura: e for e in v.discontinuidades}
     incoming_ids = set()
+    active_estructuras: List[models.EstructuraGeologica] = []
+    struct_states = []
 
     for idx, d in enumerate(data.discontinuidades, start=1):
         tipo_id = resolver.tipo_estructura_id(d.tipo) if d.tipo and str(d.tipo) not in ("-1", "-1.0") else None
@@ -1066,31 +1119,61 @@ def save_ventana(
         if e.estructura_id:
             incoming_ids.add(e.estructura_id)
 
-        e.numero_estructura = idx
-        e.familia_id = fam_computed
-        e.tipo_estructura_id = tipo_id
-        e.dip = clean(d.dip); e.dip_dir = clean(d.dipdir)
-        e.distancia_estructura = clean(d.dist)
-        e.abertura_mm = clean(d.aber); e.espesor_mm = clean(d.esp)
-        e.continuidad_m = clean(d.cont); e.espaciamiento_m = clean(d.espac)
-        e.numero_estructuras = clean(d.nstr)
-        e.numero_extremos_visibles = clean(d.next)
-        e.terminacion = clean(d.term)
-        e.tipo_relleno_1 = clean_relleno(d.r1)
-        e.tipo_relleno_2 = clean_relleno(d.r2)
-        e.jrc = clean(d.jrc)
-        e.rugosidad_estructura = str(d.rug) if d.rug is not None and str(d.rug) not in ("-1", "-1.0") else None
-        e.forma_estructura = d.forma if d.forma and str(d.forma) not in ("-1", "-1.0") else None
-        e.alteracion = d.alt if d.alt and str(d.alt) not in ("-1", "-1.0") else None
-        apply_audit(e, current_user, is_new=is_new_struct)
+        rug_val = str(d.rug) if d.rug is not None and str(d.rug) not in ("-1", "-1.0") else None
+        forma_val = d.forma if d.forma and str(d.forma) not in ("-1", "-1.0") else None
+        alt_val = d.alt if d.alt and str(d.alt) not in ("-1", "-1.0") else None
 
+        e_changed = is_new_struct
+        e_changed |= set_if_changed(e, "numero_estructura", idx)
+        e_changed |= set_if_changed(e, "familia_id", fam_computed)
+        e_changed |= set_if_changed(e, "tipo_estructura_id", tipo_id)
+        e_changed |= set_if_changed(e, "dip", clean(d.dip), numeric=True)
+        e_changed |= set_if_changed(e, "dip_dir", clean(d.dipdir), numeric=True)
+        e_changed |= set_if_changed(e, "distancia_estructura", clean(d.dist), numeric=True)
+        e_changed |= set_if_changed(e, "abertura_mm", clean(d.aber), numeric=True)
+        e_changed |= set_if_changed(e, "espesor_mm", clean(d.esp), numeric=True)
+        e_changed |= set_if_changed(e, "continuidad_m", clean(d.cont), numeric=True)
+        e_changed |= set_if_changed(e, "espaciamiento_m", clean(d.espac), numeric=True)
+        e_changed |= set_if_changed(e, "numero_estructuras", clean(d.nstr))
+        e_changed |= set_if_changed(e, "numero_extremos_visibles", clean(d.next))
+        e_changed |= set_if_changed(e, "terminacion", clean(d.term))
+        e_changed |= set_if_changed(e, "tipo_relleno_1", clean_relleno(d.r1))
+        e_changed |= set_if_changed(e, "tipo_relleno_2", clean_relleno(d.r2))
+        e_changed |= set_if_changed(e, "jrc", clean(d.jrc), numeric=True)
+        e_changed |= set_if_changed(e, "rugosidad_estructura", rug_val)
+        e_changed |= set_if_changed(e, "forma_estructura", forma_val)
+        e_changed |= set_if_changed(e, "alteracion", alt_val)
+
+        active_estructuras.append(e)
+        struct_states.append((e, is_new_struct, e_changed))
+
+    deleted_any = False
     for old_id, e in existing_map.items():
         if old_id not in incoming_ids:
             db.delete(e)
+            deleted_any = True
 
-    db.flush()
+    if deleted_any:
+        db.flush()
 
-    calculate_and_persist_subratings(db, v)
+    tipos_map = resolver.reverse_map(models.TipoEstructura, "tipo_estructura_id", "codigo", "tipos_estructura")
+    calculate_and_persist_subratings(
+        db,
+        v,
+        estructuras=active_estructuras,
+        tipos_map=tipos_map,
+        flush_db=False,
+    )
+
+    any_struct_mutated = deleted_any
+    for e, is_new_struct, e_changed in struct_states:
+        if is_new_struct or e_changed or db.is_modified(e, include_collections=False):
+            apply_audit(e, current_user, is_new=is_new_struct)
+            any_struct_mutated = True
+
+    if not is_new_v and (v_changed or any_struct_mutated or db.is_modified(v, include_collections=False)):
+        apply_audit(v, current_user, is_new=False)
+
     db.commit()
     return {"status": "success", "message": f"Ventana {code_up} guardada en GEMA", "ventana_id": v.ventana_id}
 

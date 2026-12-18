@@ -2001,12 +2001,15 @@ function AppContent() {
         ? pltEnsayos
         : (mapeoDraftStore.getDraft<any[]>('plt', celdaName)?.draft ?? getPltDelta(celdaName));
 
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 60_000);
       try {
         const targetUrl = `${API_BASE}/api/ensayos-plt?celda=${encodeURIComponent(celdaName)}`;
         const res = await fetch(targetUrl, {
           method: 'POST',
           headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
-          body: JSON.stringify(rowsToSave)
+          body: JSON.stringify(rowsToSave),
+          signal: controller.signal,
         });
         if (res.ok) {
           const savedData = await res.json();
@@ -2034,17 +2037,24 @@ function AppContent() {
           });
           return;
         }
-      } catch (e) {
+      } catch (e: any) {
+        const isTimeout = e?.name === 'AbortError';
         console.error("Error saving PLT trials to SQL Server for cell", celdaName, e);
-        setDbOnline(false);
+        if (!isTimeout) setDbOnline(false);
         setIsLoadingWindow(false);
         setSyncStatus('unsaved');
+        const msg = isTimeout
+          ? 'El servidor tardó más de 60 segundos en responder al guardar los ensayos PLT.'
+          : 'No se pudo comunicar con el servidor backend para guardar los ensayos PLT.';
+        setSyncMessage(`No se guardó PLT: ${msg}`);
         setSaveErrorData({
           isOpen: true,
-          title: 'Error de Conexión',
-          errorMessage: 'No se pudo comunicar con el servidor backend para guardar los ensayos PLT.'
+          title: isTimeout ? 'Tiempo de Espera Agotado' : 'Error de Conexión',
+          errorMessage: msg
         });
         return;
+      } finally {
+        window.clearTimeout(timeoutId);
       }
     }
 
@@ -2078,6 +2088,14 @@ function AppContent() {
   };
 
   const handleConfirmSave = async (target: 'active' | 'all') => {
+    try {
+      await runConfirmSave(target);
+    } finally {
+      setIsLoadingWindow(false);
+    }
+  };
+
+  const runConfirmSave = async (target: 'active' | 'all') => {
     const saveScope = saveModalState.scope;
     setIsLoadingWindow(true);
     setSaveModalState(prev => ({ ...prev, isOpen: false }));
@@ -2309,11 +2327,14 @@ function AppContent() {
         }
       };
 
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 60_000);
       try {
         const res = await fetch(`${API_BASE}/api/ventanas`, {
           method: 'POST',
           headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal,
         });
         if (res.ok) {
           successCount++;
@@ -2347,14 +2368,19 @@ function AppContent() {
             errorMessage: detailMsg
           };
         }
-      } catch (err) {
+      } catch (err: any) {
+        const isTimeout = err?.name === 'AbortError';
         console.warn("Save DB failed:", winData.header.celda, err);
         return {
           ok: false,
-          title: 'Error de Conexión',
-          errorMessage: 'No se pudo comunicar con el servidor backend para guardar los datos.',
-          connectionError: true
+          title: isTimeout ? 'Tiempo de Espera Agotado' : 'Error de Conexión',
+          errorMessage: isTimeout
+            ? 'El servidor tardó más de 60 segundos en guardar la ventana.'
+            : 'No se pudo comunicar con el servidor backend para guardar los datos.',
+          connectionError: !isTimeout
         };
+      } finally {
+        window.clearTimeout(timeoutId);
       }
     };
 
