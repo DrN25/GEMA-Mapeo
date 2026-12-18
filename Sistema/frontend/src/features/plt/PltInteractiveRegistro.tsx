@@ -32,7 +32,6 @@ import { getCampaniaYear, getCampaignYearOptions } from '../../utils/campaniasCa
 import { applyLitoCascade, applyPltFormulas, formatPltCodigoMuestra } from '../../utils/geomecColumns';
 import { ISRM_PALETTE, type PltPickerItem } from './pltApi';
 import PltCellPicker from './PltCellPicker';
-import PltBlockDiagram from './PltBlockDiagram';
 import PltEjecutorCombobox from './PltEjecutorCombobox';
 import PltNumericField, { getPltFieldLimits, sanitizePltDecimal } from './PltNumericField';
 import { PltLithoBadge, PltUnitBadge, getLithoAccentColor } from './PltLithoBadge';
@@ -155,7 +154,6 @@ export default function PltInteractiveRegistro({
   pickerLoading = false,
   alerts: _alerts = [],
   showFormulas = true,
-  darkMode = false,
   onSelectPltCell,
   onResetToMapeoCell,
   onSwitchToTable,
@@ -1304,138 +1302,50 @@ export default function PltInteractiveRegistro({
                 </div>
               </div>
 
-            {/* Editor Visual del Ensayo Activo (altura balanceada entre ambas columnas) */}
+            {/* Editor del Ensayo Activo (ancho completo sin diagrama lateral) */}
             {activeRow && (
-              <div className="grid gap-4 lg:grid-cols-12 items-start">
-                <div className="min-w-0 space-y-3 lg:col-span-4">
-                  <PltBlockDiagram
-                    codigoMuestra={activeRow.codigo_muestra || activeRow.muestra}
-                    d={typeof activeRow.espesor_d === 'number' ? activeRow.espesor_d : Number(activeRow.espesor_d) || null}
-                    l={typeof activeRow.longitud_l === 'number' ? activeRow.longitud_l : Number(activeRow.longitud_l) || null}
-                    w1={typeof activeRow.ancho_w1 === 'number' ? activeRow.ancho_w1 : Number(activeRow.ancho_w1) || null}
-                    w2={typeof activeRow.ancho_w2 === 'number' ? activeRow.ancho_w2 : Number(activeRow.ancho_w2) || null}
-                    w={activeRow.ancho_w}
-                    p={typeof activeRow.fuerza_p === 'number' ? activeRow.fuerza_p : Number(activeRow.fuerza_p) || null}
-                    deq={activeRow.diametro_equivalente}
-                    factorF={activeRow.f}
-                    isMpa={activeRow.is_mpa}
-                    is50={activeRow.is_50}
-                    k={typeof activeRow.factor_conversion_k === 'number' ? activeRow.factor_conversion_k : Number(activeRow.factor_conversion_k) || null}
-                    ucs={activeRow.ucs}
-                    isrm={activeRow.resistencia_isrm}
-                    denominacionIsrm={activeRow.denominacion_isrm}
-                    direccion={activeRow.direccion_rotura}
-                    fractura={activeRow.tipo_fractura}
-                    showFormulas={showFormulas}
-                    darkMode={darkMode}
-                    onPatchRow={(patch) => updateRowAt(selectedIdx, patch)}
-                  />
-
-                  <div className="plt-section-card rounded-xl border p-3.5 space-y-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5">
-                        <Compass size={13} className="text-sky-500" />
-                        <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
-                          Coordenadas WGS84 · Muestra {activeRow.muestra || getNextAlphabetLetter([], selectedIdx)}
-                        </h4>
-                      </div>
-                      {activeHeader && (
-                        <button
-                          type="button"
-                          onClick={() => copyWindowCoordsToRow(selectedIdx)}
-                          className="plt-btn-sky inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-bold transition-colors cursor-pointer"
-                          title="Copiar coordenadas Este, Norte y Elevación de la ventana mapeada"
-                        >
-                          <Copy size={10} />
-                          <span>Copiar de ventana</span>
-                        </button>
+              <div className="plt-section-card rounded-xl border p-4 space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/80 pb-2.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-lg bg-violet-600 px-2.5 py-1 font-mono text-sm font-black tracking-tight text-white">
+                      {activeRow.codigo_muestra || `${activeWindowCelda || ''}-${activeRow.muestra}`}
+                    </span>
+                    {activeRow.litologia_1 && (
+                      <PltLithoBadge
+                        code={activeRow.litologia_1}
+                        proyecto={effectiveProject}
+                        size="xs"
+                      />
+                    )}
+                    {activeRow.litologia_2 && (
+                      <PltLithoBadge
+                        code={activeRow.litologia_2}
+                        proyecto={effectiveProject}
+                        fallbackCode={activeRow.litologia_1}
+                        size="xs"
+                      />
+                    )}
+                    {activeRow.litologia_3 &&
+                      activeRow.litologia_3 !== 'NR' &&
+                      activeRow.litologia_3 !== '-' && (
+                        <PltLithoBadge
+                          code={activeRow.litologia_3}
+                          proyecto={effectiveProject}
+                          fallbackCode={activeRow.litologia_2 || activeRow.litologia_1}
+                          size="xs"
+                        />
                       )}
-                    </div>
-
-                    <div className="plt-subblock-surface rounded-xl border p-2.5">
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                        <PltNumericField
-                          id="plt-interactive-este"
-                          field="este"
-                          label="Este"
-                          unit="m"
-                          value={activeRow.este}
-                          placeholder="Este (X)"
-                          min={100000}
-                          max={999999.9999}
-                          onCommit={(val) => updateRowAt(selectedIdx, { este: val })}
-                        />
-                        <PltNumericField
-                          id="plt-interactive-norte"
-                          field="norte"
-                          label="Norte"
-                          unit="m"
-                          value={activeRow.norte}
-                          placeholder="Norte (Y)"
-                          min={1000000}
-                          max={9999999.9999}
-                          onCommit={(val) => updateRowAt(selectedIdx, { norte: val })}
-                        />
-                        <PltNumericField
-                          id="plt-interactive-elevacion"
-                          field="elevacion"
-                          label="Elevación"
-                          unit="msnm"
-                          value={activeRow.elevacion}
-                          placeholder="Elevación"
-                          min={1500}
-                          max={6000}
-                          onCommit={(val) => updateRowAt(selectedIdx, { elevacion: val })}
-                        />
-                      </div>
-                    </div>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => requestDeleteRow(selectedIdx)}
+                    className="plt-btn-rose inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer"
+                  >
+                    <Trash2 size={12} />
+                    <span>Eliminar ensayo</span>
+                  </button>
                 </div>
-
-                {/* Columna Derecha · Sub-bloques claramente separados estilo Logueo LGG */}
-                <div className="min-w-0 space-y-4 lg:col-span-8">
-                  <div className="plt-section-card rounded-xl border p-4 space-y-3.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/80 pb-2.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-lg bg-violet-600 px-2.5 py-1 font-mono text-sm font-black tracking-tight text-white">
-                          {activeRow.codigo_muestra || `${activeWindowCelda || ''}-${activeRow.muestra}`}
-                        </span>
-                        {activeRow.litologia_1 && (
-                          <PltLithoBadge
-                            code={activeRow.litologia_1}
-                            proyecto={effectiveProject}
-                            size="xs"
-                          />
-                        )}
-                        {activeRow.litologia_2 && (
-                          <PltLithoBadge
-                            code={activeRow.litologia_2}
-                            proyecto={effectiveProject}
-                            fallbackCode={activeRow.litologia_1}
-                            size="xs"
-                          />
-                        )}
-                        {activeRow.litologia_3 &&
-                          activeRow.litologia_3 !== 'NR' &&
-                          activeRow.litologia_3 !== '-' && (
-                            <PltLithoBadge
-                              code={activeRow.litologia_3}
-                              proyecto={effectiveProject}
-                              fallbackCode={activeRow.litologia_2 || activeRow.litologia_1}
-                              size="xs"
-                            />
-                          )}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => requestDeleteRow(selectedIdx)}
-                        className="plt-btn-rose inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer"
-                      >
-                        <Trash2 size={12} />
-                        <span>Eliminar ensayo</span>
-                      </button>
-                    </div>
 
                     {/* Sub-bloque 1: Dimensiones y Carga */}
                     <div className="plt-subblock-surface rounded-xl border p-3 space-y-2.5">
@@ -1850,55 +1760,113 @@ export default function PltInteractiveRegistro({
                       )}
                     </div>
 
-                    {/* Sub-bloque 4: Observaciones + Litología individual opcional */}
-                    <div className="plt-subblock-surface rounded-xl border p-3 space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <label className="text-[11px] font-black uppercase tracking-widest text-slate-400">
-                          Observaciones del Ensayo
-                        </label>
-                        <button
-                          type="button"
-                          onClick={() => setShowSpecimenOverride((v) => !v)}
-                          className="text-[11px] font-bold text-violet-600 hover:underline dark:text-violet-400 cursor-pointer"
-                        >
-                          {showSpecimenOverride
-                            ? 'Ocultar litología individual'
-                            : '¿Litología distinta en este ensayo?'}
-                        </button>
-                      </div>
-                      <input
-                        id="plt-interactive-observaciones"
-                        type="text"
-                        aria-label="Observaciones del ensayo"
-                        maxLength={300}
-                        placeholder="Notas específicas de rotura o carga (obligatorio si P > 60 kN)..."
-                        value={activeRow.observaciones || ''}
-                        onChange={(e) =>
-                          updateRowAt(selectedIdx, { observaciones: e.target.value })
-                        }
-                        className={fieldCls}
-                      />
+                    {/* Sub-bloque 4: Coordenadas WGS84 + Observaciones + Litología individual opcional */}
+                    <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 items-stretch">
+                      <div className="plt-subblock-surface rounded-xl border p-3 space-y-2 lg:col-span-5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5">
+                            <Compass size={13} className="text-sky-500" />
+                            <span className="text-[11px] font-black uppercase tracking-widest text-slate-400">
+                              Coordenadas WGS84 · Muestra {activeRow.muestra || getNextAlphabetLetter([], selectedIdx)}
+                            </span>
+                          </div>
+                          {activeHeader && (
+                            <button
+                              type="button"
+                              onClick={() => copyWindowCoordsToRow(selectedIdx)}
+                              className="plt-btn-sky inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-bold transition-colors cursor-pointer"
+                              title="Copiar coordenadas Este, Norte y Elevación de la ventana mapeada"
+                            >
+                              <Copy size={10} />
+                              <span>Copiar de ventana</span>
+                            </button>
+                          )}
+                        </div>
 
-                      {/* MISMO componente PltLithologySelector que Sección 2 (consistencia total) */}
-                      {showSpecimenOverride && (
-                        <div id="plt-interactive-lito-specimen" tabIndex={-1} className="rounded-xl focus:outline-none">
-                          <PltLithologySelector
-                            title={`Clasificación Litológica · Muestra ${activeRow.muestra || getNextAlphabetLetter([], selectedIdx)}`}
-                            lito1={activeRow.litologia_1}
-                            lito2={activeRow.litologia_2}
-                            lito3={activeRow.litologia_3}
-                            grupo={activeRow.tipo_litologico}
-                            factorK={activeRow.factor_conversion_k}
-                            proyecto={effectiveProject}
-                            showFormulas={showFormulas}
-                            factorKInputId="plt-interactive-factor_conversion_k"
-                            onChangeField={(k, v) => updateRowAt(selectedIdx, { [k]: v })}
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                          <PltNumericField
+                            id="plt-interactive-este"
+                            field="este"
+                            label="Este"
+                            unit="m"
+                            value={activeRow.este}
+                            placeholder="Este (X)"
+                            min={100000}
+                            max={999999.9999}
+                            onCommit={(val) => updateRowAt(selectedIdx, { este: val })}
+                          />
+                          <PltNumericField
+                            id="plt-interactive-norte"
+                            field="norte"
+                            label="Norte"
+                            unit="m"
+                            value={activeRow.norte}
+                            placeholder="Norte (Y)"
+                            min={1000000}
+                            max={9999999.9999}
+                            onCommit={(val) => updateRowAt(selectedIdx, { norte: val })}
+                          />
+                          <PltNumericField
+                            id="plt-interactive-elevacion"
+                            field="elevacion"
+                            label="Elevación"
+                            unit="msnm"
+                            value={activeRow.elevacion}
+                            placeholder="Elevación"
+                            min={1500}
+                            max={6000}
+                            onCommit={(val) => updateRowAt(selectedIdx, { elevacion: val })}
                           />
                         </div>
-                      )}
+                      </div>
+
+                      <div className="plt-subblock-surface rounded-xl border p-3 space-y-2 lg:col-span-7">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <label className="text-[11px] font-black uppercase tracking-widest text-slate-400">
+                            Observaciones del Ensayo
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => setShowSpecimenOverride((v) => !v)}
+                            className="text-[11px] font-bold text-violet-600 hover:underline dark:text-violet-400 cursor-pointer"
+                          >
+                            {showSpecimenOverride
+                              ? 'Ocultar litología individual'
+                              : '¿Litología distinta en este ensayo?'}
+                          </button>
+                        </div>
+                        <input
+                          id="plt-interactive-observaciones"
+                          type="text"
+                          aria-label="Observaciones del ensayo"
+                          maxLength={300}
+                          placeholder="Notas específicas de rotura o carga (obligatorio si P > 60 kN)..."
+                          value={activeRow.observaciones || ''}
+                          onChange={(e) =>
+                            updateRowAt(selectedIdx, { observaciones: e.target.value })
+                          }
+                          className={fieldCls}
+                        />
+                      </div>
                     </div>
-                  </div>
-                </div>
+
+                    {/* MISMO componente PltLithologySelector que Sección 2 (consistencia total) */}
+                    {showSpecimenOverride && (
+                      <div id="plt-interactive-lito-specimen" tabIndex={-1} className="plt-subblock-surface rounded-xl border p-3 focus:outline-none">
+                        <PltLithologySelector
+                          title={`Clasificación Litológica · Muestra ${activeRow.muestra || getNextAlphabetLetter([], selectedIdx)}`}
+                          lito1={activeRow.litologia_1}
+                          lito2={activeRow.litologia_2}
+                          lito3={activeRow.litologia_3}
+                          grupo={activeRow.tipo_litologico}
+                          factorK={activeRow.factor_conversion_k}
+                          proyecto={effectiveProject}
+                          showFormulas={showFormulas}
+                          factorKInputId="plt-interactive-factor_conversion_k"
+                          onChangeField={(k, v) => updateRowAt(selectedIdx, { [k]: v })}
+                        />
+                      </div>
+                    )}
               </div>
             )}
           </div>

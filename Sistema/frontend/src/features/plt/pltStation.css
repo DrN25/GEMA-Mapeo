@@ -174,36 +174,6 @@
   background-color: #e0f2fe;
 }
 
-/* Modal fullscreen PLT con contraste limpio en modo claro y oscuro */
-.plt-modal-panel {
-  background-color: #060d1b;
-  border-color: #1e3354;
-  color: #f1f5f9;
-}
-.light .plt-modal-panel {
-  background-color: #f8fafc;
-  border-color: #94a3b8;
-  color: #0f172a;
-}
-.plt-modal-header {
-  background-color: #0b162a;
-  border-color: #1e3354;
-}
-.light .plt-modal-header {
-  background-color: #ffffff;
-  border-color: #cbd5e1;
-}
-
-/* Inspector geométrico fijo debajo del diagrama */
-.plt-inspector-box {
-  background-color: #071021;
-  border-color: #1e3354;
-}
-.light .plt-inspector-box {
-  background-color: #f8fafc;
-  border-color: #cbd5e1;
-}
-
 /* Tarjetas de muestra: azul-índigo intermedio (entre celeste y morado) para inactivas, violeta Mapeo para la activa */
 .plt-sample-card {
   background-color: #102042;
