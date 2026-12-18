@@ -25,7 +25,7 @@ export default function ConnectionLostOverlay({ isOpen, onRetry }: ConnectionLos
   };
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#02040a]/90 backdrop-blur-md animate-fade-in font-sans select-none">
+    <div className="dark fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#02040a]/90 backdrop-blur-md animate-fade-in font-sans select-none">
       <div className="w-full max-w-md bg-[#090f1d] border border-amber-500/40 rounded-2xl shadow-2xl p-8 space-y-5 text-center">
         <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center">
           <WifiOff size={26} />
@@ -42,16 +42,18 @@ export default function ConnectionLostOverlay({ isOpen, onRetry }: ConnectionLos
         </div>
         <div className="flex flex-col gap-2.5 pt-1">
           <button
+            type="button"
             onClick={() => { if (window.confirm(modal.reloadConfirmText)) window.location.reload(); }}
-            className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-black transition-all active:scale-95 flex items-center justify-center gap-2"
+            className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
           >
             <RotateCcw size={14} />
             <span>{modal.reloadButtonText}</span>
           </button>
           <button
+            type="button"
             onClick={handleManualRetry}
             disabled={manualRetrying}
-            className="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-300 text-xs font-bold transition-all active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2"
+            className="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-300 text-xs font-bold transition-all active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
           >
             <RefreshCw size={13} className={manualRetrying ? 'animate-spin' : ''} />
             <span>{manualRetrying ? modal.retryingButtonText : modal.retryButtonText}</span>

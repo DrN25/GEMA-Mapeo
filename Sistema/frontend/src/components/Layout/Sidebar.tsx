@@ -438,26 +438,26 @@ export default function Sidebar({
 
       {/* Modal Confirmación de Cerrar Sesión */}
       {showLogoutModal && (
-        <div className="fixed inset-0 bg-[#02040a]/80 backdrop-blur-md flex justify-center items-center p-4 z-[100] animate-fade-in font-sans select-none">
-          <div className="bg-[#090f1d] border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4 text-center">
-            <div className="w-12 h-12 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded-2xl flex items-center justify-center mx-auto">
-              <ShieldAlert className="w-6 h-6 text-rose-400" />
+        <div className="fixed inset-0 view-modal bg-black/55 dark:bg-black/75 backdrop-blur-md flex justify-center items-center p-4 z-[100] animate-fade-in font-sans select-none">
+          <div className="bg-white dark:bg-[#0b1528] border border-[#cbd5e1] dark:border-[#1e3a5f] rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4 text-center text-[#0f172a] dark:text-[#f1f5f9]">
+            <div className="w-12 h-12 bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-500/35 rounded-2xl flex items-center justify-center mx-auto">
+              <ShieldAlert className="w-6 h-6 text-rose-700 dark:text-rose-400" />
             </div>
 
-            <h3 className="text-base font-bold text-slate-100 uppercase tracking-wide">
+            <h3 className="text-base font-bold text-[#0f172a] dark:text-[#f1f5f9] uppercase tracking-wide">
               ¿Cerrar Sesión?
             </h3>
 
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-[#334155] dark:text-[#cbd5e1] leading-relaxed">
               ¿Está seguro de que desea salir del sistema GEMA? Se cerrará la sesión del usuario{' '}
-              <span className="font-bold text-indigo-400">{user?.usuario}</span>.
+              <span className="font-bold text-cyan-700 dark:text-cyan-400">{user?.usuario}</span>.
             </p>
 
-            <div className="flex justify-center gap-3 pt-4 border-t border-slate-800">
+            <div className="flex justify-center gap-3 pt-4 border-t border-[#e2e8f0] dark:border-[#182947]">
               <button
                 type="button"
                 onClick={() => setShowLogoutModal(false)}
-                className="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-bold rounded-xl hover:bg-slate-750 transition-all"
+                className="px-4 py-2 bg-white dark:bg-[#0d1930] hover:bg-[#f1f5f9] dark:hover:bg-[#14233f] border border-[#cbd5e1] dark:border-[#243c63] text-[#334155] dark:text-[#cbd5e1] text-xs font-bold rounded-xl transition-all"
               >
                 Cancelar
               </button>
@@ -467,7 +467,7 @@ export default function Sidebar({
                   setShowLogoutModal(false);
                   logout();
                 }}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-rose-600/20 uppercase tracking-wider transition-all flex items-center gap-2"
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white border border-rose-700 dark:border-rose-400/35 text-xs font-bold rounded-xl shadow-sm uppercase tracking-wider transition-all flex items-center gap-2"
               >
                 <LogOut size={14} />
                 <span>Confirmar Cerrar Sesión</span>

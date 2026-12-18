@@ -1,5 +1,20 @@
+/**
+ * diffUtils.ts — Calculador canónico de diferencias para GEMA-Mapeo (Cabecera/Estructuras vs PLT).
+ *
+ * Corrige el falso dirty cuando `before === null` en celdas existentes: solo marca
+ * `isNew` cuando la celda pertenece a un borrador nuevo explícito (origin === 'new')
+ * y nunca por simple ausencia temporal de snapshot en localStorage.
+ */
+import type { ArrayRowDelta, ScalarFieldChange } from '../persistence/canonical';
 import type { WindowHeader, JointRow } from './rmrCalculator';
-import { getUnsavedCeldas } from './storageManager';
+import {
+  canonicalizePltIrregularRows,
+  diffPltIrregularRows,
+  diffWindowHeaders,
+  diffWindowJoints,
+  isJointVacant,
+  mapeoDraftStore,
+} from '../persistence/mapeoSpecs';
 
 export interface WindowData {
   header: WindowHeader;
@@ -7,272 +22,229 @@ export interface WindowData {
 }
 
 export interface WindowDiffResult {
+  celda: string;
+  isNew: boolean;
   headerEditsCount: number;
+  headerEditsLabels: string[];
+  headerChanges?: ScalarFieldChange[];
   jointsEditsCount: number;
   jointsAddedCount: number;
   jointsDeletedCount: number;
+  jointRowDeltas?: ArrayRowDelta[];
+  totalJointsAfter: number;
   totalEdits: number;
-  editedFieldsList: string[];
   hasChanges: boolean;
 }
 
-export interface WindowSummaryDiff {
-  celda: string;
-  diff: WindowDiffResult;
-}
-
 export interface AllWindowsDiffSummary {
-  activeDiff: WindowDiffResult;
   totalWindowsWithChanges: number;
   totalCellEditsAll: number;
   totalJointsAddedAll: number;
   totalJointsDeletedAll: number;
-  windowsList: WindowSummaryDiff[];
+  unsavedCeldas: string[];
+  detailsByCell: WindowDiffResult[];
+  windowsList: { celda: string; diff: WindowDiffResult }[];
+  activeDiff: WindowDiffResult;
 }
 
-/**
- * Normaliza valores para comparación justa ignorando diferencias cosméticas
- */
-function normalizeVal(val: any): string {
-  if (val === null || val === undefined || val === '') return '';
-  if (typeof val === 'number') {
-    if (isNaN(val)) return '';
-    return val.toString();
-  }
-  return String(val).trim();
-}
-
-/**
- * Verifica si una discontinuidad posee datos ingresados reales o es solo una plantilla vacía (vacante)
- */
 export function isNonVacantJoint(j: JointRow): boolean {
-  if (!j) return false;
-  const blank = (v: any) => v === undefined || v === null || v === -1 || v === '-1' || v === '';
-  return (
-    !blank(j.distancia) ||
-    !blank(j.dip) ||
-    !blank(j.dip_dir) ||
-    !blank(j.espaciamiento) ||
-    !blank(j.abertura) ||
-    !blank(j.espesor) ||
-    !blank(j.n_estructuras) ||
-    !blank(j.jrc) ||
-    !blank(j.rugosidad) ||
-    !blank(j.tipo_estructura) ||
-    !blank(j.extremos_visibles) ||
-    !blank(j.terminacion) ||
-    !blank(j.relleno1) ||
-    !blank(j.forma) ||
-    !blank(j.continuidad)
-  );
+  return !isJointVacant(j);
 }
 
-/**
- * Audita las diferencias exactas campo por campo entre un snapshot y el estado actual de una ventana
- */
-export function computeWindowDiff(
-  before: WindowData | null,
-  after: WindowData
-): WindowDiffResult {
-  let effectiveBefore = before;
-
-  // Fallback si before es null: intentar cargar el snapshot persistido de localStorage
-  if (!effectiveBefore && after?.header?.celda) {
-    try {
-      const snapshotRaw = localStorage.getItem(`geolog_window_snapshot_${after.header.celda}`);
-      if (snapshotRaw) {
-        effectiveBefore = JSON.parse(snapshotRaw);
-      }
-    } catch (e) {
-      console.warn("No se pudo cargar el snapshot baseline para diff:", e);
-    }
-  }
-
-  // Si sigue sin haber snapshot 'before', verificar si hay snapshot de referencia guardado
-  if (!effectiveBefore) {
-    // Solo considerar "existente" si hay un snapshot de referencia guardado,
-    // NO solo un caché de datos activos (que puede existir por escritura prematura en handleCreateWindow).
-    const hasPersistedSnapshot = !!localStorage.getItem(`geolog_window_snapshot_${after?.header?.celda}`);
-
-    if (hasPersistedSnapshot) {
-      // Usar 'after' como baseline para evitar falsos positivos en celdas existentes sin snapshot previo
-      effectiveBefore = JSON.parse(JSON.stringify(after));
-    } else {
-      // Es una celda totalmente nueva creada en sesión
-      const nonVacantAfter = (after.joints || []).filter(isNonVacantJoint);
-      const jCount = nonVacantAfter.length;
-      return {
-        headerEditsCount: 1,
-        jointsEditsCount: 0,
-        jointsAddedCount: jCount,
-        jointsDeletedCount: 0,
-        totalEdits: 1 + jCount,
-        editedFieldsList: ['Celda Nueva', `${jCount} discontinuidades creadas`],
-        hasChanges: true
-      };
-    }
-  }
-
-  let headerEditsCount = 0;
-  let jointsEditsCount = 0;
-  let jointsAddedCount = 0;
-  let jointsDeletedCount = 0;
-  const editedFieldsList: string[] = [];
-
-  // 1. Comparación de Header
-  const headerKeys: (keyof WindowHeader)[] = [
-    'este_from', 'norte_from', 'cota_from',
-    'este_to', 'norte_to', 'cota_to',
-    'altura', 'dip_talud', 'dipdir_talud', 'dip_hw', 'az_hw',
-    'unidad_litologica', 'lito_1', 'lito_2', 'lito_3',
-    'mapeador', 'sector', 'fase', 'nivel', 'sect_geot', 'intemperia', 'alteracion', 'alt_mapeo', 'fecha',
-    'condicion_agua', 'resistencia_ucs', 'comentario', 'campania',
-    'gsi_estructura', 'gsi_superficie', 'gsi_visual', 'control_estructural', 'efectos_voladura', 'ucs_mpa', 'is50_mpa'
-  ];
-
-  if (effectiveBefore) {
-    for (const key of headerKeys) {
-      const valA = normalizeVal(effectiveBefore.header[key]);
-      const valB = normalizeVal(after.header[key]);
-      if (valA !== valB) {
-        headerEditsCount++;
-        editedFieldsList.push(`Header: ${String(key)}`);
-      }
-    }
-  }
-
-  // 2. Comparación de JointRows ignorando plantillas vacías
-  const beforeJointsMap = new Map<number, JointRow>();
-  const beforeJoints = effectiveBefore ? (effectiveBefore.joints || []) : [];
-  beforeJoints.forEach(j => beforeJointsMap.set(j.id, j));
-
-  const afterJointsMap = new Map<number, JointRow>();
-  (after.joints || []).forEach(j => afterJointsMap.set(j.id, j));
-
-  const allIds = new Set([...beforeJointsMap.keys(), ...afterJointsMap.keys()]);
-
-  const jointKeys: (keyof JointRow)[] = [
-    'familia', 'distancia', 'tipo_estructura', 'dip', 'dip_dir', 'n_estructuras',
-    'abertura', 'espesor', 'continuidad', 'espaciamiento', 'extremos_visibles',
-    'terminacion', 'relleno1', 'relleno2', 'jrc', 'rugosidad', 'forma', 'alteracion'
-  ];
-
-  for (const id of allIds) {
-    const beforeJ = beforeJointsMap.get(id);
-    const afterJ = afterJointsMap.get(id);
-
-    const wasNonVacant = beforeJ ? isNonVacantJoint(beforeJ) : false;
-    const isNowNonVacant = afterJ ? isNonVacantJoint(afterJ) : false;
-
-    if (!wasNonVacant && !isNowNonVacant) {
-      // Ambas son vacantes (plantilla vacía) -> ignorar
-      continue;
-    }
-
-    if (!wasNonVacant && isNowNonVacant) {
-      // Se ingresaron datos en una fila plantilla -> discontinuidad registrada
-      jointsAddedCount++;
-      editedFieldsList.push(`Discontinuidad F${afterJ!.familia} (ID ${id}) registrada`);
-    } else if (wasNonVacant && !isNowNonVacant) {
-      // Se borraron los datos de una discontinuidad existente
-      jointsDeletedCount++;
-      editedFieldsList.push(`Discontinuidad F${beforeJ!.familia} (ID ${id}) borrada`);
-    } else if (beforeJ && afterJ) {
-      // Fila con datos reales editada
-      let rowHasEdit = false;
-      for (const jKey of jointKeys) {
-        const valA = normalizeVal(beforeJ[jKey]);
-        const valB = normalizeVal(afterJ[jKey]);
-        if (valA !== valB) {
-          jointsEditsCount++;
-          rowHasEdit = true;
-        }
-      }
-      if (rowHasEdit) {
-        editedFieldsList.push(`Discontinuidad F${afterJ.familia} (ID ${id}) modificada`);
-      }
-    }
-  }
-
-  const totalEdits = headerEditsCount + jointsEditsCount + jointsAddedCount + jointsDeletedCount;
-
+function emptyWindowDiff(celda: string, totalJointsAfter = 0, isNew = false): WindowDiffResult {
   return {
-    headerEditsCount,
-    jointsEditsCount,
-    jointsAddedCount,
-    jointsDeletedCount,
-    totalEdits,
-    editedFieldsList,
-    hasChanges: totalEdits > 0
-  };
-}
-
-/**
- * Audita el total de cambios acumulados en el espacio de trabajo
- */
-export function computeAllWindowsDiff(
-  activeWindow: WindowData | null,
-  activeSnapshot: WindowData | null
-): AllWindowsDiffSummary {
-  const activeDiff = activeWindow ? computeWindowDiff(activeSnapshot, activeWindow) : {
+    celda,
+    isNew,
     headerEditsCount: 0,
+    headerEditsLabels: [],
     jointsEditsCount: 0,
     jointsAddedCount: 0,
     jointsDeletedCount: 0,
+    totalJointsAfter,
     totalEdits: 0,
-    editedFieldsList: [],
-    hasChanges: false
+    hasChanges: isNew,
   };
+}
 
-  const windowsList: WindowSummaryDiff[] = [];
+export function computeWindowDiff(
+  before: WindowData | null,
+  after: WindowData | null,
+  options?: { isNewEntity?: boolean }
+): WindowDiffResult {
+  if (!after) {
+    return emptyWindowDiff(before?.header?.celda || 'Desconocida');
+  }
+
+  const celda = after.header.celda || 'Desconocida';
+  const afterJoints = (after.joints || []).filter((j) => isNonVacantJoint(j));
+
+  // Fallback seguro a baseline guardado dentro del propio draft envelope si before es null
+  const coreEnv = mapeoDraftStore.getDraft<WindowData>('core', celda);
+  const resolvedBefore = before ?? coreEnv?.baseline ?? null;
+  const explicitIsNew = Boolean(
+    options?.isNewEntity ?? (coreEnv?.origin === 'new')
+  );
+
+  if (!resolvedBefore) {
+    // Nunca marcar "Celda Nueva" solo porque localStorage perdió geolog_window_snapshot_*
+    return emptyWindowDiff(celda, afterJoints.length, explicitIsNew);
+  }
+
+  const headerChanges = diffWindowHeaders(resolvedBefore.header, after.header);
+  const jointsDiff = diffWindowJoints(resolvedBefore.joints || [], afterJoints);
+
+  const totalEdits =
+    headerChanges.length +
+    jointsDiff.fieldsChanged +
+    jointsDiff.added +
+    jointsDiff.deleted;
+
+  return {
+    celda,
+    isNew: false,
+    headerEditsCount: headerChanges.length,
+    headerEditsLabels: headerChanges.map((c) => c.label),
+    headerChanges,
+    jointsEditsCount: jointsDiff.fieldsChanged,
+    jointsAddedCount: jointsDiff.added,
+    jointsDeletedCount: jointsDiff.deleted,
+    jointRowDeltas: jointsDiff.rowDeltas,
+    totalJointsAfter: afterJoints.length,
+    totalEdits,
+    hasChanges: totalEdits > 0,
+  };
+}
+
+export function computeAllWindowsDiff(
+  activeWindow: WindowData | null,
+  activeSnapshot: WindowData | null,
+  options?: { isActiveNewEntity?: boolean }
+): AllWindowsDiffSummary {
+  const activeDiff = computeWindowDiff(activeSnapshot, activeWindow, {
+    isNewEntity: options?.isActiveNewEntity,
+  });
+
+  const unsavedList: string[] = [...mapeoDraftStore.getPendingIds('core')];
+  try {
+    const raw = localStorage.getItem('geolog_unsaved_windows');
+    if (raw) {
+      const legacy = JSON.parse(raw);
+      if (Array.isArray(legacy)) {
+        for (const item of legacy) {
+          const clean = String(item || '').trim();
+          if (clean && !unsavedList.some((x) => x.toUpperCase() === clean.toUpperCase())) {
+            unsavedList.push(clean);
+          }
+        }
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  const detailsByCell: WindowDiffResult[] = [];
   let totalCellEditsAll = 0;
   let totalJointsAddedAll = 0;
   let totalJointsDeletedAll = 0;
 
-  // Registrar la celda activa primero si tiene cambios
-  if (activeWindow && activeDiff.hasChanges) {
-    windowsList.push({
-      celda: activeWindow.header.celda,
-      diff: activeDiff
-    });
-    totalCellEditsAll += activeDiff.headerEditsCount + activeDiff.jointsEditsCount;
-    totalJointsAddedAll += activeDiff.jointsAddedCount;
-    totalJointsDeletedAll += activeDiff.jointsDeletedCount;
-  }
+  const activeCeldaUpper = activeWindow?.header?.celda?.trim().toUpperCase();
+  const handled = new Set<string>();
 
-  // Cargar lista de celdas pendientes rastreadas en localStorage
-  try {
-    const unsavedCeldaNames = getUnsavedCeldas();
+  for (const celdaName of unsavedList) {
+    const upper = celdaName.trim().toUpperCase();
+    if (!upper || handled.has(upper)) continue;
+    handled.add(upper);
 
-    for (const celdaName of unsavedCeldaNames) {
-      if (activeWindow && activeWindow.header.celda === celdaName) continue; // Ya procesada arriba
+    if (activeCeldaUpper && upper === activeCeldaUpper) {
+      if (activeDiff.hasChanges) {
+        detailsByCell.push(activeDiff);
+        totalCellEditsAll += activeDiff.headerEditsCount + activeDiff.jointsEditsCount;
+        totalJointsAddedAll += activeDiff.jointsAddedCount;
+        totalJointsDeletedAll += activeDiff.jointsDeletedCount;
+      }
+      continue;
+    }
 
-      const cachedActiveRaw = localStorage.getItem(`geolog_window_${celdaName}`);
-      const cachedSnapshotRaw = localStorage.getItem(`geolog_window_snapshot_${celdaName}`);
+    const env = mapeoDraftStore.getDraft<WindowData>('core', upper);
+    if (env) {
+      const diff = computeWindowDiff(env.baseline, env.draft, {
+        isNewEntity: env.origin === 'new',
+      });
+      if (diff.hasChanges) {
+        detailsByCell.push(diff);
+        totalCellEditsAll += diff.headerEditsCount + diff.jointsEditsCount;
+        totalJointsAddedAll += diff.jointsAddedCount;
+        totalJointsDeletedAll += diff.jointsDeletedCount;
+      }
+      continue;
+    }
 
-      if (cachedActiveRaw) {
-        const cachedActive: WindowData = JSON.parse(cachedActiveRaw);
-        const cachedSnapshot: WindowData | null = cachedSnapshotRaw ? JSON.parse(cachedSnapshotRaw) : null;
-        const diff = computeWindowDiff(cachedSnapshot, cachedActive);
-
+    try {
+      const winRaw = localStorage.getItem(`geolog_window_${celdaName}`);
+      const snapRaw = localStorage.getItem(`geolog_window_snapshot_${celdaName}`);
+      const winObj: WindowData | null = winRaw ? JSON.parse(winRaw) : null;
+      const snapObj: WindowData | null = snapRaw ? JSON.parse(snapRaw) : null;
+      if (winObj) {
+        const diff = computeWindowDiff(snapObj, winObj, {
+          isNewEntity: snapRaw === null && Boolean(winObj?.header?.celda),
+        });
         if (diff.hasChanges) {
-          windowsList.push({ celda: celdaName, diff });
+          detailsByCell.push(diff);
           totalCellEditsAll += diff.headerEditsCount + diff.jointsEditsCount;
           totalJointsAddedAll += diff.jointsAddedCount;
           totalJointsDeletedAll += diff.jointsDeletedCount;
         }
       }
+    } catch {
+      // ignore corrupted legacy cache
     }
-  } catch (e) {
-    console.warn("Error leyendo celdas pendientes de localStorage:", e);
   }
 
+  if (activeDiff.hasChanges && activeCeldaUpper && !handled.has(activeCeldaUpper)) {
+    detailsByCell.push(activeDiff);
+    totalCellEditsAll += activeDiff.headerEditsCount + activeDiff.jointsEditsCount;
+    totalJointsAddedAll += activeDiff.jointsAddedCount;
+    totalJointsDeletedAll += activeDiff.jointsDeletedCount;
+  }
+
+  const finalNames = detailsByCell.map((d) => d.celda);
   return {
-    activeDiff,
-    totalWindowsWithChanges: windowsList.length,
+    totalWindowsWithChanges: detailsByCell.length,
     totalCellEditsAll,
     totalJointsAddedAll,
     totalJointsDeletedAll,
-    windowsList
+    unsavedCeldas: finalNames,
+    detailsByCell,
+    windowsList: detailsByCell.map((d) => ({ celda: d.celda, diff: d })),
+    activeDiff,
+  };
+}
+
+export interface PltDiffBreakdown {
+  added: number;
+  modified: number;
+  deleted: number;
+  totalRows: number;
+  totalChanges: number;
+  fieldsChanged?: number;
+  rowDeltas?: ArrayRowDelta[];
+}
+
+export function computePltIrregularDiff(
+  beforeRows: Record<string, any>[] | null | undefined,
+  afterRows: Record<string, any>[] | null | undefined
+): PltDiffBreakdown {
+  const bCanon = canonicalizePltIrregularRows(beforeRows);
+  const aCanon = canonicalizePltIrregularRows(afterRows);
+  const res = diffPltIrregularRows(bCanon, aCanon);
+  const totalChanges = res.added + res.deleted + res.modifiedRows;
+  return {
+    added: res.added,
+    modified: res.modifiedRows,
+    deleted: res.deleted,
+    totalRows: aCanon.length,
+    totalChanges,
+    fieldsChanged: res.fieldsChanged,
+    rowDeltas: res.rowDeltas,
   };
 }

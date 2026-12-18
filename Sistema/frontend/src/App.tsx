@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
-import { Save, ArrowLeft, BarChart3, Layers, Gauge, BookOpen, X, Calculator, Menu, FileSpreadsheet, Activity, RotateCcw, Loader2, LogOut, User as UserIcon } from 'lucide-react';
+import { ArrowLeft, BarChart3, Layers, Gauge, BookOpen, X, Calculator, Menu, FileSpreadsheet, Activity, Loader2, LogOut, User as UserIcon } from 'lucide-react';
 
 import Sidebar, { type PltSubTab } from './components/Layout/Sidebar';
 import Dashboard from './components/Dashboard/Dashboard';
@@ -32,6 +32,17 @@ import ExcelExportModal from './components/modals/ExcelExportModal';
 import { KpiCard } from './components/ui/KpiCard';
 
 import { fastHashObject, canonicalEqual } from './utils/hashUtils';
+import { SplitSaveDiscardControls, type ScopeActionSummary } from './components/ui/SplitSaveDiscardControls';
+import type { PersistenceScope } from './persistence/canonical';
+import {
+  canonicalizePltIrregularRows,
+  canonicalizeWindowCore,
+  mapeoDraftStore,
+} from './persistence/mapeoSpecs';
+import {
+  buildMapeoSaveAuditReport,
+  type SaveAuditReport,
+} from './persistence/saveReport';
 import { getStoredDarkMode, persistTheme } from './utils/theme';
 import {
   EMPTY_PROYECTADAS,
@@ -60,11 +71,9 @@ import {
   verifyNameCollisions,
 } from './utils/cellRegistry';
 import {
-  computeWindowDiff,
   computeAllWindowsDiff,
+  computePltIrregularDiff,
   type WindowData,
-  type WindowDiffResult,
-  type AllWindowsDiffSummary
 } from './utils/diffUtils';
 
 // --- MIGRACIÓN AL NUEVO BULK AUDITOR MODULAR ---
@@ -88,7 +97,7 @@ import { validateWindowDuplicateCelda, type WindowQaQcExtraCtx } from './utils/q
 import { resetTouchedFields } from './utils/qaQcTouch';
 import { validatePltEnsayosList, toVacioAlerts, isBlockingValidationAlert } from './utils/mandatoryRules';
 import { validatePltQAQC } from './utils/pltQaQcRules';
-import { arePltRowsEqual, applyPltFormulas } from './utils/geomecColumns';
+import { applyPltFormulas } from './utils/geomecColumns';
 
 // Rutas relativas por defecto: el proxy de Vite (dev) o gateway/túnel (prod) resuelven /api -> backend
 const API_BASE = import.meta.env.VITE_API_BASE || '';
@@ -172,16 +181,32 @@ function AppContent() {
   const pltSnapshotRef = useRef<any[]>([]);
   const [showFormulas, setShowFormulas] = useState<boolean>(true);
 
-  // Estados de Modales y Bloqueo Transaccional
-  const [showSaveConfirmModal, setShowSaveConfirmModal] = useState<boolean>(false);
-  const [showDiscardModal, setShowDiscardModal] = useState<boolean>(false);
+  // Estados de Modales y Bloqueo Transaccional (desacoplados por módulo)
+  const [saveModalState, setSaveModalState] = useState<{
+    isOpen: boolean;
+    scope: PersistenceScope;
+    target: 'active' | 'all';
+  }>({ isOpen: false, scope: 'core', target: 'active' });
+  const [discardModalState, setDiscardModalState] = useState<{
+    isOpen: boolean;
+    scope: PersistenceScope;
+    target: 'active' | 'all';
+  }>({ isOpen: false, scope: 'core', target: 'active' });
+  const isNewWindowOriginRef = useRef<boolean>(false);
+  const [pltSyncTick, setPltSyncTick] = useState<number>(0);
   const [showSaveResultModal, setShowSaveResultModal] = useState<boolean>(false);
   const [saveErrorData, setSaveErrorData] = useState<{ isOpen: boolean; title?: string; errorMessage: string }>({
     isOpen: false,
     errorMessage: ''
   });
   const [isLoadingWindow, setIsLoadingWindow] = useState<boolean>(false);
-  const [saveResultData, setSaveResultData] = useState<{ savedCount: number; totalEdits: number; totalJoints: number }>({
+  const [saveResultData, setSaveResultData] = useState<{
+    savedCount: number;
+    totalEdits: number;
+    totalJoints: number;
+    serverMessage?: string;
+    auditReport?: SaveAuditReport | null;
+  }>({
     savedCount: 0,
     totalEdits: 0,
     totalJoints: 0
@@ -350,9 +375,10 @@ const [connectionLost, setConnectionLost] = useState(false);
   const [bootFailed, setBootFailed] = useState<boolean>(false);
   const bootLoaderRef = useRef<() => void>(() => {});
 
-  // Real-time calculated results & alerts
+  // Real-time calculated results & isolated alerts by module ('core' vs 'plt')
   const [calculated, setCalculated] = useState<CalculatorResult | null>(null);
-  const [alerts, setAlerts] = useState<QaQcAlert[]>([]);
+  const [mappingAlerts, setMappingAlerts] = useState<QaQcAlert[]>([]);
+  const [pltAlerts, setPltAlerts] = useState<QaQcAlert[]>([]);
   const [catalogsLoaded, setCatalogsLoaded] = useState<boolean>(false);
 
   // Photos & Captions states
@@ -645,40 +671,36 @@ const [connectionLost, setConnectionLost] = useState(false);
     }
   };
 
+  const activeScope: PersistenceScope = currentView === 'plt_ensayos' ? 'plt' : 'core';
+  const activePltCelda =
+    (pltStandaloneCelda || activeWindow?.header?.celda || '').trim().toUpperCase() || null;
+
+  const isActiveWindowNew = Boolean(
+    activeWindow &&
+      (isNewWindowOriginRef.current ||
+        mapeoDraftStore.getDraft('core', activeWindow.header.celda)?.origin === 'new')
+  );
+
   // 3. Revisión reactiva de diferencias y rastreo de celda activa
-  const workspaceDiff = computeAllWindowsDiff(activeWindow, dbSnapshotData);
+  const workspaceDiff = computeAllWindowsDiff(activeWindow, dbSnapshotData, {
+    isActiveNewEntity: isActiveWindowNew,
+  });
 
-  // 3b. Revisión reactiva de cambios en Ensayos PLT
-  const pltDiffSummary = useMemo(() => {
-    const snap = pltSnapshotRef.current;
-    const curr = pltEnsayos;
-    const snapIds = new Set(snap.map((r: any) => r.id));
-    const currIds = new Set(curr.map((r: any) => r.id));
+  // 3b. Revisión reactiva de cambios en Ensayos PLT (37 campos canónicos)
+  const pltDiffSummary = useMemo(
+    () => computePltIrregularDiff(pltSnapshotRef.current, pltEnsayos),
+    [pltEnsayos, pltSyncTick]
+  );
 
-    let added = 0;
-    let deleted = 0;
-    let modified = 0;
+  const pendingPltCellsList = useMemo(
+    () => [...new Set([...mapeoDraftStore.getPendingIds('plt'), ...getPendingPltCells()])],
+    [pltEnsayos, pltSyncTick]
+  );
 
-    for (const row of curr) {
-      if (!snapIds.has(row.id)) {
-        added++;
-      } else {
-        const snapRow = snap.find((s: any) => s.id === row.id);
-        if (snapRow && !arePltRowsEqual(row, snapRow)) {
-          modified++;
-        }
-      }
-    }
-    for (const row of snap) {
-      if (!currIds.has(row.id)) {
-        deleted++;
-      }
-    }
-    const totalChanges = added + modified + deleted;
-    return { added, modified, deleted, totalChanges, totalRows: curr.length };
-  }, [pltEnsayos]);
-
-  const unsavedCount = workspaceDiff.totalWindowsWithChanges;
+  const alerts = useMemo(
+    () => (activeScope === 'plt' ? pltAlerts : mappingAlerts),
+    [activeScope, pltAlerts, mappingAlerts]
+  );
 
   // Resúmenes de los borradores locales para el Dashboard (se recalcula con el diff).
   // Solo los que NO existen en BD: los pendientes que ya existen en BD (p.ej. importados
@@ -725,21 +747,33 @@ const [connectionLost, setConnectionLost] = useState(false);
   }), [allCellNames, windows, dbSnapshotData?.header?.celda, knownCells]);
 
   useEffect(() => {
-    if (!activeWindow) return;
+    if (!activeWindow || isLoadingWindow) return;
     const celda = activeWindow.header.celda;
     const ctx = { activeCelda: celda, pendingImports };
     safeSetItem('geolog_active_window_celda', celda, ctx);
-    safeSetItem(`geolog_window_${celda}`, JSON.stringify(activeWindow), ctx);
 
-    const activeHash = fastHashObject(activeWindow);
-    const savedHash = dbSnapshotHash || localStorage.getItem(`geolog_window_snapshot_hash_${celda}`);
+    const existingCoreEnv = mapeoDraftStore.getDraft<WindowData>('core', celda);
+    const coreBaseline = dbSnapshotData ?? existingCoreEnv?.baseline ?? null;
+    const isNewOrigin = isNewWindowOriginRef.current || existingCoreEnv?.origin === 'new';
 
-    if (activeHash !== savedHash) {
+    const syncRes = mapeoDraftStore.syncDraft({
+      entityId: celda,
+      scope: 'core',
+      origin: isNewOrigin ? 'new' : 'db',
+      baseline: coreBaseline,
+      draft: activeWindow,
+      canonicalize: canonicalizeWindowCore,
+    });
+
+    if (syncRes.isDirty) {
+      safeSetItem(`geolog_window_${celda}`, JSON.stringify(activeWindow), ctx);
       addPendingCell(celda);
     } else {
+      localStorage.removeItem(`geolog_window_${celda}`);
       removePendingCell(celda);
     }
-  }, [activeWindow, dbSnapshotHash, pendingImports]);
+    setPltSyncTick((n) => n + 1);
+  }, [activeWindow, dbSnapshotData, dbSnapshotHash, pendingImports, isLoadingWindow]);
 
   useEffect(() => {
     if (!catalogsLoaded) return;
@@ -756,14 +790,64 @@ const [connectionLost, setConnectionLost] = useState(false);
     }
   }, [catalogsLoaded, activeWindow?.header?.celda, pltStandaloneCelda]);
 
+  const corePendingNames = useMemo(() => {
+    const names = new Set<string>([
+      ...mapeoDraftStore.getPendingIds('core'),
+      ...pendingCellNames,
+    ]);
+    if (activeWindow && workspaceDiff.activeDiff.hasChanges) {
+      names.add(activeWindow.header.celda);
+    }
+    return [...names];
+  }, [pendingCellNames, activeWindow, workspaceDiff.activeDiff.hasChanges, pltSyncTick]);
+
+  const activePltDirty = pltDiffSummary.totalChanges > 0;
+  const allPltPendingNames = useMemo(() => {
+    const names = new Set<string>(pendingPltCellsList);
+    if (activePltCelda && activePltDirty) {
+      names.add(activePltCelda);
+    }
+    return [...names];
+  }, [pendingPltCellsList, activePltCelda, activePltDirty]);
+
+  const coreBlockingCount = useMemo(
+    () => mappingAlerts.filter(a => isBlockingValidationAlert(a.type)).length,
+    [mappingAlerts]
+  );
+
+  const pltBlockingCount = useMemo(
+    () => pltAlerts.filter(a => isBlockingValidationAlert(a.type)).length,
+    [pltAlerts]
+  );
+
+  const coreSummary = useMemo<ScopeActionSummary>(() => ({
+    scope: 'core',
+    label: 'Ventana / Estructuras',
+    entityName: activeWindow?.header.celda ?? null,
+    activeDirty: Boolean(activeWindow && workspaceDiff.activeDiff.hasChanges),
+    pendingCount: Math.max(workspaceDiff.totalWindowsWithChanges, corePendingNames.length),
+    pendingNames: corePendingNames,
+    blockingCount: coreBlockingCount,
+  }), [activeWindow, workspaceDiff.activeDiff.hasChanges, workspaceDiff.totalWindowsWithChanges, corePendingNames, coreBlockingCount]);
+
+  const pltSummary = useMemo<ScopeActionSummary>(() => ({
+    scope: 'plt',
+    label: 'PLT Irregulares',
+    entityName: activePltCelda,
+    activeDirty: activePltDirty,
+    pendingCount: allPltPendingNames.length,
+    pendingNames: allPltPendingNames,
+    blockingCount: pltBlockingCount,
+  }), [activePltCelda, activePltDirty, allPltPendingNames, pltBlockingCount]);
+
   // Actualización reactiva del estado de sincronización (amarillo / verde)
   // hasPendingRef: espejo SIEMPRE actual del estado pendiente (ventana + PLT),
   // para que los async (fetchWindows/catálogos) no lean valores STALE de un
   // closure anterior al decidir si pisan 'unsaved' (regla: inputs frescos).
   const hasPendingRef = useRef(false);
   useEffect(() => {
-    const hasWindowChanges = workspaceDiff.totalWindowsWithChanges > 0;
-    const hasPltChanges = pltDiffSummary.totalChanges > 0;
+    const hasWindowChanges = coreSummary.pendingCount > 0;
+    const hasPltChanges = pltSummary.pendingCount > 0;
     hasPendingRef.current = hasWindowChanges || hasPltChanges;
     if (hasWindowChanges || hasPltChanges) {
       setSyncStatus('unsaved');
@@ -772,7 +856,7 @@ const [connectionLost, setConnectionLost] = useState(false);
       setSyncStatus('synced');
       setSyncMessage('SQL Server Conectado. Todos los datos están sincronizados.');
     }
-  }, [workspaceDiff.totalWindowsWithChanges, pltDiffSummary.totalChanges]);
+  }, [coreSummary.pendingCount, pltSummary.pendingCount]);
 
   const liveValidation = useWindowValidation(API_BASE, activeWindow, catalogsLoaded);
   const activeWindowRef = useRef(activeWindow);
@@ -800,14 +884,12 @@ const [connectionLost, setConnectionLost] = useState(false);
 
   useEffect(() => {
     if (!catalogsLoaded) {
-      setAlerts([]);
+      setMappingAlerts([]);
+      setPltAlerts([]);
       return;
     }
-    const mappingAlerts = liveValidation.result?.issues || [];
+    const serverMappingAlerts = liveValidation.result?.issues || [];
     const dupAlerts = activeWindow ? validateWindowDuplicateCelda(activeWindow.header, qaqcExtraCtx) : [];
-    const pltHeaderCtx = pltStandaloneCelda ? pltStandaloneHeader : (activeWindow?.header ?? null);
-    const pltQaQc = validatePltQAQC(pltEnsayos, pltHeaderCtx);
-    const pltVacios = toVacioAlerts(validatePltEnsayosList(pltEnsayos));
     const pendingAlert: QaQcAlert[] = activeWindow && !liveValidation.result ? [{
       fieldId: 'header-celda',
       ruleId: 'VALIDATION_PENDING',
@@ -815,10 +897,16 @@ const [connectionLost, setConnectionLost] = useState(false);
       section: 'VALIDACIÓN',
       message: liveValidation.error || 'Validando el borrador con el servidor…',
     }] : [];
-    setAlerts([...mappingAlerts, ...dupAlerts, ...pltQaQc, ...pltVacios, ...pendingAlert]);
+    setMappingAlerts([...serverMappingAlerts, ...dupAlerts, ...pendingAlert]);
+
+    const pltHeaderCtx = pltStandaloneCelda ? pltStandaloneHeader : (activeWindow?.header ?? null);
+    const pltQaQc = validatePltQAQC(pltEnsayos, pltHeaderCtx);
+    const pltVacios = toVacioAlerts(validatePltEnsayosList(pltEnsayos));
+    setPltAlerts([...pltQaQc, ...pltVacios]);
+
     if (activeWindow) {
       const blockingMessages = [
-        ...mappingAlerts.filter(a => isBlockingValidationAlert(a.type)).map(a => a.message),
+        ...serverMappingAlerts.filter(a => isBlockingValidationAlert(a.type)).map(a => a.message),
         ...dupAlerts.filter(a => isBlockingValidationAlert(a.type)).map(a => a.message),
       ];
       setCellValidation(
@@ -1078,34 +1166,40 @@ const [connectionLost, setConnectionLost] = useState(false);
         pltSnapshotRef.current = JSON.parse(JSON.stringify(computed));
         loadedPltCeldaRef.current = targetCelda;
         setDbOnline(true);
+        setPltSyncTick((n) => n + 1);
       }
     } catch (e) {
-      console.warn("Failed to fetch PLT trials from database, checking localStorage.", e);
+      console.warn("Failed to fetch PLT trials from database, preserving local baseline.", e);
       setDbOnline(false);
-      const localDraft = getPltDelta(targetCelda);
+      const pltEnv = mapeoDraftStore.getDraft<any[]>('plt', targetCelda);
+      const localDraft = pltEnv?.draft ?? getPltDelta(targetCelda);
       const localMode = getPltDeltaMode(targetCelda);
       const cached = localStorage.getItem(`plt_ensayos_${targetCelda}`);
-      if (localMode === 'full' || localDraft.length > 0) {
-        setPltEnsayos(localDraft.map((r: any) => applyPltFormulas(r)));
-        pltSnapshotRef.current = [];
-        loadedPltCeldaRef.current = targetCelda;
-      } else if (cached) {
+      let cachedRows: any[] | null = null;
+      if (cached) {
         try {
           const parsed = JSON.parse(cached);
-          const rows = parsed.rows || parsed || [];
-          setPltEnsayos(rows);
-          pltSnapshotRef.current = JSON.parse(JSON.stringify(rows));
-          loadedPltCeldaRef.current = targetCelda;
-        } catch (err) {
-          setPltEnsayos([]);
-          pltSnapshotRef.current = [];
-          loadedPltCeldaRef.current = targetCelda;
+          cachedRows = parsed.rows || parsed || [];
+        } catch {
+          cachedRows = null;
         }
+      }
+      const preservedBaseline = pltEnv?.baseline ?? cachedRows ?? [];
+      if (pltEnv?.draft || localMode === 'full' || localDraft.length > 0) {
+        const computedDraft = localDraft.map((r: any) => applyPltFormulas(r));
+        setPltEnsayos(computedDraft);
+        pltSnapshotRef.current = JSON.parse(JSON.stringify(preservedBaseline));
+        loadedPltCeldaRef.current = targetCelda;
+      } else if (cachedRows) {
+        setPltEnsayos(cachedRows);
+        pltSnapshotRef.current = JSON.parse(JSON.stringify(cachedRows));
+        loadedPltCeldaRef.current = targetCelda;
       } else {
         setPltEnsayos([]);
         pltSnapshotRef.current = [];
         loadedPltCeldaRef.current = targetCelda;
       }
+      setPltSyncTick((n) => n + 1);
     }
   };
 
@@ -1152,19 +1246,30 @@ const [connectionLost, setConnectionLost] = useState(false);
     await fetchPltEnsayos(clean, true);
   };
 
+  const persistPltDraft = (celda: string, rows: any[], baseline: any[]) => {
+    const pltSync = mapeoDraftStore.syncDraft({
+      entityId: celda,
+      scope: 'plt',
+      origin: 'db',
+      baseline,
+      draft: rows,
+      canonicalize: canonicalizePltIrregularRows,
+    });
+    if (pltSync.isDirty) {
+      savePltDelta(celda, rows, 'full');
+      addPendingPltCell(celda);
+    } else {
+      clearPltDelta(celda);
+      removePendingPltCell(celda);
+    }
+  };
+
   const handlePltChange = (newRows: any[]) => {
     setPltEnsayos(newRows);
     const celda = (pltStandaloneCelda || activeWindow?.header?.celda)?.trim()?.toUpperCase();
     if (celda) {
-      const snap = pltSnapshotRef.current;
-      const isDirty = JSON.stringify(newRows) !== JSON.stringify(snap);
-      if (isDirty) {
-        savePltDelta(celda, newRows, 'full');
-        addPendingPltCell(celda);
-      } else {
-        clearPltDelta(celda);
-        removePendingPltCell(celda);
-      }
+      persistPltDraft(celda, newRows, pltSnapshotRef.current);
+      setPltSyncTick((n) => n + 1);
     }
   };
 
@@ -1191,10 +1296,10 @@ const [connectionLost, setConnectionLost] = useState(false);
     }
     setPltEnsayos(prev => {
       const merged = [...prev, ...computedRows];
-      savePltDelta(clean, merged, 'full');
+      persistPltDraft(clean, merged, pltSnapshotRef.current);
       return merged;
     });
-    addPendingPltCell(clean);
+    setPltSyncTick((n) => n + 1);
   };
 
   const handleSelectWindow = async (name: string, options?: { stayInPlt?: boolean }) => {
@@ -1213,13 +1318,18 @@ const [connectionLost, setConnectionLost] = useState(false);
         parsed.joints = normalizeJoints(parsed.joints || [], parsed.header?.intemperia);
         setActiveWindow(parsed);
         const snapshotRaw = localStorage.getItem(`geolog_window_snapshot_${name}`);
+        const coreEnv = mapeoDraftStore.getDraft<WindowData>('core', name);
         if (snapshotRaw) {
           const snapParsed = JSON.parse(snapshotRaw);
+          isNewWindowOriginRef.current = false;
           setDbSnapshotData(snapParsed);
           setDbSnapshotHash(fastHashObject(snapParsed));
+        } else if (coreEnv?.baseline) {
+          isNewWindowOriginRef.current = false;
+          setDbSnapshotData(coreEnv.baseline);
+          setDbSnapshotHash(fastHashObject(coreEnv.baseline));
         } else {
-          // Celda sin respaldo en BD (borrador local): mantenerla como NUEVA
-          // pendiente (snapshot nulo) para que el diff la siga detectando.
+          isNewWindowOriginRef.current = coreEnv ? coreEnv.origin === 'new' : isCellPending(name);
           setDbSnapshotData(null);
           setDbSnapshotHash(null);
         }
@@ -1279,6 +1389,7 @@ const [connectionLost, setConnectionLost] = useState(false);
           }
         }
         const snapshotHash = fastHashObject(loadedWindow);
+        isNewWindowOriginRef.current = false;
 
         setActiveWindow(activeToUse);
         setDbSnapshotData(loadedWindow);
@@ -1382,6 +1493,15 @@ const [connectionLost, setConnectionLost] = useState(false);
       joints: normalizeJoints([])
     };
 
+    isNewWindowOriginRef.current = true;
+    mapeoDraftStore.syncDraft({
+      entityId: formatted.header.celda,
+      scope: 'core',
+      origin: 'new',
+      baseline: null,
+      draft: formatted,
+      canonicalize: canonicalizeWindowCore,
+    });
     setActiveWindow(formatted);
     setDbSnapshotData(null);
     setDbSnapshotHash(null);
@@ -1528,6 +1648,20 @@ const [connectionLost, setConnectionLost] = useState(false);
     for (const { item, windowData } of prepared) {
       const celda = windowData.header.celda;
       const ctx = { activeCelda: celda };
+      let existingSnap: WindowData | null = null;
+      try {
+        const snapStr = localStorage.getItem(`geolog_window_snapshot_${celda}`);
+        if (snapStr) existingSnap = JSON.parse(snapStr);
+      } catch { }
+      const isNewImport = !existingSnap && item.exists_in_db !== true;
+      mapeoDraftStore.syncDraft({
+        entityId: celda,
+        scope: 'core',
+        origin: isNewImport ? 'new' : 'db',
+        baseline: existingSnap,
+        draft: windowData,
+        canonicalize: canonicalizeWindowCore,
+      });
       safeSetItem(`geolog_window_${celda}`, JSON.stringify(windowData), ctx);
 
       addPendingCell(celda);
@@ -1623,7 +1757,9 @@ const [connectionLost, setConnectionLost] = useState(false);
 
       safeSetItem('geolog_active_window_celda', cleanNewName, ctx);
 
-      // Migrar clave de coordenadas PROYECTADAS (solo locales, no se renombran en BD)
+      // Migrar borradores desacoplados Core / PLT y coordenadas PROYECTADAS
+      mapeoDraftStore.renameEntityDraft('core', oldCeldaName, cleanNewName);
+      mapeoDraftStore.renameEntityDraft('plt', oldCeldaName, cleanNewName);
       renameProyectadasKey(oldCeldaName, cleanNewName);
     } catch (e) {
       console.error("Error al migrar claves de LocalStorage:", e);
@@ -1791,31 +1927,201 @@ const [connectionLost, setConnectionLost] = useState(false);
     });
   };
 
-  const handleConfirmSave = async (scope: 'active' | 'all') => {
+  const resolveWindowBackupHeader = (celdaName: string): WindowHeader | null => {
+    if (pltStandaloneCelda && activePltCelda === celdaName) {
+      return pltStandaloneHeader;
+    }
+    if (activeWindow?.header?.celda?.trim().toUpperCase() === celdaName) {
+      return activeWindow.header;
+    }
+    try {
+      const cachedRaw =
+        localStorage.getItem(`geolog_window_${celdaName}`) ||
+        localStorage.getItem(`geolog_window_snapshot_${celdaName}`);
+      if (cachedRaw) return JSON.parse(cachedRaw)?.header ?? null;
+    } catch { /* sin cabecera cacheada */ }
+    return null;
+  };
+
+  const savePltModule = async (target: 'active' | 'all') => {
+    const pendingPltList =
+      target === 'active'
+        ? (activePltCelda ? [activePltCelda] : [])
+        : [...allPltPendingNames];
+
+    if (pendingPltList.length === 0) {
+      setIsLoadingWindow(false);
+      setSyncStatus(coreSummary.pendingCount > 0 ? 'unsaved' : 'synced');
+      return;
+    }
+
+    const pltBlockingCells: string[] = [];
+    for (const celdaName of pendingPltList) {
+      const isCurrentActive = activePltCelda === celdaName;
+      const rowsToValidate = isCurrentActive
+        ? pltEnsayos
+        : (mapeoDraftStore.getDraft<any[]>('plt', celdaName)?.draft ?? getPltDelta(celdaName));
+      if (!Array.isArray(rowsToValidate) || rowsToValidate.length === 0) continue;
+
+      const cellHeader = resolveWindowBackupHeader(celdaName);
+      const pltVacios = validatePltEnsayosList(rowsToValidate);
+      const pltCritical = validatePltQAQC(rowsToValidate, cellHeader).filter(a => isBlockingValidationAlert(a.type));
+      const totalIssues = pltVacios.length + pltCritical.length;
+      if (totalIssues > 0) {
+        pltBlockingCells.push(`${celdaName} (${totalIssues} problema(s) PLT)`);
+      }
+    }
+
+    if (pltBlockingCells.length > 0) {
+      setIsLoadingWindow(false);
+      setSyncStatus('unsaved');
+      setSyncMessage('No se guardó PLT: hay ensayos con campos obligatorios vacíos o errores críticos QA/QC.');
+      alert(
+        `No se puede guardar ensayos PLT: ${pltBlockingCells.join(', ')}. Revise el panel QA/QC (4 muestras A-B-C-D, coordenadas, código sin guion y observaciones si P > 60 kN).`
+      );
+      return;
+    }
+
+    const prePltReport = buildMapeoSaveAuditReport({
+      phase: 'preview',
+      moduleScope: 'plt',
+      target,
+      activeWindow,
+      activePltCelda,
+      pltEnsayos,
+      pltSnapshot: pltSnapshotRef.current,
+      pendingPltCells: pendingPltList,
+      otherModulePendingNames: corePendingNames,
+    });
+
+    let successCount = 0;
+    for (const celdaName of pendingPltList) {
+      const isCurrentActive = activePltCelda === celdaName;
+      const rowsToSave = isCurrentActive
+        ? pltEnsayos
+        : (mapeoDraftStore.getDraft<any[]>('plt', celdaName)?.draft ?? getPltDelta(celdaName));
+
+      try {
+        const targetUrl = `${API_BASE}/api/ensayos-plt?celda=${encodeURIComponent(celdaName)}`;
+        const res = await fetch(targetUrl, {
+          method: 'POST',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify(rowsToSave)
+        });
+        if (res.ok) {
+          const savedData = await res.json();
+          const computed = (savedData || []).map((r: any) => applyPltFormulas(r));
+          if (isCurrentActive) {
+            setPltEnsayos(computed);
+            pltSnapshotRef.current = JSON.parse(JSON.stringify(computed));
+            loadedPltCeldaRef.current = celdaName;
+          }
+          mapeoDraftStore.markCleanSaved('plt', celdaName, computed, canonicalizePltIrregularRows);
+          clearPltDelta(celdaName);
+          removePendingPltCell(celdaName);
+          setDbOnline(true);
+          successCount++;
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          const detailMsg = errData.detail || `Error (${res.status}) al guardar ensayos PLT.`;
+          setIsLoadingWindow(false);
+          setSyncStatus('unsaved');
+          setSyncMessage(`No se guardó PLT: ${detailMsg}`);
+          setSaveErrorData({
+            isOpen: true,
+            title: res.status === 403 ? 'Acceso Denegado' : 'Error al Guardar Ensayos PLT',
+            errorMessage: detailMsg
+          });
+          return;
+        }
+      } catch (e) {
+        console.error("Error saving PLT trials to SQL Server for cell", celdaName, e);
+        setDbOnline(false);
+        setIsLoadingWindow(false);
+        setSyncStatus('unsaved');
+        setSaveErrorData({
+          isOpen: true,
+          title: 'Error de Conexión',
+          errorMessage: 'No se pudo comunicar con el servidor backend para guardar los ensayos PLT.'
+        });
+        return;
+      }
+    }
+
+    setPltSyncTick((n) => n + 1);
+    setIsLoadingWindow(false);
+    setSyncStatus(coreSummary.pendingCount > 0 ? 'unsaved' : 'synced');
+    if (coreSummary.pendingCount === 0) {
+      setSyncMessage(`${successCount} registro(s) PLT sincronizados con SQL Server.`);
+    }
+    fetchWindows();
+    refreshAllCellNames();
+
+    if (successCount > 0) {
+      const committedPltReport: SaveAuditReport = {
+        ...prePltReport,
+        phase: 'committed',
+        timestampIso: new Date().toISOString(),
+        otherModulePendingNames: corePendingNames,
+        otherModulePendingCount: corePendingNames.length,
+        entities: prePltReport.entities.map((e) => ({ ...e, status: 'saved' })),
+      };
+      setSaveResultData({
+        savedCount: successCount,
+        totalEdits: pltDiffSummary.totalChanges,
+        totalJoints: 0,
+        serverMessage: `Ensayos PLT Irregulares de ${successCount} celda(s) guardados en SQL Server.`,
+        auditReport: committedPltReport,
+      });
+      setShowSaveResultModal(true);
+    }
+  };
+
+  const handleConfirmSave = async (target: 'active' | 'all') => {
+    const saveScope = saveModalState.scope;
     setIsLoadingWindow(true);
-    setShowSaveConfirmModal(false);
+    setSaveModalState(prev => ({ ...prev, isOpen: false }));
     setSyncStatus('saving');
     setSyncMessage("Sincronizando con base de datos SQL Server...");
 
+    if (saveScope === 'plt') {
+      await savePltModule(target);
+      return;
+    }
+
     let windowsToSave: WindowData[] = [];
-    if (scope === 'active' && activeWindow) {
+    if (target === 'active' && activeWindow) {
       windowsToSave = [activeWindow];
     } else {
       const unsavedRaw = localStorage.getItem('geolog_unsaved_windows');
       const unsavedNames: string[] = unsavedRaw ? JSON.parse(unsavedRaw) : [];
-      const allNames = new Set(unsavedNames);
+      const allNames = new Set([
+        ...unsavedNames,
+        ...mapeoDraftStore.getPendingIds('core'),
+      ]);
       if (activeWindow) allNames.add(activeWindow.header.celda);
 
       for (const celda of allNames) {
         if (activeWindow && activeWindow.header.celda === celda) {
           windowsToSave.push(activeWindow);
         } else {
-          const cachedRaw = localStorage.getItem(`geolog_window_${celda}`);
-          if (cachedRaw) {
-            windowsToSave.push(JSON.parse(cachedRaw));
+          const coreEnv = mapeoDraftStore.getDraft<WindowData>('core', celda);
+          if (coreEnv?.draft) {
+            windowsToSave.push(coreEnv.draft);
+          } else {
+            const cachedRaw = localStorage.getItem(`geolog_window_${celda}`);
+            if (cachedRaw) {
+              windowsToSave.push(JSON.parse(cachedRaw));
+            }
           }
         }
       }
+    }
+
+    if (windowsToSave.length === 0) {
+      setIsLoadingWindow(false);
+      setSyncStatus(pltSummary.pendingCount > 0 ? 'unsaved' : 'synced');
+      return;
     }
 
     let successCount = 0;
@@ -1825,7 +2131,10 @@ const [connectionLost, setConnectionLost] = useState(false);
     // creadas en BD por otra persona después de crear el borrador local. Ante
     // cualquier duda (celda existente o error de red) se bloquea el guardado.
     const newCellNames = windowsToSave
-      .filter(w => !localStorage.getItem(`geolog_window_snapshot_${w.header.celda}`))
+      .filter(w => {
+        const coreOrigin = mapeoDraftStore.getDraft<WindowData>('core', w.header.celda)?.origin;
+        return !localStorage.getItem(`geolog_window_snapshot_${w.header.celda}`) && coreOrigin !== 'db';
+      })
       .map(w => w.header.celda);
     if (newCellNames.length > 0) {
       const check = await verifyNameCollisions(newCellNames, API_BASE, windows.map(w => w.name));
@@ -1846,7 +2155,10 @@ const [connectionLost, setConnectionLost] = useState(false);
     const validated = new Map<string, import('./types/validation').WindowValidation>();
     try {
       for (const w of windowsToSave) {
-        const isExistingSnapshot = Boolean(localStorage.getItem(`geolog_window_snapshot_${w.header.celda}`));
+        const coreOrigin = mapeoDraftStore.getDraft<WindowData>('core', w.header.celda)?.origin;
+        const isExistingSnapshot = Boolean(
+          localStorage.getItem(`geolog_window_snapshot_${w.header.celda}`) || coreOrigin === 'db'
+        );
         const dupErrors = validateWindowDuplicateCelda(w.header, {
           dbCellNames: qaqcExtraCtx.dbCellNames,
           originalCelda: isExistingSnapshot ? w.header.celda : null,
@@ -1888,47 +2200,15 @@ const [connectionLost, setConnectionLost] = useState(false);
       return;
     }
 
-    // Validación previa de ensayos PLT pendientes (4 muestras A-B-C-D, coordenadas, K, carga P/Obs)
-    const pltPendingToValidate = new Set<string>(getPendingPltCells());
-    const activeCeldaNormPre = (activeWindow?.header?.celda || pltStandaloneCelda)?.trim()?.toUpperCase();
-    if (activeCeldaNormPre && JSON.stringify(pltEnsayos) !== JSON.stringify(pltSnapshotRef.current)) {
-      pltPendingToValidate.add(activeCeldaNormPre);
-    }
-    const pltBlockingCells: string[] = [];
-    for (const celdaName of pltPendingToValidate) {
-      const isCurrentActive = activeCeldaNormPre === celdaName;
-      const rowsToValidate = isCurrentActive ? pltEnsayos : getPltDelta(celdaName);
-      if (!Array.isArray(rowsToValidate) || rowsToValidate.length === 0) continue;
-
-      let cellHeader: WindowHeader | null = isCurrentActive ? (activeWindow?.header ?? null) : null;
-      if (!cellHeader) {
-        const winMatch = windowsToSave.find(w => w.header.celda?.trim()?.toUpperCase() === celdaName);
-        if (winMatch) {
-          cellHeader = winMatch.header;
-        } else {
-          try {
-            const cachedRaw = localStorage.getItem(`geolog_window_${celdaName}`) || localStorage.getItem(`geolog_window_snapshot_${celdaName}`);
-            if (cachedRaw) cellHeader = JSON.parse(cachedRaw)?.header ?? null;
-          } catch { /* sin cabecera cacheada */ }
-        }
-      }
-
-      const pltVacios = validatePltEnsayosList(rowsToValidate);
-      const pltCritical = validatePltQAQC(rowsToValidate, cellHeader).filter(a => isBlockingValidationAlert(a.type));
-      const totalIssues = pltVacios.length + pltCritical.length;
-      if (totalIssues > 0) {
-        pltBlockingCells.push(`${celdaName} (${totalIssues} problema(s) PLT)`);
-      }
-    }
-    if (pltBlockingCells.length > 0) {
-      setIsLoadingWindow(false);
-      setSyncStatus('unsaved');
-      setSyncMessage('No se guardó: hay ensayos PLT con campos obligatorios vacíos o errores críticos QA/QC.');
-      alert(
-        `No se puede guardar ensayos PLT: ${pltBlockingCells.join(', ')}. Revise el panel QA/QC (4 muestras A-B-C-D, coordenadas, código sin guion y observaciones si P > 60 kN).`
-      );
-      return;
-    }
+    const preCoreReport = buildMapeoSaveAuditReport({
+      phase: 'preview',
+      moduleScope: 'core',
+      target,
+      activeWindow,
+      dbSnapshotData,
+      isActiveNewWindow: isActiveWindowNew,
+      otherModulePendingNames: allPltPendingNames,
+    });
 
     // Guardado por lotes de 4 concurrentes: mismo payload y mismo manejo de
     // errores que el loop secuencial (se aborta al primer error), pero con
@@ -2042,12 +2322,14 @@ const [connectionLost, setConnectionLost] = useState(false);
           clearPendingImport(winData.header.celda);
           const hash = fastHashObject(winData);
           const ctx = { activeCelda: winData.header.celda, pendingImports };
+          mapeoDraftStore.markCleanSaved('core', winData.header.celda, winData, canonicalizeWindowCore);
           safeSetItem(`geolog_window_${winData.header.celda}`, JSON.stringify(winData), ctx);
           safeSetItem(`geolog_window_snapshot_${winData.header.celda}`, JSON.stringify(winData), ctx);
           safeSetItem(`geolog_window_snapshot_hash_${winData.header.celda}`, hash, ctx);
           clearCellValidation(winData.header.celda);
 
           if (activeWindow && activeWindow.header.celda === winData.header.celda) {
+            isNewWindowOriginRef.current = false;
             setDbSnapshotData(winData);
             setDbSnapshotHash(hash);
           }
@@ -2094,167 +2376,113 @@ const [connectionLost, setConnectionLost] = useState(false);
       }
     }
 
-    // Guardado de Ensayos PLT para TODAS las celdas pendientes
-    const pendingPltList = getPendingPltCells();
-    const activeCeldaNorm = (pltStandaloneCelda || activeWindow?.header?.celda)?.trim()?.toUpperCase();
-
-    if (activeCeldaNorm && JSON.stringify(pltEnsayos) !== JSON.stringify(pltSnapshotRef.current)) {
-      if (!pendingPltList.includes(activeCeldaNorm)) {
-        pendingPltList.push(activeCeldaNorm);
-      }
-    }
-
-    for (const celdaName of pendingPltList) {
-      const isCurrentActive = activeCeldaNorm === celdaName;
-      const rowsToSave = isCurrentActive ? pltEnsayos : getPltDelta(celdaName);
-
-      try {
-        const targetUrl = `${API_BASE}/api/ensayos-plt?celda=${encodeURIComponent(celdaName)}`;
-        const res = await fetch(targetUrl, {
-          method: 'POST',
-          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
-          body: JSON.stringify(rowsToSave)
-        });
-        if (res.ok) {
-          const savedData = await res.json();
-          const computed = (savedData || []).map((r: any) => applyPltFormulas(r));
-          if (isCurrentActive) {
-            setPltEnsayos(computed);
-            pltSnapshotRef.current = JSON.parse(JSON.stringify(computed));
-            loadedPltCeldaRef.current = celdaName;
-          }
-          clearPltDelta(celdaName);
-          removePendingPltCell(celdaName);
-          setDbOnline(true);
-          successCount++;
-        } else {
-          const errData = await res.json().catch(() => ({}));
-          const detailMsg = errData.detail || `Error (${res.status}) al guardar ensayos PLT.`;
-          setIsLoadingWindow(false);
-          setSyncStatus('unsaved');
-          setSyncMessage(`No se guardó: ${detailMsg}`);
-          setSaveErrorData({
-            isOpen: true,
-            title: res.status === 403 ? 'Acceso Denegado' : 'Error al Guardar Ensayos PLT',
-            errorMessage: detailMsg
-          });
-          return;
-        }
-      } catch (e) {
-        console.error("Error saving PLT trials to SQL Server for cell", celdaName, e);
-        setDbOnline(false);
-        setIsLoadingWindow(false);
-        setSyncStatus('unsaved');
-        setSaveErrorData({
-          isOpen: true,
-          title: 'Error de Conexión',
-          errorMessage: 'No se pudo comunicar con el servidor backend para guardar los ensayos PLT.'
-        });
-        return;
-      }
-    }
-
+    setPltSyncTick((n) => n + 1);
     setIsLoadingWindow(false);
-    if (!hasPendingRef.current) {
-      setSyncStatus('synced');
+    setSyncStatus(pltSummary.pendingCount > 0 ? 'unsaved' : 'synced');
+    if (pltSummary.pendingCount === 0) {
       setSyncMessage(`${successCount} celda(s) sincronizadas con SQL Server.`);
-    } else {
-      setSyncStatus('unsaved');
     }
     fetchWindows();
     refreshAllCellNames();
 
     if (successCount > 0) {
+      const committedCoreReport: SaveAuditReport = {
+        ...preCoreReport,
+        phase: 'committed',
+        timestampIso: new Date().toISOString(),
+        otherModulePendingNames: allPltPendingNames,
+        otherModulePendingCount: allPltPendingNames.length,
+        entities: preCoreReport.entities.map((e) => ({ ...e, status: 'saved' })),
+      };
       setSaveResultData({
         savedCount: successCount,
-        totalEdits: workspaceDiff.totalCellEditsAll + pltDiffSummary.totalChanges,
-        totalJoints: totalJointsSaved
+        totalEdits: workspaceDiff.totalCellEditsAll,
+        totalJoints: totalJointsSaved,
+        serverMessage: `Mapeo Cabecera / Estructuras de ${successCount} celda(s) sincronizado con SQL Server.`,
+        auditReport: committedCoreReport,
       });
       setShowSaveResultModal(true);
     }
   };
 
-  const handleConfirmDiscard = (scope: 'active' | 'all') => {
-    setShowDiscardModal(false);
-    if (scope === 'active' && activeWindow) {
-      const celda = activeWindow.header.celda;
-      const snapshotRaw = localStorage.getItem(`geolog_window_snapshot_${celda}`);
-      if (snapshotRaw) {
-        // Celda con respaldo en BD: restaurar al último estado persistido
-        const ctx = { activeCelda: celda, pendingImports };
-        const parsed = JSON.parse(snapshotRaw);
-        setActiveWindow(parsed);
-        safeSetItem(`geolog_window_${celda}`, JSON.stringify(parsed), ctx);
-        removePendingCell(celda);
-        // Sincronizar la referencia de hash con el estado restaurado: el efecto de
-        // rastreo compara el hash del caché contra ESTA referencia, y si divergen
-        // (p. ej. referencia vieja o ausente) vuelve a marcar la celda como
-        // pendiente → badge BORRADOR fantasma tras descartar.
-        const restoredHash = fastHashObject(parsed);
+  const discardCoreCell = (celda: string) => {
+    const existingEnv = mapeoDraftStore.getDraft<WindowData>('core', celda);
+    const snapshotRaw = localStorage.getItem(`geolog_window_snapshot_${celda}`);
+    const snapshotParsed: WindowData | null = snapshotRaw
+      ? JSON.parse(snapshotRaw)
+      : (existingEnv?.origin === 'db' ? existingEnv.baseline : null);
+
+    const ctx = { activeCelda: celda, pendingImports };
+    if (snapshotParsed) {
+      safeSetItem(`geolog_window_${celda}`, JSON.stringify(snapshotParsed), ctx);
+      const restoredHash = fastHashObject(snapshotParsed);
+      safeSetItem(`geolog_window_snapshot_hash_${celda}`, restoredHash, ctx);
+      removePendingCell(celda);
+      if (activeWindow && activeWindow.header.celda === celda) {
+        isNewWindowOriginRef.current = false;
+        setActiveWindow(snapshotParsed);
+        setDbSnapshotData(snapshotParsed);
         setDbSnapshotHash(restoredHash);
-        safeSetItem(`geolog_window_snapshot_hash_${celda}`, restoredHash, ctx);
-      } else {
-        // Borrador local puro: se elimina definitivamente
-        discardLocalCell(celda);
+      }
+    } else {
+      discardLocalCell(celda);
+      if (activeWindow && activeWindow.header.celda === celda) {
+        isNewWindowOriginRef.current = false;
         setActiveWindow(null);
+        setDbSnapshotData(null);
+        setDbSnapshotHash(null);
       }
-      clearPendingImport(celda);
-      // Descartar también los ensayos PLT importados pendientes de la celda
-      if (getPendingPltCells().includes(celda)) {
-        clearPltDelta(celda);
-        removePendingPltCell(celda);
-        fetchPltEnsayos(celda, true);
+    }
+    mapeoDraftStore.discardDraft('core', celda);
+    clearPendingImport(celda);
+  };
+
+  const discardPltCell = (celda: string) => {
+    clearPltDelta(celda);
+    removePendingPltCell(celda);
+    mapeoDraftStore.discardDraft('plt', celda);
+  };
+
+  const handleConfirmDiscard = (target: 'active' | 'all') => {
+    const discardScope = discardModalState.scope;
+    setDiscardModalState(prev => ({ ...prev, isOpen: false }));
+
+    if (discardScope === 'plt') {
+      if (target === 'active') {
+        if (activePltCelda) {
+          discardPltCell(activePltCelda);
+          setPltEnsayos(JSON.parse(JSON.stringify(pltSnapshotRef.current)));
+          void fetchPltEnsayos(activePltCelda, true);
+        }
+      } else {
+        for (const c of allPltPendingNames) {
+          discardPltCell(c);
+        }
+        if (activePltCelda) {
+          setPltEnsayos(JSON.parse(JSON.stringify(pltSnapshotRef.current)));
+          void fetchPltEnsayos(activePltCelda, true);
+        }
       }
-      // Descartar coordenadas PROYECTADAS locales de la celda activa.
-      // No afectan la BD pero sí el botón Descartar: se limpian y se
-      // reinicia el estado en memoria para que proyectadasDirty vuelva a false.
+      setPltSyncTick((n) => n + 1);
+      return;
+    }
+
+    if (target === 'active' && activeWindow) {
+      const celda = activeWindow.header.celda;
+      discardCoreCell(celda);
       clearProyectadas(celda);
       setProyectadas(EMPTY_PROYECTADAS);
     } else {
       try {
-        const unsavedRaw = localStorage.getItem('geolog_unsaved_windows');
-        const unsavedNames: string[] = unsavedRaw ? JSON.parse(unsavedRaw) : [];
-        for (const celda of unsavedNames) {
-          const snapshotRaw = localStorage.getItem(`geolog_window_snapshot_${celda}`);
-          if (snapshotRaw) {
-            const ctx = { activeCelda: celda, pendingImports };
-            const parsed = JSON.parse(snapshotRaw);
-            safeSetItem(`geolog_window_${celda}`, JSON.stringify(parsed), ctx);
-            // Mismo principio que el scope 'active': referencia = estado restaurado.
-            const restoredHash = fastHashObject(parsed);
-            safeSetItem(`geolog_window_snapshot_hash_${celda}`, restoredHash, ctx);
-            if (activeWindow && activeWindow.header.celda === celda) {
-              setActiveWindow(parsed);
-              setDbSnapshotData(parsed);
-              setDbSnapshotHash(restoredHash);
-            }
-          } else {
-            // Borrador local puro: no tiene respaldo en BD → eliminar definitivamente
-            discardLocalCell(celda);
-            if (activeWindow && activeWindow.header.celda === celda) {
-              setActiveWindow(null);
-            }
-          }
-          clearPendingImport(celda);
+        for (const celda of corePendingNames) {
+          discardCoreCell(celda);
         }
         localStorage.setItem('geolog_unsaved_windows', JSON.stringify([]));
-
-        // Limpiar deltas PLT de todas las celdas pendientes
-        const pendingPlt = getPendingPltCells();
-        for (const c of pendingPlt) {
-          clearPltDelta(c);
-          removePendingPltCell(c);
-        }
-        const reloadTarget = pltStandaloneCelda || activeWindow?.header?.celda;
-        if (reloadTarget) {
-          fetchPltEnsayos(reloadTarget, true);
-        }
-        // Descartar TODAS las coordenadas proyectadas (todas las celdas pendientes
-        // más la celda activa). clearAllProyectadas() limpia el registro completo.
         clearAllProyectadas();
         setProyectadas(EMPTY_PROYECTADAS);
       } catch (e) { }
     }
+    setPltSyncTick((n) => n + 1);
   };
 
 
@@ -2380,7 +2608,7 @@ const [connectionLost, setConnectionLost] = useState(false);
                 }
               : null
           }
-          hasUnsavedChanges={unsavedCount > 0 || syncStatus === 'unsaved'}
+          hasUnsavedChanges={coreSummary.pendingCount + pltSummary.pendingCount > 0 || syncStatus === 'unsaved'}
           isCollapsed={sidebarCollapsed}
           onCloseMobile={() => setSidebarCollapsed(true)}
           pltSubTab={pltSubTab}
@@ -2390,7 +2618,7 @@ const [connectionLost, setConnectionLost] = useState(false);
               setSidebarCollapsed(true);
             }
           }}
-          pltAlertCount={alerts.filter(a => a?.fieldId?.startsWith('plt-')).length}
+          pltAlertCount={pltAlerts.length}
           selectedProject={selectedProject}
           onProjectChange={handleProjectScopeChange}
         />
@@ -2399,7 +2627,7 @@ const [connectionLost, setConnectionLost] = useState(false);
       {/* 2. MAIN CONTAINER */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         {/* Sync Status Header */}
-        <header className="gema-topbar chrome-dark min-h-14 sm:min-h-16 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-2.5 sm:px-4 md:px-6 py-2 border-b border-navy-800 bg-navy-950/40 backdrop-blur z-10 shrink-0">
+        <header className="gema-topbar chrome-dark min-h-14 sm:min-h-16 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-2.5 sm:px-4 md:px-6 py-2 border-b border-navy-800 bg-navy-950/40 backdrop-blur z-30 shrink-0">
           <div className="flex items-center gap-2 md:gap-3 shrink-0">
 
             {/* BOTÓN INTERACTIVO DE COLAPSO */}
@@ -2414,7 +2642,7 @@ const [connectionLost, setConnectionLost] = useState(false);
             {currentView !== 'dashboard' && (
               <button
                 onClick={() => setCurrentView('dashboard')}
-                className="flex items-center gap-1.5 bg-navy-900 hover:bg-navy-850 text-slate-300 hover:text-white border border-navy-800 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 shrink-0"
+                className="flex items-center gap-1.5 bg-navy-900 hover:bg-navy-850 text-slate-300 hover:text-slate-100 border border-navy-800 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 shrink-0"
               >
                 <ArrowLeft size={14} />
                 <span className="hidden sm:inline">Volver al Panel</span>
@@ -2494,39 +2722,18 @@ const [connectionLost, setConnectionLost] = useState(false);
                 <span className="hidden md:inline">Exportar Excel</span>
               </button>
 
-              {/* Botón Descartar Cambios: se activa con cambios BD (unsavedCount)
-                  O con coordenadas proyectadas locales (proyectadasDirty) */}
-              {(unsavedCount > 0 || proyectadasDirty) && (
-                <button
-                  onClick={() => setShowDiscardModal(true)}
-                  disabled={isLoadingWindow}
-                  className="flex items-center gap-1.5 px-3 md:px-3.5 py-2 rounded-lg text-xs font-bold transition-all shadow-md active:scale-95 border bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border-rose-500/40 shadow-[0_0_12px_rgba(244,63,94,0.15)] shrink-0"
-                  title="Descartar cambios no guardados en el espacio de trabajo"
-                >
-                  <RotateCcw size={14} />
-                  <span className="hidden md:inline">Descartar Cambios</span>
-                </button>
-              )}
-
-              {/* Botón Guardar Cambios */}
-              <button
-                onClick={() => setShowSaveConfirmModal(true)}
-                disabled={isLoadingWindow || (unsavedCount === 0 && syncStatus !== 'unsaved')}
-                className={`flex items-center gap-1.5 px-2.5 sm:px-3 md:px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-md active:scale-95 border relative shrink-0 ${unsavedCount > 0 || syncStatus === 'unsaved'
-                  ? 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.15)] animate-pulse'
-                  : 'bg-navy-900 border-navy-800 text-slate-500 cursor-not-allowed opacity-70'
-                  }`}
-                title="Guardar todos los cambios en SQL Server"
-              >
-                <Save size={14} />
-                <span className="sm:hidden">Guardar</span>
-                <span className="hidden sm:inline">GUARDAR CAMBIOS</span>
-                {(unsavedCount > 0 || syncStatus === 'unsaved') && (
-                  <span className="ml-1 bg-amber-500 text-navy-950 font-black text-[10px] px-1.5 py-0.5 rounded-full">
-                    {unsavedCount > 0 ? unsavedCount : '!'}
-                  </span>
-                )}
-              </button>
+              {/* Guardado / Descarte desacoplado por módulo (Ventana vs PLT) */}
+              <SplitSaveDiscardControls
+                activeScope={activeScope}
+                activeEntityName={activeScope === 'plt' ? activePltCelda : (activeWindow?.header.celda ?? null)}
+                core={coreSummary}
+                plt={pltSummary}
+                hasLocalOnlyDiscard={Boolean(activeWindow && proyectadasDirty)}
+                isSaving={syncStatus === 'saving'}
+                isBusy={isLoadingWindow}
+                onOpenSaveModal={(scope, target) => setSaveModalState({ isOpen: true, scope, target })}
+                onOpenDiscardModal={(scope, target) => setDiscardModalState({ isOpen: true, scope, target })}
+              />
 
             </div>
           </div>
@@ -2840,7 +3047,7 @@ const [connectionLost, setConnectionLost] = useState(false);
                 activeWindowCelda={pltStandaloneCelda || activeWindow?.header.celda || null}
                 activeHeader={pltStandaloneCelda ? pltStandaloneHeader : (activeWindow?.header || null)}
                 activeMapeoCelda={activeWindow?.header?.celda || null}
-                alerts={alerts}
+                alerts={pltAlerts}
                 showFormulas={showFormulas}
                 darkMode={darkMode}
                 knownCells={knownCells}
@@ -2861,11 +3068,15 @@ const [connectionLost, setConnectionLost] = useState(false);
 
         </main>
 
-        {/* 3. QA/QC VALIDATION PANEL */}
-        {(alerts.length > 0 || activeWindow || pltStandaloneCelda) && currentView !== 'auditoria_masiva' && (
+        {/* 3. QA/QC VALIDATION PANEL (desacoplado por módulo) */}
+        {(alerts.length > 0 ||
+          (activeScope === 'core' && Boolean(activeWindow)) ||
+          (activeScope === 'plt' && Boolean(pltStandaloneCelda || activeWindow))) &&
+          currentView !== 'auditoria_masiva' && (
           <ValidationPanel
             alerts={alerts}
             onFocusField={handleFocusField}
+            moduleLabel={activeScope === 'plt' ? 'PLT Irregulares' : 'Ventana / Est.'}
           />
         )}
       </div>
@@ -2950,16 +3161,25 @@ const [connectionLost, setConnectionLost] = useState(false);
 
       {/* Modales de Confirmación, Descarte y Resultados */}
       <SaveConfirmModal
-        validationAlerts={liveValidation.result?.issues || []}
-        validationPending={!!activeWindow && !liveValidation.result}
-        validationError={liveValidation.error}
-        isOpen={showSaveConfirmModal}
-        onClose={() => setShowSaveConfirmModal(false)}
+        validationAlerts={saveModalState.scope === 'plt' ? pltAlerts : mappingAlerts}
+        validationPending={saveModalState.scope === 'core' && Boolean(activeWindow && !liveValidation.result)}
+        validationError={saveModalState.scope === 'core' ? liveValidation.error : undefined}
+        isOpen={saveModalState.isOpen}
+        moduleScope={saveModalState.scope}
+        initialTarget={saveModalState.target}
+        onClose={() => setSaveModalState(prev => ({ ...prev, isOpen: false }))}
         onConfirmSave={handleConfirmSave}
         activeWindow={activeWindow}
+        dbSnapshotData={saveModalState.scope === 'core' ? dbSnapshotData : null}
+        isActiveNewWindow={isActiveWindowNew}
         workspaceDiff={workspaceDiff}
         pltDiff={pltDiffSummary}
         pltEnsayos={pltEnsayos}
+        pltSnapshot={pltSnapshotRef.current}
+        pltHeader={pltStandaloneCelda ? pltStandaloneHeader : (activeWindow?.header ?? null)}
+        pltCeldaName={activePltCelda}
+        pendingPltCells={allPltPendingNames}
+        otherModulePendingNames={saveModalState.scope === 'plt' ? corePendingNames : allPltPendingNames}
         onOpenCatalogs={() => setIsCatalogModalOpen(true)}
         invalidPendingCells={getInvalidPendingCells()}
         dbCellNames={qaqcExtraCtx.dbCellNames}
@@ -2968,11 +3188,16 @@ const [connectionLost, setConnectionLost] = useState(false);
       />
 
       <DiscardModal
-        isOpen={showDiscardModal}
-        onClose={() => setShowDiscardModal(false)}
+        isOpen={discardModalState.isOpen}
+        moduleScope={discardModalState.scope}
+        initialTarget={discardModalState.target}
+        onClose={() => setDiscardModalState(prev => ({ ...prev, isOpen: false }))}
         onConfirmDiscard={handleConfirmDiscard}
         activeWindow={activeWindow}
         workspaceDiff={workspaceDiff}
+        pltCeldaName={activePltCelda}
+        pltDiff={pltDiffSummary}
+        pendingPltCells={allPltPendingNames}
         localOnlyCells={getLocalOnlyPendingCells()}
       />
 
@@ -2982,6 +3207,8 @@ const [connectionLost, setConnectionLost] = useState(false);
         savedCount={saveResultData.savedCount}
         totalEdits={saveResultData.totalEdits}
         totalJoints={saveResultData.totalJoints}
+        serverMessage={saveResultData.serverMessage}
+        auditReport={saveResultData.auditReport}
       />
 
       <SaveErrorModal

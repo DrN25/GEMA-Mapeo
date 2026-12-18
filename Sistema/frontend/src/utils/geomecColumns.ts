@@ -9,6 +9,8 @@ import {
 } from '../utils/catalogData';
 import { CAMPANA_YEAR_OPTIONS } from './campaniasCatalog';
 import { getFieldPrecision, roundTo } from './numericPrecision';
+import { canonicalEqual, projectRecordBySpec } from '../persistence/canonical';
+import { PLT_IRREGULAR_SPECS } from '../persistence/mapeoSpecs';
 
 // 1. DICCIONARIO MAESTRO DE ETIQUETAS (SSOT ABSOLUTO)
 export const COLUMN_LABELS: Record<string, string> = {
@@ -468,23 +470,10 @@ export function applyPltFormulas(row: any) {
 
 export function arePltRowsEqual(a: any, b: any): boolean {
     if (!a || !b) return false;
-    const fields = [
-        'campana', 'fecha_ensayo', 'sector_geotecnico', 'ejecutado_por',
-        'zona_mapeo', 'nivel', 'celda_mapeo', 'muestra', 'codigo_muestra',
-        'litologia_1', 'litologia_2', 'litologia_3', 'tipo_litologico',
-        'este', 'norte', 'elevacion', 'espesor_d', 'longitud_l',
-        'ancho_w1', 'ancho_w2', 'fuerza_p', 'direccion_rotura',
-        'tipo_fractura', 'factor_conversion_k', 'observaciones'
-    ];
-
-    for (const f of fields) {
-        const valA = (a[f] === null || a[f] === undefined) ? '' : String(a[f]).trim();
-        const valB = (b[f] === null || b[f] === undefined) ? '' : String(b[f]).trim();
-        if (valA !== valB) {
-            return false;
-        }
-    }
-    return true;
+    return canonicalEqual(
+        projectRecordBySpec(a, PLT_IRREGULAR_SPECS),
+        projectRecordBySpec(b, PLT_IRREGULAR_SPECS)
+    );
 }
 
 export function applyLitoCascade(key: string, val: any, row: any) {

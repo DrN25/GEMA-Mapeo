@@ -16,6 +16,7 @@ import { PLT_FIELD_LABELS } from '../../utils/mandatoryRules';
 interface ValidationPanelProps {
   alerts: QaQcAlert[];
   onFocusField: (fieldId: string) => void;
+  moduleLabel?: string;
 }
 
 type GroupKey = 'CRITICA' | 'ADVERTENCIA' | 'VACIO';
@@ -27,7 +28,7 @@ const normalizeAlertGroup = (rawType: string): GroupKey => {
   return 'VACIO';
 };
 
-export default function ValidationPanel({ alerts, onFocusField }: ValidationPanelProps) {
+export default function ValidationPanel({ alerts, onFocusField, moduleLabel }: ValidationPanelProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [severityFilter, setSeverityFilter] = useState<'ALL' | GroupKey>('ALL');
   const [moduleFilter, setModuleFilter] = useState<string>('ALL');
@@ -195,7 +196,7 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
             e.preventDefault();
             togglePosition();
           }}
-          className={`qaqc-float-swap w-6 h-6 rounded-full bg-navy-900 border border-cyan-500/35 hover:border-cyan-400 text-cyan-400 flex items-center justify-center shadow-md transition-all duration-300 opacity-60 group-hover:opacity-100 active:scale-90 z-50 cursor-pointer ${
+          className={`qaqc-float-swap w-6 h-6 rounded-full bg-white dark:bg-[#0b1528] border border-cyan-500/50 dark:border-cyan-500/35 hover:border-cyan-600 dark:hover:border-cyan-400 text-cyan-700 dark:text-cyan-400 flex items-center justify-center shadow-md transition-all duration-300 opacity-75 group-hover:opacity-100 active:scale-90 z-50 cursor-pointer ${
             position === 'right' ? 'order-first' : 'order-last'
           }`}
           title="Mover panel al lado opuesto"
@@ -245,27 +246,27 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
       items: severityFilter === 'ALL' || severityFilter === 'CRITICA' ? criticalAlerts.filter(matchesModule) : [],
       title: 'Alertas Críticas',
       label: 'Crítico',
-      icon: <AlertOctagon size={14} className="text-red-400 shrink-0 mt-0.5" />,
-      cardCls: 'bg-red-500/10 border-red-500/35 text-slate-100 hover:bg-red-500/15',
-      badgeCls: 'bg-red-500/20 border-red-500/40 text-red-300',
+      icon: <AlertOctagon size={14} className="text-red-700 dark:text-red-400 shrink-0 mt-0.5" />,
+      cardCls: 'bg-red-50 dark:bg-red-500/10 border-red-300 dark:border-red-500/35 text-[#0f172a] dark:text-slate-100 hover:bg-red-100 dark:hover:bg-red-500/15',
+      badgeCls: 'bg-red-100 dark:bg-red-500/20 border-red-300 dark:border-red-500/40 text-red-800 dark:text-red-300',
     },
     {
       key: 'ADVERTENCIA',
       items: severityFilter === 'ALL' || severityFilter === 'ADVERTENCIA' ? warningAlerts.filter(matchesModule) : [],
       title: 'Advertencias',
       label: 'Aviso',
-      icon: <AlertTriangle size={14} className="text-amber-400 shrink-0 mt-0.5" />,
-      cardCls: 'bg-amber-500/10 border-amber-500/35 text-slate-100 hover:bg-amber-500/15',
-      badgeCls: 'bg-amber-500/20 border-amber-500/40 text-amber-300',
+      icon: <AlertTriangle size={14} className="text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />,
+      cardCls: 'bg-amber-50 dark:bg-amber-500/10 border-amber-300 dark:border-amber-500/35 text-[#0f172a] dark:text-slate-100 hover:bg-amber-100 dark:hover:bg-amber-500/15',
+      badgeCls: 'bg-amber-100 dark:bg-amber-500/20 border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-300',
     },
     {
       key: 'VACIO',
       items: severityFilter === 'ALL' || severityFilter === 'VACIO' ? vacioAlerts.filter(matchesModule) : [],
       title: 'Campos Vacíos',
       label: 'Vacío',
-      icon: <CircleSlash size={14} className="text-violet-400 shrink-0 mt-0.5" />,
-      cardCls: 'bg-violet-500/10 border-violet-500/35 text-slate-100 hover:bg-violet-500/15',
-      badgeCls: 'bg-violet-500/20 border-violet-500/40 text-violet-300',
+      icon: <CircleSlash size={14} className="text-violet-700 dark:text-violet-400 shrink-0 mt-0.5" />,
+      cardCls: 'bg-violet-50 dark:bg-violet-500/10 border-violet-300 dark:border-violet-500/35 text-[#0f172a] dark:text-slate-100 hover:bg-violet-100 dark:hover:bg-violet-500/15',
+      badgeCls: 'bg-violet-100 dark:bg-violet-500/20 border-violet-300 dark:border-violet-500/40 text-violet-900 dark:text-violet-300',
     },
   ];
   const filteredTotalCount = groups.reduce((acc, g) => acc + g.items.length, 0);
@@ -274,19 +275,26 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
     <div
       className={`view-modal fixed bottom-6 ${
         position === 'right' ? 'right-6' : 'left-6'
-      } z-50 w-[22rem] max-w-[calc(100vw-2rem)] glass-panel rounded-xl border border-navy-800 shadow-2xl p-4 flex flex-col max-h-[440px] overflow-hidden select-none backdrop-blur animate-fade-in-up`}
+      } z-50 w-[22rem] max-w-[calc(100vw-2rem)] bg-white/95 dark:bg-[#091224]/95 rounded-xl border border-[#cbd5e1] dark:border-[#1e3a5f] text-[#0f172a] dark:text-[#f1f5f9] shadow-2xl p-4 flex flex-col max-h-[440px] overflow-hidden select-none backdrop-blur animate-fade-in-up`}
     >
       {/* Header */}
-      <div className="flex flex-col gap-2 pb-2.5 border-b border-navy-800">
+      <div className="flex flex-col gap-2 pb-2.5 border-b border-[#e2e8f0] dark:border-[#182947]">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-            Validaciones QA/QC
-          </span>
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="text-xs font-black text-[#334155] dark:text-[#cbd5e1] uppercase tracking-wider truncate">
+              Validaciones QA/QC
+            </span>
+            {moduleLabel && (
+              <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-cyan-100 dark:bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-500/30 uppercase tracking-wider shrink-0">
+                {moduleLabel}
+              </span>
+            )}
+          </div>
           <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
               onClick={togglePosition}
-              className="p-1 rounded-md text-cyan-400 hover:bg-cyan-500/10 transition-colors cursor-pointer"
+              className="p-1 rounded-md text-cyan-700 dark:text-cyan-400 hover:bg-cyan-100 dark:hover:bg-cyan-500/10 transition-colors cursor-pointer"
               title="Mover panel al lado opuesto"
             >
               <ArrowLeftRight size={13} />
@@ -295,7 +303,7 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="p-1 rounded-md text-slate-500 hover:text-slate-200 hover:bg-navy-800/80 transition-colors cursor-pointer"
+              className="p-1 rounded-md text-[#475569] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-[#f1f5f9] hover:bg-[#f1f5f9] dark:hover:bg-[#14233f] transition-colors cursor-pointer"
               title="Minimizar panel"
             >
               <Minimize2 size={14} />
@@ -310,12 +318,12 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
               onClick={() => setSeverityFilter((prev) => (prev === 'CRITICA' ? 'ALL' : 'CRITICA'))}
               aria-pressed={severityFilter === 'CRITICA'}
               title="Filtrar solo alertas críticas"
-              className={`bg-red-500/20 border border-red-500/40 text-red-400 text-xs font-bold px-2 py-0.5 rounded-md cursor-pointer transition-all ${
+              className={`bg-red-100 dark:bg-red-500/20 border border-red-300 dark:border-red-500/40 text-red-800 dark:text-red-300 text-xs font-bold px-2 py-0.5 rounded-md cursor-pointer transition-all ${
                 severityFilter === 'CRITICA'
-                  ? 'ring-2 ring-red-400 scale-[1.03]'
+                  ? 'ring-2 ring-red-500 dark:ring-red-400 scale-[1.03]'
                   : severityFilter !== 'ALL'
                   ? 'opacity-50 hover:opacity-100'
-                  : 'hover:bg-red-500/30'
+                  : 'hover:bg-red-200 dark:hover:bg-red-500/30'
               }`}
             >
               {criticalCount} CRÍT
@@ -327,12 +335,12 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
               onClick={() => setSeverityFilter((prev) => (prev === 'ADVERTENCIA' ? 'ALL' : 'ADVERTENCIA'))}
               aria-pressed={severityFilter === 'ADVERTENCIA'}
               title="Filtrar solo advertencias"
-              className={`bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-bold px-2 py-0.5 rounded-md cursor-pointer transition-all ${
+              className={`bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-300 text-xs font-bold px-2 py-0.5 rounded-md cursor-pointer transition-all ${
                 severityFilter === 'ADVERTENCIA'
-                  ? 'ring-2 ring-amber-400 scale-[1.03]'
+                  ? 'ring-2 ring-amber-500 dark:ring-amber-400 scale-[1.03]'
                   : severityFilter !== 'ALL'
                   ? 'opacity-50 hover:opacity-100'
-                  : 'hover:bg-amber-500/30'
+                  : 'hover:bg-amber-200 dark:hover:bg-amber-500/30'
               }`}
             >
               {warningCount} ADV
@@ -344,19 +352,19 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
               onClick={() => setSeverityFilter((prev) => (prev === 'VACIO' ? 'ALL' : 'VACIO'))}
               aria-pressed={severityFilter === 'VACIO'}
               title="Filtrar solo campos vacíos"
-              className={`bg-violet-500/20 border border-violet-500/40 text-violet-400 text-xs font-bold px-2 py-0.5 rounded-md cursor-pointer transition-all ${
+              className={`bg-violet-100 dark:bg-violet-500/20 border border-violet-300 dark:border-violet-500/40 text-violet-900 dark:text-violet-300 text-xs font-bold px-2 py-0.5 rounded-md cursor-pointer transition-all ${
                 severityFilter === 'VACIO'
-                  ? 'ring-2 ring-violet-400 scale-[1.03]'
+                  ? 'ring-2 ring-violet-500 dark:ring-violet-400 scale-[1.03]'
                   : severityFilter !== 'ALL'
                   ? 'opacity-50 hover:opacity-100'
-                  : 'hover:bg-violet-500/30'
+                  : 'hover:bg-violet-200 dark:hover:bg-violet-500/30'
               }`}
             >
               {vacioCount} VACÍO
             </button>
           )}
           {totalCount === 0 && (
-            <span className="bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-bold px-2 py-0.5 rounded-md">
+            <span className="bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold px-2 py-0.5 rounded-md">
               CONSISTENTE
             </span>
           )}
@@ -365,7 +373,7 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
 
       {/* Filtros por Módulo / Severidad */}
       {totalCount > 0 && (
-        <div className="flex items-center gap-1 flex-wrap pt-2.5 pb-1 border-b border-navy-800/70">
+        <div className="flex items-center gap-1 flex-wrap pt-2.5 pb-1.5 border-b border-[#e2e8f0] dark:border-[#182947]">
           <button
             type="button"
             onClick={() => {
@@ -374,8 +382,8 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
             }}
             className={`px-2 py-0.5 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
               !hasActiveFilter
-                ? 'bg-cyan-500/20 border-cyan-500/50 text-cyan-400'
-                : 'bg-navy-900 border-navy-800 text-slate-400 hover:text-slate-200'
+                ? 'bg-cyan-100 dark:bg-cyan-500/20 border-cyan-400 dark:border-cyan-500/50 text-cyan-900 dark:text-cyan-300'
+                : 'bg-[#f8fafc] dark:bg-[#0d1930] border-[#cbd5e1] dark:border-[#1e3354] text-[#475569] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-[#f1f5f9]'
             }`}
           >
             Todos ({totalCount})
@@ -390,8 +398,8 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
                 aria-pressed={active}
                 className={`px-2 py-0.5 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-cyan-500/20 border-cyan-500/50 text-cyan-400 ring-1 ring-cyan-400/60'
-                    : 'bg-navy-900 border-navy-800 text-slate-400 hover:text-slate-200'
+                    ? 'bg-cyan-100 dark:bg-cyan-500/20 border-cyan-400 dark:border-cyan-500/50 text-cyan-900 dark:text-cyan-300 ring-1 ring-cyan-500/40'
+                    : 'bg-[#f8fafc] dark:bg-[#0d1930] border-[#cbd5e1] dark:border-[#1e3354] text-[#475569] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-[#f1f5f9]'
                 }`}
               >
                 {mod} ({moduleCounts[mod]})
@@ -405,7 +413,7 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
                 setSeverityFilter('ALL');
                 setModuleFilter('ALL');
               }}
-              className="ml-auto inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-200 cursor-pointer"
+              className="ml-auto inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-xs font-semibold text-[#475569] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-[#f1f5f9] cursor-pointer"
               title="Restablecer filtros"
             >
               <RotateCcw size={11} />
@@ -415,26 +423,26 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
         </div>
       )}
 
-      {/* Alert List agrupada por tipo */}
+      {/* Alert List agrupada por tipo (tarjetas coloreadas de alto contraste) */}
       <div className="flex-1 overflow-y-auto mt-3 space-y-3 pr-1">
         {totalCount === 0 ? (
-          <div className="flex flex-col items-center justify-center py-8 text-center text-slate-500">
-            <CheckCircle size={36} className="text-emerald-400 mb-2" />
-            <p className="text-sm font-semibold text-slate-200">Sin inconsistencias</p>
-            <p className="text-xs mt-0.5 text-slate-400">
+          <div className="flex flex-col items-center justify-center py-8 text-center">
+            <CheckCircle size={36} className="text-emerald-600 dark:text-emerald-400 mb-2" />
+            <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9]">Sin inconsistencias</p>
+            <p className="text-xs mt-0.5 text-[#475569] dark:text-[#94a3b8]">
               El mapeo cumple con la consistencia geométrica y física.
             </p>
           </div>
         ) : filteredTotalCount === 0 ? (
-          <div className="flex flex-col items-center justify-center py-8 text-center text-slate-500 space-y-2">
-            <p className="text-sm font-semibold text-slate-200">Sin alertas para el filtro actual</p>
+          <div className="flex flex-col items-center justify-center py-8 text-center space-y-2">
+            <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9]">Sin alertas para el filtro actual</p>
             <button
               type="button"
               onClick={() => {
                 setSeverityFilter('ALL');
                 setModuleFilter('ALL');
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/40 text-cyan-400 text-xs font-bold hover:bg-cyan-500/25 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-100 dark:bg-cyan-500/15 border border-cyan-300 dark:border-cyan-500/40 text-cyan-800 dark:text-cyan-300 text-xs font-bold hover:bg-cyan-200 dark:hover:bg-cyan-500/25 cursor-pointer"
             >
               <RotateCcw size={12} />
               Mostrar todas ({totalCount})
@@ -445,10 +453,10 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
             if (group.items.length === 0) return null;
             return (
               <div key={group.key} className="space-y-2">
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-400">
+                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#475569] dark:text-[#94a3b8]">
                   {group.icon}
                   <span>{group.title}</span>
-                  <span className="ml-auto text-xs font-bold px-1.5 py-0.5 rounded-full bg-navy-850 border border-navy-700 text-slate-200">
+                  <span className="ml-auto text-xs font-bold px-1.5 py-0.5 rounded-full bg-[#f1f5f9] dark:bg-[#11203b] border border-[#cbd5e1] dark:border-[#243c63] text-[#1e293b] dark:text-[#e2e8f0]">
                     {group.items.length}
                   </span>
                 </div>
@@ -469,21 +477,21 @@ export default function ValidationPanel({ alerts, onFocusField }: ValidationPane
                             >
                               {group.label}
                             </span>
-                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-navy-850 border border-navy-700 text-slate-200">
-                              <MapPin size={9} className="text-cyan-400 shrink-0" />
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-[#f1f5f9] dark:bg-[#11203b] border border-[#cbd5e1] dark:border-[#243c63] text-[#1e293b] dark:text-[#e2e8f0]">
+                              <MapPin size={9} className="text-cyan-700 dark:text-cyan-400 shrink-0" />
                               {context.tab}
                             </span>
-                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-cyan-100 dark:bg-cyan-500/10 border border-cyan-300 dark:border-cyan-500/30 text-cyan-900 dark:text-cyan-300">
                               <Tag size={9} className="shrink-0" />
                               {context.column}
                             </span>
                             {context.row !== undefined && context.row !== null && (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300">
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-violet-100 dark:bg-violet-500/10 border border-violet-300 dark:border-violet-500/30 text-violet-900 dark:text-violet-300">
                                 Fila {context.row}
                               </span>
                             )}
                           </div>
-                          <p className="text-xs leading-snug text-slate-200 font-medium">
+                          <p className="text-xs leading-snug text-[#0f172a] dark:text-[#e2e8f0] font-medium">
                             {alert.message}
                           </p>
                         </div>

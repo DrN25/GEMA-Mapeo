@@ -118,14 +118,14 @@
  * clara equivalente. El modo oscuro NO se ve afectado: estas reglas
  * solo aplican bajo el selector .light.
  * ================================================================ */
-.light [class*="bg-[#02040a]"] { background-color: #eef2f6; }
+.light [class*="bg-[#02040a]"]:not([class*="bg-[#02040a]/"]):not([class*="text-white"]) { background-color: #eef2f6; }
 .light [class*="bg-[#060a14]"] { background-color: #f1f5f9; }
 .light [class*="bg-[#060c18]"] { background-color: #eef2f6; }
 .light [class*="bg-[#080d1a]"] { background-color: #f8fafc; }
 .light [class*="bg-[#090f1d]"] { background-color: #ffffff; }
 .light [class*="bg-[#0a0f1d]"] { background-color: #ffffff; }
 .light [class*="bg-[#0d1527]"] { background-color: #f1f5f9; }
-.light [class*="bg-[#0f172a]"] { background-color: #f1f5f9; }
+.light [class*="bg-[#0f172a]"]:not([class*="bg-[#0f172a]/"]):not([class*="text-white"]) { background-color: #f1f5f9; }
 .light [class*="bg-[#170d12]"] { background-color: #fef2f2; }
 .light [class*="bg-[#0e172a]"] { background-color: #f1f5f9; }
 .light [class*="from-[#060a14]"] { --tw-gradient-from: #f1f5f9; }
@@ -674,11 +674,37 @@ input[type=number] {
  * perdian con el fondo; se refuerzan para definir tarjetas, KPIs,
  * filtros e inputs. El modo oscuro NO se ve afectado.
  * ================================================================ */
+.light .view-dashboard [class*="border-navy-700"]:not([class*="th-grid-"]):not(th):not(td),
+.light .view-mapeo [class*="border-navy-700"]:not([class*="th-grid-"]):not(th):not(td),
+.light .view-modal [class*="border-navy-700"]:not([class*="th-grid-"]):not(th):not(td):not(.qaqc-float-btn),
 .light .view-dashboard [class*="border-navy-800"]:not([class*="th-grid-"]):not(th):not(td),
 .light .view-mapeo [class*="border-navy-800"]:not([class*="th-grid-"]):not(th):not(td),
 .light .view-modal [class*="border-navy-800"]:not([class*="th-grid-"]):not(th):not(td) {
   border-color: #94a3b8;
 }
+
+/* Modal / Popover Light Mode safety overrides (evita paneles oscuros ilegibles en claro) */
+.light .view-modal [class*="bg-rose-950/"],
+.light .view-modal [class*="bg-red-950/"] { background-color: #fff1f2 !important; }
+.light .view-modal [class*="bg-amber-950/"],
+.light .view-modal [class*="bg-amber-900/"] { background-color: #fffbeb !important; }
+.light .view-modal [class*="bg-violet-900/"],
+.light .view-modal [class*="bg-violet-950/"] { background-color: #f5f3ff !important; }
+.light .view-modal [class*="bg-emerald-950/"] { background-color: #ecfdf5 !important; }
+.light .view-modal [class*="text-rose-100"],
+.light .view-modal [class*="text-rose-200"] { color: #881337 !important; }
+.light .view-modal [class*="text-red-100"],
+.light .view-modal [class*="text-red-200"] { color: #7f1d1d !important; }
+.light .view-modal [class*="text-amber-100"],
+.light .view-modal [class*="text-amber-200"] { color: #78350f !important; }
+.light .view-modal [class*="text-violet-100"],
+.light .view-modal [class*="text-violet-200"] { color: #4c1d95 !important; }
+.light .view-modal [class*="text-emerald-100"],
+.light .view-modal [class*="text-emerald-200"] { color: #064e3b !important; }
+.light header [class*="bg-amber-500/15"],
+.light .view-modal [class*="bg-amber-500/15"] { background-color: #fde68a; }
+.light header [class*="bg-cyan-500/15"],
+.light .view-modal [class*="bg-cyan-500/15"] { background-color: #a5f3fc; }
 
 /* Tokens opacos y filas unificadas con GEMA Logueo */
 .th-grid-sticky { background-color: #0b1629 !important; color: #e2e8f0 !important; border-bottom-color: #1e3a5f !important; }

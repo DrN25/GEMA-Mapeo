@@ -278,10 +278,13 @@ export default function VentanaForm({
   const prevLitoKeyRef = React.useRef<string | null>(null);
   const litoMountedRef = React.useRef(false);
 
+  const prevLitoCellRef = React.useRef(header.celda);
+
   React.useEffect(() => {
     const currentLitoKey = JSON.stringify([header.lito_1, header.lito_2, header.lito_3]);
-    if (!litoMountedRef.current) {
+    if (!litoMountedRef.current || prevLitoCellRef.current !== header.celda) {
       litoMountedRef.current = true;
+      prevLitoCellRef.current = header.celda;
       prevLitoKeyRef.current = currentLitoKey;
       return;
     }

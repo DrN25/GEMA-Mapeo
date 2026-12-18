@@ -27,6 +27,7 @@ import {
   clearCellValidation as clearValidation,
   type CellValidationRecord,
 } from './storageManager';
+import { mapeoDraftStore } from '../persistence/mapeoSpecs';
 import type { WindowHeader } from './rmrCalculator';
 import { getAuthHeaders } from './apiClient';
 
@@ -70,10 +71,15 @@ export const CELL_SOURCE_LABELS: Record<CellSource, string | null> = {
 // Consultas
 // ---------------------------------------------------------------------------
 
-/** ¿La celda tiene cambios locales pendientes de guardar? */
+/** ¿La celda tiene cambios locales pendientes de guardar (Mapeo o PLT)? */
 export function isCellPending(name: string): boolean {
   const up = name.trim().toUpperCase();
-  return getUnsavedCeldas().some(n => n.trim().toUpperCase() === up);
+  if (!up) return false;
+  return (
+    mapeoDraftStore.getPendingIds('core').includes(up) ||
+    mapeoDraftStore.getPendingIds('plt').includes(up) ||
+    getUnsavedCeldas().some(n => n.trim().toUpperCase() === up)
+  );
 }
 
 /** Estado de una celda ('bd' si existe en el listado, 'local' si es borrador). */
@@ -105,7 +111,14 @@ export function getAllKnownCellNames(knownFromDb: string[]): string[] {
 
 /** Nombres de TODAS las celdas pendientes (Mapeo + PLT) para marcar sus filas en el Dashboard. */
 export function getPendingCellNames(): string[] {
-  return [...new Set([...getUnsavedCeldas(), ...getPendingPltCells()])];
+  return [
+    ...new Set([
+      ...mapeoDraftStore.getPendingIds('core'),
+      ...mapeoDraftStore.getPendingIds('plt'),
+      ...getUnsavedCeldas(),
+      ...getPendingPltCells(),
+    ]),
+  ];
 }
 
 /**
@@ -129,11 +142,20 @@ export function getLocalOnlyPendingSummaries(knownFromDb: string[]): PendingCell
 /** Resúmenes de los borradores locales para el Dashboard. */
 export function getPendingCellSummaries(): PendingCellSummary[] {
   const summaries: PendingCellSummary[] = [];
-  for (const name of getUnsavedCeldas()) {
+  const coreNames = [
+    ...new Set([
+      ...mapeoDraftStore.getPendingIds('core'),
+      ...getUnsavedCeldas(),
+    ]),
+  ];
+  for (const name of coreNames) {
     try {
-      const raw = getCachedCellRaw(name);
-      if (!raw) continue;
-      const data = JSON.parse(raw) as { header?: WindowHeader };
+      const env = mapeoDraftStore.getDraft<{ header?: WindowHeader }>('core', name);
+      let data: { header?: WindowHeader } | null = env?.draft ?? null;
+      if (!data) {
+        const raw = getCachedCellRaw(name);
+        if (raw) data = JSON.parse(raw) as { header?: WindowHeader };
+      }
       const h = data?.header;
       if (!h?.celda) continue;
       summaries.push({
@@ -169,6 +191,8 @@ export function getPendingCellSummaries(): PendingCellSummary[] {
  * No toca la BD.
  */
 export function discardLocalCell(name: string): void {
+  mapeoDraftStore.discardDraft('core', name);
+  mapeoDraftStore.discardDraft('plt', name);
   removeFromPendingList(name);
   evictCelda(name);
   clearValidation(name);
@@ -222,7 +246,17 @@ export function getInvalidPendingCells(): PendingValidation[] {
 
 /** Celdas pendientes que solo existen localmente (sin snapshot en BD). */
 export function getLocalOnlyPendingCells(): string[] {
-  return getUnsavedCeldas().filter(celda => !localStorage.getItem(`geolog_window_snapshot_${celda}`));
+  const coreNames = [
+    ...new Set([
+      ...mapeoDraftStore.getPendingIds('core'),
+      ...getUnsavedCeldas(),
+    ]),
+  ];
+  return coreNames.filter((celda) => {
+    const env = mapeoDraftStore.getDraft('core', celda);
+    if (env) return env.origin === 'new';
+    return !localStorage.getItem(`geolog_window_snapshot_${celda}`);
+  });
 }
 
 /** Limpia el registro de validación de una celda (al guardar exitosamente). */
