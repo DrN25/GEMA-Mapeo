@@ -8,10 +8,10 @@ Plataforma web para el levantamiento, validación geomecánica y gestión de **v
 
 ## Acceso en línea
 
-| Entorno | URL | Notas |
+| Modalidad | URL | Notas |
 |---|---|---|
-| **Nube (Netlify + VPS)** | https://gema-mapoe.netlify.app | Trabaja contra el servidor VPS y BD en la nube |
-| **Equipo local / Laptop** | https://mapeo.mapeogema.dpdns.org/ | Requiere tener el servidor local encendido en el equipo host |
+| **Autohosteado** | https://mapeo.mapeogema.dpdns.org/ | Desplegado desde el equipo host; requiere tener el servidor encendido para acceder |
+| **Localhost (desarrollo)** | http://localhost:5174 | Acceso directo en el mismo equipo tras ejecutar `iniciar_proyecto.bat` |
 
 ---
 
