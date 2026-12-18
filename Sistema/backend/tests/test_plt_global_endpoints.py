@@ -392,6 +392,7 @@ def test_ventanas_dashboard_kpis_rqd_plt_y_avance_hoy():
             models.EnsayoPLT(ensayo_plt_id=2, codigo_muestra="VV2-A", campania_id=1, ventana_id=2, origen_plt="IRREGULAR", fecha_registro=now),
             models.EnsayoPLT(ensayo_plt_id=3, codigo_muestra="VV3-A", campania_id=1, ventana_id=3, origen_plt="IRREGULAR", fecha_registro=now),
             models.EnsayoPLT(ensayo_plt_id=4, codigo_muestra="REG-1", campania_id=1, ventana_id=2, origen_plt="REGULAR", fecha_registro=now),
+            models.EnsayoPLT(ensayo_plt_id=5, codigo_muestra="ORPH-1", campania_id=1, ventana_id=None, origen_plt="IRREGULAR", fecha_registro=now),
         ])
 
     app = FastAPI()
@@ -412,7 +413,8 @@ def test_ventanas_dashboard_kpis_rqd_plt_y_avance_hoy():
         assert k_all["celdas_count"] == 3
         assert k_all["largo_total_m"] == 30.0
         assert k_all["largo_hoy_m"] == 7.5
-        assert k_all["total_plt"] == 3  # excluye REGULAR
+        assert k_all["total_plt"] == 4  # incluye 1 irregular sin ventana y excluye REGULAR
+        assert k_all["plt_sin_ventana"] == 1
         assert k_all["rqd_promedio"] == 70.0  # promedio de 80 y 60 (ignora -1)
 
         res_fbb = client.get("/api/ventanas?proyecto=Ferrobamba")
@@ -421,6 +423,7 @@ def test_ventanas_dashboard_kpis_rqd_plt_y_avance_hoy():
         assert k_fbb["celdas_count"] == 2
         assert k_fbb["largo_total_m"] == 20.0
         assert k_fbb["largo_hoy_m"] == 7.5
-        assert k_fbb["total_plt"] == 2
+        assert k_fbb["total_plt"] == 2  # filtrado por proyecto: solo vinculados
+        assert k_fbb["plt_sin_ventana"] == 0
         assert k_fbb["rqd_promedio"] == 70.0
         assert k_fbb["mapeador_mas_reciente"] == "EQ-SS"

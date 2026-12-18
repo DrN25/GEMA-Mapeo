@@ -34,6 +34,7 @@ export interface DashboardKPIs {
   largo_total_m: number;
   largo_hoy_m?: number;
   total_plt?: number;
+  plt_sin_ventana?: number;
   rqd_promedio?: number | null;
   rmr_76_promedio?: number | null;
   rmr_89_promedio?: number | null;
@@ -253,7 +254,11 @@ export default function Dashboard({
             tone="amber"
             label="Total Ensayos PLT"
             value={loading && !kpis ? '...' : (kpis?.total_plt ?? 0).toLocaleString()}
-            subtitle="Carga puntual irregular"
+            subtitle={
+              (kpis?.plt_sin_ventana ?? 0) > 0
+                ? `Incluye ${(kpis?.plt_sin_ventana ?? 0).toLocaleString()} sin ventana`
+                : 'Carga puntual irregular'
+            }
             accentValue
             icon={<FlaskConical size={19} />}
           />

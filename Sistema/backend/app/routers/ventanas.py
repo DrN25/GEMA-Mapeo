@@ -768,7 +768,9 @@ def get_ventanas(
 
     kpis_row = kpis_query.first()
 
-    # Total ensayos PLT irregulares asociados al subconjunto filtrado
+    # Total ensayos PLT irregulares asociados al subconjunto filtrado.
+    # Sin filtros activos, también sumamos los ensayos irregulares históricos sin VentanaID
+    # para que el KPI global coincida con el Resumen de Ensayos PLT Irregulares.
     filtered_vid_q = _apply_ventana_list_filters(
         db.query(models.Ventana.ventana_id),
         **filter_kwargs,
@@ -782,6 +784,44 @@ def get_ventanas(
         .scalar()
         or 0
     )
+
+    def _is_set_str(val) -> bool:
+        return bool(val and isinstance(val, str) and not val.startswith("Query(") and val.strip())
+
+    def _is_set_val(val) -> bool:
+        return val is not None and not hasattr(val, "default")
+
+    proyecto_filtrado = (
+        _is_set_str(proyecto)
+        and proyecto.strip().lower() not in ("todos", "all", "todos los proyectos")
+    )
+    has_window_filter = any([
+        proyecto_filtrado,
+        bool(has_q),
+        _is_set_str(sector),
+        _is_set_str(mapeador),
+        _is_set_val(fecha_desde),
+        _is_set_val(fecha_hasta),
+        _is_set_val(campania),
+        _is_set_val(anio),
+        _is_set_val(rmr76),
+        _is_set_val(rmr89),
+        _is_set_val(rqd76),
+        _is_set_val(rqd89),
+        _is_set_val(gsi),
+    ])
+    plt_sin_ventana = 0
+    if not has_window_filter:
+        plt_sin_ventana = (
+            db.query(func.count(models.EnsayoPLT.ensayo_plt_id))
+            .filter(
+                models.EnsayoPLT.origen_plt == "IRREGULAR",
+                models.EnsayoPLT.ventana_id.is_(None),
+            )
+            .scalar()
+            or 0
+        )
+        total_plt += plt_sin_ventana
 
     # Último mapeador en el subconjunto (más reciente)
     last_mapeador = None
@@ -805,6 +845,7 @@ def get_ventanas(
         largo_total_m=round(float(kpis_row[1] or 0), 1),
         largo_hoy_m=round(float(kpis_row[2] or 0), 1),
         total_plt=int(total_plt),
+        plt_sin_ventana=int(plt_sin_ventana),
         rqd_promedio=round(float(kpis_row[3]), 1) if kpis_row[3] is not None else None,
         mapeador_mas_reciente=last_mapeador,
         fecha_min=kpis_row[4],

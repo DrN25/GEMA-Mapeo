@@ -462,6 +462,7 @@ class VentanasKPISchema(BaseModel):
     largo_total_m: float = 0.0
     largo_hoy_m: float = 0.0
     total_plt: int = 0
+    plt_sin_ventana: int = 0
     rqd_promedio: Optional[float] = None
     rmr_76_promedio: Optional[float] = None
     rmr_89_promedio: Optional[float] = None
