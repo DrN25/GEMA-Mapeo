@@ -354,12 +354,12 @@ export function SplitSaveDiscardControls({
           type="button"
           onClick={() => onOpenDiscardModal(primaryModule.scope, primaryTarget)}
           disabled={isBusy || isSaving}
-          className="flex items-center gap-1.5 px-3 md:px-3.5 py-2 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 border bg-rose-600 hover:bg-rose-500 text-white border-rose-700 dark:border-rose-400/40 shrink-0 whitespace-nowrap disabled:opacity-50"
+          className="flex items-center gap-1.5 px-2.5 xl:px-3 h-8 sm:h-9 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 border bg-rose-600 hover:bg-rose-500 text-white border-rose-700 dark:border-rose-400/40 shrink-0 whitespace-nowrap disabled:opacity-50"
           title={`Descartar cambios en ${primaryModule.label}`}
         >
-          <RotateCcw size={14} />
+          <RotateCcw size={14} className="shrink-0" />
           <span className="hidden md:inline">
-            Descartar Cambios{primaryCount > 1 ? ` (${primaryCount})` : ''}
+            Descartar<span className="hidden 2xl:inline"> Cambios</span>{primaryCount > 1 ? ` (${primaryCount})` : ''}
           </span>
         </button>
       )}
@@ -370,7 +370,7 @@ export function SplitSaveDiscardControls({
           type="button"
           onClick={() => onOpenSaveModal(primaryModule.scope, primaryTarget)}
           disabled={isBusy || isSaving || !hasPrimarySaveChanges}
-          className={`flex items-center gap-1.5 px-3 md:px-4 py-2 text-xs font-bold transition-all border whitespace-nowrap ${
+          className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 h-8 sm:h-9 text-xs font-bold transition-all border whitespace-nowrap ${
             hasAnyMenuChanges ? 'rounded-l-lg' : 'rounded-lg'
           } ${
             isSaving
@@ -389,11 +389,16 @@ export function SplitSaveDiscardControls({
         >
           <Save size={14} className={isSaving ? 'animate-spin shrink-0' : 'shrink-0'} />
           <span>
-            {isSaving
-              ? 'Guardando...'
-              : activeScope === 'plt'
-                ? 'GUARDAR PLT'
-                : 'GUARDAR CAMBIOS'}
+            {isSaving ? (
+              'Guardando...'
+            ) : activeScope === 'plt' ? (
+              'GUARDAR PLT'
+            ) : (
+              <>
+                <span className="2xl:hidden">GUARDAR</span>
+                <span className="hidden 2xl:inline">GUARDAR CAMBIOS</span>
+              </>
+            )}
           </span>
           {hasPrimarySaveChanges && !isSaving && (
             <span className="ml-0.5 bg-[#1e293b] text-[#fde68a] border border-[#0f172a]/35 font-black text-[10px] px-1.5 py-0.5 rounded-full leading-none">

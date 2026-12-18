@@ -362,18 +362,18 @@ function AppContent() {
   const [isExportExcelModalOpen, setIsExportExcelModalOpen] = useState<boolean>(false);
 
   // Backend Sync Status
-const [syncStatus, setSyncStatus] = useState<'synced' | 'unsaved' | 'saving' | 'offline'>('synced');
-const [syncMessage, setSyncMessage] = useState<string>('Conectado al servidor de base de datos SQL Server.');
-// Indicador de conexión: SOLO refleja si la BD responde (verde/rojo).
-// Independiente del estado de cambios pendientes (syncStatus).
-const [dbOnline, setDbOnline] = useState(true);
-// Conexión perdida confirmada: modal bloqueante que obliga a recargar.
-const [connectionLost, setConnectionLost] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<'synced' | 'unsaved' | 'saving' | 'offline'>('synced');
+  const [syncMessage, setSyncMessage] = useState<string>('Conectado al servidor de base de datos SQL Server.');
+  // Indicador de conexión: SOLO refleja si la BD responde (verde/rojo).
+  // Independiente del estado de cambios pendientes (syncStatus).
+  const [dbOnline, setDbOnline] = useState(true);
+  // Conexión perdida confirmada: modal bloqueante que obliga a recargar.
+  const [connectionLost, setConnectionLost] = useState(false);
 
   // Boot resiliente: reintentos automáticos mientras el backend despierta (cold start)
   const [bootAttempt, setBootAttempt] = useState<number>(0);
   const [bootFailed, setBootFailed] = useState<boolean>(false);
-  const bootLoaderRef = useRef<() => void>(() => {});
+  const bootLoaderRef = useRef<() => void>(() => { });
 
   // Real-time calculated results & isolated alerts by module ('core' vs 'plt')
   const [calculated, setCalculated] = useState<CalculatorResult | null>(null);
@@ -464,7 +464,7 @@ const [connectionLost, setConnectionLost] = useState(false);
               setAvailableYears(opts.anios);
             }
           })
-          .catch(() => {});
+          .catch(() => { });
       } catch (err) {
         console.error("Error loading geomechanical catalogs:", err);
         setBootAttempt(a => a + 1);
@@ -497,7 +497,7 @@ const [connectionLost, setConnectionLost] = useState(false);
   }, [catalogsLoaded]);
 
   const lastActivityRef = useRef(Date.now());
-  const scheduleReconnectRef = useRef<() => void>(() => {});
+  const scheduleReconnectRef = useRef<() => void>(() => { });
 
   useEffect(() => {
     let disposed = false;
@@ -635,7 +635,7 @@ const [connectionLost, setConnectionLost] = useState(false);
 
     return () => {
       disposed = true;
-      scheduleReconnectRef.current = () => {};
+      scheduleReconnectRef.current = () => { };
       events.forEach(ev => window.removeEventListener(ev, markActivity));
       document.removeEventListener('visibilitychange', onVisibility);
       clearTimer();
@@ -677,8 +677,8 @@ const [connectionLost, setConnectionLost] = useState(false);
 
   const isActiveWindowNew = Boolean(
     activeWindow &&
-      (isNewWindowOriginRef.current ||
-        mapeoDraftStore.getDraft('core', activeWindow.header.celda)?.origin === 'new')
+    (isNewWindowOriginRef.current ||
+      mapeoDraftStore.getDraft('core', activeWindow.header.celda)?.origin === 'new')
   );
 
   // 3. Revisión reactiva de diferencias y rastreo de celda activa
@@ -872,12 +872,12 @@ const [connectionLost, setConnectionLost] = useState(false);
     setCalculated(
       geometry
         ? {
-            ...result,
-            largo: geometry.length_m,
-            dip_hole: geometry.dip_hw,
-            az_hole: geometry.az_hw,
-            dip_dir_talud: geometry.dipdir_talud,
-          }
+          ...result,
+          largo: geometry.length_m,
+          dip_hole: geometry.dip_hw,
+          az_hole: geometry.az_hw,
+          dip_dir_talud: geometry.dipdir_talud,
+        }
         : result
     );
   }, [activeWindow, catalogsLoaded, liveValidation.result]);
@@ -1542,16 +1542,16 @@ const [connectionLost, setConnectionLost] = useState(false);
     }
 
     try {
-         const res = await fetch(`${API_BASE}/api/ventanas/${name}`, { method: 'DELETE', headers: getAuthHeaders() });
-         if (res.ok) {
-           setDbOnline(true);
-           if (!hasPendingRef.current) {
-             setSyncStatus('synced');
-             setSyncMessage(`Celda ${name} eliminada con éxito.`);
-           } else {
-             setSyncStatus('unsaved');
-           }
-           fetchWindows();
+      const res = await fetch(`${API_BASE}/api/ventanas/${name}`, { method: 'DELETE', headers: getAuthHeaders() });
+      if (res.ok) {
+        setDbOnline(true);
+        if (!hasPendingRef.current) {
+          setSyncStatus('synced');
+          setSyncMessage(`Celda ${name} eliminada con éxito.`);
+        } else {
+          setSyncStatus('unsaved');
+        }
+        fetchWindows();
         fetch(`${API_BASE}/api/ventanas/filtros/opciones`, { headers: getAuthHeaders() })
           .then((r) => (r.ok ? r.json() : null))
           .then((opts) => {
@@ -1559,8 +1559,8 @@ const [connectionLost, setConnectionLost] = useState(false);
               setAvailableYears(opts.anios);
             }
           })
-          .catch(() => {});
-           refreshAllCellNames();
+          .catch(() => { });
+        refreshAllCellNames();
       } else {
         throw new Error();
       }
@@ -1708,15 +1708,15 @@ const [connectionLost, setConnectionLost] = useState(false);
         const errData = await res.json().catch(() => ({}));
         throw new Error(errData.detail || "Error al renombrar la celda en el servidor.");
       }
-        setDbOnline(true);
-        if (!hasPendingRef.current) {
-          setSyncStatus('synced');
-          setSyncMessage(`Celda renombrada a '${cleanNewName}' en SQL Server.`);
-        } else {
-          setSyncStatus('unsaved');
-        }
-      } catch (err) {
-        console.warn("Backend rename offline or failed, applying local snapshot migration:", err);
+      setDbOnline(true);
+      if (!hasPendingRef.current) {
+        setSyncStatus('synced');
+        setSyncMessage(`Celda renombrada a '${cleanNewName}' en SQL Server.`);
+      } else {
+        setSyncStatus('unsaved');
+      }
+    } catch (err) {
+      console.warn("Backend rename offline or failed, applying local snapshot migration:", err);
       setSyncStatus('offline');
       setDbOnline(false);
       setSyncMessage(`Celda renombrada localmente a '${cleanNewName}'.`);
@@ -2510,7 +2510,7 @@ const [connectionLost, setConnectionLost] = useState(false);
           rowIndex !== undefined &&
           Boolean(
             document.getElementById(`plt-${colKey}-${rowIndex}`) ||
-              document.querySelector('.geotech-grid-table')
+            document.querySelector('.geotech-grid-table')
           );
         if (isInteractiveReady || isGridReady || attempts >= 6) {
           window.dispatchEvent(new CustomEvent('gema:focus-plt-field', { detail }));
@@ -2580,11 +2580,10 @@ const [connectionLost, setConnectionLost] = useState(false);
         />
       )}
       <div
-        className={`fixed inset-y-0 left-0 z-50 lg:static lg:z-auto transition-all duration-300 shrink-0 ${
-          sidebarCollapsed
-            ? '-translate-x-full lg:translate-x-0 lg:w-0 overflow-hidden pointer-events-none'
-            : 'translate-x-0 w-64'
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 lg:static lg:z-auto transition-all duration-300 shrink-0 ${sidebarCollapsed
+          ? '-translate-x-full lg:translate-x-0 lg:w-0 overflow-hidden pointer-events-none'
+          : 'translate-x-0 w-64'
+          }`}
       >
         <Sidebar
           currentView={currentView}
@@ -2600,12 +2599,12 @@ const [connectionLost, setConnectionLost] = useState(false);
           activeWindowInfo={
             activeWindow
               ? {
-                  proyecto:
-                    windows.find((w) => w.name === activeWindow.header.celda)?.proyecto ||
-                    (selectedProject !== 'Todos' ? selectedProject : ''),
-                  campania: activeWindow.header.campania ?? activeWindow.header.fecha,
-                  geologo: activeWindow.header.mapeador,
-                }
+                proyecto:
+                  windows.find((w) => w.name === activeWindow.header.celda)?.proyecto ||
+                  (selectedProject !== 'Todos' ? selectedProject : ''),
+                campania: activeWindow.header.campania ?? activeWindow.header.fecha,
+                geologo: activeWindow.header.mapeador,
+              }
               : null
           }
           hasUnsavedChanges={coreSummary.pendingCount + pltSummary.pendingCount > 0 || syncStatus === 'unsaved'}
@@ -2627,13 +2626,13 @@ const [connectionLost, setConnectionLost] = useState(false);
       {/* 2. MAIN CONTAINER */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         {/* Sync Status Header */}
-        <header className="gema-topbar chrome-dark min-h-14 sm:min-h-16 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-2.5 sm:px-4 md:px-6 py-2 border-b border-navy-800 bg-navy-950/40 backdrop-blur z-30 shrink-0">
-          <div className="flex items-center gap-2 md:gap-3 shrink-0">
+        <header className="gema-topbar chrome-dark min-h-14 sm:min-h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 px-2.5 sm:px-4 xl:px-5 py-2 border-b border-navy-800 bg-navy-950/40 backdrop-blur z-30 shrink-0 min-w-0">
+          <div className="flex items-center gap-1.5 xl:gap-2.5 min-w-0 shrink-0">
 
             {/* BOTÓN INTERACTIVO DE COLAPSO */}
             <button
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="p-2 mr-1 rounded-lg bg-navy-900 hover:bg-navy-850 border border-navy-800 text-slate-400 hover:text-slate-100 transition-all shadow-md active:scale-95 shrink-0"
+              className="p-2 rounded-lg bg-navy-900 hover:bg-navy-850 border border-navy-800 text-slate-400 hover:text-slate-100 transition-all shadow-md active:scale-95 shrink-0"
               title={sidebarCollapsed ? "Mostrar menú lateral" : "Ocultar menú lateral"}
             >
               <Menu size={16} />
@@ -2642,17 +2641,19 @@ const [connectionLost, setConnectionLost] = useState(false);
             {currentView !== 'dashboard' && (
               <button
                 onClick={() => setCurrentView('dashboard')}
-                className="flex items-center gap-1.5 bg-navy-900 hover:bg-navy-850 text-slate-300 hover:text-slate-100 border border-navy-800 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 shrink-0"
+                className="flex items-center gap-1.5 bg-navy-900 hover:bg-navy-850 text-slate-300 hover:text-slate-100 border border-navy-800 px-2.5 xl:px-3 h-8 sm:h-9 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 whitespace-nowrap shrink-0"
+                title="Volver al Panel"
               >
-                <ArrowLeft size={14} />
-                <span className="hidden sm:inline">Volver al Panel</span>
+                <ArrowLeft size={14} className="shrink-0" />
+                <span className="hidden sm:inline xl:hidden">Volver</span>
+                <span className="hidden xl:inline">Volver al Panel</span>
               </button>
             )}
 
             {/* Etiqueta de Proyecto Activo (solo lectura en Topbar; modificable en el Sidebar) */}
             <div
               aria-label="Proyecto activo en Mapeo"
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 h-8 shadow-sm min-w-0 ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 h-8 sm:h-9 shadow-sm min-w-0 ${
                 selectedProject === 'Ferrobamba'
                   ? 'bg-cyan-500/10 border-cyan-500/40 text-cyan-800 dark:text-cyan-300'
                   : selectedProject === 'Chalcobamba'
@@ -2662,64 +2663,78 @@ const [connectionLost, setConnectionLost] = useState(false);
               title="Proyecto activo — cámbialo desde el selector inferior de la barra lateral"
             >
               <Layers size={13} className="shrink-0 opacity-90" />
-              <span className="text-[11px] sm:text-xs font-extrabold tracking-wide truncate max-w-[140px] sm:max-w-none">
-                {selectedProject === 'Todos' ? 'Todos los Proyectos' : selectedProject}
+              <span className="text-[11px] sm:text-xs font-extrabold tracking-wide truncate max-w-[120px] xl:max-w-none">
+                {selectedProject === 'Todos' ? (
+                  <>
+                    <span className="2xl:hidden">Todos</span>
+                    <span className="hidden 2xl:inline">Todos los Proyectos</span>
+                  </>
+                ) : (
+                  selectedProject
+                )}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 md:gap-4 flex-wrap justify-end min-w-0">
+          <div className="flex items-center gap-1.5 xl:gap-2.5 flex-wrap lg:flex-nowrap justify-end min-w-0">
             {/* Server Connectivity Indicator */}
-            <div className="hidden md:flex items-center gap-2 pr-3 border-r border-navy-800 shrink-0">
-              <span className={`w-2.5 h-2.5 rounded-full ${dbOnline
+            <div
+              className="hidden md:flex items-center gap-1.5 pr-2 border-r border-navy-800 whitespace-nowrap shrink-0"
+              title={dbOnline ? 'Conectado al servidor de base de datos SQL Server.' : 'SQL Server Desconectado'}
+            >
+              <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${dbOnline
                 ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]'
                 : 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]'
                 }`} />
-              <span className="text-xs text-slate-400 font-semibold hidden lg:inline" title={dbOnline ? 'Conectado al servidor de base de datos SQL Server.' : 'SQL Server Desconectado'}>
+              <span className="text-xs text-slate-400 font-semibold hidden 2xl:inline">
                 {dbOnline ? 'SQL Server Conectado' : 'SQL Server Desconectado'}
               </span>
             </div>
 
             {/* General Topbar Actions */}
-            <div className="flex items-center gap-2 flex-wrap justify-end">
+            <div className="flex items-center gap-1.5 flex-wrap lg:flex-nowrap justify-end">
 
               <button
                 onClick={() => setShowFormulas(!showFormulas)}
-                className={`flex items-center gap-1.5 border px-3 md:px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 shrink-0 ${showFormulas
+                className={`flex items-center gap-1.5 border px-2.5 xl:px-3 h-8 sm:h-9 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 whitespace-nowrap shrink-0 ${showFormulas
                   ? 'bg-violet-500/10 border-violet-500/40 text-violet-400 hover:bg-violet-500/20 hover:border-violet-400 shadow-[0_0_12px_rgba(139,92,246,0.12)]'
                   : 'bg-navy-900 border-navy-800 text-slate-400 hover:text-slate-200'
                   }`}
                 title="Activar/Desactivar visualización de fórmulas al pasar el mouse"
               >
-                <Calculator size={14} className={showFormulas ? 'text-violet-400 animate-pulse' : 'text-slate-400'} />
-                <span className="hidden lg:inline">{showFormulas ? 'Fórmulas Activas' : 'Ocultar Fórmulas'}</span>
+                <Calculator size={14} className={showFormulas ? 'text-violet-400 animate-pulse shrink-0' : 'text-slate-400 shrink-0'} />
+                <span className="hidden 2xl:inline">{showFormulas ? 'Fórmulas Activas' : 'Ocultar Fórmulas'}</span>
+                <span className="hidden xl:inline 2xl:hidden">Fórmulas</span>
               </button>
 
               <button
                 onClick={() => setIsCatalogModalOpen(true)}
-                className="flex items-center gap-1.5 bg-sky-500/10 border border-sky-500/40 hover:bg-sky-500/20 hover:border-sky-400 text-sky-400 px-3 md:px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-[0_0_12px_rgba(14,165,233,0.12)] active:scale-95 shrink-0"
+                className="flex items-center gap-1.5 bg-sky-500/10 border border-sky-500/40 hover:bg-sky-500/20 hover:border-sky-400 text-sky-400 px-2.5 xl:px-3 h-8 sm:h-9 rounded-lg text-xs font-bold transition-all shadow-[0_0_12px_rgba(14,165,233,0.12)] active:scale-95 whitespace-nowrap shrink-0"
                 title="Ver Catálogos de Referencia Geomecánica de Ventanas"
               >
-                <BookOpen size={14} className="text-sky-400" />
-                <span className="hidden md:inline">Catálogo de Ventanas</span>
+                <BookOpen size={14} className="text-sky-400 shrink-0" />
+                <span className="hidden 2xl:inline">Catálogo de Ventanas</span>
+                <span className="hidden lg:inline 2xl:hidden">Cat. Ventanas</span>
               </button>
 
               <button
                 onClick={() => setIsPltCatalogModalOpen(true)}
-                className="flex items-center gap-1.5 bg-cyan-500/10 border border-cyan-500/40 hover:bg-cyan-500/20 hover:border-cyan-400 text-cyan-400 px-3 md:px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-[0_0_12px_rgba(6,182,212,0.12)] active:scale-95 shrink-0"
+                className="flex items-center gap-1.5 bg-cyan-500/10 border border-cyan-500/40 hover:bg-cyan-500/20 hover:border-cyan-400 text-cyan-400 px-2.5 xl:px-3 h-8 sm:h-9 rounded-lg text-xs font-bold transition-all shadow-[0_0_12px_rgba(6,182,212,0.12)] active:scale-95 whitespace-nowrap shrink-0"
                 title="Ver Catálogos de Referencia de Ensayos PLT"
               >
-                <Activity size={14} className="text-cyan-400" />
-                <span className="hidden md:inline">Catálogo de Ensayos PLT</span>
+                <Activity size={14} className="text-cyan-400 shrink-0" />
+                <span className="hidden 2xl:inline">Catálogo de Ensayos PLT</span>
+                <span className="hidden lg:inline 2xl:hidden">Cat. PLT</span>
               </button>
 
               <button
                 onClick={() => setIsExportExcelModalOpen(true)}
-                className="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/40 hover:bg-emerald-500/20 hover:border-emerald-400 text-emerald-400 px-3 md:px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-[0_0_12px_rgba(16,185,129,0.12)] active:scale-95 shrink-0"
+                className="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/40 hover:bg-emerald-500/20 hover:border-emerald-400 text-emerald-400 px-2.5 xl:px-3 h-8 sm:h-9 rounded-lg text-xs font-bold transition-all shadow-[0_0_12px_rgba(16,185,129,0.12)] active:scale-95 whitespace-nowrap shrink-0"
                 title="Exportar Mapeo a Plantilla Excel (Individual o Lote de Celdas)"
               >
-                <FileSpreadsheet size={14} className="text-emerald-400" />
-                <span className="hidden md:inline">Exportar Excel</span>
+                <FileSpreadsheet size={14} className="text-emerald-400 shrink-0" />
+                <span className="hidden 2xl:inline">Exportar Excel</span>
+                <span className="hidden lg:inline 2xl:hidden">Excel</span>
               </button>
 
               {/* Guardado / Descarte desacoplado por módulo (Ventana vs PLT) */}
@@ -3073,12 +3088,12 @@ const [connectionLost, setConnectionLost] = useState(false);
           (activeScope === 'core' && Boolean(activeWindow)) ||
           (activeScope === 'plt' && Boolean(pltStandaloneCelda || activeWindow))) &&
           currentView !== 'auditoria_masiva' && (
-          <ValidationPanel
-            alerts={alerts}
-            onFocusField={handleFocusField}
-            moduleLabel={activeScope === 'plt' ? 'PLT Irregulares' : 'Ventana / Est.'}
-          />
-        )}
+            <ValidationPanel
+              alerts={alerts}
+              onFocusField={handleFocusField}
+              moduleLabel={activeScope === 'plt' ? 'PLT Irregulares' : 'Ventana / Est.'}
+            />
+          )}
       </div>
       <ExcelImportModal
         isOpen={isImportModalOpen}
