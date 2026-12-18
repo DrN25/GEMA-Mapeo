@@ -6,12 +6,13 @@ Plataforma web para el levantamiento, validación geomecánica y gestión de **v
 
 ---
 
-## Acceso en línea
+## Acceso al sistema
 
-| Modalidad | URL | Notas |
+| Modalidad | URL | Descripción |
 |---|---|---|
-| **Autohosteado** | https://mapeo.mapeogema.dpdns.org/ | Desplegado desde el equipo host; requiere tener el servidor encendido para acceder |
-| **Localhost (desarrollo)** | http://localhost:5174 | Acceso directo en el mismo equipo tras ejecutar `iniciar_proyecto.bat` |
+| **Autohosteado (activo)** | https://gema-mapoe.netlify.app | Instancia autohosteada y mantenida por nuestro equipo, lista para acceso directo |
+| **Equipo host propio** | https://mapeo.mapeogema.dpdns.org/ | Requiere instalación, configuración en un equipo host propio y mantenerlo encendido |
+| **Solo local (`.bat`)** | http://localhost:5174 | Uso únicamente en la misma PC ejecutando `Sistema/iniciar_proyecto.bat` |
 
 ---
 
