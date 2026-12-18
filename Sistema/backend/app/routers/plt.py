@@ -17,7 +17,7 @@ from fastapi import APIRouter, Body, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 import openpyxl
 from sqlalchemy import and_, case, desc, func, or_, text
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import DataError, IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app import models, schemas as s
@@ -1423,6 +1423,25 @@ def save_ensayos_plt(
         if db_row.ensayo_plt_id not in incoming_ids:
             db.delete(db_row)
 
-    db.commit()
+    try:
+        db.commit()
+    except DataError as de:
+        db.rollback()
+        raise HTTPException(
+            status_code=422,
+            detail=f"Valor PLT excede la longitud o rango numérico permitido en SQL Server: {str(de.orig)}",
+        ) from de
+    except IntegrityError as ie:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail=f"Conflicto de integridad al guardar Ensayos PLT: {str(ie.orig)}",
+        ) from ie
+    except SQLAlchemyError as se:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error al guardar Ensayos PLT: {str(se)}",
+        ) from se
 
     return get_ensayos_plt(celda=celda_origen, db=db)

@@ -14,12 +14,14 @@ import re
 import math
 import time
 import json
+import shutil
 import openpyxl
 from datetime import date, datetime
 from typing import List, Dict, Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Query
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.exc import DataError, IntegrityError
 from sqlalchemy import func, or_, case
 
 from app.database import get_db
@@ -1049,12 +1051,28 @@ def save_ventana(
             return None
         return val
 
+    fecha_mapeo_val = data.fecha_mapeo
+    if isinstance(fecha_mapeo_val, str):
+        s_f = fecha_mapeo_val.strip()
+        if not s_f or s_f == "-1":
+            fecha_mapeo_val = None
+        else:
+            try:
+                fecha_mapeo_val = datetime.strptime(s_f[:10], "%Y-%m-%d").date()
+            except ValueError:
+                fecha_mapeo_val = None
+
     v = (
         db.query(models.Ventana)
         .options(selectinload(models.Ventana.discontinuidades))
         .filter_by(codigo_celda=code_up)
         .first()
     )
+    if v and (data.mode or "").strip().lower() == "create":
+        raise HTTPException(
+            status_code=409,
+            detail=f"La celda '{v.codigo_celda}' ya existe en SQL Server.",
+        )
     is_new_v = v is None
     v_changed = is_new_v
     raw_alt_zona = data.alteracion or data.altura_mapeo or data.alteracion_codigo
@@ -1068,7 +1086,7 @@ def save_ventana(
     if v:
         v_changed |= set_if_changed(v, "campania_id", campania_id)
         v_changed |= set_if_changed(v, "sector_geotecnico_id", sector_id)
-        v_changed |= set_if_changed(v, "fecha_mapeo", data.fecha_mapeo)
+        v_changed |= set_if_changed(v, "fecha_mapeo", fecha_mapeo_val)
         v_changed |= set_if_changed(v, "nivel", data.nivel)
         v_changed |= set_if_changed(v, "este_from", data.este_ini, numeric=True)
         v_changed |= set_if_changed(v, "norte_from", data.norte_ini, numeric=True)
@@ -1094,7 +1112,7 @@ def save_ventana(
         v = models.Ventana(
             codigo_celda=code_up, campania_id=campania_id,
             sector_geotecnico_id=sector_id,
-            fecha_mapeo=data.fecha_mapeo, nivel=data.nivel,
+            fecha_mapeo=fecha_mapeo_val, nivel=data.nivel,
             este_from=data.este_ini, norte_from=data.norte_ini, cota_from=data.cota_ini,
             este_to=data.este_fin, norte_to=data.norte_fin, cota_to=data.cota_fin,
             distancia_celda=safe_dist,
@@ -1146,12 +1164,13 @@ def save_ventana(
     active_estructuras: List[models.EstructuraGeologica] = []
     struct_states = []
 
+    # Paso 1: identificar filas a conservar vs eliminar y evitar choque en UQ_EstructurasGeo_VentanaNumero
+    selected_existing = []
+    target_nums: List[int] = []
     for idx, d in enumerate(data.discontinuidades, start=1):
         tipo_id = resolver.tipo_estructura_id(d.tipo) if d.tipo and str(d.tipo) not in ("-1", "-1.0") else None
         if d.tipo and str(d.tipo) not in ("-1", "-1.0") and tipo_id is None:
             raise HTTPException(status_code=400, detail=f"Tipo estructura '{d.tipo}' no encontrado en GEMA")
-        fam_computed = math.ceil(idx / 3.0)
-
         e = None
         is_new_struct = False
         if d.estructura_id and d.estructura_id in existing_map:
@@ -1164,7 +1183,31 @@ def save_ventana(
             db.add(e)
         if e.estructura_id:
             incoming_ids.add(e.estructura_id)
+        selected_existing.append((idx, d, e, is_new_struct, tipo_id))
+        target_nums.append(idx)
 
+    # Eliminar primero filas quitadas + flush para liberar sus NumeroEstructura en SQL Server
+    deleted_any = False
+    for old_id, e in existing_map.items():
+        if old_id not in incoming_ids:
+            db.delete(e)
+            deleted_any = True
+    if deleted_any:
+        db.flush()
+
+    # Renumeración en 2 fases si alguna fila existente cambia de NumeroEstructura (evita error 2627)
+    needs_temp_renum = any(
+        (not is_new_s) and (e.numero_estructura != idx)
+        for idx, _d, e, is_new_s, _tid in selected_existing
+    )
+    if needs_temp_renum:
+        for _idx, _d, e, is_new_s, _tid in selected_existing:
+            if not is_new_s and e.estructura_id is not None:
+                e.numero_estructura = -int(e.estructura_id)
+        db.flush()
+
+    for idx, d, e, is_new_struct, tipo_id in selected_existing:
+        fam_computed = math.ceil(idx / 3.0)
         rug_val = str(d.rug) if d.rug is not None and str(d.rug) not in ("-1", "-1.0") else None
         forma_val = d.forma if d.forma and str(d.forma) not in ("-1", "-1.0") else None
         alt_val = d.alt if d.alt and str(d.alt) not in ("-1", "-1.0") else None
@@ -1193,15 +1236,6 @@ def save_ventana(
         active_estructuras.append(e)
         struct_states.append((e, is_new_struct, e_changed))
 
-    deleted_any = False
-    for old_id, e in existing_map.items():
-        if old_id not in incoming_ids:
-            db.delete(e)
-            deleted_any = True
-
-    if deleted_any:
-        db.flush()
-
     tipos_map = resolver.reverse_map(models.TipoEstructura, "tipo_estructura_id", "codigo", "tipos_estructura")
     calculate_and_persist_subratings(
         db,
@@ -1220,7 +1254,20 @@ def save_ventana(
     if not is_new_v and (v_changed or any_struct_mutated or db.is_modified(v, include_collections=False)):
         apply_audit(v, current_user, is_new=False)
 
-    db.commit()
+    try:
+        db.commit()
+    except DataError as de:
+        db.rollback()
+        raise HTTPException(
+            status_code=422,
+            detail=f"Valor excede la longitud o rango numérico permitido en SQL Server: {str(de.orig)}",
+        ) from de
+    except IntegrityError as ie:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail=f"Conflicto de integridad al guardar ventana '{code_up}': {str(ie.orig)}",
+        ) from ie
     return {"status": "success", "message": f"Ventana {code_up} guardada en GEMA", "ventana_id": v.ventana_id}
 
 
@@ -1242,6 +1289,12 @@ def delete_ventana(
         db.delete(plt)
     db.delete(v)
     db.commit()
+    try:
+        v_dir = _safe_ventana_dir(code_up)
+        if os.path.isdir(v_dir):
+            shutil.rmtree(v_dir, ignore_errors=True)
+    except HTTPException:
+        pass
     return {"status": "success", "message": f"Ventana {code_up} eliminada de GEMA"}
 
 
@@ -1253,26 +1306,58 @@ def rename_ventana(
     current_user: models.Usuario = Depends(require_role(["admin", "mapeador"]))
 ):
     old_code = codigo.strip().upper()
-    new_code = payload.get("new_codigo", "").strip().upper()
+    new_code = str(payload.get("new_codigo") or "").strip().upper()
     
     if not new_code:
         raise HTTPException(status_code=400, detail="El nuevo nombre de celda no puede estar vacío.")
+    if len(new_code) > 20:
+        raise HTTPException(status_code=422, detail="El nuevo nombre de celda excede el máximo de 20 caracteres en SQL Server.")
+    if not _SAFE_CELDA_RE.match(new_code):
+        raise HTTPException(status_code=422, detail="El nuevo nombre de celda contiene caracteres no permitidos.")
     
     if old_code == new_code:
         return {"status": "ok", "message": "El nombre es idéntico, no se requiere cambio.", "old_codigo": old_code, "new_codigo": new_code}
     
-    # Verificar si new_code ya existe en la BD SQL Server
-    exists = db.query(models.Ventana).filter(models.Ventana.codigo_celda == new_code).first()
+    # Verificar si new_code ya existe en la BD SQL Server (case-insensitive)
+    exists = db.query(models.Ventana).filter(func.upper(models.Ventana.codigo_celda) == new_code).first()
     if exists:
-        raise HTTPException(status_code=400, detail=f"La celda con el código '{new_code}' ya existe en SQL Server.")
+        raise HTTPException(status_code=409, detail=f"La celda con el código '{new_code}' ya existe en SQL Server.")
     
-    v = db.query(models.Ventana).filter(models.Ventana.codigo_celda == old_code).first()
+    v = db.query(models.Ventana).filter(func.upper(models.Ventana.codigo_celda) == old_code).first()
     if not v:
         # Si la celda aún no ha sido persistida en SQL Server (solo existe localmente)
         return {"status": "ok", "message": "Renombrado local completado.", "old_codigo": old_code, "new_codigo": new_code}
     
-    v.codigo_celda = new_code
-    db.commit()
+    try:
+        v.codigo_celda = new_code
+        # Actualizar CodigoMuestra de los ensayos PLT vinculados que arrancan con el código anterior
+        linked_plts = db.query(models.EnsayoPLT).filter(models.EnsayoPLT.ventana_id == v.ventana_id).all()
+        for p in linked_plts:
+            cm = str(p.codigo_muestra or "").strip()
+            if cm.upper().startswith(old_code):
+                new_cm = f"{new_code}{cm[len(old_code):]}"
+                if len(new_cm) <= 30:
+                    p.codigo_muestra = new_cm
+        db.commit()
+    except DataError as de:
+        db.rollback()
+        raise HTTPException(status_code=422, detail=f"Código inválido para SQL Server: {str(de.orig)}") from de
+    except IntegrityError as ie:
+        db.rollback()
+        raise HTTPException(status_code=409, detail=f"Conflicto al renombrar celda: {str(ie.orig)}") from ie
+
+    # Renombrar carpeta y archivos de fotos en disco para no dejar enlaces rotos
+    try:
+        old_dir = _safe_ventana_dir(old_code)
+        new_dir = _safe_ventana_dir(new_code)
+        if os.path.isdir(old_dir) and not os.path.exists(new_dir):
+            os.rename(old_dir, new_dir)
+            for fname in os.listdir(new_dir):
+                if fname.upper().startswith(f"{old_code}-VENTANA-"):
+                    new_fname = f"{new_code}{fname[len(old_code):]}"
+                    os.rename(os.path.join(new_dir, fname), os.path.join(new_dir, new_fname))
+    except Exception:
+        pass
     return {"status": "ok", "message": f"Celda renombrada de '{old_code}' a '{new_code}'.", "old_codigo": old_code, "new_codigo": new_code}
 
 
@@ -1443,20 +1528,41 @@ def _populate_discontinuidades(db: Session, v: models.Ventana, discs: List[schem
         db.add(e)
 # ============================================================================
 
+_SAFE_CELDA_RE = re.compile(r"^[A-Z0-9_\-\.]+$")
+_ALLOWED_PHOTO_EXTS = ["jpg", "jpeg", "png", "webp", "bmp", "gif", "tiff"]
+
+
+def _safe_ventana_dir(codigo: str) -> str:
+    code_up = str(codigo or "").strip().upper()
+    if not code_up or ".." in code_up or not _SAFE_CELDA_RE.match(code_up):
+        raise HTTPException(status_code=400, detail="Código de celda inválido.")
+    base_dir = os.path.realpath(uploads_dir)
+    target = os.path.realpath(os.path.join(base_dir, code_up))
+    if not target.startswith(base_dir + os.sep):
+        raise HTTPException(status_code=400, detail="Ruta de fotografía inválida.")
+    return target
+
+
 @router.post("/ventanas/{codigo}/fotos")
-async def upload_foto(codigo: str, index: int, file: UploadFile = File(...)):
+async def upload_foto(
+    codigo: str,
+    index: int,
+    file: UploadFile = File(...),
+    current_user: models.Usuario = Depends(require_role(["admin", "mapeador"])),
+):
     code_up = codigo.strip().upper()
-    dir_path = os.path.join(uploads_dir, code_up)
+    dir_path = _safe_ventana_dir(code_up)
+    if index < 0 or index > 3:
+        raise HTTPException(status_code=400, detail="Índice de fotografía inválido (0-3).")
     os.makedirs(dir_path, exist_ok=True)
     contents = await file.read()
     if len(contents) > 5 * 1024 * 1024:
         raise HTTPException(status_code=400, detail="La fotografía excede los 5MB")
-    ext = file.filename.split(".")[-1].lower() if "." in file.filename else ""
-    allowed_exts = ["jpg", "jpeg", "png", "webp", "bmp", "gif", "svg", "tiff"]
-    if ext not in allowed_exts:
+    ext = file.filename.split(".")[-1].lower() if file.filename and "." in file.filename else ""
+    if ext not in _ALLOWED_PHOTO_EXTS:
         raise HTTPException(status_code=400, detail="Formato no soportado.")
     new_filename = f"{code_up}-VENTANA-{index + 1}.{ext}"
-    for e in allowed_exts:
+    for e in _ALLOWED_PHOTO_EXTS:
         old_path = os.path.join(dir_path, f"foto_{index}.{e}")
         if os.path.exists(old_path): os.remove(old_path)
         new_path_diff_ext = os.path.join(dir_path, f"{code_up}-VENTANA-{index + 1}.{e}")
@@ -1468,11 +1574,16 @@ async def upload_foto(codigo: str, index: int, file: UploadFile = File(...)):
 
 
 @router.delete("/ventanas/{codigo}/fotos/{index}")
-def delete_foto(codigo: str, index: int):
+def delete_foto(
+    codigo: str,
+    index: int,
+    current_user: models.Usuario = Depends(require_role(["admin", "mapeador"])),
+):
     code_up = codigo.strip().upper()
-    dir_path = os.path.join(uploads_dir, code_up)
-    allowed_exts = ["jpg", "jpeg", "png", "webp", "bmp", "gif", "svg", "tiff"]
-    for e in allowed_exts:
+    dir_path = _safe_ventana_dir(code_up)
+    if index < 0 or index > 3:
+        raise HTTPException(status_code=400, detail="Índice de fotografía inválido (0-3).")
+    for e in _ALLOWED_PHOTO_EXTS:
         new_path = os.path.join(dir_path, f"{code_up}-VENTANA-{index + 1}.{e}")
         if os.path.exists(new_path): os.remove(new_path)
         old_path = os.path.join(dir_path, f"foto_{index}.{e}")
@@ -1481,9 +1592,13 @@ def delete_foto(codigo: str, index: int):
 
 
 @router.post("/ventanas/{codigo}/fotos/meta")
-def save_metadata(codigo: str, data: Dict[str, Any]):
+def save_metadata(
+    codigo: str,
+    data: Dict[str, Any],
+    current_user: models.Usuario = Depends(require_role(["admin", "mapeador"])),
+):
     code_up = codigo.strip().upper()
-    dir_path = os.path.join(uploads_dir, code_up)
+    dir_path = _safe_ventana_dir(code_up)
     os.makedirs(dir_path, exist_ok=True)
     meta_path = os.path.join(dir_path, "metadata.json")
     with open(meta_path, "w", encoding="utf-8") as f:
@@ -1494,29 +1609,28 @@ def save_metadata(codigo: str, data: Dict[str, Any]):
 @router.get("/ventanas/{codigo}/fotos")
 def get_fotos(codigo: str):
     code_up = codigo.strip().upper()
-    dir_path = os.path.join(uploads_dir, code_up)
+    dir_path = _safe_ventana_dir(code_up)
     photos = ["", "", "", ""]
     captions = ["", "", "", ""]
     if os.path.exists(dir_path):
         meta_path = os.path.join(dir_path, "metadata.json")
         if os.path.exists(meta_path):
             try:
-                with open(meta_path, 'r') as f:
+                with open(meta_path, 'r', encoding='utf-8') as f:
                     meta = json.load(f)
                     captions = meta.get("captions", ["", "", "", ""])
             except Exception:
                 pass
-        allowed_exts = ["jpg", "jpeg", "png", "webp", "bmp", "gif", "svg", "tiff"]
         for i in range(4):
             found = False
-            for e in allowed_exts:
+            for e in _ALLOWED_PHOTO_EXTS:
                 file_path = os.path.join(dir_path, f"{code_up}-VENTANA-{i+1}.{e}")
                 if os.path.exists(file_path):
                     photos[i] = f"/api/uploads/{code_up}/{code_up}-VENTANA-{i+1}.{e}?t={int(time.time())}"
                     found = True
                     break
             if not found:
-                for e in allowed_exts:
+                for e in _ALLOWED_PHOTO_EXTS:
                     file_path = os.path.join(dir_path, f"foto_{i}.{e}")
                     if os.path.exists(file_path):
                         photos[i] = f"/api/uploads/{code_up}/foto_{i}.{e}?t={int(time.time())}"

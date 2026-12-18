@@ -9,7 +9,7 @@ Estrategia B+ (confirmada):
 El frontend nunca ve los IDs internos de GEMA. Esto permite importar Excel
 directamente con códigos y mantener el frontend desacoplado del motor de BD.
 """
-from pydantic import BaseModel, Field, AliasChoices
+from pydantic import BaseModel, Field, AliasChoices, field_validator
 from typing import List, Optional, Union, Dict, Any
 from datetime import date, datetime
 
@@ -106,6 +106,7 @@ class VentanaRmrInputBase(BaseModel):
 class VentanaSaveSchema(BaseModel):
     # Identificación
     codigo: str                            # CodigoCelda
+    mode: Optional[str] = None             # Modo opcional: 'create' | 'update'
     campania: Optional[Union[int, str]] = None # CampañaID (FK)
     sector_geotecnico: Optional[str] = None # código sector ("NW1_B")
     fecha_mapeo: Optional[Union[date, str]] = None
@@ -148,6 +149,44 @@ class VentanaSaveSchema(BaseModel):
 
     # Sub-objeto: rmr input
     rmr_input: Optional[VentanaRmrInputBase] = None
+
+    @field_validator("codigo")
+    @classmethod
+    def _validate_codigo_len(cls, v: str) -> str:
+        clean = str(v or "").strip()
+        if not clean:
+            raise ValueError("El código de celda es obligatorio.")
+        if len(clean) > 20:
+            raise ValueError("El código de celda excede el máximo de 20 caracteres en SQL Server.")
+        return clean
+
+    @field_validator("nivel")
+    @classmethod
+    def _validate_nivel_len(cls, v: Optional[Union[str, float, int]]) -> Optional[Union[str, float, int]]:
+        if v is not None and len(str(v).strip()) > 50:
+            raise ValueError("El nivel excede el máximo de 50 caracteres en SQL Server.")
+        return v
+
+    @field_validator("alteracion", "altura_mapeo", "alteracion_codigo")
+    @classmethod
+    def _validate_alteracion_len(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and len(str(v).strip()) > 20:
+            raise ValueError("La alteración excede el máximo de 20 caracteres en SQL Server.")
+        return v
+
+    @field_validator("intemperismo", "intemperismo_codigo")
+    @classmethod
+    def _validate_intemperismo_len(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and len(str(v).strip()) > 10:
+            raise ValueError("El grado de intemperismo excede el máximo de 10 caracteres en SQL Server.")
+        return v
+
+    @field_validator("dip_talud")
+    @classmethod
+    def _validate_dip_talud_range(cls, v: Optional[float]) -> Optional[float]:
+        if v is not None and abs(v) >= 1000.0:
+            raise ValueError("DipTalud fuera del rango DECIMAL(5,2).")
+        return v
 
     class Config:
         from_attributes = True
@@ -304,6 +343,83 @@ class EnsayoPLTSaveSchema(BaseModel):
     denominacion_isrm: Optional[str] = None
     tipo_ensayo: Optional[str] = "i"
     observaciones: Optional[str] = None
+
+    @field_validator("codigo_muestra")
+    @classmethod
+    def _validate_codigo_muestra_len(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and len(str(v).strip()) > 30:
+            raise ValueError("Código de muestra excede el máximo de 30 caracteres en SQL Server.")
+        return v
+
+    @field_validator("muestra")
+    @classmethod
+    def _validate_muestra_len(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and len(str(v).strip()) > 8:
+            raise ValueError("N° de muestra excede el máximo de 8 caracteres en SQL Server.")
+        return v
+
+    @field_validator("ejecutado_por")
+    @classmethod
+    def _validate_ejecutado_por_len(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and len(str(v).strip()) > 40:
+            raise ValueError("Ejecutado por excede el máximo de 40 caracteres en SQL Server.")
+        return v
+
+    @field_validator("zona_mapeo")
+    @classmethod
+    def _validate_zona_mapeo_len(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and len(str(v).strip()) > 60:
+            raise ValueError("Zona de muestreo excede el máximo de 60 caracteres en SQL Server.")
+        return v
+
+    @field_validator("tipo_litologico")
+    @classmethod
+    def _validate_tipo_litologico_len(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and len(str(v).strip()) > 20:
+            raise ValueError("Tipo litológico excede el máximo de 20 caracteres en SQL Server.")
+        return v
+
+    @field_validator("denominacion_isrm", "resistencia_isrm")
+    @classmethod
+    def _validate_isrm_len(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and len(str(v).strip()) > 40:
+            raise ValueError("Denominación ISRM excede el máximo de 40 caracteres en SQL Server.")
+        return v
+
+    @field_validator("observaciones")
+    @classmethod
+    def _validate_observaciones_len(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and len(str(v)) > 300:
+            raise ValueError("Observaciones PLT excede el máximo de 300 caracteres en SQL Server.")
+        return v
+
+    @field_validator("nivel")
+    @classmethod
+    def _validate_plt_nivel_len(cls, v: Optional[Union[float, str]]) -> Optional[Union[float, str]]:
+        if v is not None and len(str(v).strip()) > 50:
+            raise ValueError("Nivel excede el máximo de 50 caracteres en SQL Server.")
+        return v
+
+    @field_validator("is_mpa", "is_50", "fuerza_p")
+    @classmethod
+    def _validate_plt_decimal_8_4(cls, v: Optional[float]) -> Optional[float]:
+        if v is not None and abs(v) >= 10000.0:
+            raise ValueError("Valor numérico fuera del rango DECIMAL(8,4) (-9999.9999 a 9999.9999).")
+        return v
+
+    @field_validator("factor_conversion_k")
+    @classmethod
+    def _validate_plt_fk_range(cls, v: Optional[float]) -> Optional[float]:
+        if v is not None and abs(v) >= 1000.0:
+            raise ValueError("Factor K fuera del rango DECIMAL(5,2) (-999.99 a 999.99).")
+        return v
+
+    @field_validator("ucs")
+    @classmethod
+    def _validate_plt_ucs_range(cls, v: Optional[float]) -> Optional[float]:
+        if v is not None and abs(v) >= 1000000.0:
+            raise ValueError("UCS fuera del rango DECIMAL(9,3).")
+        return v
 
     class Config:
         from_attributes = True
