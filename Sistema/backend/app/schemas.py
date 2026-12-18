@@ -21,13 +21,13 @@ from datetime import date, datetime
 class DiscontinuidadBase(BaseModel):
     # Identificación
     estructura_id: Optional[int] = None  # EstructuraID de BD (None = fila nueva local)
-    fam: Optional[int] = Field(1, alias="familia_id")
+    fam: Optional[int] = Field(None, alias="familia_id")
     dist: Optional[float] = Field(None, alias="distancia_m")
-    tipo: Optional[str] = Field("JN", alias="tipo_estructura")  # código: "JN", "BED", etc.
+    tipo: Optional[str] = Field(None, alias="tipo_estructura")  # código: "JN", "BED", etc.
 
     # Geometría
-    dip: Optional[float] = 0.0
-    dipdir: Optional[float] = Field(0.0, alias="dip_dir")
+    dip: Optional[float] = None
+    dipdir: Optional[float] = Field(None, alias="dip_dir")
 
     # Características físicas
     aber: Optional[float] = Field(None, alias="abertura_mm")
@@ -84,8 +84,8 @@ class DiscontinuidadBase(BaseModel):
 # ============================================================================
 
 class VentanaRmrInputBase(BaseModel):
-    agua_codigo: Optional[str] = "C"                      # C/H/M/E/F
-    resistencia_codigo: Optional[str] = "R4"               # R0-R6 (Dureza)
+    agua_codigo: Optional[str] = None                      # C/H/M/E/F
+    resistencia_codigo: Optional[str] = None               # R0-R6 (Dureza)
     gsi_estructura: Optional[str] = None  # texto corto
     gsi_superficie: Optional[str] = None  # texto corto
     gsi_visual: Optional[float] = None
@@ -106,8 +106,8 @@ class VentanaRmrInputBase(BaseModel):
 class VentanaSaveSchema(BaseModel):
     # Identificación
     codigo: str                            # CodigoCelda
-    campania: Optional[Union[int, str]] = 2026 # CampañaID (FK)
-    sector_geotecnico: Optional[str] = "PENDIENTE" # código sector ("NW1_B")
+    campania: Optional[Union[int, str]] = None # CampañaID (FK)
+    sector_geotecnico: Optional[str] = None # código sector ("NW1_B")
     fecha_mapeo: Optional[Union[date, str]] = None
     nivel: Optional[Union[str, float, int]] = None
 
@@ -127,7 +127,7 @@ class VentanaSaveSchema(BaseModel):
     dip_hw: Optional[float] = None
     azimut_hole: Optional[float] = None
     az_hw: Optional[float] = None
-    dip_talud: Optional[float] = 64.0
+    dip_talud: Optional[float] = None
     dipdir_talud: Optional[float] = None
 
     # Otros campos de cabecera
@@ -223,7 +223,7 @@ class VentanaResponseSchema(BaseModel):
     dip_hw: Optional[float] = None
     azimut_hole: Optional[float] = None
     az_hw: Optional[float] = None
-    dip_talud: float
+    dip_talud: Optional[float] = None
     dipdir_talud: Optional[float] = None
 
     lito_1: Optional[str] = None
@@ -267,7 +267,7 @@ class VentanaResponseSchema(BaseModel):
 # >>> EnsayoPLTSaveSchema — local SQLite (no GEMA)
 class EnsayoPLTSaveSchema(BaseModel):
     id: Optional[int] = None
-    campana: Optional[Union[int, str]] = 2026
+    campana: Optional[Union[int, str]] = None
     fecha_ensayo: Optional[date] = None
     proyecto: Optional[str] = None
     sector_geotecnico: Optional[str] = None

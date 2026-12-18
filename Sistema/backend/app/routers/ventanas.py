@@ -275,7 +275,7 @@ def serialize_ventana(v: models.Ventana, db: Session) -> schemas.VentanaResponse
             estructura_id=e.estructura_id,
             fam=fam_computed,
             dist=float(e.distancia_estructura) if e.distancia_estructura is not None else None,
-            tipo=tipo_codigo or "JN",
+            tipo=tipo_codigo,
             dip=float(e.dip),
             dipdir=float(e.dip_dir),
             aber=float(e.abertura_mm) if e.abertura_mm is not None else None,
@@ -285,7 +285,7 @@ def serialize_ventana(v: models.Ventana, db: Session) -> schemas.VentanaResponse
             nstr=e.numero_estructuras,
             next=e.numero_extremos_visibles,
             term=e.terminacion,
-            r1="c" if (not e.tipo_relleno_1 or str(e.tipo_relleno_1).strip().lower() in ("-1", "-1.0", "cwf")) else str(e.tipo_relleno_1).strip().lower(),
+            r1=None if (not e.tipo_relleno_1 or str(e.tipo_relleno_1).strip().lower() in ("-1", "-1.0")) else ("c" if str(e.tipo_relleno_1).strip().lower() == "cwf" else str(e.tipo_relleno_1).strip().lower()),
             r2=None if (not e.tipo_relleno_2 or str(e.tipo_relleno_2).strip().lower() in ("-1", "-1.0")) else ("c" if str(e.tipo_relleno_2).strip().lower() == "cwf" else str(e.tipo_relleno_2).strip().lower()),
             jrc=float(e.jrc) if e.jrc is not None else None,
             rug=int(e.rugosidad_estructura) if e.rugosidad_estructura is not None else None,
@@ -311,8 +311,23 @@ def serialize_ventana(v: models.Ventana, db: Session) -> schemas.VentanaResponse
             z=_to_float(e.z),
         ))
 
+    has_any_rmr = any(
+        x is not None
+        for x in (
+            v.condicion_agua_rmr76,
+            v.dureza_rmr76,
+            v.gsi_estructura,
+            v.gsi_superficie,
+            v.gsi_visual_rmr76,
+            v.control_estructural_rmr76,
+            v.efectos_voladura_rmr76,
+            v.ucs_mpa,
+            v.is50_mpa,
+            v.comentarios,
+        )
+    )
     rmr_input = None
-    if v.condicion_agua_rmr76:
+    if has_any_rmr:
         rmr_input = schemas.VentanaRmrInputBase(
             agua_codigo=v.condicion_agua_rmr76,
             resistencia_codigo=v.dureza_rmr76,
@@ -352,7 +367,7 @@ def serialize_ventana(v: models.Ventana, db: Session) -> schemas.VentanaResponse
         altura=_to_float(v.altura),
         dip=_to_float(v.dip),
         azimut_hole=_to_float(v.azimut_hole),
-        dip_talud=float(v.dip_talud) if v.dip_talud is not None else 0.0,
+        dip_talud=_to_float(v.dip_talud),
         dipdir_talud=_to_float(v.dip_dir_talud),
         lito_1=lito1_code,
         lito_2=lito2_code,

@@ -412,58 +412,101 @@ export function calcPltFactorF(deCm: number | null | undefined): number | null {
     return roundTo(Math.pow(deCm / 5.0, getPltFactorExponent(deCm)), 4);
 }
 
-export function applyPltFormulas(row: any) {
+export interface ApplyMapeoPltFormulasOptions {
+    changedKeys?: string[];
+}
+
+export function applyPltFormulas(row: any, options?: ApplyMapeoPltFormulasOptions) {
     const r = { ...row };
     const num = (v: any) => (v !== null && v !== undefined && String(v).trim() !== "" && !isNaN(Number(v))) ? Number(v) : null;
+    const touches = options?.changedKeys ? new Set(options.changedKeys) : null;
+    const isUnscoped = touches === null;
+    const touched = (...keys: string[]) => (touches ? keys.some((k) => touches.has(k)) : false);
 
-    r.codigo_muestra = formatPltCodigoMuestra(r.celda_mapeo, r.muestra, {
-        existingCode: r.codigo_muestra,
-        proyecto: r.proyecto,
-    });
+    if (touched("celda_mapeo", "muestra") || (isUnscoped && !String(r.codigo_muestra || "").trim())) {
+        r.codigo_muestra = formatPltCodigoMuestra(r.celda_mapeo, r.muestra, {
+            existingCode: r.codigo_muestra,
+            proyecto: r.proyecto,
+        });
+    }
+
+    const wChanged = touched("ancho_w1", "ancho_w2");
+    const lChanged = touched("longitud_l");
+    const dChanged = touched("espesor_d");
+    const pChanged = touched("fuerza_p");
+    const litoChanged = touched("litologia_1", "litologia_2", "litologia_3", "model2022");
+    const kChanged = touched("factor_conversion_k") || litoChanged;
 
     const w1 = num(r.ancho_w1);
     const w2 = num(r.ancho_w2);
-    r.ancho_w = (w1 !== null && w2 !== null) ? roundTo((w1 + w2) / 2, 2) : null;
+    if (wChanged || (isUnscoped && num(r.ancho_w) === null)) {
+        r.ancho_w = (w1 !== null && w2 !== null) ? roundTo((w1 + w2) / 2, 2) : null;
+    }
 
     const L = num(r.longitud_l);
     const D = num(r.espesor_d);
-    const W = r.ancho_w;
+    const W = num(r.ancho_w);
 
-    r.muestra_valida_longitud = (L !== null && D !== null) ? (L >= D ? "SÍ" : "NO") : null;
-    r.muestra_valida_ancho = (D !== null && W !== null) ? (D > 0.3 * W && D < W ? "SÍ" : "NO") : null;
-    r.diametro_equivalente = (D !== null && W !== null && D > 0 && W > 0) ? roundTo(Math.sqrt(4 * D * W / Math.PI), 4) : null;
-    r.f = calcPltFactorF(r.diametro_equivalente);
+    if (lChanged || dChanged || (isUnscoped && !r.muestra_valida_longitud)) {
+        r.muestra_valida_longitud = (L !== null && D !== null) ? (L >= D ? "SÍ" : "NO") : null;
+    }
+    const anchoValChanged = wChanged || dChanged;
+    if (anchoValChanged || (isUnscoped && !r.muestra_valida_ancho)) {
+        r.muestra_valida_ancho = (D !== null && W !== null) ? (D > 0.3 * W && D < W ? "SÍ" : "NO") : null;
+    }
+    if (anchoValChanged || (isUnscoped && num(r.diametro_equivalente) === null)) {
+        r.diametro_equivalente = (D !== null && W !== null && D > 0 && W > 0) ? roundTo(Math.sqrt(4 * D * W / Math.PI), 4) : null;
+    }
+    const deVal = num(r.diametro_equivalente);
+    if (anchoValChanged || (isUnscoped && num(r.f) === null)) {
+        r.f = calcPltFactorF(deVal);
+    }
 
     const P = num(r.fuerza_p);
-    r.is_mpa = (P !== null && r.diametro_equivalente !== null && r.diametro_equivalente > 0)
-        ? roundTo((P * 1000) / Math.pow(r.diametro_equivalente * 10, 2), 4)
-        : null;
+    const mechChanged = pChanged || anchoValChanged;
+    if (mechChanged || (isUnscoped && P !== null && deVal !== null && num(r.is_mpa) === null)) {
+        r.is_mpa = (P !== null && deVal !== null && deVal > 0)
+            ? roundTo((P * 1000) / Math.pow(deVal * 10, 2), 4)
+            : null;
+    }
 
-    // SI (Muestra válida - ancho == "SÍ") ENTONCES (F * Is) SINO NULL
-    r.is_50 = (r.muestra_valida_ancho === "SÍ" && r.is_mpa !== null && r.f !== null)
-        ? roundTo(r.is_mpa * r.f, 4)
-        : null;
+    const fVal = num(r.f);
+    const isMpaVal = num(r.is_mpa);
+    if (mechChanged || (isUnscoped && P !== null && deVal !== null && num(r.is_50) === null)) {
+        // SI (Muestra válida - ancho == "SÍ") ENTONCES (F * Is) SINO NULL
+        r.is_50 = (r.muestra_valida_ancho === "SÍ" && isMpaVal !== null && fVal !== null)
+            ? roundTo(isMpaVal * fVal, 4)
+            : null;
+    }
 
     const hasExplicitLito = Boolean(r.litologia_1 || r.litologia_2 || r.litologia_3 || r.model2022);
     const hasExistingK = num(r.factor_conversion_k) !== null;
-    if (hasExplicitLito) {
-        const res = resolveLithologyCascade(r.litologia_1, r.litologia_2, r.litologia_3, r.model2022 || null);
-        if (!hasExistingK && res.k !== null && res.k !== undefined) {
-            r.factor_conversion_k = res.k;
+    if (litoChanged || isUnscoped) {
+        if (hasExplicitLito) {
+            const res = resolveLithologyCascade(r.litologia_1, r.litologia_2, r.litologia_3, r.model2022 || null);
+            if ((litoChanged || !hasExistingK) && res.k !== null && res.k !== undefined) {
+                r.factor_conversion_k = res.k;
+            }
+            if ((litoChanged || !r.tipo_litologico) && (res.clase || LITHOLOGY_CLASSIFICATION.length > 0)) {
+                r.tipo_litologico = res.clase || "";
+            }
+        } else if (!r.tipo_litologico) {
+            r.tipo_litologico = "";
         }
-        if (res.clase || LITHOLOGY_CLASSIFICATION.length > 0) {
-            r.tipo_litologico = res.clase || "";
-        }
-    } else if (!r.tipo_litologico) {
-        r.tipo_litologico = "";
     }
 
     const K = num(r.factor_conversion_k);
-    r.ucs = (r.is_50 !== null && K !== null) ? roundTo(r.is_50 * K, 3) : null;
+    const is50Val = num(r.is_50);
+    if (mechChanged || kChanged || (isUnscoped && is50Val !== null && K !== null && num(r.ucs) === null)) {
+        r.ucs = (is50Val !== null && K !== null) ? roundTo(is50Val * K, 3) : null;
+    }
 
-    const cls = getIsrmClass(r.ucs);
-    r.resistencia_isrm = cls ? cls.indice : null;
-    r.denominacion_isrm = cls ? cls.denominacion : null;
+    const ucsVal = num(r.ucs);
+    if (mechChanged || kChanged || (isUnscoped && ucsVal !== null && !r.resistencia_isrm)) {
+        const cls = getIsrmClass(ucsVal);
+        r.resistencia_isrm = cls ? cls.indice : null;
+        r.denominacion_isrm = cls ? cls.denominacion : null;
+    }
 
     return r;
 }

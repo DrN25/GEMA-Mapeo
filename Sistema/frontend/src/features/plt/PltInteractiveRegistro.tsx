@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   AlertTriangle,
@@ -169,6 +169,7 @@ export default function PltInteractiveRegistro({
   const [switchTableModalOpen, setSwitchTableModalOpen] = useState(false);
   const [dragIdx, setDragIdx] = useState<number | null>(null);
   const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
+  const [section2Scope, setSection2Scope] = useState<'active' | 'batch'>('batch');
 
   const computedRows = useMemo(
     () => pltEnsayos.map((r) => applyPltFormulas(r)),
@@ -323,6 +324,50 @@ export default function PltInteractiveRegistro({
   const activeRow = computedRows[selectedIdx] ?? null;
   const activeIsrm = activeRow ? getIsrmDisplay(activeRow) : null;
   const batchRef = computedRows[0] ?? null;
+  const batchHeterogeneity = useMemo(() => {
+    if (computedRows.length <= 1) {
+      return { isMixed: false, mixedFields: [] as string[] };
+    }
+    const checkFields: { key: string; label: string; upper?: boolean }[] = [
+      { key: 'campana', label: 'Campaña' },
+      { key: 'fecha_ensayo', label: 'Fecha' },
+      { key: 'ejecutado_por', label: 'Ejecutado por', upper: true },
+      { key: 'zona_mapeo', label: 'Zona', upper: true },
+      { key: 'nivel', label: 'Nivel' },
+      { key: 'direccion_rotura', label: 'Dirección', upper: true },
+      { key: 'litologia_1', label: 'Litología 1', upper: true },
+      { key: 'litologia_2', label: 'Litología 2', upper: true },
+      { key: 'litologia_3', label: 'Litología 3', upper: true },
+      { key: 'factor_conversion_k', label: 'Factor K' },
+    ];
+    const mixedFields: string[] = [];
+    for (const f of checkFields) {
+      const vals = new Set(
+        computedRows.map((r) => {
+          const raw = r?.[f.key];
+          if (raw === null || raw === undefined) return '';
+          const s = String(raw).trim();
+          return f.upper ? s.toUpperCase() : s;
+        })
+      );
+      if (vals.size > 1) mixedFields.push(f.label);
+    }
+    return { isMixed: mixedFields.length > 0, mixedFields };
+  }, [computedRows]);
+
+  const section2InitKeyRef = useRef<string>('');
+  useEffect(() => {
+    const key = `${activeWindowCelda || ''}::${computedRows.length > 1 ? 'multi' : 'single'}`;
+    if (section2InitKeyRef.current !== key) {
+      section2InitKeyRef.current = key;
+      setSection2Scope(computedRows.length > 1 && batchHeterogeneity.isMixed ? 'active' : 'batch');
+    }
+  }, [activeWindowCelda, computedRows.length, batchHeterogeneity.isMixed]);
+
+  const effectiveSection2Scope: 'active' | 'batch' =
+    computedRows.length > 1 ? section2Scope : 'batch';
+  const section2Ref =
+    effectiveSection2Scope === 'active' ? (activeRow ?? batchRef) : batchRef;
 
   const campaignOptions = useMemo(
     () => getCampaignYearOptions(batchRef?.campana),
@@ -367,12 +412,14 @@ export default function PltInteractiveRegistro({
 
   const updateBatchField = (key: string, val: any) => {
     if (pltEnsayos.length === 0) return;
+    const isLito = key === 'litologia_1' || key === 'litologia_2' || key === 'litologia_3';
     const next = pltEnsayos.map((r) => {
+      if (!isLito && r?.[key] === val) return r;
       let updated = { ...r, [key]: val, _dirty: true };
-      if (key === 'litologia_1' || key === 'litologia_2' || key === 'litologia_3') {
+      if (isLito) {
         updated = applyLitoCascade(key, val, updated);
       }
-      return applyPltFormulas(updated);
+      return applyPltFormulas(updated, { changedKeys: [key] });
     });
     onChange(next);
   };
@@ -386,6 +433,8 @@ export default function PltInteractiveRegistro({
         ? Number(activeHeader.nivel)
         : null;
     const hdrCampYear = activeHeader.campania ? getCampaniaYear(activeHeader.campania) : null;
+    const touched: string[] = ['campana', 'sector_geotecnico', 'nivel'];
+    if (activeHeader.lito_1) touched.push('litologia_1', 'litologia_2', 'litologia_3');
     const next = pltEnsayos.map((r) => {
       let updated: any = {
         ...r,
@@ -400,13 +449,14 @@ export default function PltInteractiveRegistro({
         updated.litologia_3 = activeHeader.lito_3 || '';
         updated = applyLitoCascade('litologia_3', updated.litologia_3, updated);
       }
-      return applyPltFormulas(updated);
+      return applyPltFormulas(updated, { changedKeys: touched });
     });
     onChange(next);
   };
 
   const updateRowAt = (idx: number, patch: Record<string, any>) => {
     if (!pltEnsayos[idx]) return;
+    const patchKeys = Object.keys(patch);
     const next = pltEnsayos.map((r, i) => {
       if (i !== idx) return r;
       let updated = { ...r, ...patch, _dirty: true };
@@ -428,9 +478,17 @@ export default function PltInteractiveRegistro({
       } else if ('litologia_3' in patch) {
         updated = applyLitoCascade('litologia_3', patch.litologia_3, updated);
       }
-      return applyPltFormulas(updated);
+      return applyPltFormulas(updated, { changedKeys: patchKeys });
     });
     onChange(next);
+  };
+
+  const applySection2Field = (key: string, val: any) => {
+    if (effectiveSection2Scope === 'active' && pltEnsayos[selectedIdx]) {
+      updateRowAt(selectedIdx, { [key]: val });
+    } else {
+      updateBatchField(key, val);
+    }
   };
 
   const copyWindowCoordsToRow = (idx: number) => {
@@ -801,13 +859,52 @@ export default function PltInteractiveRegistro({
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-violet-500/35 bg-violet-500/15 text-violet-600 dark:text-violet-300">
               <Box size={16} />
             </span>
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-100">
-              2. Datos del lote de muestras y clasificación litológica
-            </h3>
+            <div className="min-w-0">
+              <h3 className="text-xs font-black uppercase tracking-wider text-slate-100">
+                2. Datos del lote de muestras y clasificación litológica
+              </h3>
+              {computedRows.length > 1 && batchHeterogeneity.isMixed && (
+                <p className="text-[10.5px] font-semibold text-amber-600 dark:text-amber-300">
+                  Esta celda tiene {computedRows.length} muestras con valores distintos ({batchHeterogeneity.mixedFields.slice(0, 4).join(', ')}{batchHeterogeneity.mixedFields.length > 4 ? '…' : ''}).
+                </p>
+              )}
+            </div>
           </div>
+
+          {computedRows.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                Editar:
+              </span>
+              <div className="inline-flex rounded-lg border border-navy-700/80 bg-navy-950/60 p-0.5 text-[11px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setSection2Scope('active')}
+                  className={`rounded-md px-2.5 py-1 transition-colors cursor-pointer ${
+                    effectiveSection2Scope === 'active'
+                      ? 'bg-violet-600 text-white shadow-sm'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  Solo muestra activa ({activeRow?.muestra || `#${selectedIdx + 1}`})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSection2Scope('batch')}
+                  className={`rounded-md px-2.5 py-1 transition-colors cursor-pointer ${
+                    effectiveSection2Scope === 'batch'
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  Todo el lote ({computedRows.length})
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
-        {!batchRef ? (
+        {!section2Ref ? (
           <div className="plt-subblock-surface flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed p-5 text-xs text-slate-400">
             <span>
               {activeWindowCelda
@@ -851,9 +948,9 @@ export default function PltInteractiveRegistro({
                   </label>
                   <select
                     id="plt-interactive-campana"
-                    value={batchRef.campana ? String(batchRef.campana) : ''}
+                    value={section2Ref.campana ? String(section2Ref.campana) : ''}
                     onChange={(e) =>
-                      updateBatchField('campana', e.target.value ? Number(e.target.value) : null)
+                      applySection2Field('campana', e.target.value ? Number(e.target.value) : null)
                     }
                     className={fieldCls}
                   >
@@ -873,8 +970,8 @@ export default function PltInteractiveRegistro({
                   <input
                     id="plt-interactive-fecha_ensayo"
                     type="date"
-                    value={batchRef.fecha_ensayo || ''}
-                    onChange={(e) => updateBatchField('fecha_ensayo', e.target.value)}
+                    value={section2Ref.fecha_ensayo || ''}
+                    onChange={(e) => applySection2Field('fecha_ensayo', e.target.value)}
                     className={`${fieldCls} font-mono`}
                   />
                 </div>
@@ -888,11 +985,11 @@ export default function PltInteractiveRegistro({
                   </label>
                   <PltEjecutorCombobox
                     id="plt-batch-ejecutado-por"
-                    value={batchRef.ejecutado_por || ''}
+                    value={section2Ref.ejecutado_por || ''}
                     suggestions={executorSuggestions}
                     apiBase={apiBase}
                     placeholder="Iniciales (ej. JCH)..."
-                    onChange={(val) => updateBatchField('ejecutado_por', val)}
+                    onChange={(val) => applySection2Field('ejecutado_por', val)}
                   />
                 </div>
 
@@ -906,8 +1003,8 @@ export default function PltInteractiveRegistro({
                     aria-label="Zona de muestreo"
                     maxLength={60}
                     placeholder="Ej: Fase 5W, CW..."
-                    value={batchRef.zona_mapeo || ''}
-                    onChange={(e) => updateBatchField('zona_mapeo', e.target.value)}
+                    value={section2Ref.zona_mapeo || ''}
+                    onChange={(e) => applySection2Field('zona_mapeo', e.target.value)}
                     className={fieldCls}
                   />
                 </div>
@@ -917,20 +1014,20 @@ export default function PltInteractiveRegistro({
                   field="nivel"
                   label="Nivel"
                   unit="msnm"
-                  value={batchRef.nivel}
+                  value={section2Ref.nivel}
                   placeholder="Nivel"
                   min={1500}
                   max={5500}
-                  onCommit={(val) => updateBatchField('nivel', val)}
+                  onCommit={(val) => applySection2Field('nivel', val)}
                 />
 
                 <div className="space-y-1">
                   <label className="block text-[11px] font-bold uppercase tracking-wide text-slate-400">
-                    Dir. por lote
+                    {effectiveSection2Scope === 'active' ? 'Dir. muestra activa' : 'Dir. por lote'}
                   </label>
                   <select
-                    value={batchRef.direccion_rotura || ''}
-                    onChange={(e) => updateBatchField('direccion_rotura', e.target.value)}
+                    value={section2Ref.direccion_rotura || ''}
+                    onChange={(e) => applySection2Field('direccion_rotura', e.target.value)}
                     className={`${fieldCls} font-mono`}
                   >
                     <option value="" className="bg-navy-950 text-slate-400">— Por ensayo —</option>
@@ -947,11 +1044,11 @@ export default function PltInteractiveRegistro({
             {/* Derecha: Bloque único de Litología estilo Logueo */}
             <div id="plt-interactive-lito-batch" tabIndex={-1} className="min-w-0 xl:col-span-6 rounded-xl focus:outline-none">
               <PltLithologySelector
-                lito1={batchRef.litologia_1}
-                lito2={batchRef.litologia_2}
-                lito3={batchRef.litologia_3}
-                grupo={batchRef.tipo_litologico}
-                factorK={batchRef.factor_conversion_k}
+                lito1={section2Ref.litologia_1}
+                lito2={section2Ref.litologia_2}
+                lito3={section2Ref.litologia_3}
+                grupo={section2Ref.tipo_litologico}
+                factorK={section2Ref.factor_conversion_k}
                 proyecto={effectiveProject}
                 showFormulas={showFormulas}
                 factorKInputId="plt-batch-factor_conversion_k"
@@ -961,14 +1058,14 @@ export default function PltInteractiveRegistro({
                       <AlertTriangle size={11} />
                       Litología distinta a ventana
                     </span>
-                  ) : !batchRef.litologia_1 || !batchRef.litologia_2 ? (
+                  ) : !section2Ref.litologia_1 || !section2Ref.litologia_2 ? (
                     <span className="inline-flex items-center gap-1 text-[10px] font-medium text-sky-600 dark:text-sky-400">
                       <Info size={11} />
                       Selecciona Lito 1 y Lito 2
                     </span>
                   ) : null
                 }
-                onChangeField={(k, v) => updateBatchField(k, v)}
+                onChangeField={(k, v) => applySection2Field(k, v)}
               />
             </div>
           </div>

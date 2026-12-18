@@ -392,7 +392,7 @@ def _serialize_plt_rows(sql_rows: List[Any], db: Session) -> List[s.EnsayoPLTSav
                 fecha_ensayo=r.fecha_ensayo,
                 proyecto=proyecto_val,
                 sector_geotecnico=sector_code,
-                ejecutado_por=r.ejecucion_ensayo or r.usuario_registro or "",
+                ejecutado_por=r.ejecucion_ensayo or "",
                 zona_mapeo=r.zona_muestreo or "",
                 nivel=r.nivel or "",
                 celda_mapeo=celda_code,

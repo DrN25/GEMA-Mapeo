@@ -34,7 +34,7 @@ export function normalizeJoints(loadedJoints: JointRow[], defaultAlt: string = '
     return {
       ...j,
       familia: useFam,
-      tipo_estructura: (j.tipo_estructura && j.tipo_estructura.toUpperCase() === 'J') ? 'JN' : (j.tipo_estructura || 'JN'),
+      tipo_estructura: (j.tipo_estructura && j.tipo_estructura.toUpperCase() === 'J') ? 'JN' : (j.tipo_estructura || '-1'),
       alteracion: (j.alteracion && j.alteracion !== '-1') ? j.alteracion : defaultAlt
     };
   });
@@ -128,26 +128,26 @@ export function windowFromServerResponse(v: any): WindowData {
     lito_1: v.lito_1 || '',
     lito_2: v.lito_2 || '',
     lito_3: v.lito_3 || '',
-    mapeador: v.mapeador || 'AS-HM',
+    mapeador: v.mapeador || '',
     sector: v.sector_geotecnico || '',
-    fase: String(v.fase || ''),
-    nivel: String(v.nivel || ''),
+    fase: v.fase !== null && v.fase !== undefined ? String(v.fase) : '',
+    nivel: v.nivel !== null && v.nivel !== undefined ? String(v.nivel) : '',
     sect_geot: v.sector_geotecnico || '',
     intemperia: v.intemperismo || '',
     alteracion: v.alteracion || v.altura_mapeo || '',
     alt_mapeo: v.alteracion || v.altura_mapeo || '',
-    fecha: v.fecha_mapeo || new Date().toISOString().split('T')[0],
+    fecha: v.fecha_mapeo || '',
     condicion_agua: v.rmr_input?.agua_codigo || '',
     resistencia_ucs: v.rmr_input?.resistencia_codigo || '',
     comentario: v.rmr_input?.comentario || '',
-    campania: v.campania !== null && v.campania !== undefined ? v.campania : 2026,
+    campania: v.campania !== null && v.campania !== undefined ? v.campania : ('' as any),
     gsi_estructura: toGsiCode(v.rmr_input?.gsi_estructura, GSI_ESTRUCTURA_CATALOG),
     gsi_superficie: toGsiCode(v.rmr_input?.gsi_superficie, GSI_SUPERFICIE_CATALOG),
-    gsi_visual: v.rmr_input?.gsi_visual !== null && v.rmr_input?.gsi_visual !== undefined ? v.rmr_input.gsi_visual : 0,
-    control_estructural: v.rmr_input?.control_estructural !== null && v.rmr_input?.control_estructural !== undefined ? v.rmr_input.control_estructural : 0,
-    efectos_voladura: v.rmr_input?.efectos_voladura !== null && v.rmr_input?.efectos_voladura !== undefined ? v.rmr_input.efectos_voladura : 0,
-    ucs_mpa: v.rmr_input?.ucs_mpa !== null && v.rmr_input?.ucs_mpa !== undefined ? parseFloat(v.rmr_input.ucs_mpa) : 0,
-    is50_mpa: v.rmr_input?.is50_mpa !== null && v.rmr_input?.is50_mpa !== undefined ? parseFloat(v.rmr_input.is50_mpa) : 0
+    gsi_visual: v.rmr_input?.gsi_visual !== null && v.rmr_input?.gsi_visual !== undefined ? v.rmr_input.gsi_visual : (undefined as any),
+    control_estructural: v.rmr_input?.control_estructural !== null && v.rmr_input?.control_estructural !== undefined ? v.rmr_input.control_estructural : (undefined as any),
+    efectos_voladura: v.rmr_input?.efectos_voladura !== null && v.rmr_input?.efectos_voladura !== undefined ? v.rmr_input.efectos_voladura : (undefined as any),
+    ucs_mpa: v.rmr_input?.ucs_mpa !== null && v.rmr_input?.ucs_mpa !== undefined ? parseFloat(v.rmr_input.ucs_mpa) : (undefined as any),
+    is50_mpa: v.rmr_input?.is50_mpa !== null && v.rmr_input?.is50_mpa !== undefined ? parseFloat(v.rmr_input.is50_mpa) : (undefined as any)
   };
 
   const joints: JointRow[] = (v.discontinuidades || []).map((d: any, idx: number) => {

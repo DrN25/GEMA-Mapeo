@@ -215,6 +215,8 @@ export function diffArraysBySpec<T extends Record<string, any>>(
   specs: readonly FieldSpec<T>[],
   options?: {
     idKey?: keyof T & string;
+    beforeIds?: (string | number | null | undefined)[];
+    afterIds?: (string | number | null | undefined)[];
     rowLabel?: (row: Partial<T>, idx: number) => string;
     isVacant?: (row: Partial<T>) => boolean;
   }
@@ -271,18 +273,18 @@ export function diffArraysBySpec<T extends Record<string, any>>(
     }
   };
 
-  if (options?.idKey) {
+  if (options?.idKey || options?.beforeIds || options?.afterIds) {
     const idKey = options.idKey;
     const bMap = new Map<string, Partial<T>>();
     const aMap = new Map<string, Partial<T>>();
     before.forEach((r, i) => {
-      const rawId = r?.[idKey];
-      const key = rawId !== undefined && rawId !== null && rawId !== '' ? String(rawId) : `__pos_${i}`;
+      const rawId = options.beforeIds ? options.beforeIds[i] : idKey ? r?.[idKey] : undefined;
+      const key = rawId !== undefined && rawId !== null && rawId !== '' ? `id:${String(rawId)}` : `__pos_${i}`;
       bMap.set(key, r);
     });
     after.forEach((r, i) => {
-      const rawId = r?.[idKey];
-      const key = rawId !== undefined && rawId !== null && rawId !== '' ? String(rawId) : `__pos_${i}`;
+      const rawId = options.afterIds ? options.afterIds[i] : idKey ? r?.[idKey] : undefined;
+      const key = rawId !== undefined && rawId !== null && rawId !== '' ? `id:${String(rawId)}` : `__pos_${i}`;
       aMap.set(key, r);
     });
     const keys = new Set([...bMap.keys(), ...aMap.keys()]);

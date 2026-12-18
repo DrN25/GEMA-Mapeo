@@ -195,7 +195,11 @@ export function diffPltIrregularRows(
   before: Record<string, any>[] | null | undefined,
   after: Record<string, any>[] | null | undefined
 ): ArrayDiffSummary {
+  const beforeIds = Array.isArray(before) ? before.map((r) => r?.id) : undefined;
+  const afterIds = Array.isArray(after) ? after.map((r) => r?.id) : undefined;
   return diffArraysBySpec(before, after, PLT_IRREGULAR_SPECS, {
+    beforeIds,
+    afterIds,
     rowLabel: (r, i) => `PLT #${r.codigo_muestra || r.muestra || i + 1}`,
   });
 }

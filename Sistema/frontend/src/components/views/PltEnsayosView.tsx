@@ -428,7 +428,7 @@ export default function PltEnsayosView({
         updated = applyLitoCascade(field, String(value ?? ''), updated);
       }
 
-      updated = applyPltFormulas(updated);
+      updated = applyPltFormulas(updated, { changedKeys: [field] });
       const next = pltEnsayos.map((r, idx) => (idx === origIdx ? updated : r));
       onChange(next);
     },
