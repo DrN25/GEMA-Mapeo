@@ -20,7 +20,7 @@ from datetime import date, datetime
 from typing import List, Dict, Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Query
 from fastapi.responses import StreamingResponse
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session, selectinload, attributes
 from sqlalchemy.exc import DataError, IntegrityError
 from sqlalchemy import func, or_, case
 
@@ -1206,6 +1206,13 @@ def save_ventana(
     struct_states = []
 
     # Paso 1: identificar filas a conservar vs eliminar y evitar choque en UQ_EstructurasGeo_VentanaNumero
+    # Primero reservamos todos los estructura_id explícitos para evitar que un fallback por posición secuestre una fila movida.
+    explicit_ids = {
+        d.estructura_id
+        for d in data.discontinuidades
+        if d.estructura_id and d.estructura_id in existing_map
+    }
+    incoming_ids.update(explicit_ids)
     selected_existing = []
     target_nums: List[int] = []
     for idx, d in enumerate(data.discontinuidades, start=1):
@@ -1216,14 +1223,15 @@ def save_ventana(
         is_new_struct = False
         if d.estructura_id and d.estructura_id in existing_map:
             e = existing_map[d.estructura_id]
-        elif idx in existing_by_num:
-            e = existing_by_num[idx]
+        elif not d.estructura_id and idx in existing_by_num:
+            cand = existing_by_num[idx]
+            if cand.estructura_id not in incoming_ids:
+                e = cand
+                incoming_ids.add(cand.estructura_id)
         if e is None:
+            # NO llamar db.add(e) todavía: los flush() de borrado/renumeración intentarían insertar NumeroEstructura=NULL (error 515)
             e = models.EstructuraGeologica(ventana_id=v.ventana_id)
             is_new_struct = True
-            db.add(e)
-        if e.estructura_id:
-            incoming_ids.add(e.estructura_id)
         selected_existing.append((idx, d, e, is_new_struct, tipo_id))
         target_nums.append(idx)
 
@@ -1236,18 +1244,23 @@ def save_ventana(
     if deleted_any:
         db.flush()
 
-    # Renumeración en 2 fases si alguna fila existente cambia de NumeroEstructura (evita error 2627)
+    # Renumeración en 2 fases con UN solo UPDATE masivo SQL si alguna fila existente cambia de NumeroEstructura
     needs_temp_renum = any(
         (not is_new_s) and (e.numero_estructura != idx)
         for idx, _d, e, is_new_s, _tid in selected_existing
     )
     if needs_temp_renum:
+        db.query(models.EstructuraGeologica).filter_by(ventana_id=v.ventana_id).update(
+            {models.EstructuraGeologica.numero_estructura: -models.EstructuraGeologica.estructura_id},
+            synchronize_session=False,
+        )
         for _idx, _d, e, is_new_s, _tid in selected_existing:
             if not is_new_s and e.estructura_id is not None:
-                e.numero_estructura = -int(e.estructura_id)
-        db.flush()
+                attributes.set_committed_value(e, "numero_estructura", -int(e.estructura_id))
 
     for idx, d, e, is_new_struct, tipo_id in selected_existing:
+        if is_new_struct:
+            db.add(e)
         fam_computed = math.ceil(idx / 3.0)
         rug_val = str(d.rug) if d.rug is not None and str(d.rug) not in ("-1", "-1.0") else None
         forma_val = d.forma if d.forma and str(d.forma) not in ("-1", "-1.0") else None
