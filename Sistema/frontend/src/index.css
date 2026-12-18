@@ -741,6 +741,7 @@ input[type=number] {
   --kpi-bar-bg: rgba(15, 23, 42, 0.72);
   position: relative;
   overflow: hidden;
+  container-type: inline-size;
   border-radius: 0.875rem;
   border: 1px solid rgba(var(--kpi-rgb), 0.52);
   background:
@@ -944,6 +945,25 @@ input[type=number] {
 
 .gema-kpi-fill {
   background-color: rgb(var(--kpi-rgb));
+}
+
+@container (max-width: 240px) {
+  .gema-kpi-card-row {
+    padding: 0.75rem 0.875rem;
+  }
+  .gema-kpi-card-row .gema-kpi-row-inner {
+    gap: 0.5rem;
+  }
+  .gema-kpi-card-row .gema-kpi-icon {
+    width: 2.125rem;
+    height: 2.125rem;
+  }
+  .gema-kpi-card-row .gema-kpi-value {
+    font-size: clamp(1.05rem, 9.5cqw, 1.35rem);
+  }
+  .gema-kpi-card-row .gema-kpi-value[data-compact-text="true"] {
+    font-size: clamp(0.78rem, 6.4cqw, 0.95rem);
+  }
 }
 
 /* Círculo flotante QA/QC inferior con apariencia oscura de alto contraste en modo claro */

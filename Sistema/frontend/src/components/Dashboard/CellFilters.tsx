@@ -298,7 +298,7 @@ export const CellFilters: React.FC<CellFiltersProps> = ({
               <label className="text-[11px] font-black text-slate-400 uppercase tracking-wider block">
                 Rango de Mapeo (Desde / Hasta)
               </label>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-1.5">
                 <input
                   type="date"
                   aria-label="Fecha mapeo desde"

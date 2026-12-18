@@ -76,10 +76,10 @@ export function KpiCard({
 
   const baseClasses =
     layout === 'compact'
-      ? `gema-kpi-card p-3.5 text-center flex flex-col justify-between gap-2 ${className}`
+      ? `gema-kpi-card p-3.5 text-center flex flex-col justify-between gap-2 min-w-0 ${className}`
       : layout === 'stack'
-        ? `gema-kpi-card p-4 text-left flex flex-col justify-between gap-2 ${className}`
-        : `gema-kpi-card p-4 text-left flex flex-col justify-between gap-2.5 ${className}`;
+        ? `gema-kpi-card p-4 text-left flex flex-col justify-between gap-2 min-w-0 ${className}`
+        : `gema-kpi-card gema-kpi-card-row p-3.5 sm:p-4 text-left flex flex-col justify-between gap-2.5 min-w-0 ${className}`;
 
   const interactiveProps = interactive
     ? {
@@ -101,28 +101,32 @@ export function KpiCard({
     >
       {layout === 'row' && (
         <>
-          <div className="flex items-center justify-between gap-3 w-full">
-            <div className="min-w-0 space-y-1">
-              <span className="gema-kpi-label text-[10px] font-black uppercase tracking-widest block leading-tight">
+          <div className="gema-kpi-row-inner flex items-center justify-between gap-2.5 sm:gap-3 w-full min-w-0">
+            <div className="min-w-0 flex-1 overflow-hidden space-y-1">
+              <span className="gema-kpi-label text-[10px] font-black uppercase tracking-wider sm:tracking-widest block leading-tight break-words">
                 {label}
               </span>
               <div
                 data-accent={accentValue ? 'true' : undefined}
-                className={`gema-kpi-value text-2xl font-black font-mono tabular-nums leading-tight tracking-tight flex items-baseline gap-1.5 flex-wrap ${valueClassName}`}
+                data-compact-text={valueClassName.includes('text-sm') || valueClassName.includes('text-base') ? 'true' : undefined}
+                className={`gema-kpi-value text-xl sm:text-2xl font-black font-mono tabular-nums leading-tight tracking-tight flex items-baseline gap-1 sm:gap-1.5 flex-wrap min-w-0 max-w-full ${valueClassName}`}
               >
-                <span className="whitespace-nowrap">{value}</span>
+                <span className="min-w-0 max-w-full break-words">{value}</span>
                 {unit !== undefined && unit !== null && (
-                  <span className="gema-kpi-sub text-xs font-bold">{unit}</span>
+                  <span className="gema-kpi-sub text-xs font-bold shrink-0">{unit}</span>
                 )}
               </div>
               {subtitle && (
-                <div className="gema-kpi-accent text-[11px] font-bold leading-snug">
+                <div className="gema-kpi-accent text-[11px] font-bold leading-snug break-words">
                   {subtitle}
                 </div>
               )}
             </div>
             {icon && (
-              <div className="gema-kpi-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+              <div
+                aria-hidden="true"
+                className="gema-kpi-icon w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0"
+              >
                 {icon}
               </div>
             )}

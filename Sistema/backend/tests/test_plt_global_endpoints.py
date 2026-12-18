@@ -289,3 +289,138 @@ def test_picker_incluye_litologias_y_catalogs_campaigns_desde_bd(plt_client: Tes
         {"id": 5, "label": "Campaña 2024"},
         {"id": 6, "label": "Campaña 2025"},
     ]
+
+
+def test_ventanas_dashboard_kpis_rqd_plt_y_avance_hoy():
+    engine = create_engine(
+        "sqlite://",
+        poolclass=StaticPool,
+        connect_args={"check_same_thread": False},
+    )
+
+    @event.listens_for(engine, "connect")
+    def attach_schemas(connection, _):
+        connection.execute("ATTACH DATABASE ':memory:' AS dbo")
+        connection.execute("ATTACH DATABASE ':memory:' AS mapeo")
+        connection.execute("ATTACH DATABASE ':memory:' AS plt")
+        connection.execute("ATTACH DATABASE ':memory:' AS auth")
+
+    for tbl in [
+        models.Campania,
+        models.SectorGeotecnico,
+        models.Litologia,
+        models.Geotecnico,
+        models.Ventana,
+        models.Discontinuidad,
+        models.EnsayoPLT,
+    ]:
+        tbl.__table__.create(engine)
+
+    session_factory = sessionmaker(bind=engine)
+    now = datetime(2026, 4, 10, 12, 0, 0)
+    today_d = date.today()
+    with session_factory.begin() as db:
+        db.add(models.Campania(campania_id=1, nombre="Campaña 2026", estado="Activa", fecha_registro=now))
+        db.add(models.SectorGeotecnico(sector_id=1, codigo="F5N", nombre="Fase 5 Norte", proyecto="Ferrobamba", fecha_registro=now))
+        db.add_all([
+            models.Geotecnico(geotecnico_id=1, nombre="EQ-AS"),
+            models.Geotecnico(geotecnico_id=2, nombre="EQ-SS"),
+        ])
+        db.flush()
+        db.add_all([
+            models.Ventana(
+                ventana_id=1,
+                codigo_celda="VV1",
+                campania_id=1,
+                sector_geotecnico_id=1,
+                geotecnico_id=1,
+                proyecto="Ferrobamba",
+                fecha_mapeo=date(2026, 4, 1),
+                este_from=790000.0,
+                norte_from=8440000.0,
+                cota_from=4100.0,
+                este_to=790012.5,
+                norte_to=8440000.0,
+                cota_to=4100.0,
+                distancia_celda=12.5,
+                rqd_rmr76=80.0,
+                rqd_rmr89=80.0,
+                fecha_registro=now,
+            ),
+            models.Ventana(
+                ventana_id=2,
+                codigo_celda="VV2",
+                campania_id=1,
+                sector_geotecnico_id=1,
+                geotecnico_id=2,
+                proyecto="Ferrobamba",
+                fecha_mapeo=today_d,
+                este_from=790100.0,
+                norte_from=8440000.0,
+                cota_from=4100.0,
+                este_to=790107.5,
+                norte_to=8440000.0,
+                cota_to=4100.0,
+                distancia_celda=7.5,
+                rqd_rmr76=60.0,
+                rqd_rmr89=60.0,
+                fecha_registro=now,
+            ),
+            models.Ventana(
+                ventana_id=3,
+                codigo_celda="VV3",
+                campania_id=1,
+                sector_geotecnico_id=1,
+                geotecnico_id=1,
+                proyecto="Chalcobamba",
+                fecha_mapeo=date(2026, 4, 2),
+                este_from=790200.0,
+                norte_from=8440000.0,
+                cota_from=4100.0,
+                este_to=790210.0,
+                norte_to=8440000.0,
+                cota_to=4100.0,
+                distancia_celda=10.0,
+                rqd_rmr76=-1.0,  # centinela inválido debe ignorarse en promedio
+                rqd_rmr89=None,
+                fecha_registro=now,
+            ),
+        ])
+        db.flush()
+        db.add_all([
+            models.EnsayoPLT(ensayo_plt_id=1, codigo_muestra="VV1-A", campania_id=1, ventana_id=1, origen_plt="IRREGULAR", fecha_registro=now),
+            models.EnsayoPLT(ensayo_plt_id=2, codigo_muestra="VV2-A", campania_id=1, ventana_id=2, origen_plt="IRREGULAR", fecha_registro=now),
+            models.EnsayoPLT(ensayo_plt_id=3, codigo_muestra="VV3-A", campania_id=1, ventana_id=3, origen_plt="IRREGULAR", fecha_registro=now),
+            models.EnsayoPLT(ensayo_plt_id=4, codigo_muestra="REG-1", campania_id=1, ventana_id=2, origen_plt="REGULAR", fecha_registro=now),
+        ])
+
+    app = FastAPI()
+    app.include_router(ventanas_router, prefix="/api")
+
+    def override_get_db():
+        db = session_factory()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    app.dependency_overrides[get_db] = override_get_db
+    with TestClient(app) as client:
+        res_all = client.get("/api/ventanas")
+        assert res_all.status_code == 200
+        k_all = res_all.json()["kpis"]
+        assert k_all["celdas_count"] == 3
+        assert k_all["largo_total_m"] == 30.0
+        assert k_all["largo_hoy_m"] == 7.5
+        assert k_all["total_plt"] == 3  # excluye REGULAR
+        assert k_all["rqd_promedio"] == 70.0  # promedio de 80 y 60 (ignora -1)
+
+        res_fbb = client.get("/api/ventanas?proyecto=Ferrobamba")
+        assert res_fbb.status_code == 200
+        k_fbb = res_fbb.json()["kpis"]
+        assert k_fbb["celdas_count"] == 2
+        assert k_fbb["largo_total_m"] == 20.0
+        assert k_fbb["largo_hoy_m"] == 7.5
+        assert k_fbb["total_plt"] == 2
+        assert k_fbb["rqd_promedio"] == 70.0
+        assert k_fbb["mapeador_mas_reciente"] == "EQ-SS"

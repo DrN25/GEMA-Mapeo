@@ -608,7 +608,7 @@ export default function PltResumenTab({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-6">
           {/* 1. Is(50) Promedio + locator min..max */}
           <KpiCard
             tone="sky"

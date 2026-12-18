@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Map, User, LayoutGrid, TrendingUp, FileSpreadsheet, Calendar, ScanLine, Layers } from 'lucide-react';
+import { Plus, Map, User, LayoutGrid, FileSpreadsheet, Calendar, ScanLine, Layers, FlaskConical, Activity } from 'lucide-react';
 import CreateWindowModal from '../modals/CreateWindowModal';
 import type { PendingCellSummary } from '../../utils/cellRegistry';
 import { getAllKnownCellNames } from '../../utils/cellRegistry';
@@ -32,8 +32,11 @@ export interface DashboardKPIs {
   celdas_count: number;
   total_global: number;
   largo_total_m: number;
-  rmr_76_promedio: number | null;
-  rmr_89_promedio: number | null;
+  largo_hoy_m?: number;
+  total_plt?: number;
+  rqd_promedio?: number | null;
+  rmr_76_promedio?: number | null;
+  rmr_89_promedio?: number | null;
   mapeador_mas_reciente: string | null;
   fecha_min: string | null;
   fecha_max: string | null;
@@ -116,7 +119,13 @@ export default function Dashboard({
   const filterLabel = (advancedFilters.anio || '').trim()
     ? `Campaña ${advancedFilters.anio}`
     : (advancedFilters.fechaDesde || advancedFilters.fechaHasta)
-      ? `${advancedFilters.fechaDesde || 'Inicio'} → ${advancedFilters.fechaHasta || 'Hoy'}`
+      ? (
+          <span className="inline-flex flex-wrap items-center gap-x-1 gap-y-0.5 leading-snug">
+            <span className="whitespace-nowrap">{advancedFilters.fechaDesde || 'Inicio'}</span>
+            <span aria-hidden="true">→</span>
+            <span className="whitespace-nowrap">{advancedFilters.fechaHasta || 'Hoy'}</span>
+          </span>
+        )
       : activeDateRange === 'hoy'
         ? 'Hoy'
         : activeDateRange === 'ayer'
@@ -139,6 +148,9 @@ export default function Dashboard({
   const kpiSubset = totalFiltered !== (kpis?.total_global || 0) && kpis
     ? `Sobre ${totalFiltered.toLocaleString()} celdas de ${kpis.total_global.toLocaleString()} totales`
     : `Total: ${(kpis?.total_global || 0).toLocaleString()} celdas`;
+
+  const largoTotalM = kpis?.largo_total_m || 0;
+  const largoHoyM = kpis?.largo_hoy_m || 0;
 
   return (
     <>
@@ -163,7 +175,7 @@ export default function Dashboard({
             </div>
             <p className="text-slate-400 text-xs font-semibold">{kpiSubset}</p>
           </div>
-          <div className="flex items-center gap-2.5 flex-wrap justify-start md:justify-end">
+          <div className="flex items-center gap-2.5 flex-wrap justify-start lg:justify-end">
             {onOpenExportModal && (
               <button
                 onClick={onOpenExportModal}
@@ -214,7 +226,7 @@ export default function Dashboard({
             tone="violet"
             label="Filtro Activo"
             value={filterLabel}
-            valueClassName="!text-base !font-sans"
+            valueClassName="text-sm sm:text-base font-sans"
             subtitle={formatDate(dateObj)}
             icon={<Calendar size={19} />}
           />
@@ -230,38 +242,50 @@ export default function Dashboard({
           <KpiCard
             tone="emerald"
             label="Avance Escaneado"
-            value={(kpis?.largo_total_m || 0).toFixed(1)}
+            value={largoTotalM.toFixed(1)}
             unit="m"
-            subtitle="Longitud total"
+            subtitle={`${(largoTotalM / 1000).toFixed(2)} km · Hoy: ${largoHoyM.toFixed(1)} m`}
             accentValue
             icon={<Map size={19} />}
           />
 
           <KpiCard
             tone="amber"
-            label="RMR 76 Promedio"
-            value={kpis?.rmr_76_promedio !== null ? kpis?.rmr_76_promedio?.toFixed(1) : '—'}
-            subtitle="Bieniawski '76"
+            label="Total Ensayos PLT"
+            value={loading && !kpis ? '...' : (kpis?.total_plt ?? 0).toLocaleString()}
+            subtitle="Carga puntual irregular"
             accentValue
-            icon={<TrendingUp size={19} />}
+            icon={<FlaskConical size={19} />}
           />
 
           <KpiCard
             tone="indigo"
-            label="RMR 89 Promedio"
-            value={kpis?.rmr_89_promedio !== null ? kpis?.rmr_89_promedio?.toFixed(1) : '—'}
-            subtitle="Bieniawski '89"
+            label="RQD Promedio"
+            value={kpis?.rqd_promedio !== null && kpis?.rqd_promedio !== undefined ? `${kpis.rqd_promedio.toFixed(1)}%` : '—'}
+            subtitle="Índice RQD de ventanas"
             accentValue
-            icon={<TrendingUp size={19} />}
+            icon={<Activity size={19} />}
           />
 
           <KpiCard
             tone="sky"
             label="Último Mapeador"
             value={kpis?.mapeador_mas_reciente || 'N/A'}
-            valueClassName="!text-base !font-sans"
-            subtitle="Responsable más reciente"
+            valueClassName="text-sm sm:text-base font-sans"
+            subtitle={
+              advancedFilters.mapeador && advancedFilters.mapeador === kpis?.mapeador_mas_reciente
+                ? 'Filtro activo (clic para quitar)'
+                : 'Clic para filtrar sus celdas'
+            }
             icon={<User size={19} />}
+            active={Boolean(advancedFilters.mapeador && advancedFilters.mapeador === kpis?.mapeador_mas_reciente)}
+            title="Clic para filtrar celdas de este mapeador"
+            onClick={() => {
+              const mapNombre = (kpis?.mapeador_mas_reciente || '').trim();
+              if (!mapNombre || mapNombre === 'N/A') return;
+              const nextMap = advancedFilters.mapeador === mapNombre ? '' : mapNombre;
+              onAdvancedFilterChange({ ...advancedFilters, mapeador: nextMap });
+            }}
           />
         </div>
 

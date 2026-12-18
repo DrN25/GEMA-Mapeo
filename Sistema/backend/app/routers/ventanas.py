@@ -744,11 +744,21 @@ def get_ventanas(
     total_global = total_global_q.scalar() or 0
 
     # 6. KPIs del subconjunto filtrado
+    today_d = date.today()
+    rqd_expr = func.coalesce(models.Ventana.rqd_rmr76, models.Ventana.rqd_rmr89)
     kpis_query = db.query(
         func.count(models.Ventana.ventana_id),
         func.coalesce(func.sum(models.Ventana.distancia_celda), 0),
-        func.avg(models.Ventana.rmr76_total),
-        func.avg(models.Ventana.rmr89_total),
+        func.coalesce(
+            func.sum(
+                case(
+                    (models.Ventana.fecha_mapeo == today_d, models.Ventana.distancia_celda),
+                    else_=0,
+                )
+            ),
+            0,
+        ),
+        func.avg(case(((rqd_expr >= 0) & (rqd_expr <= 100), rqd_expr), else_=None)),
         func.min(models.Ventana.fecha_mapeo),
         func.max(models.Ventana.fecha_mapeo),
     )
@@ -756,14 +766,34 @@ def get_ventanas(
 
     kpis_row = kpis_query.first()
 
+    # Total ensayos PLT irregulares asociados al subconjunto filtrado
+    filtered_vid_q = _apply_ventana_list_filters(
+        db.query(models.Ventana.ventana_id),
+        **filter_kwargs,
+    )
+    total_plt = (
+        db.query(func.count(models.EnsayoPLT.ensayo_plt_id))
+        .filter(
+            models.EnsayoPLT.origen_plt == "IRREGULAR",
+            models.EnsayoPLT.ventana_id.in_(filtered_vid_q),
+        )
+        .scalar()
+        or 0
+    )
+
     # Último mapeador en el subconjunto (más reciente)
     last_mapeador = None
-    if mapeador and isinstance(mapeador, str) and not mapeador.startswith("Query("):
-        last_mapeador = mapeador
+    if mapeador and isinstance(mapeador, str) and not mapeador.startswith("Query(") and mapeador.strip():
+        last_mapeador = mapeador.strip()
     else:
-        last_v = db.query(models.Ventana).order_by(models.Ventana.fecha_mapeo.desc(), models.Ventana.ventana_id.desc()).first()
-        if last_v and last_v.geotecnico_id:
-            geo = db.query(models.Geotecnico).filter_by(geotecnico_id=last_v.geotecnico_id).first()
+        last_v = (
+            _apply_ventana_list_filters(db.query(models.Ventana.geotecnico_id), **filter_kwargs)
+            .filter(models.Ventana.geotecnico_id.isnot(None))
+            .order_by(models.Ventana.fecha_mapeo.desc(), models.Ventana.ventana_id.desc())
+            .first()
+        )
+        if last_v and last_v[0]:
+            geo = db.query(models.Geotecnico).filter_by(geotecnico_id=last_v[0]).first()
             if geo:
                 last_mapeador = geo.nombre
 
@@ -771,8 +801,9 @@ def get_ventanas(
         celdas_count=kpis_row[0] or 0,
         total_global=total_global,
         largo_total_m=round(float(kpis_row[1] or 0), 1),
-        rmr_76_promedio=round(float(kpis_row[2]), 1) if kpis_row[2] is not None else None,
-        rmr_89_promedio=round(float(kpis_row[3]), 1) if kpis_row[3] is not None else None,
+        largo_hoy_m=round(float(kpis_row[2] or 0), 1),
+        total_plt=int(total_plt),
+        rqd_promedio=round(float(kpis_row[3]), 1) if kpis_row[3] is not None else None,
         mapeador_mas_reciente=last_mapeador,
         fecha_min=kpis_row[4],
         fecha_max=kpis_row[5],
