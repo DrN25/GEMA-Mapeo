@@ -36,7 +36,7 @@ export default function PltConsolidatedDeviations({
                         <h3 className="text-xs font-black uppercase tracking-widest text-slate-100">
                             Consolidado de Desviaciones e Inconsistencias PLT
                         </h3>
-                        <p className="text-xs text-slate-500 mt-0.5 font-semibold">
+                        <p className="text-xs text-slate-400 mt-0.5 font-semibold">
                             Estatus de control de calidad por tipo de regla evaluada y campaña.
                         </p>
                     </div>
@@ -44,11 +44,13 @@ export default function PltConsolidatedDeviations({
 
                 {allItems.length > 5 && (
                     <button
+                        type="button"
+                        aria-expanded={isConsolidatedExpanded}
                         onClick={() => {
                             setIsConsolidatedExpanded(!isConsolidatedExpanded);
                             if (isConsolidatedExpanded) setSelectedObservation(null);
                         }}
-                        className="flex items-center gap-1.5 bg-cyan-500 hover:bg-cyan-600 border border-cyan-400/30 text-slate-950 px-4 py-2 rounded-lg text-xs font-black transition-all shadow-md active:scale-95 shrink-0"
+                        className="audit-btn-primary flex items-center gap-1.5 bg-cyan-700 hover:bg-cyan-800 border border-cyan-800/40 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] px-4 py-2 rounded-lg text-xs font-black transition-all shadow-md active:scale-95 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                     >
                         {isConsolidatedExpanded ? (
                             <>
@@ -75,25 +77,27 @@ export default function PltConsolidatedDeviations({
                     const isAlert = alertSet.has(item.mensaje);
 
                     return (
-                        <div
-                            key={idx}
+                        <button
+                            key={item.mensaje}
+                            type="button"
+                            aria-pressed={isSelected}
                             onClick={() => setSelectedObservation(isSelected ? null : item.mensaje)}
-                            className={`p-3.5 rounded-xl border transition-all cursor-pointer select-none ${
+                            className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                                 isSelected
                                     ? 'bg-cyan-500/10 border-cyan-500 shadow-md ring-1 ring-cyan-500/30'
-                                    : 'bg-navy-900/40 border-navy-800 hover:bg-navy-850/60 hover:border-navy-700'
+                                    : 'bg-navy-900/60 border-navy-800 hover:bg-navy-850 hover:border-cyan-500/40'
                             }`}
                         >
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                                <div className="flex items-center gap-2">
-                                    <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase border ${
+                                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                                    <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase border shrink-0 ${
                                         isAlert ? 'bg-red-500/15 text-red-400 border-red-500/30' : 'bg-orange-500/15 text-orange-400 border-orange-500/30'
                                     }`}>
                                         {isAlert ? 'ALERTA' : 'ADVERTENCIA'}
                                     </span>
-                                    <span className="font-bold text-slate-200">{item.mensaje}</span>
+                                    <span className="font-bold text-slate-200 break-words">{item.mensaje}</span>
                                 </div>
-                                <div className="flex items-center gap-3 font-mono">
+                                <div className="flex items-center gap-3 font-mono shrink-0">
                                     <span className="text-slate-400 font-bold">{item.cantidad} casos</span>
                                     <span className={`font-black ${isAlert ? 'text-red-400' : 'text-orange-400'}`}>
                                         {pctGlobal}%
@@ -110,7 +114,7 @@ export default function PltConsolidatedDeviations({
                                     style={{ width: `${Math.min(100, Math.max(2, parseFloat(pctGlobal)))}%` }}
                                 />
                             </div>
-                        </div>
+                        </button>
                     );
                 });
                 })()}

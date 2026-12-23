@@ -17,9 +17,10 @@ import PltAnomaliesViewer from './components/PltAnomaliesViewer';
 
 interface PltBulkAuditorProps {
     apiBase: string;
+    onNavigateToRules?: () => void;
 }
 
-export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
+export default function PltBulkAuditor({ apiBase, onNavigateToRules }: PltBulkAuditorProps) {
     const [status, setStatus] = useState<'idle' | 'uploading' | 'processing' | 'loaded' | 'error'>(() => {
         const saved = localStorage.getItem('gema_plt_bulk_auditor_status');
         return (saved as any) || 'idle';
@@ -494,6 +495,7 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
         setFilterSearch('');
         setSelectedYears([]);
         setSelectedObservation(null);
+        setIsConsolidatedExpanded(false);
     };
 
     const handleSelectPastAudit = (auditId: string) => {
@@ -530,7 +532,7 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
             a.remove();
             window.URL.revokeObjectURL(url);
         } catch (e) {
-            console.error('Error al exportar Excel PLT:', e);
+            setShowProgressToast('Error al descargar el reporte Excel PLT. Por favor verifique la conexión.');
         } finally {
             setIsExporting(false);
         }
@@ -539,7 +541,7 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
     const uniqueYears = kpis?.distribucion_campania?.map((c: any) => String(c.campania)).filter((y: string) => y && y !== "N/A" && y !== "Sin Campaña") || [];
 
     return (
-        <div className="space-y-6 text-left animate-fade-in text-slate-200 p-4 sm:p-6 bg-[#060a14] min-h-screen">
+        <div className="space-y-5 text-left animate-fade-in p-4 sm:p-6">
             {/* Modal de Importación */}
             <PltImportWizard
                 isOpen={isWizardOpen}
@@ -553,6 +555,7 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
                     history={history}
                     selectedAuditId={selectedAuditId}
                     onSelectAudit={handleSelectPastAudit}
+                    onOpenRules={onNavigateToRules}
                 />
             )}
 
@@ -571,24 +574,26 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
 
             {/* Banner de Proceso en Segundo Plano */}
             {processingAuditId && (status === 'loaded' || status === 'idle') && (
-                <div className="bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-500/30 rounded-xl p-3.5 flex items-center justify-between text-xs text-cyan-900 dark:text-cyan-300 font-semibold shadow-sm dark:shadow-md animate-fade-in">
+                <div role="status" className="bg-cyan-500/15 border border-cyan-500/35 rounded-xl p-3.5 flex flex-wrap gap-2 items-center justify-between text-xs text-cyan-900 dark:text-cyan-200 font-semibold shadow-sm animate-fade-in">
                     <div className="flex items-center gap-2">
-                        <Loader2 size={14} className="animate-spin text-cyan-600 dark:text-cyan-400" />
+                        <Loader2 size={14} className="animate-spin text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
                         <span>Generando otra revisión PLT en segundo plano{processingFileName ? `: ${processingFileName}` : ''}...</span>
                     </div>
                     <div className="flex gap-2">
                         <button
+                            type="button"
                             onClick={() => {
                                 setSelectedAuditId(processingAuditId);
                                 setStatus('processing');
                             }}
-                            className="bg-cyan-500 hover:bg-cyan-600 text-white dark:text-slate-950 px-2.5 py-1 rounded text-xs font-black transition-all cursor-pointer shadow-sm active:scale-95"
+                            className="audit-btn-primary bg-cyan-700 hover:bg-cyan-800 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] px-2.5 py-1 rounded text-xs font-bold transition-colors cursor-pointer shadow-sm"
                         >
                             Ver Progreso
                         </button>
                         <button
+                            type="button"
                             onClick={handleCancelProcessing}
-                            className="bg-red-50 hover:bg-red-100 dark:bg-red-500/10 dark:hover:bg-red-500/20 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 px-2.5 py-1 rounded text-xs font-bold transition-all cursor-pointer active:scale-95"
+                            className="bg-rose-500/15 hover:bg-rose-600 border border-rose-500/40 text-rose-800 dark:text-rose-200 hover:text-white px-2.5 py-1 rounded text-xs font-bold transition-colors cursor-pointer"
                         >
                             Cancelar
                         </button>
@@ -598,31 +603,32 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
 
             {/* ESTADO IDLE / VACÍO: Tarjeta de Carga Central */}
             {status === 'idle' && !selectedAuditId && (
-                <div className="rounded-2xl border border-cyan-500/15 p-10 space-y-8 max-w-xl mx-auto bg-gradient-to-b from-[#0e172a]/60 to-[#090f1d]/90 shadow-2xl mt-12 relative overflow-hidden backdrop-blur-md">
-                    <div className="text-center space-y-3 relative z-10">
-                        <div className="p-3 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-full w-14 h-14 flex items-center justify-center mx-auto shadow-md">
-                            <Database size={24} />
+                <div className="glass-panel rounded-2xl border border-cyan-600/25 dark:border-cyan-500/20 p-6 sm:p-10 space-y-6 max-w-xl mx-auto shadow-lg mt-6 sm:mt-10">
+                    <div className="text-center space-y-3">
+                        <div className="p-3 bg-cyan-500/15 border border-cyan-600/30 text-cyan-800 dark:text-cyan-300 rounded-full w-14 h-14 flex items-center justify-center mx-auto">
+                            <Database size={24} aria-hidden="true" />
                         </div>
                         <div>
-                            <h3 className="text-sm font-black uppercase tracking-widest text-slate-100">
+                            <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-100">
                                 Nueva Revisión PLT Irregular
                             </h3>
-                            <p className="text-xs text-slate-400 max-w-sm mx-auto mt-2 leading-relaxed font-semibold">
+                            <p className="text-xs sm:text-sm text-slate-400 max-w-sm mx-auto mt-2 leading-relaxed">
                                 Sube una planilla de Ensayos de Carga Puntual (PLT) para evaluar 34 columnas obligatorias, fórmulas con tolerancia e integridad de secuencias A-B-C-D.
                             </p>
                         </div>
                     </div>
 
                     <button
+                        type="button"
                         onClick={() => setIsWizardOpen(true)}
-                        className="w-full border border-dashed border-cyan-500/40 hover:border-cyan-400 bg-cyan-500/5 hover:bg-cyan-500/10 rounded-2xl p-8 text-center transition-all cursor-pointer relative group flex flex-col items-center gap-3"
+                        className="w-full border-2 border-dashed border-cyan-600/40 hover:border-cyan-600 bg-cyan-500/5 hover:bg-cyan-500/10 rounded-2xl p-6 sm:p-8 text-center transition-colors cursor-pointer group flex flex-col items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                     >
-                        <FileSpreadsheet size={36} className="text-cyan-500 group-hover:text-cyan-300 transition-colors" />
+                        <FileSpreadsheet size={34} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
                         <div>
-                            <span className="text-sm font-black text-slate-200 block group-hover:text-cyan-300 transition-colors">
+                            <span className="text-sm font-extrabold text-slate-100 block">
                                 Iniciar Asistente de Carga PLT
                             </span>
-                            <span className="text-xs text-slate-500 block mt-1 font-bold">
+                            <span className="text-xs text-slate-400 block mt-1">
                                 Carga un libro Excel (.xlsx / .xlsm) de ensayos PLT o formato de campo compacto.
                             </span>
                         </div>
@@ -642,7 +648,7 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
 
             {/* ESTADO CARGANDO / PROCESANDO: Spinner con Progreso y Cancelación */}
             {(status === 'uploading' || status === 'processing') && (
-                <div className="glass-panel rounded-2xl border border-cyan-500/20 text-center space-y-6 max-w-lg mx-auto p-10 shadow-xl mt-12 animate-fade-in">
+                <div className="glass-panel rounded-2xl border border-cyan-600/25 dark:border-cyan-500/20 text-center space-y-5 max-w-lg mx-auto p-6 sm:p-10 shadow-xl mt-6 sm:mt-10 animate-fade-in">
                     <div className="relative w-16 h-16 mx-auto">
                         <div className="absolute inset-0 border-4 border-cyan-500/20 rounded-full"></div>
                         <div className="absolute inset-0 border-4 border-t-cyan-400 border-r-cyan-400 rounded-full animate-spin"></div>
@@ -657,7 +663,7 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
                             </span>
                         </p>
                         {status === 'uploading' && (
-                            <div className="w-full h-2 bg-navy-850 rounded-full overflow-hidden border border-navy-700">
+                            <div className="w-full h-2 bg-navy-850 rounded-full overflow-hidden border border-navy-800">
                                 <div
                                     className="h-full bg-cyan-500 transition-all duration-200"
                                     style={{ width: `${uploadProgress}%` }}
@@ -670,10 +676,11 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
                     </div>
                     <div className="pt-2">
                         <button
+                            type="button"
                             onClick={handleCancelProcessing}
-                            className="w-full flex items-center justify-center gap-2 bg-red-500/15 hover:bg-red-600 border border-red-500/30 text-red-400 hover:text-white px-4 py-2.5 rounded-lg text-xs font-black transition-all active:scale-95"
+                            className="w-full flex items-center justify-center gap-2 bg-rose-500/15 hover:bg-rose-600 border border-rose-500/40 text-rose-800 dark:text-rose-200 hover:text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                         >
-                            <Trash2 size={14} />
+                            <Trash2 size={14} aria-hidden="true" />
                             <span>Cancelar Proceso</span>
                         </button>
                     </div>
@@ -684,35 +691,36 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
             {(status === 'loaded' || selectedAuditId) && kpis && status !== 'uploading' && status !== 'processing' && status !== 'error' && (
                 <div className="space-y-6 animate-fade-in">
                     {/* Barra de Cabecera Activa */}
-                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-[#090f1d]/60 p-4 border border-cyan-500/10 rounded-xl gap-4 shadow-md backdrop-blur-sm">
-                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto">
-                            <div className="flex items-center gap-3">
-                                <div className="p-2 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-lg">
-                                    <ShieldCheck size={18} />
+                    <div className="glass-panel flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 border border-navy-800 rounded-xl gap-4">
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto min-w-0">
+                            <div className="flex items-center gap-3 min-w-0">
+                                <div className="p-2 bg-cyan-500/15 border border-cyan-600/30 text-cyan-800 dark:text-cyan-300 rounded-lg shrink-0">
+                                    <ShieldCheck size={18} aria-hidden="true" />
                                 </div>
-                                <div>
-                                    <div className="flex items-center gap-2">
-                                        <h1 className="text-xs font-black uppercase tracking-widest">
+                                <div className="min-w-0">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <h1 className="text-xs font-extrabold uppercase tracking-wider text-slate-100">
                                             Revisión QA/QC Ensayos PLT
                                         </h1>
-                                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold uppercase">
+                                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-600/30 text-cyan-800 dark:text-cyan-300 font-bold uppercase">
                                             {kpis?.proyecto?.toUpperCase() || 'FERROBAMBA'}
                                         </span>
                                     </div>
-                                    <p className="text-xs text-slate-400 mt-0.5">
+                                    <p className="text-xs text-slate-400 mt-0.5 truncate">
                                         Planilla Activa: <span className="font-bold text-slate-100">{kpis?.nombre_archivo || selectedAuditId || 'Ensayos PLT'}</span>
                                     </p>
                                 </div>
                             </div>
 
-                            {/* Selector de Campañas */}
                             {uniqueYears.length > 0 && (
-                                <div className="flex flex-wrap items-center gap-1.5 bg-slate-950 border border-navy-900 rounded-xl p-1">
-                                    <span className="text-xs font-extrabold text-slate-500 uppercase tracking-widest px-2">Campañas:</span>
+                                <div className="flex flex-wrap items-center gap-1.5 bg-navy-900 border border-navy-800 rounded-xl p-1">
+                                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider px-2">Campañas:</span>
                                     <button
+                                        type="button"
                                         onClick={() => setSelectedYears([])}
-                                        className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all ${
-                                            selectedYears.length === 0 ? 'bg-cyan-500 text-slate-950 shadow-md' : 'bg-navy-900/60 text-slate-400 hover:text-slate-200'
+                                        aria-pressed={selectedYears.length === 0}
+                                        className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                                            selectedYears.length === 0 ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] shadow-sm' : 'text-slate-300 hover:bg-navy-850'
                                         }`}
                                     >
                                         Todas
@@ -721,14 +729,16 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
                                         const isSelected = selectedYears.includes(yr);
                                         return (
                                             <button
+                                                type="button"
                                                 key={yr}
+                                                aria-pressed={isSelected}
                                                 onClick={() => {
                                                     setSelectedYears(prev =>
                                                         isSelected ? prev.filter(y => y !== yr) : [...prev, yr]
                                                     );
                                                 }}
-                                                className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all ${
-                                                    isSelected ? 'bg-cyan-500 text-slate-950 shadow-md' : 'bg-navy-900/60 text-slate-400 hover:text-slate-200'
+                                                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                                                    isSelected ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] shadow-sm' : 'text-slate-300 hover:bg-navy-850'
                                                 }`}
                                             >
                                                 {yr}
@@ -739,23 +749,34 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
                             )}
                         </div>
 
-                        {/* Botones Cerrar y Exportar Excel */}
-                        <div className="flex gap-2.5 w-full sm:w-auto shrink-0 justify-end">
+                        <div className="flex flex-wrap gap-2 w-full sm:w-auto shrink-0 justify-end items-center">
                             <button
+                                type="button"
                                 onClick={handleCloseView}
-                                className="flex items-center gap-1.5 bg-[#0f172a]/80 hover:bg-slate-900 border border-slate-800 text-slate-350 px-3.5 py-2 rounded-lg text-xs font-bold transition-all active:scale-95"
+                                className="flex items-center gap-1.5 bg-navy-850 hover:bg-navy-800 border border-navy-800 text-slate-100 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                             >
-                                <Trash2 size={14} className="text-red-400" />
+                                <Trash2 size={14} className="text-rose-700 dark:text-rose-400" aria-hidden="true" />
                                 <span>Cerrar</span>
                             </button>
 
                             <button
+                                type="button"
+                                onClick={() => setIsWizardOpen(true)}
+                                className="flex items-center gap-1.5 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-600/35 text-cyan-800 dark:text-cyan-300 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                                title="Procesar otro archivo Excel PLT"
+                            >
+                                <FileSpreadsheet size={14} aria-hidden="true" />
+                                <span>Procesar otro Excel</span>
+                            </button>
+
+                            <button
+                                type="button"
                                 disabled={!excelReady || isExporting}
                                 onClick={handleExportExcel}
-                                className={`flex items-center gap-1.5 border px-4 py-2 rounded-lg text-xs font-black transition-all shadow-md active:scale-95 ${
+                                className={`flex items-center gap-1.5 border px-4 py-2 rounded-lg text-xs font-bold transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                                     excelReady && !isExporting
-                                        ? 'bg-cyan-500 hover:bg-cyan-600 border-cyan-400/30 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.2)]'
-                                        : 'bg-[#0f172a]/50 border-navy-850 text-slate-500 cursor-not-allowed opacity-60'
+                                        ? 'audit-btn-primary bg-cyan-700 hover:bg-cyan-800 border-cyan-800/40 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] cursor-pointer'
+                                        : 'bg-navy-850 border-navy-800 text-slate-400 cursor-not-allowed opacity-70'
                                 }`}
                             >
                                 {(!excelReady || isExporting) ? (

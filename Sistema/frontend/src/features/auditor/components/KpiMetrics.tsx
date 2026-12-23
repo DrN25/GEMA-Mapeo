@@ -141,15 +141,15 @@ export default function KpiMetrics({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* REVISIÓN DE CAMPOS */}
                 {kpis.familia2 && (
-                    <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-6 space-y-4">
-                        <h3 className="text-xs font-black uppercase text-slate-350 border-b border-navy-850 pb-2 flex justify-between">
+                    <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-5 sm:p-6 space-y-4">
+                        <h3 className="text-xs font-black uppercase text-slate-200 border-b border-navy-850 pb-2 flex flex-wrap items-center justify-between gap-2">
                             <span>Revisión de Datos por Celdas Individuales</span>
                             <span className="text-xs bg-navy-850 text-slate-400 px-2 py-0.5 rounded font-mono">
                                 Total: {kpis.familia2.total_fields.toLocaleString()} campos
                             </span>
                         </h3>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
                             <KpiCard
                                 tone="emerald"
                                 layout="compact"
@@ -194,15 +194,15 @@ export default function KpiMetrics({
 
                 {/* REVISIÓN DE REGISTROS (FILAS) */}
                 {kpis.familia3 && (
-                    <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-6 space-y-4">
-                        <h3 className="text-xs font-black uppercase text-slate-350 border-b border-navy-850 pb-2 flex justify-between">
+                    <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-5 sm:p-6 space-y-4">
+                        <h3 className="text-xs font-black uppercase text-slate-200 border-b border-navy-850 pb-2 flex flex-wrap items-center justify-between gap-2">
                             <span>Revisión de Filas de Registro (Corridas/Juntas)</span>
                             <span className="text-xs bg-navy-850 text-slate-400 px-2 py-0.5 rounded font-mono">
                                 Total: {kpis.familia3.total_discontinuidades.toLocaleString()} filas
                             </span>
                         </h3>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
                             <KpiCard
                                 tone="emerald"
                                 layout="compact"

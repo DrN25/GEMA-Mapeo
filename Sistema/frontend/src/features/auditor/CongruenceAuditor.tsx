@@ -112,7 +112,7 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
   };
 
   return (
-    <div className="space-y-6 text-left select-none animate-fade-in max-w-7xl mx-auto">
+    <div className="space-y-6 text-left animate-fade-in max-w-7xl mx-auto p-4 sm:p-6">
       {/* Cabecera Principal */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-navy-850 pb-4">
         <div>
@@ -167,9 +167,10 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
             </p>
 
             <form onSubmit={handleAuditSubmit} className="space-y-4">
-              <div className="border-2 border-dashed border-navy-800 hover:border-indigo-500/50 rounded-xl p-6 transition-all bg-navy-950/40 relative flex flex-col items-center justify-center text-center cursor-pointer group">
-                <input 
-                  type="file" 
+              <div className="border-2 border-dashed border-navy-800 hover:border-indigo-500/50 focus-within:ring-2 focus-within:ring-indigo-500 rounded-xl p-6 transition-all bg-navy-950/40 relative flex flex-col items-center justify-center text-center cursor-pointer group">
+                <input
+                  type="file"
+                  aria-label="Seleccionar planilla Excel para revisión de congruencia (.xlsx)"
                   accept=".xlsx"
                   onChange={(e) => {
                     const f = e.target.files && e.target.files[0];
@@ -186,11 +187,11 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
                   }}
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 />
-                <Upload className="text-slate-500 group-hover:text-indigo-400 transition-colors mb-2" size={32} />
+                <Upload className="text-slate-400 group-hover:text-indigo-400 transition-colors mb-2" size={32} />
                 <span className="text-xs font-bold text-slate-300 block max-w-[280px] truncate">
                   {fileAudit ? fileAudit.name : "Selecciona o arrastra el archivo Excel"}
                 </span>
-                <span className="text-[10px] text-slate-500 block mt-1">Soporta formato .xlsx (Excel 2007+)</span>
+                <span className="text-[10px] text-slate-400 block mt-1">Soporta formato .xlsx (Excel 2007+)</span>
               </div>
 
               {auditError && (
@@ -213,7 +214,7 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
                 className={`w-full py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 border active:scale-95 ${
                   fileAudit && !auditLoading
                     ? "bg-indigo-600/10 hover:bg-indigo-600/20 text-indigo-400 border-indigo-500/40 cursor-pointer shadow-[0_0_12px_rgba(99,102,241,0.12)]"
-                    : "bg-navy-900 border-navy-850 text-slate-500 cursor-not-allowed"
+                    : "bg-navy-900 border-navy-850 text-slate-400 cursor-not-allowed"
                 }`}
               >
                 {auditLoading ? (
@@ -246,9 +247,10 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
             <form onSubmit={handleCompareSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Archivo Antes */}
-                <div className="border border-dashed border-navy-800 hover:border-cyan-500/40 rounded-xl p-4 transition-all bg-navy-950/30 relative flex flex-col items-center justify-center text-center cursor-pointer group h-36">
-                  <input 
-                    type="file" 
+                <div className="border border-dashed border-navy-800 hover:border-cyan-500/40 focus-within:ring-2 focus-within:ring-cyan-500 rounded-xl p-4 transition-all bg-navy-950/30 relative flex flex-col items-center justify-center text-center cursor-pointer group h-36">
+                  <input
+                    type="file"
+                    aria-label="Seleccionar archivo Excel Antes (origen)"
                     accept=".xlsx"
                     onChange={(e) => {
                       const f = e.target.files && e.target.files[0];
@@ -265,7 +267,7 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
                     }}
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                   />
-                  <Upload className="text-slate-500 group-hover:text-cyan-450 transition-colors mb-1.5" size={24} />
+                  <Upload className="text-slate-400 group-hover:text-cyan-400 transition-colors mb-1.5" size={24} aria-hidden="true" />
                   <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block mb-1">
                     Archivo Antes (Origen)
                   </span>
@@ -275,9 +277,10 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
                 </div>
 
                 {/* Archivo Después */}
-                <div className="border border-dashed border-navy-800 hover:border-cyan-500/40 rounded-xl p-4 transition-all bg-navy-950/30 relative flex flex-col items-center justify-center text-center cursor-pointer group h-36">
-                  <input 
-                    type="file" 
+                <div className="border border-dashed border-navy-800 hover:border-cyan-500/40 focus-within:ring-2 focus-within:ring-cyan-500 rounded-xl p-4 transition-all bg-navy-950/30 relative flex flex-col items-center justify-center text-center cursor-pointer group h-36">
+                  <input
+                    type="file"
+                    aria-label="Seleccionar archivo Excel Después (nueva)"
                     accept=".xlsx"
                     onChange={(e) => {
                       const f = e.target.files && e.target.files[0];
@@ -294,7 +297,7 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
                     }}
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                   />
-                  <Upload className="text-slate-500 group-hover:text-cyan-455 transition-colors mb-1.5" size={24} />
+                  <Upload className="text-slate-400 group-hover:text-cyan-400 transition-colors mb-1.5" size={24} aria-hidden="true" />
                   <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block mb-1">
                     Archivo Después (Nueva)
                   </span>
@@ -324,7 +327,7 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
                 className={`w-full py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 border active:scale-95 ${
                   fileAntes && fileDespues && !compareLoading
                     ? "bg-cyan-600/10 hover:bg-cyan-600/20 text-cyan-400 border-cyan-500/40 cursor-pointer shadow-[0_0_12px_rgba(6,182,212,0.12)]"
-                    : "bg-navy-900 border-navy-850 text-slate-500 cursor-not-allowed"
+                    : "bg-navy-900 border-navy-850 text-slate-400 cursor-not-allowed"
                 }`}
               >
                 {compareLoading ? (

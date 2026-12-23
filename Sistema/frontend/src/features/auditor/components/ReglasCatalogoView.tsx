@@ -195,11 +195,15 @@ export default function ReglasCatalogoView({
         });
     }, [reglas, searchTerm, selectedSeverity, selectedScope, selectedColumn, sortBy]);
 
-    const handleCopyCode = (code: string, e?: React.MouseEvent) => {
+    const handleCopyCode = async (code: string, e?: React.MouseEvent) => {
         if (e) e.stopPropagation();
-        navigator.clipboard.writeText(code);
-        setCopiedCode(code);
-        setTimeout(() => setCopiedCode(null), 2000);
+        try {
+            await navigator.clipboard.writeText(code);
+            setCopiedCode(code);
+            setTimeout(() => setCopiedCode(null), 2000);
+        } catch {
+            // Clipboard unavailable (non-HTTPS or permission denied)
+        }
     };
 
     const handleSelectColumnFilter = (col: string) => {
@@ -266,10 +270,11 @@ export default function ReglasCatalogoView({
 
                         {onBackToAudit && (
                             <button
+                                type="button"
                                 onClick={onBackToAudit}
-                                className="flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-100 dark:text-slate-950 font-black text-xs rounded-xl shadow-sm transition-all cursor-pointer"
+                                className="audit-btn-primary flex items-center gap-1.5 px-3 py-1.5 bg-cyan-700 hover:bg-cyan-800 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] font-black text-xs rounded-xl shadow-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                             >
-                                <Layers size={14} />
+                                <Layers size={14} aria-hidden="true" />
                                 <span>Volver a Revisión</span>
                             </button>
                         )}
@@ -277,29 +282,32 @@ export default function ReglasCatalogoView({
                 </div>
 
                 {/* Barra de Filtros y Búsqueda */}
-                <div className="mt-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+                <div className="mt-4 flex flex-wrap gap-3 items-stretch md:items-center">
                     {/* Input de Búsqueda Rápida */}
-                    <div className="relative flex-1">
-                        <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <div className="relative flex-1 min-w-[220px]">
+                        <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
                         <input
                             type="text"
+                            aria-label="Buscar regla por código, columna, fórmula o descripción"
                             placeholder="Buscar regla por código, columna (ej: Nivel, Dist.Celda), fórmula o descripción..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full bg-navy-950 border border-navy-800 focus:border-cyan-500 text-slate-100 placeholder:text-slate-400 text-xs rounded-xl pl-10 pr-9 py-2 transition-all outline-none shadow-inner"
+                            className="w-full bg-navy-950 border border-navy-800 focus-visible:border-cyan-500 focus-visible:ring-2 focus-visible:ring-cyan-500 text-slate-100 placeholder:text-slate-400 text-xs rounded-xl pl-10 pr-9 py-2 transition-all outline-none shadow-inner"
                         />
                         {searchTerm && (
                             <button
+                                type="button"
+                                aria-label="Limpiar búsqueda de reglas"
                                 onClick={() => setSearchTerm('')}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-100"
+                                className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-6 h-6 rounded text-slate-400 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 cursor-pointer"
                             >
-                                <X size={14} />
+                                <X size={14} aria-hidden="true" />
                             </button>
                         )}
                     </div>
 
                     {/* Filtro por Ámbito */}
-                    <div className="inline-flex p-0.5 bg-navy-950 rounded-xl border border-navy-800 shrink-0">
+                    <div className="inline-flex flex-wrap p-0.5 bg-navy-950 rounded-xl border border-navy-800 shrink-0">
                         <button
                             onClick={() => setSelectedScope('TODOS')}
                             className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
@@ -333,7 +341,7 @@ export default function ReglasCatalogoView({
                     </div>
 
                     {/* Filtro por Severidad */}
-                    <div className="inline-flex p-0.5 bg-navy-950 rounded-xl border border-navy-800 shrink-0">
+                    <div className="inline-flex flex-wrap p-0.5 bg-navy-950 rounded-xl border border-navy-800 shrink-0">
                         <button
                             onClick={() => setSelectedSeverity('TODAS')}
                             className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
@@ -396,10 +404,11 @@ export default function ReglasCatalogoView({
                     </span>
 
                     <button
+                        type="button"
                         onClick={() => setSelectedColumn('TODAS')}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                             selectedColumn === 'TODAS'
-                                ? 'bg-cyan-500 text-slate-100 dark:text-slate-950 font-black shadow-sm'
+                                ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] font-black shadow-sm'
                                 : 'bg-navy-950 text-slate-300 hover:text-slate-100 border border-navy-800'
                         }`}
                     >
@@ -412,16 +421,17 @@ export default function ReglasCatalogoView({
                         return (
                             <button
                                 key={col}
+                                type="button"
                                 onClick={() => handleSelectColumnFilter(col)}
-                                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold shrink-0 transition-all flex items-center gap-1.5 cursor-pointer ${
+                                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold shrink-0 transition-all flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                                     isSelected
-                                        ? 'bg-cyan-500 text-slate-100 dark:text-slate-950 font-black shadow-sm'
+                                        ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] font-black shadow-sm'
                                         : 'bg-navy-950 text-slate-300 hover:text-slate-100 border border-navy-800 hover:border-slate-500'
                                 }`}
                             >
                                 <span>{col}</span>
                                 <span className={`text-[10px] px-1 rounded font-sans ${
-                                    isSelected ? 'bg-black/15 text-slate-100 dark:text-slate-950 font-bold' : 'bg-navy-800 text-slate-400'
+                                    isSelected ? 'bg-black/15 text-inherit font-bold' : 'bg-navy-800 text-slate-400'
                                 }`}>
                                     {count}
                                 </span>
@@ -528,9 +538,11 @@ export default function ReglasCatalogoView({
 
                                             {/* Botón rápido de copiar código */}
                                             <button
+                                                type="button"
+                                                aria-label={`Copiar código de regla ${regla.code}`}
                                                 onClick={(e) => handleCopyCode(regla.code, e)}
                                                 title="Copiar código de regla"
-                                                className="text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 p-1 rounded-lg hover:bg-navy-950 transition-all cursor-pointer"
+                                                className="text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 p-1.5 rounded-lg hover:bg-navy-950 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                                             >
                                                 {copiedCode === regla.code ? (
                                                     <Check size={14} className="text-emerald-500" />
@@ -602,11 +614,14 @@ export default function ReglasCatalogoView({
             {/* Modal / Slide-over Drawer de Detalle Exhaustivo */}
             {selectedRule && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/70 dark:bg-navy-950/80 backdrop-blur-md animate-fade-in"
+                    className="fixed inset-0 view-modal z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
                     onClick={() => setSelectedRule(null)}
                 >
                     <div
-                        className="bg-navy-900 border border-navy-800 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-scale-up text-left"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="mapeo-rule-detail-title"
+                        className="bg-navy-950 border border-navy-800 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-scale-up text-left"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Cabecera del Modal */}
@@ -633,12 +648,14 @@ export default function ReglasCatalogoView({
                                     </span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <h2 className="font-mono text-base font-black text-cyan-700 dark:text-cyan-300 tracking-tight">
+                                    <h2 id="mapeo-rule-detail-title" className="font-mono text-base font-black text-cyan-700 dark:text-cyan-300 tracking-tight break-all">
                                         {selectedRule.code}
                                     </h2>
                                     <button
+                                        type="button"
+                                        aria-label="Copiar código de regla"
                                         onClick={() => handleCopyCode(selectedRule.code)}
-                                        className="text-slate-400 hover:text-slate-100 p-1 rounded hover:bg-navy-950 transition-all cursor-pointer"
+                                        className="text-slate-400 hover:text-slate-100 p-1.5 rounded hover:bg-navy-950 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                                         title="Copiar código"
                                     >
                                         {copiedCode === selectedRule.code ? (
@@ -656,8 +673,10 @@ export default function ReglasCatalogoView({
                             </div>
 
                             <button
+                                type="button"
+                                aria-label="Cerrar detalle de regla"
                                 onClick={() => setSelectedRule(null)}
-                                className="text-slate-400 hover:text-slate-100 p-1.5 rounded-xl hover:bg-navy-950 transition-all shrink-0 cursor-pointer"
+                                className="text-slate-400 hover:text-slate-100 p-2 rounded-xl hover:bg-navy-950 transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                                 title="Cerrar (Esc)"
                             >
                                 <X size={18} />

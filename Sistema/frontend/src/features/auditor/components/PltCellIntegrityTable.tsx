@@ -93,14 +93,14 @@ export default function PltCellIntegrityTable({
     };
 
     return (
-        <div className="rounded-xl border border-cyan-500/10 bg-navy-900/50 p-6 space-y-4 shadow-xl select-none">
+        <div className="rounded-xl border border-cyan-500/15 bg-navy-900/50 p-5 sm:p-6 space-y-4 shadow-xl">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h3 className="text-xs font-black uppercase tracking-wider text-slate-100 flex items-center gap-2">
-                        <ShieldCheck size={16} className="text-cyan-400" />
+                        <ShieldCheck size={16} className="text-cyan-400 shrink-0" aria-hidden="true" />
                         <span>Tabla de Integridad de Secuencias ABCD por Celda</span>
                     </h3>
-                    <p className="text-xs text-slate-500 mt-0.5 font-semibold">
+                    <p className="text-xs text-slate-400 mt-0.5 font-semibold">
                         Verifica el cumplimiento de 4 muestras en orden secuencial por cada estación de ensayo.
                     </p>
                 </div>
@@ -108,26 +108,33 @@ export default function PltCellIntegrityTable({
                 <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
                     {/* Búsqueda */}
                     <div className="flex items-center gap-2 bg-navy-950 border border-navy-800 rounded-lg px-3 py-1.5 w-full sm:w-56">
-                        <Search size={14} className="text-slate-500 shrink-0" />
+                        <Search size={14} className="text-slate-400 shrink-0" aria-hidden="true" />
                         <input
                             type="text"
+                            aria-label="Buscar celda, litología, campaña o secuencia"
                             placeholder="Buscar celda, lito..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="bg-transparent text-xs text-slate-200 focus:outline-none w-full font-bold"
+                            className="bg-transparent text-xs text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded w-full font-bold"
                         />
                         {search && (
-                            <button onClick={() => setSearch('')} className="text-slate-500 hover:text-slate-350">
-                                <X size={12} />
+                            <button
+                                type="button"
+                                aria-label="Limpiar búsqueda de celdas"
+                                onClick={() => setSearch('')}
+                                className="inline-flex items-center justify-center w-6 h-6 rounded text-slate-400 hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 cursor-pointer"
+                            >
+                                <X size={13} aria-hidden="true" />
                             </button>
                         )}
                     </div>
 
                     {/* Selector de Estado */}
                     <select
+                        aria-label="Filtrar celdas por estado de secuencia"
                         value={stateFilter}
                         onChange={(e) => setStateFilter(e.target.value)}
-                        className="bg-navy-950 border border-navy-800 rounded-lg px-3 py-1.5 text-xs text-slate-300 font-bold focus:outline-none"
+                        className="bg-navy-950 border border-navy-800 rounded-lg px-3 py-1.5 text-xs text-slate-300 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                     >
                         <option value="ALL">Todos los Estados</option>
                         <option value="CORRECTO">Solo Correctas (ABCD)</option>
@@ -161,16 +168,24 @@ export default function PltCellIntegrityTable({
                         <tbody>
                             {filteredCells.length === 0 ? (
                                 <tr>
-                                    <td colSpan={11} className="py-6 text-center text-xs text-slate-500 italic font-semibold">
+                                    <td colSpan={11} className="py-6 text-center text-xs text-slate-400 italic font-semibold">
                                         No se encontraron celdas con los filtros aplicados.
                                     </td>
                                 </tr>
                             ) : (
-                                filteredCells.map((row, idx) => (
+                                filteredCells.map((row) => (
                                     <tr
-                                        key={idx}
+                                        key={row.id}
+                                        role={onSelectCell ? 'button' : undefined}
+                                        tabIndex={onSelectCell ? 0 : undefined}
                                         onClick={() => onSelectCell && onSelectCell(row.celda)}
-                                        className="border-b border-navy-900/60 hover:bg-navy-850/40 cursor-pointer transition-all font-normal"
+                                        onKeyDown={(e) => {
+                                            if (onSelectCell && (e.key === 'Enter' || e.key === ' ')) {
+                                                e.preventDefault();
+                                                onSelectCell(row.celda);
+                                            }
+                                        }}
+                                        className={`border-b border-navy-900/60 hover:bg-navy-850/40 transition-all font-normal ${onSelectCell ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500' : ''}`}
                                     >
                                         <td className="py-2 px-3 font-bold text-slate-200">{row.celda}</td>
                                         <td className="py-2 px-3 font-mono text-slate-400">{row.fecha || '—'}</td>

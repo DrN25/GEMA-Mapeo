@@ -30,17 +30,19 @@ export default function ConsolidatedDeviations({
                         <h3 className="text-xs font-black uppercase tracking-widest text-slate-100">
                             Consolidado de Desviaciones Geotécnicas
                         </h3>
-                        <p className="text-xs text-slate-500 mt-0.5 font-semibold">
+                        <p className="text-xs text-slate-400 mt-0.5 font-semibold">
                             Estatus geomecánico del control de calidad por campaña de perforación.
                         </p>
                     </div>
                 </div>
                 <button
+                    type="button"
+                    aria-expanded={isConsolidatedExpanded}
                     onClick={() => {
                         setIsConsolidatedExpanded(!isConsolidatedExpanded);
                         if (isConsolidatedExpanded) setSelectedObservation(null);
                     }}
-                    className="flex items-center gap-1.5 bg-cyan-500 hover:bg-cyan-600 border border-cyan-400/30 text-slate-950 px-4 py-2 rounded-lg text-xs font-black transition-all shadow-md active:scale-95"
+                    className="audit-btn-primary flex items-center gap-1.5 bg-cyan-700 hover:bg-cyan-800 border border-cyan-800/40 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] px-4 py-2 rounded-lg text-xs font-black transition-all shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 cursor-pointer shrink-0"
                 >
                     {isConsolidatedExpanded ? (
                         <>
@@ -88,11 +90,19 @@ export default function ConsolidatedDeviations({
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-navy-850 text-slate-300 font-semibold text-xs bg-navy-900/20">
-                                        {coreObservationTypes.map((obsType, oIdx) => (
+                                        {coreObservationTypes.map((obsType) => (
                                             <tr
-                                                key={oIdx}
+                                                key={obsType}
+                                                role="button"
+                                                tabIndex={0}
                                                 onClick={() => setSelectedObservation(obsType)}
-                                                className="hover:bg-cyan-500/5 cursor-pointer transition-colors"
+                                                onKeyDown={(e) => {
+                                                    if (e.key === 'Enter' || e.key === ' ') {
+                                                        e.preventDefault();
+                                                        setSelectedObservation(obsType);
+                                                    }
+                                                }}
+                                                className="hover:bg-cyan-500/5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500"
                                             >
                                                 <td className="py-3 px-4 text-slate-100 font-black text-xs">{obsType}</td>
                                                 {uniqueYears.map(yr => {
@@ -105,7 +115,7 @@ export default function ConsolidatedDeviations({
                                                                     ? 'bg-orange-500/10 text-orange-400 border-orange-500/20'
                                                                     : val > 0
                                                                         ? 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20'
-                                                                        : 'bg-navy-900/30 text-slate-500 border-transparent'
+                                                                        : 'bg-navy-900/30 text-slate-400 border-transparent'
                                                                 }`}>
                                                                 {val.toLocaleString()}
                                                             </span>
@@ -140,23 +150,25 @@ export default function ConsolidatedDeviations({
                                     <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">
                                         Ocurrencias por Campaña
                                     </h4>
-                                    <div className="flex justify-between items-end h-40 border-b border-navy-850 pb-2">
-                                        {uniqueYears.map(yr => {
-                                            const val = kpis.consolidado_observaciones[yr]?.[selectedObservation]?.incidents || 0;
-                                            const maxVal = Math.max(...uniqueYears.map(y => kpis.consolidado_observaciones[y]?.[selectedObservation]?.incidents || 0), 1);
-                                            const heightPct = val > 0 ? 8 + (val / maxVal) * 92 : 0;
-                                            return (
-                                                <div key={yr} className="flex flex-col items-center flex-1 group">
-                                                    <span className="text-xs font-bold text-cyan-400 opacity-0 group-hover:opacity-100 mb-1">{val}</span>
-                                                    <div
-                                                        style={{ height: `${heightPct}%` }}
-                                                        className={`w-8 rounded-t border-t-2 transition-all ${val > 25 ? 'bg-red-500/20 hover:bg-red-500 border-red-500' : 'bg-orange-500/20 hover:bg-orange-500 border-orange-500'
-                                                            }`}
-                                                    />
-                                                    <span className="text-xs font-bold text-slate-500 mt-2">{yr}</span>
-                                                </div>
-                                            );
-                                        })}
+                                    <div className="overflow-x-auto pb-1">
+                                        <div className="flex justify-between items-end h-44 min-w-[320px] gap-2 border-b border-navy-850 pb-2">
+                                            {uniqueYears.map(yr => {
+                                                const val = kpis.consolidado_observaciones[yr]?.[selectedObservation]?.incidents || 0;
+                                                const maxVal = Math.max(...uniqueYears.map(y => kpis.consolidado_observaciones[y]?.[selectedObservation]?.incidents || 0), 1);
+                                                const heightPct = val > 0 ? 8 + (val / maxVal) * 84 : 0;
+                                                return (
+                                                    <div key={yr} className="flex flex-col items-center justify-end flex-1 min-w-[44px] h-full group">
+                                                        <span className="text-[11px] font-mono font-bold text-cyan-700 dark:text-cyan-400 mb-1">{val}</span>
+                                                        <div
+                                                            style={{ height: `${heightPct}%` }}
+                                                            className={`w-8 rounded-t border-t-2 transition-all ${val > 25 ? 'bg-red-500/25 hover:bg-red-500/50 border-red-500' : 'bg-orange-500/25 hover:bg-orange-500/50 border-orange-500'
+                                                                }`}
+                                                        />
+                                                        <span className="text-xs font-bold text-slate-400 mt-2">{yr}</span>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
                                     </div>
                                 </div>
 
@@ -164,23 +176,25 @@ export default function ConsolidatedDeviations({
                                     <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">
                                         Estaciones (Celdas Padre) Afectadas por Año
                                     </h4>
-                                    <div className="flex justify-between items-end h-40 border-b border-navy-850 pb-2">
-                                        {uniqueYears.map(yr => {
-                                            const val = kpis.consolidado_observaciones[yr]?.[selectedObservation]?.affected_stations || 0;
-                                            const maxVal = Math.max(...uniqueYears.map(y => kpis.consolidado_observaciones[y]?.[selectedObservation]?.affected_stations || 0), 1);
-                                            const heightPct = val > 0 ? 8 + (val / maxVal) * 92 : 0;
-                                            return (
-                                                <div key={yr} className="flex flex-col items-center flex-1 group">
-                                                    <span className="text-xs font-bold text-cyan-400 opacity-0 group-hover:opacity-100 mb-1">{val}</span>
-                                                    <div
-                                                        style={{ height: `${heightPct}%` }}
-                                                        className={`w-8 rounded-t border-t-2 transition-all ${val > 5 ? 'bg-red-500/20 hover:bg-red-500 border-red-500' : 'bg-yellow-500/20 hover:bg-yellow-500 border-yellow-500'
-                                                            }`}
-                                                    />
-                                                    <span className="text-xs font-bold text-slate-500 mt-2">{yr}</span>
-                                                </div>
-                                            );
-                                        })}
+                                    <div className="overflow-x-auto pb-1">
+                                        <div className="flex justify-between items-end h-44 min-w-[320px] gap-2 border-b border-navy-850 pb-2">
+                                            {uniqueYears.map(yr => {
+                                                const val = kpis.consolidado_observaciones[yr]?.[selectedObservation]?.affected_stations || 0;
+                                                const maxVal = Math.max(...uniqueYears.map(y => kpis.consolidado_observaciones[y]?.[selectedObservation]?.affected_stations || 0), 1);
+                                                const heightPct = val > 0 ? 8 + (val / maxVal) * 84 : 0;
+                                                return (
+                                                    <div key={yr} className="flex flex-col items-center justify-end flex-1 min-w-[44px] h-full group">
+                                                        <span className="text-[11px] font-mono font-bold text-cyan-700 dark:text-cyan-400 mb-1">{val}</span>
+                                                        <div
+                                                            style={{ height: `${heightPct}%` }}
+                                                            className={`w-8 rounded-t border-t-2 transition-all ${val > 5 ? 'bg-red-500/25 hover:bg-red-500/50 border-red-500' : 'bg-yellow-500/25 hover:bg-yellow-500/50 border-yellow-500'
+                                                                }`}
+                                                        />
+                                                        <span className="text-xs font-bold text-slate-400 mt-2">{yr}</span>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -210,21 +224,21 @@ export default function ConsolidatedDeviations({
                                                                 <span className="font-bold text-red-400 bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded text-xs">
                                                                     {topList[0].celda} <span className="font-mono font-black">({topList[0].count})</span>
                                                                 </span>
-                                                            ) : <span className="text-slate-500">—</span>}
+                                                            ) : <span className="text-slate-400">—</span>}
                                                         </td>
                                                         <td className="py-3 px-3">
                                                             {topList[1] ? (
                                                                 <span className="font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-2 py-0.5 rounded text-xs">
                                                                     {topList[1].celda} <span className="font-mono font-extrabold">({topList[1].count})</span>
                                                                 </span>
-                                                            ) : <span className="text-slate-500">—</span>}
+                                                            ) : <span className="text-slate-400">—</span>}
                                                         </td>
                                                         <td className="py-3 px-3">
                                                             {topList[2] ? (
                                                                 <span className="font-medium text-yellow-400 bg-yellow-500/10 border border-yellow-500/20 px-2 py-0.5 rounded text-xs">
                                                                     {topList[2].celda} <span className="font-mono font-black">({topList[2].count})</span>
                                                                 </span>
-                                                            ) : <span className="text-slate-500">—</span>}
+                                                            ) : <span className="text-slate-400">—</span>}
                                                         </td>
                                                     </tr>
                                                 );

@@ -91,7 +91,7 @@
     background-color: var(--bg-app);
     /* Texto base temÃ¡tico: la paleta slate se invierte por tema
        (charcoal en claro, claro en oscuro) */
-    color: var(--slate-100);
+    color: rgb(var(--slate-100));
   }
 }
 
@@ -389,7 +389,7 @@ input[type=number] {
 .light aside [class*="text-indigo-700"],
 .light header [class*="text-indigo-700"],
 .light .view-dashboard [class*="text-indigo-700"], .light .view-mapeo [class*="text-indigo-700"], .light .view-modal [class*="text-indigo-700"] { color: #3730a3; }
-.light aside [class*="border-indigo-500/"],
+.light aside [class*="border-indigo-500/"] { border-color: #6366f1; }
 .light aside [class*="bg-emerald-500/10"],
 .light header [class*="bg-emerald-500/10"],
 .light .view-dashboard [class*="bg-emerald-500/10"], .light .view-mapeo [class*="bg-emerald-500/10"], .light .view-modal [class*="bg-emerald-500/10"],
@@ -702,9 +702,58 @@ input[type=number] {
 .light .view-modal [class*="text-emerald-100"],
 .light .view-modal [class*="text-emerald-200"] { color: #064e3b !important; }
 .light header [class*="bg-amber-500/15"],
-.light .view-modal [class*="bg-amber-500/15"] { background-color: #fde68a; }
+.light .view-mapeo [class*="bg-amber-500/15"],
+.light .view-modal [class*="bg-amber-500/15"] { background-color: #fef3c7; }
 .light header [class*="bg-cyan-500/15"],
-.light .view-modal [class*="bg-cyan-500/15"] { background-color: #a5f3fc; }
+.light .view-mapeo [class*="bg-cyan-500/15"],
+.light .view-modal [class*="bg-cyan-500/15"] { background-color: #cffafe; }
+.light .view-mapeo [class*="bg-rose-500/15"],
+.light .view-modal [class*="bg-rose-500/15"] { background-color: #ffe4e6; }
+.light .view-mapeo [class*="bg-red-500/15"],
+.light .view-modal [class*="bg-red-500/15"] { background-color: #fee2e2; }
+.light .view-mapeo [class*="bg-orange-500/15"],
+.light .view-modal [class*="bg-orange-500/15"] { background-color: #ffedd5; }
+.light .view-mapeo [class*="bg-yellow-500/15"],
+.light .view-modal [class*="bg-yellow-500/15"] { background-color: #fef9c3; }
+.light .view-mapeo [class*="bg-sky-500/15"],
+.light .view-modal [class*="bg-sky-500/15"] { background-color: #e0f2fe; }
+.light .view-mapeo [class*="bg-indigo-500/15"],
+.light .view-modal [class*="bg-indigo-500/15"] { background-color: #e0e7ff; }
+.light .view-mapeo [class*="bg-violet-500/15"],
+.light .view-modal [class*="bg-violet-500/15"] { background-color: #ede9fe; }
+.light .view-mapeo [class*="bg-blue-500/10"],
+.light .view-modal [class*="bg-blue-500/10"] { background-color: #dbeafe; }
+.light .view-mapeo [class*="bg-cyan-950/"],
+.light .view-modal [class*="bg-cyan-950/"] { background-color: #ecfeff; }
+.light .view-mapeo [class*="bg-indigo-600/10"],
+.light .view-modal [class*="bg-indigo-600/10"] { background-color: #e0e7ff; }
+.light .view-mapeo [class*="bg-cyan-600/10"],
+.light .view-modal [class*="bg-cyan-600/10"] { background-color: #cffafe; }
+.light .view-mapeo [class*="text-rose-800"],
+.light .view-modal [class*="text-rose-800"] { color: #9f1239; }
+.light .view-mapeo [class*="text-amber-900"],
+.light .view-modal [class*="text-amber-900"] { color: #78350f; }
+.light .view-mapeo [class*="text-emerald-900"],
+.light .view-modal [class*="text-emerald-900"] { color: #064e3b; }
+.light .view-mapeo [class*="text-cyan-900"],
+.light .view-modal [class*="text-cyan-900"] { color: #164e63; }
+.light .view-mapeo [class*="text-sky-900"],
+.light .view-modal [class*="text-sky-900"] { color: #0c4a6e; }
+
+/* Utilidades de animación y scroll usadas por el módulo de auditoría */
+@keyframes gema-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gema-scale-up {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-fade-in { animation: gema-fade-in 0.2s ease-out both; }
+.animate-scale-up { animation: gema-scale-up 0.18s ease-out both; }
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-thin { scrollbar-width: thin; }
 
 /* Tokens opacos y filas unificadas con GEMA Logueo */
 .th-grid-sticky { background-color: #0b1629 !important; color: #e2e8f0 !important; border-bottom-color: #1e3a5f !important; }

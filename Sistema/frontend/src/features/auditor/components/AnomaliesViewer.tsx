@@ -43,8 +43,8 @@ export default function AnomaliesViewer({
 
                 {/* Alertas Críticas */}
                 <div className="rounded-xl border border-navy-800 bg-navy-900/30 p-5 space-y-4 shadow-lg">
-                    <h3 className="text-xs font-black uppercase tracking-wider text-slate-350 border-b border-navy-850 pb-2 flex items-center gap-2">
-                        <AlertTriangle size={14} className="text-red-400" />
+                    <h3 className="text-xs font-black uppercase tracking-wider text-slate-200 border-b border-navy-850 pb-2 flex items-center gap-2">
+                        <AlertTriangle size={14} className="text-red-400" aria-hidden="true" />
                         <span>Fallas Críticas con Mayor Ocurrencia</span>
                     </h3>
                     <div className="space-y-2.5 max-h-[350px] overflow-y-auto p-1 scrollbar-thin">
@@ -53,10 +53,11 @@ export default function AnomaliesViewer({
                             return (
                                 <button
                                     key={idx}
+                                    type="button"
                                     onClick={() => onFilterSearch(isFiltered ? '' : item.mensaje)}
-                                    className={`w-full flex flex-col md:flex-row md:items-center justify-between p-3.5 rounded-xl border text-left transition-all ${isFiltered
-                                        ? 'bg-red-500/10 border-red-500 shadow-md ring-1 ring-red-500/30'
-                                        : 'bg-navy-900/40 border-navy-800 hover:bg-navy-850/60 hover:border-navy-700'
+                                    className={`w-full flex flex-col md:flex-row md:items-center justify-between p-3.5 rounded-xl border text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${isFiltered
+                                        ? 'bg-red-500/15 border-red-500 shadow-md ring-1 ring-red-500/30'
+                                        : 'bg-navy-900/60 border-navy-800 hover:bg-navy-850 hover:border-red-500/40'
                                         }`}
                                 >
                                     <div className="flex items-center gap-2.5 min-w-0">
@@ -81,8 +82,8 @@ export default function AnomaliesViewer({
 
                 {/* Advertencias */}
                 <div className="rounded-xl border border-navy-800 bg-navy-900/30 p-5 space-y-4 shadow-lg">
-                    <h3 className="text-xs font-black uppercase tracking-wider text-slate-350 border-b border-navy-850 pb-2 flex items-center gap-2">
-                        <Settings size={14} className="text-amber-500" />
+                    <h3 className="text-xs font-black uppercase tracking-wider text-slate-200 border-b border-navy-850 pb-2 flex items-center gap-2">
+                        <Settings size={14} className="text-amber-500" aria-hidden="true" />
                         <span>Avisos de Inconsistencia RMR</span>
                     </h3>
                     <div className="space-y-2.5 max-h-[350px] overflow-y-auto p-1 scrollbar-thin">
@@ -91,10 +92,11 @@ export default function AnomaliesViewer({
                             return (
                                 <button
                                     key={idx}
+                                    type="button"
                                     onClick={() => onFilterSearch(isFiltered ? '' : item.mensaje)}
-                                    className={`w-full flex flex-col md:flex-row md:items-center justify-between p-3.5 rounded-xl border text-left transition-all ${isFiltered
-                                        ? 'bg-orange-500/10 border-orange-500 shadow-md ring-1 ring-orange-500/30'
-                                        : 'bg-navy-900/40 border-navy-800 hover:bg-navy-850/60 hover:border-navy-700'
+                                    className={`w-full flex flex-col md:flex-row md:items-center justify-between p-3.5 rounded-xl border text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${isFiltered
+                                        ? 'bg-orange-500/15 border-orange-500 shadow-md ring-1 ring-orange-500/30'
+                                        : 'bg-navy-900/60 border-navy-800 hover:bg-navy-850 hover:border-orange-500/40'
                                         }`}
                                 >
                                     <div className="flex items-center gap-2.5 min-w-0">
@@ -133,29 +135,35 @@ export default function AnomaliesViewer({
                             {isLoading ? (
                                 <span className="text-cyan-400 animate-pulse font-bold">Recuperando registros filtrados...</span>
                             ) : (
-                                <>Se detectaron **{totalRecords.toLocaleString()}** celdas con observaciones.</>
+                                <>Se detectaron <strong>{totalRecords.toLocaleString()}</strong> celdas con observaciones.</>
                             )}
                         </p>
                     </div>
 
                     <div className="flex items-center gap-2 bg-navy-950 border border-navy-800 rounded-lg px-3 py-1.5 w-full sm:w-64">
-                        <Search size={14} className="text-slate-500 shrink-0" />
+                        <Search size={14} className="text-slate-400 shrink-0" />
                         <input
                             type="text"
+                            aria-label="Buscar en anomalías"
                             placeholder="Buscar columna, celda, error..."
                             value={filterSearch}
                             onChange={(e) => onFilterSearch(e.target.value)}
-                            className="bg-transparent text-xs text-slate-200 focus:outline-none w-full font-bold"
+                            className="bg-transparent text-xs text-slate-100 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded w-full font-bold"
                         />
                         {filterSearch && (
-                            <button onClick={() => onFilterSearch('')} className="text-slate-500 hover:text-slate-350">
-                                <X size={12} />
+                            <button
+                                type="button"
+                                aria-label="Limpiar búsqueda"
+                                onClick={() => onFilterSearch('')}
+                                className="inline-flex items-center justify-center w-6 h-6 rounded text-slate-400 hover:text-slate-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                            >
+                                <X size={13} aria-hidden="true" />
                             </button>
                         )}
                     </div>
                 </div>
 
-                <div className={`overflow-x-auto rounded-xl border border-navy-850 bg-navy-950/20 transition-all duration-350 ${isLoading ? 'opacity-40 pointer-events-none' : ''
+                <div className={`overflow-x-auto rounded-xl border border-navy-850 bg-navy-950/20 transition-opacity duration-300 ${isLoading ? 'opacity-40 pointer-events-none' : ''
                     }`}>
                     <table className="w-full text-xs text-left border-collapse">
                         <thead>
@@ -175,7 +183,7 @@ export default function AnomaliesViewer({
                         <tbody>
                             {incidencias.length === 0 ? (
                                 <tr>
-                                    <td colSpan={10} className="py-8 text-center text-xs text-slate-500 italic font-semibold">
+                                    <td colSpan={10} className="py-8 text-center text-xs text-slate-400 italic font-semibold">
                                         No se encontraron fallas con los criterios de búsqueda establecidos.
                                     </td>
                                 </tr>
@@ -194,14 +202,14 @@ export default function AnomaliesViewer({
 
                                     return (
                                         <tr key={idx} className="border-b border-navy-900/60 hover:bg-navy-850/40 transition-all font-normal">
-                                            <td className="py-2.5 px-3 text-center font-mono text-slate-500">{item.fila_excel}</td>
-                                            <td className="py-2.5 px-3 font-bold text-slate-200">{item.celda_padre}</td>
+                                            <td className="py-2.5 px-3 text-center font-mono text-slate-400">{item.fila_excel}</td>
+                                            <td className="py-2.5 px-3 font-bold text-slate-100">{item.celda_padre}</td>
                                             <td className="py-2.5 px-3 text-slate-300">{item.celda_hija}</td>
                                             <td className="py-2.5 px-3 text-center text-slate-400 font-mono">{item.campania || '—'}</td>
                                             <td className="py-2.5 px-3 text-slate-400 truncate max-w-[110px]">{item.geotecnico || '—'}</td>
                                             <td className="py-2.5 px-3 text-slate-400 text-center">{item.sector_geotecnico || '—'}</td>
                                             <td className="py-2.5 px-3 text-cyan-400 font-mono font-semibold">{item.columna}</td>
-                                            <td className="py-2.5 px-3 text-center font-mono text-slate-350">{displayVal}</td>
+                                            <td className="py-2.5 px-3 text-center font-mono text-slate-200">{displayVal}</td>
                                             <td className="py-2.5 px-3 text-center">
                                                 <span className={`px-2.5 py-0.5 rounded text-xs font-black uppercase border ${severityBadge}`}>
                                                     {item.tipo_incidencia === 'VACIO' ? 'VACÍO' : item.tipo_incidencia}
@@ -216,9 +224,9 @@ export default function AnomaliesViewer({
                     </table>
                 </div>
 
-                <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-2 border-t border-navy-850 text-xs text-slate-500 font-semibold">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-2 border-t border-navy-850 text-xs text-slate-400 font-semibold">
                     <span>
-                        Página <strong className="text-slate-350">{page}</strong> de <strong className="text-slate-350">{totalPages}</strong>
+                        Página <strong className="text-slate-100">{page}</strong> de <strong className="text-slate-100">{Math.max(1, totalPages)}</strong>
                     </span>
 
                     <div className="flex gap-2">

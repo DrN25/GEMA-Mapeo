@@ -69,15 +69,15 @@ export default function PltKpiMetrics({
 
             {/* REVISIÓN DE CAMPOS INDIVIDUALES (FAMILIA 2) */}
             {kpis.familia2 && (
-                <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-6 space-y-4">
-                    <h3 className="text-xs font-black uppercase text-slate-350 border-b border-navy-850 pb-2 flex justify-between">
+                <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-5 sm:p-6 space-y-4">
+                    <h3 className="text-xs font-black uppercase text-slate-200 border-b border-navy-850 pb-2 flex flex-wrap items-center justify-between gap-2">
                         <span>Revisión de Datos por Celdas Individuales (34 Columnas)</span>
                         <span className="text-xs bg-navy-850 text-slate-400 px-2 py-0.5 rounded font-mono">
                             Total: {kpis.familia2.total_fields?.toLocaleString() ?? 0} campos
                         </span>
                     </h3>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
                         <KpiCard
                             tone="emerald"
                             layout="compact"
@@ -122,15 +122,15 @@ export default function PltKpiMetrics({
 
             {/* REVISIÓN DE FILAS (FAMILIA 3) */}
             {kpis.familia3 && (
-                <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-6 space-y-4">
-                    <h3 className="text-xs font-black uppercase text-slate-350 border-b border-navy-850 pb-2 flex justify-between">
+                <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-5 sm:p-6 space-y-4">
+                    <h3 className="text-xs font-black uppercase text-slate-200 border-b border-navy-850 pb-2 flex flex-wrap items-center justify-between gap-2">
                         <span>Revisión a Nivel de Registro (Filas de Muestra)</span>
                         <span className="text-xs bg-navy-850 text-slate-400 px-2 py-0.5 rounded font-mono">
                             Total: {kpis.familia3.total_registros?.toLocaleString() ?? 0} filas
                         </span>
                     </h3>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
                         <KpiCard
                             tone="emerald"
                             layout="compact"
@@ -169,10 +169,10 @@ export default function PltKpiMetrics({
 
             {/* REVISIÓN DE INTEGRIDAD DE SECUENCIAS ABCD */}
             {kpis.integridad_celdas && (
-                <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-6 space-y-4">
-                    <h3 className="text-xs font-black uppercase text-slate-350 border-b border-navy-850 pb-2 flex justify-between items-center">
+                <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-5 sm:p-6 space-y-4">
+                    <h3 className="text-xs font-black uppercase text-slate-200 border-b border-navy-850 pb-2 flex flex-wrap justify-between items-center gap-2">
                         <div className="flex items-center gap-2">
-                            <ShieldCheck size={16} className="text-cyan-400" />
+                            <ShieldCheck size={16} className="text-cyan-400 shrink-0" aria-hidden="true" />
                             <span>Integridad de Secuencias A-B-C-D por Celda</span>
                         </div>
                         <span className="text-xs bg-navy-850 text-slate-400 px-2 py-0.5 rounded font-mono">
@@ -180,7 +180,7 @@ export default function PltKpiMetrics({
                         </span>
                     </h3>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                         <KpiCard
                             tone="emerald"
                             layout="compact"
@@ -212,7 +212,7 @@ export default function PltKpiMetrics({
                             onClick={() => onFilterSecuencia && onFilterSecuencia(filterSecuencia === 'INCOMPLETA' ? '' : 'INCOMPLETA')}
                         />
                         <KpiCard
-                            tone="violet"
+                            tone="rose"
                             layout="compact"
                             label="Excedentes (> 4)"
                             value={integ.excedentes_abcd ?? 0}

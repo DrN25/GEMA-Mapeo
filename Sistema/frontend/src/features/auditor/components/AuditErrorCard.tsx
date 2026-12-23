@@ -65,7 +65,7 @@ export default function AuditErrorCard({
     return (
         <div
             role="alert"
-            className={`glass-panel rounded-2xl border ${meta.border} p-8 max-w-xl mx-auto shadow-xl mt-10 text-center space-y-5`}
+            className={`glass-panel rounded-2xl border ${meta.border} p-5 sm:p-8 max-w-xl mx-auto shadow-xl mt-6 sm:mt-10 text-center space-y-5`}
         >
             <div className={`p-3.5 rounded-full w-14 h-14 border flex items-center justify-center mx-auto ${meta.iconBg} ${meta.iconColor}`}>
                 <Icon size={24} aria-hidden="true" />
@@ -85,7 +85,7 @@ export default function AuditErrorCard({
                     <button
                         type="button"
                         onClick={onRetry}
-                        className="inline-flex items-center gap-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-4 py-2 rounded-lg text-xs font-black transition-all active:scale-95 cursor-pointer"
+                        className="audit-btn-primary inline-flex items-center gap-1.5 bg-cyan-700 hover:bg-cyan-800 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                     >
                         <RotateCcw size={14} />
                         <span>{retryLabel}</span>
@@ -94,7 +94,7 @@ export default function AuditErrorCard({
                 <button
                     type="button"
                     onClick={onClose}
-                    className="inline-flex items-center gap-1.5 bg-navy-850 hover:bg-navy-800 border border-navy-700 text-slate-200 px-4 py-2 rounded-lg text-xs font-black transition-all active:scale-95 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 bg-navy-850 hover:bg-navy-800 border border-navy-800 text-slate-200 px-4 py-2 rounded-lg text-xs font-black transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                 >
                     <ArrowLeft size={14} />
                     <span>{closeLabel}</span>

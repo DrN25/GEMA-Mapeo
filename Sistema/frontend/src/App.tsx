@@ -2783,9 +2783,11 @@ function AppContent() {
         {/* Main Content scroll window */}
         <main
           className={
-            currentView === 'plt_ensayos' && isPltTableView
-              ? 'flex-1 flex flex-col min-w-0 min-h-0 lg:overflow-hidden overflow-y-auto p-2.5 sm:p-4 lg:p-5'
-              : 'flex-1 min-w-0 overflow-y-auto p-2.5 sm:p-4 md:p-6 space-y-6'
+            currentView === 'auditoria_masiva'
+              ? 'flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden'
+              : currentView === 'plt_ensayos' && isPltTableView
+                ? 'flex-1 flex flex-col min-w-0 min-h-0 lg:overflow-hidden overflow-y-auto p-2.5 sm:p-4 lg:p-5'
+                : 'flex-1 min-w-0 overflow-y-auto p-2.5 sm:p-4 md:p-6 space-y-6'
           }
         >
           {currentView === 'admin_usuarios' && hasRole(['admin']) && (
@@ -2831,7 +2833,7 @@ function AppContent() {
           )}
 
           {currentView === 'auditoria_masiva' && (
-            <div className="view-mapeo animate-fade-in">
+            <div className="view-mapeo animate-fade-in flex-1 flex flex-col min-h-0 overflow-hidden">
               <AuditoriaHub apiBase={RESOLVED_API_BASE} />
             </div>
           )}

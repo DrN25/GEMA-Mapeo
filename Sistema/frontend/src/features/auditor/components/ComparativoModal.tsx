@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { getAuthHeaders } from '../../../utils/apiClient';
 import { X, ArrowRight, Upload, AlertTriangle, FileSpreadsheet, Loader2, Download } from 'lucide-react';
+import { validateExcelFile } from '../auditUpload';
 import type { AuditHistoryItem } from './AuditHistory';
 
 interface ComparativoModalProps {
@@ -23,6 +24,27 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
     
     const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string>('');
+
+    useEffect(() => {
+        if (!isOpen) {
+            setTab('history');
+            setAuditA('');
+            setAuditB('');
+            setFileA(null);
+            setFileB(null);
+            setError('');
+            setLoading(false);
+        }
+    }, [isOpen]);
+
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape' && !loading) onClose();
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [isOpen, loading, onClose]);
 
     if (!isOpen) return null;
 
@@ -112,45 +134,62 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
     };
 
     return (
-        <div className="fixed inset-0 view-modal z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm animate-fade-in">
-            <div className="bg-navy-900 border border-cyan-500/15 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+        <div
+            className="fixed inset-0 view-modal z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+            onClick={() => { if (!loading) onClose(); }}
+        >
+            <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="comparativo-modal-title"
+                onClick={(e) => e.stopPropagation()}
+                className="bg-navy-950 border border-navy-800 w-full max-w-lg max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col text-slate-100"
+            >
                 {/* Header */}
-                <div className="flex justify-between items-center px-6 py-4 border-b border-cyan-500/10">
+                <div className="shrink-0 flex justify-between items-center px-6 py-4 border-b border-navy-800 bg-navy-900">
                     <div className="flex items-center gap-2">
-                        <FileSpreadsheet className="text-cyan-400" size={18} />
-                        <h2 className="text-sm font-black uppercase tracking-widest text-slate-100">
+                        <FileSpreadsheet className="text-cyan-700 dark:text-cyan-400" size={18} aria-hidden="true" />
+                        <h2 id="comparativo-modal-title" className="text-sm font-black uppercase tracking-widest text-slate-100">
                             Comparativa de Revisiones
                         </h2>
                     </div>
-                    <button 
-                        onClick={onClose} 
+                    <button
+                        type="button"
+                        aria-label="Cerrar comparativa de revisiones"
+                        onClick={onClose}
                         disabled={loading}
-                        className="text-slate-400 hover:text-slate-200 transition-colors disabled:opacity-50"
+                        className="p-2 rounded-lg text-slate-400 hover:bg-navy-850 hover:text-slate-100 transition-colors disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                     >
-                        <X size={18} />
+                        <X size={18} aria-hidden="true" />
                     </button>
                 </div>
 
                 {/* Tabs */}
-                <div className="flex border-b border-cyan-500/10 bg-navy-950">
+                <div role="tablist" aria-label="Modo de comparación" className="shrink-0 flex border-b border-navy-800 bg-navy-900">
                     <button
+                        type="button"
+                        role="tab"
+                        aria-selected={tab === 'history'}
                         onClick={() => { setTab('history'); setError(''); }}
                         disabled={loading}
-                        className={`flex-1 py-3 text-xs font-black uppercase tracking-wider text-center transition-all ${
-                            tab === 'history' 
-                                ? 'text-cyan-400 border-b-2 border-cyan-500 bg-cyan-500/5' 
-                                : 'text-slate-400 hover:text-slate-200 hover:bg-navy-800/30'
+                        className={`flex-1 py-3 text-xs font-black uppercase tracking-wider text-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500 ${
+                            tab === 'history'
+                                ? 'text-cyan-700 dark:text-cyan-300 border-b-2 border-cyan-600 dark:border-cyan-400 bg-cyan-500/15'
+                                : 'text-slate-300 hover:text-slate-100 hover:bg-navy-850'
                         }`}
                     >
                         Desde Historial
                     </button>
                     <button
+                        type="button"
+                        role="tab"
+                        aria-selected={tab === 'files'}
                         onClick={() => { setTab('files'); setError(''); }}
                         disabled={loading}
-                        className={`flex-1 py-3 text-xs font-black uppercase tracking-wider text-center transition-all ${
-                            tab === 'files' 
-                                ? 'text-cyan-400 border-b-2 border-cyan-500 bg-cyan-500/5' 
-                                : 'text-slate-400 hover:text-slate-200 hover:bg-navy-800/30'
+                        className={`flex-1 py-3 text-xs font-black uppercase tracking-wider text-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500 ${
+                            tab === 'files'
+                                ? 'text-cyan-700 dark:text-cyan-300 border-b-2 border-cyan-600 dark:border-cyan-400 bg-cyan-500/15'
+                                : 'text-slate-300 hover:text-slate-100 hover:bg-navy-850'
                         }`}
                     >
                         Importar Nuevos Excels
@@ -160,8 +199,8 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
                 {/* Content */}
                 <div className="p-6 flex-1 overflow-y-auto space-y-4">
                     {error && (
-                        <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-xs font-bold flex items-center gap-2">
-                            <AlertTriangle size={14} className="shrink-0" />
+                        <div role="alert" className="p-3 bg-red-500/15 border border-red-500/35 text-red-900 dark:text-red-300 rounded-xl text-xs font-bold flex items-center gap-2">
+                            <AlertTriangle size={14} className="shrink-0" aria-hidden="true" />
                             <span>{error}</span>
                         </div>
                     )}
@@ -174,14 +213,15 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
 
                             <div className="space-y-3">
                                 <div>
-                                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">
+                                    <label htmlFor="comparativo-audit-a" className="text-[11px] font-black uppercase tracking-wider text-slate-300 block mb-1">
                                         Revisión Base (A - Referencia)
                                     </label>
                                     <select
+                                        id="comparativo-audit-a"
                                         value={auditA}
                                         onChange={(e) => setAuditA(e.target.value)}
                                         disabled={loading}
-                                        className="w-full bg-navy-950 border border-cyan-500/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500 transition-colors"
+                                        className="w-full bg-navy-900 border border-navy-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors"
                                     >
                                         <option value="">-- Seleccionar revisión base --</option>
                                         {history.map((h) => (
@@ -192,21 +232,22 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
                                     </select>
                                 </div>
 
-                                <div className="flex justify-center py-1">
-                                    <div className="w-8 h-8 rounded-full border border-cyan-500/10 bg-navy-950 flex items-center justify-center text-cyan-400">
+                                <div className="flex justify-center py-1" aria-hidden="true">
+                                    <div className="w-8 h-8 rounded-full border border-navy-800 bg-navy-900 flex items-center justify-center text-cyan-700 dark:text-cyan-400">
                                         <ArrowRight size={14} className="rotate-90" />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">
+                                    <label htmlFor="comparativo-audit-b" className="text-[11px] font-black uppercase tracking-wider text-slate-300 block mb-1">
                                         Revisión Actual (B - Comparar)
                                     </label>
                                     <select
+                                        id="comparativo-audit-b"
                                         value={auditB}
                                         onChange={(e) => setAuditB(e.target.value)}
                                         disabled={loading}
-                                        className="w-full bg-navy-950 border border-cyan-500/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500 transition-colors"
+                                        className="w-full bg-navy-900 border border-navy-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors"
                                     >
                                         <option value="">-- Seleccionar revisión actual --</option>
                                         {history.map((h) => (
@@ -221,16 +262,16 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
                             <button
                                 type="submit"
                                 disabled={loading || !auditA || !auditB}
-                                className="w-full bg-cyan-500 hover:bg-cyan-600 disabled:bg-navy-950 disabled:border-cyan-500/10 text-slate-950 disabled:text-slate-500 border border-cyan-400/20 px-4 py-3 rounded-xl text-xs font-black transition-all active:scale-[0.98] shadow-md flex items-center justify-center gap-2"
+                                className="audit-btn-primary w-full bg-cyan-700 hover:bg-cyan-800 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] border border-cyan-800/30 disabled:opacity-40 px-4 py-3 rounded-xl text-xs font-black transition-all active:scale-[0.98] shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                             >
                                 {loading ? (
                                     <>
-                                        <Loader2 size={14} className="animate-spin" />
+                                        <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                                         <span>Generando comparación...</span>
                                     </>
                                 ) : (
                                     <>
-                                        <Download size={14} />
+                                        <Download size={14} aria-hidden="true" />
                                         <span>Generar Reporte Comparativo</span>
                                     </>
                                 )}
@@ -245,29 +286,33 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
                             <div className="space-y-3">
                                 {/* Archivo A */}
                                 <div>
-                                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">
+                                    <label htmlFor="comparativo-file-a" className="text-[11px] font-black uppercase tracking-wider text-slate-300 block mb-1">
                                         Planilla Base (A - Referencia)
                                     </label>
-                                    <div className="flex items-center gap-2 bg-navy-950 border border-cyan-500/10 rounded-xl px-3 py-2">
-                                        <Upload size={14} className="text-cyan-400 shrink-0" />
+                                    <div className="flex items-center gap-2 bg-navy-900 border border-navy-800 rounded-xl px-3 py-2">
+                                        <Upload size={14} className="text-cyan-700 dark:text-cyan-400 shrink-0" aria-hidden="true" />
                                         <input
+                                            id="comparativo-file-a"
                                             type="file"
                                             accept=".xlsx"
                                             onChange={(e) => {
                                                 const f = e.target.files?.[0] || null;
-                                                if (f && !f.name.toLowerCase().endsWith('.xlsx')) {
+                                                if (!f) { setFileA(null); return; }
+                                                const err = validateExcelFile(f, ['.xlsx']);
+                                                if (err) {
                                                     setFileA(null);
-                                                    setError('Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+).');
+                                                    setError(err);
                                                     return;
                                                 }
+                                                setError('');
                                                 setFileA(f);
                                             }}
                                             disabled={loading}
-                                            className="text-xs text-slate-200 focus:outline-none file:hidden w-full cursor-pointer"
+                                            className="text-xs text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded file:hidden w-full cursor-pointer"
                                         />
                                     </div>
                                     {fileA && (
-                                        <span className="text-[10px] text-cyan-400 font-bold mt-1 block">
+                                        <span className="text-[11px] text-cyan-700 dark:text-cyan-400 font-bold mt-1 block break-all">
                                             {fileA.name} ({Math.round(fileA.size / 1024)} KB)
                                         </span>
                                     )}
@@ -275,37 +320,41 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
 
                                 {/* Archivo B */}
                                 <div>
-                                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">
+                                    <label htmlFor="comparativo-file-b" className="text-[11px] font-black uppercase tracking-wider text-slate-300 block mb-1">
                                         Planilla Actual (B - Comparar)
                                     </label>
-                                    <div className="flex items-center gap-2 bg-navy-950 border border-cyan-500/10 rounded-xl px-3 py-2">
-                                        <Upload size={14} className="text-cyan-400 shrink-0" />
+                                    <div className="flex items-center gap-2 bg-navy-900 border border-navy-800 rounded-xl px-3 py-2">
+                                        <Upload size={14} className="text-cyan-700 dark:text-cyan-400 shrink-0" aria-hidden="true" />
                                         <input
+                                            id="comparativo-file-b"
                                             type="file"
                                             accept=".xlsx"
                                             onChange={(e) => {
                                                 const f = e.target.files?.[0] || null;
-                                                if (f && !f.name.toLowerCase().endsWith('.xlsx')) {
+                                                if (!f) { setFileB(null); return; }
+                                                const err = validateExcelFile(f, ['.xlsx']);
+                                                if (err) {
                                                     setFileB(null);
-                                                    setError('Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+).');
+                                                    setError(err);
                                                     return;
                                                 }
+                                                setError('');
                                                 setFileB(f);
                                             }}
                                             disabled={loading}
-                                            className="text-xs text-slate-200 focus:outline-none file:hidden w-full cursor-pointer"
+                                            className="text-xs text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded file:hidden w-full cursor-pointer"
                                         />
                                     </div>
                                     {fileB && (
-                                        <span className="text-[10px] text-cyan-400 font-bold mt-1 block">
+                                        <span className="text-[11px] text-cyan-700 dark:text-cyan-400 font-bold mt-1 block break-all">
                                             {fileB.name} ({Math.round(fileB.size / 1024)} KB)
                                         </span>
                                     )}
                                 </div>
                             </div>
 
-                            <div className="p-3 bg-cyan-950/20 border border-cyan-500/10 rounded-xl text-[10px] leading-relaxed text-cyan-400/80 font-bold flex gap-2">
-                                <AlertTriangle size={14} className="shrink-0 mt-0.5 text-cyan-400" />
+                            <div className="p-3 bg-cyan-500/15 border border-cyan-500/35 rounded-xl text-[11px] leading-relaxed text-cyan-900 dark:text-cyan-200 font-semibold flex gap-2">
+                                <AlertTriangle size={14} className="shrink-0 mt-0.5 text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
                                 <span>
                                     <strong>Nota de Rendimiento:</strong> Auditar dos planillas completas consecutivamente en el servidor y consolidar la diferencia puede demorar de 10 a 30 segundos. Por favor, no cierre esta ventana durante el proceso.
                                 </span>
@@ -314,16 +363,16 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
                             <button
                                 type="submit"
                                 disabled={loading || !fileA || !fileB}
-                                className="w-full bg-cyan-500 hover:bg-cyan-600 disabled:bg-[#0d1527] disabled:border-cyan-500/10 text-slate-950 disabled:text-slate-500 border border-cyan-400/20 px-4 py-3 rounded-xl text-xs font-black transition-all active:scale-[0.98] shadow-md flex items-center justify-center gap-2"
+                                className="audit-btn-primary w-full bg-cyan-700 hover:bg-cyan-800 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] border border-cyan-800/30 disabled:opacity-40 px-4 py-3 rounded-xl text-xs font-black transition-all active:scale-[0.98] shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                             >
                                 {loading ? (
                                     <>
-                                        <Loader2 size={14} className="animate-spin" />
+                                        <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                                         <span>Procesando y Comparando...</span>
                                     </>
                                 ) : (
                                     <>
-                                        <Download size={14} />
+                                        <Download size={14} aria-hidden="true" />
                                         <span>Subir y Comparar Planillas</span>
                                     </>
                                 )}
