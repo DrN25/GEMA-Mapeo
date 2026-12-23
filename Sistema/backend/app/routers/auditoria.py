@@ -179,7 +179,7 @@ def _release_lock(audit_id: str = None) -> None:
             pass
 
 
-def run_bulk_pipeline_with_id(file_path: str, audit_id: str, original_filename: str = None, proyecto: str = "ferrobamba"):
+def run_bulk_pipeline_with_id(file_path: str, audit_id: str, original_filename: str = None, proyecto: str = "ferrobamba", column_config: dict = None):
     """Despacha el pipeline completo (pasos 1..5) al proceso hijo aislado y libera el lock al finalizar."""
     from app.core.audit_executor import submit_heavy_sync, worker_run_bulk_pipeline
 
@@ -191,6 +191,7 @@ def run_bulk_pipeline_with_id(file_path: str, audit_id: str, original_filename: 
             original_filename,
             proyecto,
             uploads_dir,
+            column_config,
         )
     except Exception as e:
         print(f"[-] [AUDITORÍA {audit_id}] Error en ejecutor aislado: {e}")
@@ -249,8 +250,17 @@ def cancelar_auditoria(audit_id: str = None):
 async def importar_excel_bulk(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
-    proyecto: str = Form("ferrobamba")
+    proyecto: str = Form("ferrobamba"),
+    config_json: str = Form(None),
 ):
+    column_config = None
+    if config_json:
+        try:
+            parsed_cfg = json.loads(config_json)
+            if isinstance(parsed_cfg, dict):
+                column_config = parsed_cfg
+        except Exception:
+            column_config = None
     safe_name = os.path.basename(file.filename or "")
     if not safe_name.lower().endswith(".xlsx"):
         raise HTTPException(status_code=400, detail="Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+).")
@@ -300,7 +310,7 @@ async def importar_excel_bulk(
                 detail=f"No se pudo leer el archivo Excel. Verifique que no esté corrupto o posea un formato inválido. Detalle: {str(e)}"
             )
 
-        background_tasks.add_task(run_bulk_pipeline_with_id, file_path, audit_id, safe_name, proyecto)
+        background_tasks.add_task(run_bulk_pipeline_with_id, file_path, audit_id, safe_name, proyecto, column_config)
         return {"status": "procesando", "audit_id": audit_id, "filename": safe_name, "proyecto": proyecto}
     except BaseException:
         _release_lock(audit_id)

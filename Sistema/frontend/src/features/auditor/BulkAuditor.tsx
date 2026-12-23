@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { getAuthHeaders, confirmConnection, isConnectionFailureStatus } from '../../utils/apiClient';
-import {
-    FileSpreadsheet, Database, ShieldCheck, Download,
-    Loader2, RefreshCw, Trash2, X, BookOpen
-} from 'lucide-react';
+import { Database, ShieldCheck, Loader2 } from 'lucide-react';
+import { AuditActiveBar } from './ui/AuditActiveBar';
+import { AuditProgressCard } from './ui/AuditProgressCard';
+import { AuditButton, AuditEmptyState, AuditStatusBanner } from './ui/AuditPrimitives';
 import BulkImportWizard from './BulkImportWizard';
 import AuditErrorCard, { type AuditErrorKind } from './components/AuditErrorCard';
 import { uploadFormDataWithProgress, validateExcelFile } from './auditUpload';
@@ -407,6 +407,7 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
             return;
         }
         setIsWizardOpen(false);
+        setSelectedYears(Array.isArray(payload.campaigns) ? payload.campaigns : []);
         setStatus('uploading');
         setUploadProgress(0);
         setErrorKind(null);
@@ -416,6 +417,9 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
         formData.append('file', payload.file);
         if (payload.proyecto) {
             formData.append('proyecto', payload.proyecto);
+        }
+        if (payload.config) {
+            formData.append('config_json', JSON.stringify(payload.config));
         }
 
         const cleanBase = apiBase ? apiBase.replace(/\/+$/, '') : '';
@@ -581,8 +585,7 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
         : 'Todas las campañas registradas';
 
     return (
-        <div className="space-y-6 text-left animate-fade-in text-slate-200 p-4">
-
+        <div className="space-y-5 text-left animate-fade-in p-4 sm:p-6">
             <BulkImportWizard
                 isOpen={isWizardOpen}
                 onClose={() => setIsWizardOpen(false)}
@@ -607,86 +610,49 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
             )}
 
             {showProgressToast && (
-                <div role="status" className="bg-emerald-500/15 border border-emerald-500/35 rounded-xl p-3.5 flex items-center justify-between text-xs text-emerald-900 dark:text-emerald-200 font-semibold animate-fade-in">
-                    <div className="flex items-center gap-2">
-                        <ShieldCheck size={16} className="text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                        <span>{showProgressToast}</span>
-                    </div>
-                    <button type="button" aria-label="Cerrar notificación" onClick={() => setShowProgressToast('')} className="text-slate-400 hover:text-slate-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded p-0.5">
-                        <X size={14} aria-hidden="true" />
-                    </button>
-                </div>
+                <AuditStatusBanner
+                    tone={showProgressToast.toLowerCase().includes('error') ? 'danger' : 'success'}
+                    icon={<ShieldCheck size={16} aria-hidden="true" />}
+                    message={showProgressToast}
+                    onDismiss={() => setShowProgressToast('')}
+                />
             )}
 
             {processingAuditId && (status === 'loaded' || status === 'idle') && (
-                <div role="status" className="bg-cyan-500/15 border border-cyan-500/35 rounded-xl p-3.5 flex flex-wrap gap-2 items-center justify-between text-xs text-cyan-900 dark:text-cyan-200 font-semibold shadow-sm animate-fade-in">
-                    <div className="flex items-center gap-2">
-                        <Loader2 size={14} className="animate-spin text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
-                        <span>Generando otra revisión en segundo plano{processingFileName ? `: ${processingFileName}` : ''}...</span>
-                    </div>
-                    <div className="flex gap-2">
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setSelectedAuditId(processingAuditId);
-                                setStatus('processing');
-                            }}
-                            className="audit-btn-primary bg-cyan-700 hover:bg-cyan-800 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] px-2.5 py-1 rounded text-xs font-bold transition-colors cursor-pointer shadow-sm"
-                        >
-                            Ver Progreso
-                        </button>
-                        <button
-                            type="button"
-                            onClick={handleCancelProcessing}
-                            className="bg-rose-500/15 hover:bg-rose-600 border border-rose-500/40 text-rose-800 dark:text-rose-200 hover:text-white px-2.5 py-1 rounded text-xs font-bold transition-colors cursor-pointer"
-                        >
-                            Cancelar
-                        </button>
-                    </div>
-                </div>
+                <AuditStatusBanner
+                    tone="info"
+                    icon={<Loader2 size={14} className="animate-spin shrink-0" aria-hidden="true" />}
+                    message={`Procesando otra revisión en segundo plano${processingFileName ? `: ${processingFileName}` : ''}...`}
+                    actions={
+                        <>
+                            <AuditButton
+                                variant="primary"
+                                size="sm"
+                                onClick={() => {
+                                    setSelectedAuditId(processingAuditId);
+                                    setStatus('processing');
+                                }}
+                            >
+                                Ver progreso
+                            </AuditButton>
+                            <AuditButton variant="danger" size="sm" onClick={handleCancelProcessing}>
+                                Cancelar
+                            </AuditButton>
+                        </>
+                    }
+                />
             )}
 
             {status !== 'loaded' && !selectedAuditId && status !== 'uploading' && status !== 'processing' && status !== 'error' && (
-                <div className="glass-panel rounded-2xl border border-cyan-600/25 dark:border-cyan-500/20 p-6 sm:p-10 space-y-6 max-w-xl mx-auto shadow-lg mt-6 sm:mt-10">
-                    <div className="text-center space-y-3">
-                        <div className="p-3 bg-cyan-500/15 border border-cyan-600/30 text-cyan-800 dark:text-cyan-300 rounded-full w-14 h-14 flex items-center justify-center mx-auto">
-                            <Database size={24} aria-hidden="true" />
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-100">Nueva Revisión Geomecánica</h3>
-                            <p className="text-xs sm:text-sm text-slate-400 max-w-sm mx-auto mt-2 leading-relaxed">
-                                Sube una planilla de mapeo de celdas para realizar validaciones cruzadas RMR y control de calidad estructural.
-                            </p>
-                        </div>
-                    </div>
-
-                    <button
-                        type="button"
-                        onClick={() => setIsWizardOpen(true)}
-                        className="w-full border-2 border-dashed border-cyan-600/40 hover:border-cyan-600 bg-cyan-500/5 hover:bg-cyan-500/10 rounded-2xl p-6 sm:p-8 text-center transition-colors cursor-pointer group flex flex-col items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                    >
-                        <FileSpreadsheet size={34} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
-                        <div>
-                            <span className="text-sm font-extrabold text-slate-100 block">
-                                Iniciar Asistente de Carga
-                            </span>
-                            <span className="text-xs text-slate-400 block mt-1">
-                                Carga un libro Excel (.xlsx) de celdas de mapeo o BD consolidada.
-                            </span>
-                        </div>
-                    </button>
-                    {onNavigateToRules && (
-                        <div className="text-center pt-2">
-                            <button
-                                onClick={onNavigateToRules}
-                                className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 font-bold transition-all hover:underline cursor-pointer"
-                            >
-                                <BookOpen size={13} />
-                                <span>Ver Diccionario de Reglas y Criterios QA/QC &rarr;</span>
-                            </button>
-                        </div>
-                    )}
-                </div>
+                <AuditEmptyState
+                    icon={<Database size={24} aria-hidden="true" />}
+                    title="Revisión de ventanas"
+                    description="Carga una planilla Excel de mapeo para validar consistencia RMR y estructural."
+                    actionLabel="Importar Excel"
+                    actionHint="Libro Excel (.xlsx) de celdas o base consolidada."
+                    onAction={() => setIsWizardOpen(true)}
+                    onOpenRules={onNavigateToRules}
+                />
             )}
 
             {status === 'error' && (
@@ -699,141 +665,33 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
             )}
 
             {(status === 'uploading' || status === 'processing') && (
-                <div className="glass-panel rounded-2xl border border-cyan-600/25 dark:border-cyan-500/20 text-center space-y-5 max-w-lg mx-auto p-6 sm:p-10 shadow-xl mt-6 sm:mt-10 animate-fade-in">
-                    <div className="relative w-16 h-16 mx-auto">
-                        <div className="absolute inset-0 border-4 border-cyan-500/20 rounded-full"></div>
-                        <div className="absolute inset-0 border-4 border-t-cyan-400 border-r-cyan-400 rounded-full animate-spin"></div>
-                    </div>
-                    <div className="space-y-2">
-                        <p className="text-xs font-black uppercase tracking-widest text-cyan-400 flex items-center justify-center gap-1.5">
-                            <RefreshCw size={14} className="animate-spin" />
-                            <span>
-                                {status === 'uploading'
-                                    ? `Subiendo archivo... ${uploadProgress}%`
-                                    : (processingFileName ? `Procesando: ${processingFileName}` : 'Procesando Reglas de Consistencia')}
-                            </span>
-                        </p>
-                        {status === 'uploading' && (
-                            <div className="w-full h-2 bg-navy-850 rounded-full overflow-hidden border border-navy-800">
-                                <div
-                                    className="h-full bg-cyan-500 transition-all duration-200"
-                                    style={{ width: `${uploadProgress}%` }}
-                                />
-                            </div>
-                        )}
-                        <p className="text-xs text-slate-400 leading-relaxed font-semibold">
-                            Calculando RQD polinómico, espaciamiento R76/R89, saturando variables de rugosidad, forma y JRC, y cruzando correlaciones litológicas.
-                        </p>
-                    </div>
-                    <div className="pt-2">
-                        <button
-                            type="button"
-                            onClick={handleCancelProcessing}
-                            className="w-full flex items-center justify-center gap-2 bg-rose-500/15 hover:bg-rose-600 border border-rose-500/40 text-rose-800 dark:text-rose-200 hover:text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-                        >
-                            <Trash2 size={14} />
-                            <span>Cancelar Proceso</span>
-                        </button>
-                    </div>
-                </div>
+                <AuditProgressCard
+                    phase={status}
+                    uploadProgress={uploadProgress}
+                    fileName={processingFileName || undefined}
+                    excelReady={excelReady}
+                    validationLabel="Validando reglas RMR, geometría y litología"
+                    onCancel={handleCancelProcessing}
+                    cancelLabel="Cancelar proceso"
+                />
             )}
 
             {(status === 'loaded' || selectedAuditId) && kpis && status !== 'uploading' && status !== 'processing' && status !== 'error' && (
-                <div className="space-y-6 animate-fade-in">
-
-                    <div className="glass-panel flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 border border-navy-800 rounded-xl gap-4">
-                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto min-w-0">
-                            <div className="flex items-center gap-3 min-w-0">
-                                <div className="p-2 bg-cyan-500/15 border border-cyan-600/30 text-cyan-800 dark:text-cyan-300 rounded-lg shrink-0">
-                                    <ShieldCheck size={18} aria-hidden="true" />
-                                </div>
-                                <div className="min-w-0">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <h1 className="text-xs font-extrabold uppercase tracking-wider text-slate-100">Revisión Geotécnica de Integridad</h1>
-                                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-600/30 text-cyan-800 dark:text-cyan-300 font-bold uppercase">
-                                            {kpis?.proyecto?.toUpperCase() || 'FERROBAMBA'}
-                                        </span>
-                                    </div>
-                                    <p className="text-xs text-slate-400 mt-0.5 truncate">
-                                        Planilla Activa: <span className="font-bold text-slate-100">{kpis?.nombre_archivo || 'Por Defecto'}</span>
-                                    </p>
-                                </div>
-                            </div>
-
-                            {kpis.distribucion_campania && kpis.distribucion_campania.length > 0 && (
-                                <div className="flex flex-wrap items-center gap-1.5 bg-navy-900 border border-navy-800 rounded-xl p-1">
-                                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider px-2">Campañas:</span>
-                                    <button
-                                        type="button"
-                                        onClick={() => setSelectedYears([])}
-                                        aria-pressed={selectedYears.length === 0}
-                                        className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${selectedYears.length === 0 ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] shadow-sm' : 'text-slate-300 hover:bg-navy-850'}`}
-                                    >
-                                        Todas
-                                    </button>
-                                    {uniqueYears.map(yr => {
-                                        const isSelected = selectedYears.includes(yr);
-                                        return (
-                                            <button
-                                                type="button"
-                                                key={yr}
-                                                aria-pressed={isSelected}
-                                                onClick={() => {
-                                                    setSelectedYears(prev => prev.includes(yr) ? prev.filter(y => y !== yr) : [...prev, yr]);
-                                                }}
-                                                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${isSelected ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] shadow-sm' : 'text-slate-300 hover:bg-navy-850'}`}
-                                            >
-                                                {yr}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
-
-                        <div className="flex flex-wrap gap-2 w-full sm:w-auto shrink-0 justify-end items-center">
-                            <button
-                                type="button"
-                                onClick={handleCloseView}
-                                className="flex items-center gap-1.5 bg-navy-850 hover:bg-navy-800 border border-navy-800 text-slate-100 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                            >
-                                <Trash2 size={14} className="text-rose-700 dark:text-rose-400" aria-hidden="true" />
-                                <span>Cerrar</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                onClick={() => setIsWizardOpen(true)}
-                                className="flex items-center gap-1.5 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-600/35 text-cyan-800 dark:text-cyan-300 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                                title="Procesar otro archivo Excel"
-                            >
-                                <FileSpreadsheet size={14} aria-hidden="true" />
-                                <span>Procesar otro Excel</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                disabled={!excelReady || isExporting}
-                                onClick={handleExportExcel}
-                                className={`flex items-center gap-1.5 border px-4 py-2 rounded-lg text-xs font-bold transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${excelReady && !isExporting
-                                    ? 'audit-btn-primary bg-cyan-700 hover:bg-cyan-800 border-cyan-800/40 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] cursor-pointer'
-                                    : 'bg-navy-850 border-navy-800 text-slate-400 cursor-not-allowed opacity-70'
-                                    }`}
-                            >
-                                {(!excelReady || isExporting) ? (
-                                    <>
-                                        <Loader2 size={14} className="animate-spin text-cyan-400" />
-                                        <span>{isExporting ? 'Descargando...' : 'Cargando...'}</span>
-                                    </>
-                                ) : (
-                                    <>
-                                        <Download size={14} />
-                                        <span>Reporte Excel</span>
-                                    </>
-                                )}
-                            </button>
-                        </div>
-                    </div>
+                <div className="space-y-5 animate-fade-in">
+                    <AuditActiveBar
+                        icon={<ShieldCheck size={18} aria-hidden="true" />}
+                        title="Revisión de ventanas"
+                        fileName={kpis?.nombre_archivo || 'Por defecto'}
+                        badge={(kpis?.proyecto || 'FERROBAMBA').toUpperCase()}
+                        years={uniqueYears}
+                        selectedYears={selectedYears}
+                        onYearsChange={setSelectedYears}
+                        onClose={handleCloseView}
+                        onNewAudit={() => setIsWizardOpen(true)}
+                        onExportExcel={handleExportExcel}
+                        excelReady={excelReady}
+                        isExporting={isExporting}
+                    />
 
                     <KpiMetrics
                         kpis={kpis}
@@ -884,10 +742,8 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
                             />
                         </>
                     )}
-
                 </div>
             )}
-
         </div>
     );
 }

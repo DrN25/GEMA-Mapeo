@@ -1,5 +1,5 @@
-import React from 'react';
-import { BarChart3, Eye, EyeOff } from 'lucide-react';
+import { AuditDeviationsPanel } from '../ui/AuditDeviationsPanel';
+import { SeverityBadge } from '../ui/AuditPrimitives';
 
 interface PltConsolidatedDeviationsProps {
     kpis: any;
@@ -18,8 +18,8 @@ export default function PltConsolidatedDeviations({
 }: PltConsolidatedDeviationsProps) {
     if (!kpis) return null;
 
-    const alertas = kpis.error_types_detailed?.alertas || [];
-    const advertencias = kpis.error_types_detailed?.advertencias || [];
+    const alertas = (kpis.error_types_detailed?.alertas || []).map((a: any) => ({ ...a, _sev: 'ALERTA' as const }));
+    const advertencias = (kpis.error_types_detailed?.advertencias || []).map((a: any) => ({ ...a, _sev: 'ADVERTENCIA' as const }));
     const allItems = [...alertas, ...advertencias];
 
     if (allItems.length === 0) return null;
@@ -28,97 +28,78 @@ export default function PltConsolidatedDeviations({
     const displayedItems = isConsolidatedExpanded ? allItems : allItems.slice(0, 5);
 
     return (
-        <div className="rounded-xl border border-cyan-500/10 bg-navy-900/50 p-6 space-y-6 shadow-xl relative overflow-hidden">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div className="flex items-center gap-2">
-                    <BarChart3 size={16} className="text-cyan-400 shrink-0" />
-                    <div>
-                        <h3 className="text-xs font-black uppercase tracking-widest text-slate-100">
-                            Consolidado de Desviaciones e Inconsistencias PLT
-                        </h3>
-                        <p className="text-xs text-slate-400 mt-0.5 font-semibold">
-                            Estatus de control de calidad por tipo de regla evaluada y campaña.
-                        </p>
-                    </div>
-                </div>
-
-                {allItems.length > 5 && (
+        <AuditDeviationsPanel
+            title="Reglas con más desviaciones"
+            subtitle="Selecciona una regla para filtrar el detalle de incidencias."
+            toggleActive={allItems.length > 5 ? isConsolidatedExpanded : undefined}
+            toggleLabel={
+                allItems.length > 5
+                    ? isConsolidatedExpanded
+                        ? 'Ver Top 5'
+                        : `Ver todas (${allItems.length})`
+                    : undefined
+            }
+            onToggle={
+                allItems.length > 5
+                    ? () => {
+                          setIsConsolidatedExpanded(!isConsolidatedExpanded);
+                          if (isConsolidatedExpanded) setSelectedObservation(null);
+                      }
+                    : undefined
+            }
+            actions={
+                selectedObservation ? (
                     <button
                         type="button"
-                        aria-expanded={isConsolidatedExpanded}
-                        onClick={() => {
-                            setIsConsolidatedExpanded(!isConsolidatedExpanded);
-                            if (isConsolidatedExpanded) setSelectedObservation(null);
-                        }}
-                        className="audit-btn-primary flex items-center gap-1.5 bg-cyan-700 hover:bg-cyan-800 border border-cyan-800/40 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] px-4 py-2 rounded-lg text-xs font-black transition-all shadow-md active:scale-95 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                        onClick={() => setSelectedObservation(null)}
+                        className="text-xs font-bold text-cyan-800 dark:text-cyan-300 hover:underline cursor-pointer rounded px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                     >
-                        {isConsolidatedExpanded ? (
-                            <>
-                                <EyeOff size={14} />
-                                <span>Ver Top 5 Críticos</span>
-                            </>
-                        ) : (
-                            <>
-                                <Eye size={14} />
-                                <span>Ver Todas las Reglas ({allItems.length})</span>
-                            </>
-                        )}
+                        Quitar filtro
                     </button>
-                )}
-            </div>
-
-            {/* Listado de Barras de Incidencias */}
-            <div className="space-y-3">
-                {(() => {
-                    const alertSet = new Set((alertas || []).map((a: any) => a.mensaje));
-                    return displayedItems.map((item, idx) => {
+                ) : undefined
+            }
+        >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {displayedItems.map((item) => {
                     const isSelected = selectedObservation === item.mensaje;
-                    const pctGlobal = ((item.cantidad || 0) / totalObs * 100).toFixed(1);
-                    const isAlert = alertSet.has(item.mensaje);
-
+                    const pctGlobal = (((item.cantidad || 0) / totalObs) * 100).toFixed(1);
+                    const isAlert = item._sev === 'ALERTA';
                     return (
                         <button
-                            key={item.mensaje}
+                            key={`${item._sev}-${item.mensaje}`}
                             type="button"
                             aria-pressed={isSelected}
                             onClick={() => setSelectedObservation(isSelected ? null : item.mensaje)}
-                            className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                            className={`w-full text-left p-3.5 rounded-xl border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                                 isSelected
-                                    ? 'bg-cyan-500/10 border-cyan-500 shadow-md ring-1 ring-cyan-500/30'
-                                    : 'bg-navy-900/60 border-navy-800 hover:bg-navy-850 hover:border-cyan-500/40'
+                                    ? 'bg-cyan-500/15 border-cyan-600/60 dark:border-cyan-500/60 ring-1 ring-cyan-500/30'
+                                    : 'bg-navy-900/70 border-navy-800 hover:border-cyan-500/50 hover:bg-navy-900'
                             }`}
                         >
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                                <div className="flex flex-wrap items-center gap-2 min-w-0">
-                                    <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase border shrink-0 ${
-                                        isAlert ? 'bg-red-500/15 text-red-400 border-red-500/30' : 'bg-orange-500/15 text-orange-400 border-orange-500/30'
-                                    }`}>
-                                        {isAlert ? 'ALERTA' : 'ADVERTENCIA'}
-                                    </span>
-                                    <span className="font-bold text-slate-200 break-words">{item.mensaje}</span>
+                            <div className="flex items-start justify-between gap-2 text-xs">
+                                <div className="space-y-1.5 min-w-0 flex-1">
+                                    <SeverityBadge severity={item._sev} />
+                                    <p className="font-semibold text-slate-100 leading-snug break-words">{item.mensaje}</p>
                                 </div>
-                                <div className="flex items-center gap-3 font-mono shrink-0">
-                                    <span className="text-slate-400 font-bold">{item.cantidad} casos</span>
-                                    <span className={`font-black ${isAlert ? 'text-red-400' : 'text-orange-400'}`}>
+                                <div className="text-right font-mono shrink-0">
+                                    <div className="font-bold text-slate-100">{(item.cantidad || 0).toLocaleString()}</div>
+                                    <div className={isAlert ? 'text-rose-700 dark:text-rose-300 font-bold' : 'text-amber-800 dark:text-amber-300 font-bold'}>
                                         {pctGlobal}%
-                                    </span>
+                                    </div>
                                 </div>
                             </div>
-
-                            {/* Barra de Progreso */}
                             <div className="w-full bg-navy-950 rounded-full h-1.5 mt-2.5 overflow-hidden border border-navy-800">
                                 <div
-                                    className={`h-full rounded-full transition-all duration-500 ${
-                                        isAlert ? 'bg-gradient-to-r from-red-600 to-rose-400' : 'bg-gradient-to-r from-amber-600 to-orange-400'
+                                    className={`h-full rounded-full transition-all duration-300 ${
+                                        isAlert ? 'bg-rose-500' : 'bg-amber-500'
                                     }`}
-                                    style={{ width: `${Math.min(100, Math.max(2, parseFloat(pctGlobal)))}%` }}
+                                    style={{ width: `${Math.min(100, Math.max(4, parseFloat(pctGlobal)))}%` }}
                                 />
                             </div>
                         </button>
                     );
-                });
-                })()}
+                })}
             </div>
-        </div>
+        </AuditDeviationsPanel>
     );
 }

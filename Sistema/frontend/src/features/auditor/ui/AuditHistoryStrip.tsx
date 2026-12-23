@@ -13,7 +13,7 @@ interface AuditHistoryStripProps {
     emptyText?: string;
 }
 
-/** Tira de historial unificada para DDH, PLT Regulares, Ventanas y PLT Irregulares. */
+/** Tira de historial unificada (Mapeo y Logueo): muestra alertas y salud % cuando existen. */
 export function AuditHistoryStrip({
     title = 'Historial de Revisiones',
     items,
@@ -27,7 +27,7 @@ export function AuditHistoryStrip({
         <AuditCard className="p-3.5 sm:p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                    <History size={15} className="text-cyan-700 dark:text-cyan-400 shrink-0" aria-hidden="true" />
+                    <History size={15} className="audit-accent-text shrink-0" aria-hidden="true" />
                     <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-200 truncate">
                         {title}
                     </h3>
@@ -41,7 +41,7 @@ export function AuditHistoryStrip({
                         <button
                             type="button"
                             onClick={onClearAll}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-700 hover:bg-rose-500/10 border border-rose-500/30 dark:text-rose-300 dark:hover:bg-rose-500/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-700 hover:bg-rose-500/10 border border-rose-500/35 dark:text-rose-300 dark:hover:bg-rose-500/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                         >
                             <Trash2 size={13} aria-hidden="true" />
                             <span>Limpiar historial</span>
@@ -51,7 +51,7 @@ export function AuditHistoryStrip({
             </div>
 
             {items.length === 0 ? (
-                <p className="text-xs text-slate-400 py-2">
+                <p className="text-xs text-slate-400 py-1.5">
                     {emptyText}
                 </p>
             ) : (
@@ -64,15 +64,15 @@ export function AuditHistoryStrip({
                                 type="button"
                                 onClick={() => onSelect(item.audit_id)}
                                 aria-pressed={isActive}
-                                className={`shrink-0 w-60 sm:w-64 text-left rounded-xl p-3 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                                className={`shrink-0 w-60 sm:w-64 text-left rounded-xl p-3 border transition-all cursor-pointer audit-accent-ring ${
                                     isActive
-                                        ? 'bg-cyan-500/15 border-cyan-500/60 ring-1 ring-cyan-500/30'
-                                        : 'bg-navy-900/70 border-navy-800 hover:border-cyan-500/50 hover:bg-navy-900'
+                                        ? 'audit-accent-chip shadow-sm'
+                                        : 'bg-navy-900/70 border-navy-800 hover:bg-navy-900'
                                 }`}
                             >
                                 <div className="flex items-start justify-between gap-2">
                                     <span
-                                        className="text-xs font-bold text-slate-100 truncate"
+                                        className={`text-xs font-bold truncate ${isActive ? 'audit-accent-text-strong' : 'text-slate-100'}`}
                                         title={item.archivo}
                                     >
                                         {item.archivo}
@@ -93,17 +93,20 @@ export function AuditHistoryStrip({
                                             ? `${item.totalRegistros.toLocaleString()} filas`
                                             : '—'}
                                     </span>
-                                    {typeof item.totalAlertas === 'number' ? (
-                                        <span className="inline-flex items-center gap-1 text-rose-700 dark:text-rose-300">
-                                            <AlertOctagon size={12} aria-hidden="true" />
-                                            {item.totalAlertas.toLocaleString()}
-                                        </span>
-                                    ) : typeof item.saludPct === 'number' ? (
-                                        <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
-                                            <CheckCircle2 size={12} aria-hidden="true" />
-                                            {item.saludPct.toFixed(1)}%
-                                        </span>
-                                    ) : null}
+                                    <div className="flex items-center gap-2 shrink-0">
+                                        {typeof item.saludPct === 'number' && (
+                                            <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
+                                                <CheckCircle2 size={12} aria-hidden="true" />
+                                                {item.saludPct.toFixed(1)}%
+                                            </span>
+                                        )}
+                                        {typeof item.totalAlertas === 'number' && (
+                                            <span className="inline-flex items-center gap-1 text-rose-700 dark:text-rose-300">
+                                                <AlertOctagon size={12} aria-hidden="true" />
+                                                {item.totalAlertas.toLocaleString()}
+                                            </span>
+                                        )}
+                                    </div>
                                 </div>
                             </button>
                         );

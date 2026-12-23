@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react';
-import { FileSpreadsheet, UploadCloud, X } from 'lucide-react';
+import { CheckCircle2, FileSpreadsheet, Trash2, UploadCloud } from 'lucide-react';
 
 interface AuditDropzoneProps {
     label: string;
@@ -10,21 +10,31 @@ interface AuditDropzoneProps {
     required?: boolean;
     error?: string | null;
     disabled?: boolean;
+    size?: 'md' | 'lg';
+    icon?: React.ReactNode;
+    statusHint?: string;
 }
 
-/** Dropzone accesible con Drag & Drop REAL, teclado y vista previa de archivo. */
+/**
+ * Zona de carga destacada, cuadrada y centrada (con Drag & Drop real y teclado).
+ * Respeta la paleta temática del módulo (violeta en Mapeo, cyan en Logueo).
+ */
 export function AuditDropzone({
     label,
-    helperText = 'Arrastra un archivo Excel o haz clic para seleccionarlo',
-    accept = '.xlsx,.xlsm',
+    helperText = 'Haz clic para explorar o arrastra tu archivo aquí',
+    accept = '.xlsx,.xlsm,.xls',
     file,
     onFileSelect,
     required = false,
     error,
     disabled = false,
+    size = 'lg',
+    icon,
+    statusHint,
 }: AuditDropzoneProps) {
     const inputId = useId();
     const [dragging, setDragging] = useState(false);
+    const isLarge = size === 'lg';
 
     const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault();
@@ -40,26 +50,16 @@ export function AuditDropzone({
         e.target.value = '';
     };
 
-    return (
-        <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-                <label htmlFor={inputId} className="text-xs font-bold text-slate-200">
-                    {label}
-                    {required && <span className="text-rose-600 dark:text-rose-400 ml-1">*</span>}
-                </label>
-                {file && !disabled && (
-                    <button
-                        type="button"
-                        onClick={() => onFileSelect(null)}
-                        aria-label={`Quitar ${file.name}`}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold text-rose-700 hover:bg-rose-500/10 dark:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-                    >
-                        <X size={12} aria-hidden="true" />
-                        <span>Quitar</span>
-                    </button>
-                )}
-            </div>
+    const stateClass = error
+        ? 'border-rose-500/60 bg-rose-500/10'
+        : dragging
+        ? 'audit-dropzone-drag'
+        : file
+        ? 'border-emerald-600/55 bg-emerald-500/10 dark:border-emerald-500/45 shadow-[0_0_20px_rgba(16,185,129,0.12)]'
+        : 'audit-dropzone-idle';
 
+    return (
+        <div className="space-y-1.5 flex flex-col">
             <div
                 onDragOver={(e) => {
                     e.preventDefault();
@@ -67,14 +67,8 @@ export function AuditDropzone({
                 }}
                 onDragLeave={() => setDragging(false)}
                 onDrop={handleDrop}
-                className={`relative rounded-xl border-2 border-dashed p-4 sm:p-5 transition-colors ${
-                    error
-                        ? 'border-rose-500/60 bg-rose-500/5'
-                        : dragging
-                        ? 'border-cyan-600 bg-cyan-500/10 dark:border-cyan-400'
-                        : file
-                        ? 'border-emerald-600/50 bg-emerald-500/10 dark:border-emerald-500/40'
-                        : 'border-navy-800 hover:border-cyan-500/60 bg-navy-900/60'
+                className={`relative flex-1 rounded-2xl border-2 border-dashed transition-all duration-200 ${stateClass} ${
+                    isLarge ? 'min-h-[172px]' : 'min-h-[146px]'
                 }`}
             >
                 <input
@@ -83,36 +77,86 @@ export function AuditDropzone({
                     accept={accept}
                     onChange={handleChange}
                     disabled={disabled}
+                    aria-label={label}
                     className="sr-only peer"
                 />
                 <label
                     htmlFor={inputId}
-                    className="flex flex-col sm:flex-row items-center gap-3 cursor-pointer peer-disabled:cursor-not-allowed peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-500 rounded-lg p-1"
+                    className={`w-full h-full flex flex-col items-center justify-center text-center cursor-pointer peer-disabled:cursor-not-allowed peer-disabled:opacity-60 rounded-2xl peer-focus-visible:ring-2 ${
+                        isLarge ? 'p-6 sm:p-7 gap-2.5' : 'p-5 gap-2'
+                    }`}
                 >
                     <div
-                        className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
+                        className={`flex items-center justify-center rounded-2xl transition-transform ${
+                            isLarge ? 'w-14 h-14' : 'w-12 h-12'
+                        } ${
                             file
-                                ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
-                                : 'bg-cyan-500/15 text-cyan-800 dark:text-cyan-300'
+                                ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40'
+                                : 'audit-accent-icon-box'
                         }`}
                     >
-                        {file ? <FileSpreadsheet size={20} aria-hidden="true" /> : <UploadCloud size={20} aria-hidden="true" />}
+                        {file ? (
+                            <FileSpreadsheet size={isLarge ? 28 : 24} aria-hidden="true" />
+                        ) : icon ? (
+                            icon
+                        ) : (
+                            <UploadCloud size={isLarge ? 28 : 24} aria-hidden="true" />
+                        )}
                     </div>
-                    <div className="min-w-0 flex-1 text-center sm:text-left">
-                        <p className="text-xs sm:text-sm font-bold text-slate-100 truncate">
-                            {file ? file.name : helperText}
-                        </p>
-                        <p className="text-xs text-slate-400 mt-0.5">
-                            {file
-                                ? `${(file.size / (1024 * 1024)).toFixed(2)} MB — Clic para reemplazar`
-                                : `Formatos admitidos: ${accept}`}
-                        </p>
+
+                    <div className="space-y-1 max-w-md px-1">
+                        <div className={`${isLarge ? 'text-sm' : 'text-xs'} font-extrabold text-slate-100 leading-snug`}>
+                            {label}
+                            {required && <span className="text-rose-600 dark:text-rose-400 ml-1">*</span>}
+                        </div>
+
+                        {file ? (
+                            <div className="space-y-1.5 pt-0.5">
+                                <p className="text-xs font-bold text-emerald-800 dark:text-emerald-300 break-all">
+                                    {file.name}
+                                </p>
+                                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 border border-emerald-500/35 text-emerald-900 dark:text-emerald-200">
+                                        <CheckCircle2 size={12} aria-hidden="true" />
+                                        {file.size >= 1024 * 1024
+                                            ? `${(file.size / (1024 * 1024)).toFixed(2)} MB`
+                                            : `${Math.max(1, Math.round(file.size / 1024))} KB`}
+                                    </span>
+                                    {statusHint && (
+                                        <span className="px-2 py-0.5 rounded-full text-xs font-bold audit-accent-chip">
+                                            {statusHint}
+                                        </span>
+                                    )}
+                                </div>
+                            </div>
+                        ) : (
+                            <>
+                                <p className="text-xs text-slate-400 leading-snug">{helperText}</p>
+                                <p className="text-xs font-mono text-slate-400/90 pt-0.5">{accept}</p>
+                            </>
+                        )}
                     </div>
                 </label>
+
+                {file && !disabled && (
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onFileSelect(null);
+                        }}
+                        aria-label={`Quitar ${file.name}`}
+                        className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-600 text-rose-800 hover:text-white border border-rose-500/35 dark:text-rose-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                    >
+                        <Trash2 size={12} aria-hidden="true" />
+                        <span>Quitar</span>
+                    </button>
+                )}
             </div>
 
             {error && (
-                <p role="alert" className="text-xs font-semibold text-rose-700 dark:text-rose-300">
+                <p role="alert" className="text-xs font-semibold text-rose-700 dark:text-rose-300 text-center">
                     {error}
                 </p>
             )}

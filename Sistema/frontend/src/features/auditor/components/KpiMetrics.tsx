@@ -1,5 +1,6 @@
-import { Map, Layers, Activity, AlertTriangle } from 'lucide-react';
+import { Map, Layers, Activity, AlertTriangle, Check } from 'lucide-react';
 import { KpiCard } from '../../../components/ui/KpiCard';
+import { AuditCard } from '../ui/AuditPrimitives';
 
 interface KpiMetricsProps {
     kpis: any;
@@ -24,70 +25,40 @@ export default function KpiMetrics({
 }: KpiMetricsProps) {
     if (!kpis) return null;
 
-    // Cálculo de porcentajes de campos individuales
     const f2 = kpis.familia2 || {};
     const totalFields = f2.total_fields || 1;
-    const pctFieldsCorrectos = ((f2.total_correctos || 0) / totalFields * 100).toFixed(1);
-    const pctFieldsVacios = ((f2.total_vacios || 0) / totalFields * 100).toFixed(1);
-    const pctFieldsAdvs = ((f2.total_advertencias || 0) / totalFields * 100).toFixed(1);
-    const pctFieldsAlertas = ((f2.total_alertas || 0) / totalFields * 100).toFixed(1);
+    const pctFieldsCorrectos = (((f2.total_correctos || 0) / totalFields) * 100).toFixed(1);
+    const pctFieldsVacios = (((f2.total_vacios || 0) / totalFields) * 100).toFixed(1);
+    const pctFieldsAdvs = (((f2.total_advertencias || 0) / totalFields) * 100).toFixed(1);
+    const pctFieldsAlertas = (((f2.total_alertas || 0) / totalFields) * 100).toFixed(1);
 
     const totalAlertas = f2.total_alertas || 0;
     const totalAdvertencias = f2.total_advertencias || 0;
     const totalVacios = f2.total_vacios || 0;
     const totalInconsistencias = totalAlertas + totalAdvertencias + totalVacios;
 
-    // Variante simplificada: SOLO 4 KPIs
     if (variant === 'simplified') {
         return (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <KpiCard
-                    tone="cyan"
-                    label="Estaciones Evaluadas"
-                    value={numCeldasPadre.toLocaleString()}
-                    subtitle={periodLabel}
-                    accentValue
-                    icon={<Map size={22} />}
-                />
-
-                <KpiCard
-                    tone="sky"
-                    label="Estructuras Registradas"
-                    value={totalDiscontinuidades.toLocaleString()}
-                    subtitle={periodLabel}
-                    accentValue
-                    icon={<Layers size={22} />}
-                />
-
-                <KpiCard
-                    tone="emerald"
-                    label="Metros Totales Mapeados"
-                    value={totalMetrosMapped.toLocaleString()}
-                    unit="m"
-                    subtitle={periodLabel}
-                    accentValue
-                    icon={<Activity size={22} />}
-                />
-
+                <KpiCard tone="cyan" label="Estaciones" value={numCeldasPadre.toLocaleString()} subtitle={periodLabel} accentValue icon={<Map size={22} />} />
+                <KpiCard tone="sky" label="Estructuras" value={totalDiscontinuidades.toLocaleString()} subtitle={periodLabel} accentValue icon={<Layers size={22} />} />
+                <KpiCard tone="emerald" label="Metros mapeados" value={totalMetrosMapped.toLocaleString()} unit="m" subtitle={periodLabel} accentValue icon={<Activity size={22} />} />
                 <KpiCard
                     tone="rose"
-                    label="Total Inconsistencias"
+                    label="Inconsistencias"
                     value={totalInconsistencias.toLocaleString()}
                     accentValue
                     icon={<AlertTriangle size={22} />}
                     footer={
-                        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-500/20">
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-red-500/15 border border-red-500/30 text-red-500 dark:text-red-400">
-                                <span>Alertas Críticas:</span>
-                                <span>{totalAlertas.toLocaleString()}</span>
+                        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-navy-800 text-xs font-mono font-bold">
+                            <span className="px-2 py-0.5 rounded bg-rose-500/15 text-rose-800 dark:text-rose-200 border border-rose-500/35">
+                                Alertas: {totalAlertas.toLocaleString()}
                             </span>
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-orange-500/15 border border-orange-500/30 text-orange-600 dark:text-orange-400">
-                                <span>Advertencias:</span>
-                                <span>{totalAdvertencias.toLocaleString()}</span>
+                            <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/40">
+                                Advs: {totalAdvertencias.toLocaleString()}
                             </span>
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-yellow-500/15 border border-yellow-500/30 text-yellow-700 dark:text-yellow-400">
-                                <span>Campos Vacíos:</span>
-                                <span>{totalVacios.toLocaleString()}</span>
+                            <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-900 dark:text-sky-200 border border-sky-500/40">
+                                Vacíos: {totalVacios.toLocaleString()}
                             </span>
                         </div>
                     }
@@ -96,22 +67,29 @@ export default function KpiMetrics({
         );
     }
 
-    // Cálculo de porcentajes de filas estructurales (variante full)
     const f3 = kpis.familia3 || {};
     const totalRows = f3.total_discontinuidades || 1;
-    const pctDiscsCorrectas = ((f3.discontinuidades_correctas || 0) / totalRows * 100).toFixed(1);
-    const pctDiscsVacias = ((f3.discontinuidades_vacios || 0) / totalRows * 100).toFixed(1);
-    const pctDiscsAdvs = ((f3.discontinuidades_advertencias || 0) / totalRows * 100).toFixed(1);
-    const pctDiscsAlertas = ((f3.discontinuidades_alertas || 0) / totalRows * 100).toFixed(1);
+    const pctDiscsCorrectas = (((f3.discontinuidades_correctas || 0) / totalRows) * 100).toFixed(1);
+    const pctDiscsVacias = (((f3.discontinuidades_vacios || 0) / totalRows) * 100).toFixed(1);
+    const pctDiscsAdvs = (((f3.discontinuidades_advertencias || 0) / totalRows) * 100).toFixed(1);
+    const pctDiscsAlertas = (((f3.discontinuidades_alertas || 0) / totalRows) * 100).toFixed(1);
+
+    const filterHint = (active: boolean) =>
+        active ? (
+            <span className="inline-flex items-center gap-1">
+                <Check size={11} aria-hidden="true" /> Filtro activo
+            </span>
+        ) : (
+            'Clic para filtrar'
+        );
 
     return (
-        <div className="space-y-6">
-            {/* MONITOR KPIS METRICAS GENERALES */}
+        <div className="space-y-5">
             {kpis.familia1 && (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <KpiCard
                         tone="cyan"
-                        label="Estaciones Evaluadas"
+                        label="Estaciones evaluadas"
                         value={numCeldasPadre.toLocaleString()}
                         subtitle={periodLabel}
                         accentValue
@@ -119,7 +97,7 @@ export default function KpiMetrics({
                     />
                     <KpiCard
                         tone="sky"
-                        label="Estructuras Registradas"
+                        label="Total de filas procesadas"
                         value={totalDiscontinuidades.toLocaleString()}
                         subtitle={periodLabel}
                         accentValue
@@ -127,9 +105,9 @@ export default function KpiMetrics({
                     />
                     <KpiCard
                         tone="emerald"
-                        label="Metros Mapeados Totales"
+                        label="Metros mapeados"
                         value={totalMetrosMapped.toLocaleString()}
-                        unit="m"
+                        unit="metros"
                         subtitle={periodLabel}
                         accentValue
                         icon={<Activity size={22} />}
@@ -137,44 +115,44 @@ export default function KpiMetrics({
                 </div>
             )}
 
-            {/* INTEGRIDAD POR CAMPOS VS DISCONTINUIDADES */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* REVISIÓN DE CAMPOS */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {kpis.familia2 && (
-                    <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-5 sm:p-6 space-y-4">
-                        <h3 className="text-xs font-black uppercase text-slate-200 border-b border-navy-850 pb-2 flex flex-wrap items-center justify-between gap-2">
-                            <span>Revisión de Datos por Celdas Individuales</span>
-                            <span className="text-xs bg-navy-850 text-slate-400 px-2 py-0.5 rounded font-mono">
-                                Total: {kpis.familia2.total_fields.toLocaleString()} campos
+                    <AuditCard className="p-4 sm:p-5 space-y-4">
+                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-100 border-b border-navy-800 pb-2 flex flex-wrap items-center justify-between gap-2">
+                            <span>Revisión por celdas individuales</span>
+                            <span className="text-xs bg-navy-850 text-slate-300 px-2 py-0.5 rounded font-mono border border-navy-800">
+                                {(kpis.familia2.total_fields || 0).toLocaleString()} celdas
                             </span>
                         </h3>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <KpiCard
                                 tone="emerald"
                                 layout="compact"
-                                label="Campos OK"
-                                value={kpis.familia2.total_correctos.toLocaleString()}
+                                label="Celdas OK"
+                                value={(kpis.familia2.total_correctos || 0).toLocaleString()}
                                 accentValue
                                 headerRight={`${pctFieldsCorrectos}%`}
                             />
                             <KpiCard
-                                tone="yellow"
+                                tone="sky"
                                 layout="compact"
-                                label="Campos Vacíos"
-                                value={kpis.familia2.total_vacios.toLocaleString()}
+                                label="Vacíos"
+                                value={(kpis.familia2.total_vacios || 0).toLocaleString()}
                                 accentValue
                                 headerRight={`${pctFieldsVacios}%`}
+                                subtitle={filterHint(filterTipo === 'VACIO')}
                                 active={filterTipo === 'VACIO'}
                                 onClick={() => onFilterTipo('VACIO')}
                             />
                             <KpiCard
-                                tone="orange"
+                                tone="amber"
                                 layout="compact"
                                 label="Advertencias"
-                                value={kpis.familia2.total_advertencias.toLocaleString()}
+                                value={(kpis.familia2.total_advertencias || 0).toLocaleString()}
                                 accentValue
                                 headerRight={`${pctFieldsAdvs}%`}
+                                subtitle={filterHint(filterTipo === 'ADVERTENCIA')}
                                 active={filterTipo === 'ADVERTENCIA'}
                                 onClick={() => onFilterTipo('ADVERTENCIA')}
                             />
@@ -182,61 +160,61 @@ export default function KpiMetrics({
                                 tone="rose"
                                 layout="compact"
                                 label="Alertas"
-                                value={kpis.familia2.total_alertas.toLocaleString()}
+                                value={(kpis.familia2.total_alertas || 0).toLocaleString()}
                                 accentValue
                                 headerRight={`${pctFieldsAlertas}%`}
+                                subtitle={filterHint(filterTipo === 'ALERTA')}
                                 active={filterTipo === 'ALERTA'}
                                 onClick={() => onFilterTipo('ALERTA')}
                             />
                         </div>
-                    </div>
+                    </AuditCard>
                 )}
 
-                {/* REVISIÓN DE REGISTROS (FILAS) */}
                 {kpis.familia3 && (
-                    <div className="rounded-xl border border-navy-800 bg-navy-900/50 p-5 sm:p-6 space-y-4">
-                        <h3 className="text-xs font-black uppercase text-slate-200 border-b border-navy-850 pb-2 flex flex-wrap items-center justify-between gap-2">
-                            <span>Revisión de Filas de Registro (Corridas/Juntas)</span>
-                            <span className="text-xs bg-navy-850 text-slate-400 px-2 py-0.5 rounded font-mono">
-                                Total: {kpis.familia3.total_discontinuidades.toLocaleString()} filas
+                    <AuditCard className="p-4 sm:p-5 space-y-4">
+                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-100 border-b border-navy-800 pb-2 flex flex-wrap items-center justify-between gap-2">
+                            <span>Revisión por filas de registro</span>
+                            <span className="text-xs bg-navy-850 text-slate-300 px-2 py-0.5 rounded font-mono border border-navy-800">
+                                {(kpis.familia3.total_discontinuidades || 0).toLocaleString()} filas
                             </span>
                         </h3>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <KpiCard
                                 tone="emerald"
                                 layout="compact"
-                                label="Filas Correctas"
-                                value={kpis.familia3.discontinuidades_correctas.toLocaleString()}
+                                label="Filas OK"
+                                value={(kpis.familia3.discontinuidades_correctas || 0).toLocaleString()}
                                 accentValue
                                 headerRight={`${pctDiscsCorrectas}%`}
                             />
                             <KpiCard
-                                tone="yellow"
+                                tone="sky"
                                 layout="compact"
-                                label="Filas con Vacíos"
-                                value={kpis.familia3.discontinuidades_vacios.toLocaleString()}
+                                label="Con vacíos"
+                                value={(kpis.familia3.discontinuidades_vacios || 0).toLocaleString()}
                                 accentValue
                                 headerRight={`${pctDiscsVacias}%`}
                             />
                             <KpiCard
-                                tone="orange"
+                                tone="amber"
                                 layout="compact"
-                                label="Filas con Advs"
-                                value={kpis.familia3.discontinuidades_advertencias.toLocaleString()}
+                                label="Con advs."
+                                value={(kpis.familia3.discontinuidades_advertencias || 0).toLocaleString()}
                                 accentValue
                                 headerRight={`${pctDiscsAdvs}%`}
                             />
                             <KpiCard
                                 tone="rose"
                                 layout="compact"
-                                label="Filas con Alertas"
-                                value={kpis.familia3.discontinuidades_alertas.toLocaleString()}
+                                label="Con alertas"
+                                value={(kpis.familia3.discontinuidades_alertas || 0).toLocaleString()}
                                 accentValue
                                 headerRight={`${pctDiscsAlertas}%`}
                             />
                         </div>
-                    </div>
+                    </AuditCard>
                 )}
             </div>
         </div>

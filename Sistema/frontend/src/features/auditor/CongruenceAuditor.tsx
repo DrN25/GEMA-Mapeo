@@ -1,352 +1,318 @@
-import { useState } from 'react';
-import { getAuthHeaders } from '../../utils/apiClient';
-import { 
-  FileSpreadsheet, Upload, Download, CheckCircle, 
-  AlertCircle, GitCompare, ArrowRightLeft, Shield, Sliders
+import React, { useState } from 'react';
+import {
+    FileSpreadsheet, Download, CheckCircle2, AlertCircle,
+    GitCompare, ArrowRightLeft, Shield, Sliders, Loader2,
 } from 'lucide-react';
+import { getAuthHeaders } from '../../utils/apiClient';
+import { formatHttpErrorMessage, validateExcelFile } from './auditUpload';
+import { AuditDropzone } from './ui/AuditDropzone';
+import { AuditButton, AuditCard, AuditStatusBanner } from './ui/AuditPrimitives';
+import { AuditThemeProvider } from './ui/AuditThemeContext';
+import './ui/auditTheme.css';
 
 interface CongruenceAuditorProps {
-  apiBase: string;
+    apiBase: string;
 }
 
 export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
-  // Estados para Revisión de Congruencia
-  const [fileAudit, setFileAudit] = useState<File | null>(null);
-  const [auditLoading, setAuditLoading] = useState<boolean>(false);
-  const [auditSuccess, setAuditSuccess] = useState<boolean>(false);
-  const [auditError, setAuditError] = useState<string | null>(null);
+    const [fileAudit, setFileAudit] = useState<File | null>(null);
+    const [auditLoading, setAuditLoading] = useState<boolean>(false);
+    const [auditSuccess, setAuditSuccess] = useState<boolean>(false);
+    const [auditError, setAuditError] = useState<string | null>(null);
 
-  // Estados para Comparación
-  const [fileAntes, setFileAntes] = useState<File | null>(null);
-  const [fileDespues, setFileDespues] = useState<File | null>(null);
-  const [compareLoading, setCompareLoading] = useState<boolean>(false);
-  const [compareSuccess, setCompareSuccess] = useState<boolean>(false);
-  const [compareError, setCompareError] = useState<string | null>(null);
+    const [fileAntes, setFileAntes] = useState<File | null>(null);
+    const [fileDespues, setFileDespues] = useState<File | null>(null);
+    const [compareLoading, setCompareLoading] = useState<boolean>(false);
+    const [compareSuccess, setCompareSuccess] = useState<boolean>(false);
+    const [compareError, setCompareError] = useState<string | null>(null);
 
-  // Manejador de Revisión
-  const handleAuditSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!fileAudit) return;
+    const handlePickAudit = (f: File | null) => {
+        setAuditSuccess(false);
+        if (!f) {
+            setFileAudit(null);
+            setAuditError(null);
+            return;
+        }
+        const err = validateExcelFile(f, ['.xlsx']);
+        if (err) {
+            setFileAudit(null);
+            setAuditError(err);
+            return;
+        }
+        setAuditError(null);
+        setFileAudit(f);
+    };
 
-    setAuditLoading(true);
-    setAuditSuccess(false);
-    setAuditError(null);
+    const handlePickCompare = (f: File | null, side: 'antes' | 'despues') => {
+        setCompareSuccess(false);
+        const setTarget = side === 'antes' ? setFileAntes : setFileDespues;
+        if (!f) {
+            setTarget(null);
+            return;
+        }
+        const err = validateExcelFile(f, ['.xlsx']);
+        if (err) {
+            setTarget(null);
+            setCompareError(err);
+            return;
+        }
+        setCompareError(null);
+        setTarget(f);
+    };
 
-    const formData = new FormData();
-    formData.append('file', fileAudit);
+    const triggerBlobDownload = async (res: Response, fallbackName: string) => {
+        const cd = res.headers.get('content-disposition') || '';
+        const match = /filename=["']?([^"';]+)["']?/i.exec(cd);
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', match?.[1] || fallbackName);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+    };
 
-    try {
-      const cleanBase = apiBase ? apiBase.replace(/\/+$/, '') : '';
-      const res = await fetch(`${cleanBase}/api/congruencia/auditar`, {
-        method: 'POST',
-        headers: getAuthHeaders(),
-        body: formData,
-      });
+    const handleAuditSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!fileAudit) return;
 
-      if (!res.ok) {
-        const errData = await res.json();
-        throw new Error(errData.detail || 'Error procesando la revisión de congruencia.');
-      }
+        setAuditLoading(true);
+        setAuditSuccess(false);
+        setAuditError(null);
 
-      // Descargar el archivo blob
-      const blob = await res.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `Revision_Congruencia_${fileAudit.name}`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+        const formData = new FormData();
+        formData.append('file', fileAudit);
 
-      setAuditSuccess(true);
-    } catch (err: any) {
-      setAuditError(err.message || 'Error de conexión con el servidor.');
-    } finally {
-      setAuditLoading(false);
-    }
-  };
+        try {
+            const cleanBase = apiBase ? apiBase.replace(/\/+$/, '') : '';
+            const res = await fetch(`${cleanBase}/api/congruencia/auditar`, {
+                method: 'POST',
+                headers: getAuthHeaders(),
+                body: formData,
+            });
+            if (!res.ok) {
+                const raw = await res.text().catch(() => '');
+                throw new Error(formatHttpErrorMessage(res.status, raw, 'Error procesando la revisión de congruencia.'));
+            }
+            await triggerBlobDownload(res, `Revision_Congruencia_${fileAudit.name}`);
+            setAuditSuccess(true);
+        } catch (err: any) {
+            setAuditError(err.message || 'Error de conexión con el servidor.');
+        } finally {
+            setAuditLoading(false);
+        }
+    };
 
-  // Manejador de Comparación
-  const handleCompareSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!fileAntes || !fileDespues) return;
+    const handleCompareSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!fileAntes || !fileDespues) return;
 
-    setCompareLoading(true);
-    setCompareSuccess(false);
-    setCompareError(null);
+        setCompareLoading(true);
+        setCompareSuccess(false);
+        setCompareError(null);
 
-    const formData = new FormData();
-    formData.append('antes', fileAntes);
-    formData.append('despues', fileDespues);
+        const formData = new FormData();
+        formData.append('antes', fileAntes);
+        formData.append('despues', fileDespues);
 
-    try {
-      const cleanBase = apiBase ? apiBase.replace(/\/+$/, '') : '';
-      const res = await fetch(`${cleanBase}/api/congruencia/comparar`, {
-        method: 'POST',
-        headers: getAuthHeaders(),
-        body: formData,
-      });
+        try {
+            const cleanBase = apiBase ? apiBase.replace(/\/+$/, '') : '';
+            const res = await fetch(`${cleanBase}/api/congruencia/comparar`, {
+                method: 'POST',
+                headers: getAuthHeaders(),
+                body: formData,
+            });
+            if (!res.ok) {
+                const raw = await res.text().catch(() => '');
+                throw new Error(formatHttpErrorMessage(res.status, raw, 'Error procesando la comparación.'));
+            }
+            await triggerBlobDownload(res, 'Comparativo_Congruencia_Celdas.xlsx');
+            setCompareSuccess(true);
+        } catch (err: any) {
+            setCompareError(err.message || 'Error de conexión con el servidor.');
+        } finally {
+            setCompareLoading(false);
+        }
+    };
 
-      if (!res.ok) {
-        const errData = await res.json();
-        throw new Error(errData.detail || 'Error procesando la comparación.');
-      }
+    return (
+        <AuditThemeProvider theme="mapeo">
+        <div data-audit-theme="mapeo" className="audit-scope space-y-5 text-left animate-fade-in max-w-7xl mx-auto p-4 sm:p-6">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-navy-800 pb-4">
+                <div>
+                    <h2 className="text-lg sm:text-xl font-extrabold text-slate-100 uppercase tracking-wider flex items-center gap-2.5">
+                        <ArrowRightLeft className="text-cyan-700 dark:text-cyan-400 shrink-0" size={22} aria-hidden="true" />
+                        <span>Congruencia de Celdas Padre</span>
+                    </h2>
+                    <p className="text-xs text-slate-400 mt-1">
+                        Revisión de RQD y Resistencia según el criterio normativo de cada campaña.
+                    </p>
+                </div>
+            </div>
 
-      const blob = await res.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `Comparativo_Congruencia_Celdas.xlsx`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+            <AuditCard className="p-4 sm:p-5 text-xs text-slate-200 grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="space-y-2">
+                    <span className="font-extrabold text-xs uppercase text-cyan-800 dark:text-cyan-300 tracking-wider flex items-center gap-1.5">
+                        <Shield size={14} aria-hidden="true" />
+                        <span>Resistencia por campaña</span>
+                    </span>
+                    <ul className="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                        <li><strong className="text-slate-100">Resistencia '76 (todas):</strong> Tabla discreta Bieniawski 76 (0, 1, 2, 4, 7, 12, 15).</li>
+                        <li><strong className="text-slate-100">Resistencia '89 (2021–2023):</strong> Ábaco continuo PCHIP UCS (MPa).</li>
+                        <li><strong className="text-slate-100">Resistencia '89 (2024+):</strong> Tabla discreta Bieniawski 89 (0, 1, 2, 4, 7, 12, 15).</li>
+                    </ul>
+                </div>
+                <div className="space-y-2">
+                    <span className="font-extrabold text-xs uppercase text-cyan-800 dark:text-cyan-300 tracking-wider flex items-center gap-1.5">
+                        <Sliders size={14} aria-hidden="true" />
+                        <span>RQD por campaña</span>
+                    </span>
+                    <ul className="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                        <li><strong className="text-slate-100">RQD '76 (todas):</strong> Tabla discreta (entero) Bieniawski 76.</li>
+                        <li><strong className="text-slate-100">RQD '89 (2021):</strong> Tabla discreta (entero) Bieniawski 89.</li>
+                        <li><strong className="text-slate-100">RQD '89 (2022+):</strong> Spline cúbica RQD (%) con tolerancia ±0.2.</li>
+                    </ul>
+                </div>
+            </AuditCard>
 
-      setCompareSuccess(true);
-    } catch (err: any) {
-      setCompareError(err.message || 'Error de conexión con el servidor.');
-    } finally {
-      setCompareLoading(false);
-    }
-  };
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <AuditCard className="p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                    <div className="space-y-4">
+                        <h3 className="text-xs font-extrabold text-slate-100 uppercase tracking-wider flex items-center gap-2 border-b border-navy-800 pb-3">
+                            <FileSpreadsheet className="text-cyan-700 dark:text-cyan-400" size={16} aria-hidden="true" />
+                            <span>Revisión individual</span>
+                        </h3>
+                        <p className="text-xs text-slate-400 leading-relaxed">
+                            Sube una planilla Excel de mapeo (.xlsx). Se genera un reporte de 4 hojas con desviaciones y valor esperado.
+                        </p>
 
-  return (
-    <div className="space-y-6 text-left animate-fade-in max-w-7xl mx-auto p-4 sm:p-6">
-      {/* Cabecera Principal */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-navy-850 pb-4">
-        <div>
-          <h2 className="text-xl md:text-2xl font-black text-slate-100 uppercase tracking-widest flex items-center gap-2.5">
-            <ArrowRightLeft className="text-indigo-400" size={24} />
-            <span>Revisión y Comparativo de Congruencia</span>
-          </h2>
-          <p className="text-xs text-slate-400 mt-1">
-            Motor de revisión de celdas padre geomecánicas (RQD / Resistencia) por año de campaña.
-          </p>
+                        <form onSubmit={handleAuditSubmit} className="space-y-4">
+                            <AuditDropzone
+                                label="Planilla de mapeo (.xlsx)"
+                                accept=".xlsx"
+                                file={fileAudit}
+                                onFileSelect={handlePickAudit}
+                                required
+                                disabled={auditLoading}
+                            />
+
+                            {auditError && (
+                                <AuditStatusBanner
+                                    tone="danger"
+                                    icon={<AlertCircle size={15} className="shrink-0" aria-hidden="true" />}
+                                    message={auditError}
+                                    onDismiss={() => setAuditError(null)}
+                                />
+                            )}
+
+                            {auditSuccess && (
+                                <AuditStatusBanner
+                                    tone="success"
+                                    icon={<CheckCircle2 size={15} className="shrink-0" aria-hidden="true" />}
+                                    message="Reporte de congruencia generado y descargado."
+                                    onDismiss={() => setAuditSuccess(false)}
+                                />
+                            )}
+
+                            <AuditButton
+                                type="submit"
+                                variant="primary"
+                                disabled={!fileAudit || auditLoading}
+                                className="w-full py-2.5"
+                            >
+                                {auditLoading ? (
+                                    <>
+                                        <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+                                        <span>Procesando...</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Download size={14} aria-hidden="true" />
+                                        <span>Revisar y descargar reporte</span>
+                                    </>
+                                )}
+                            </AuditButton>
+                        </form>
+                    </div>
+                </AuditCard>
+
+                <AuditCard className="p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                    <div className="space-y-4">
+                        <h3 className="text-xs font-extrabold text-slate-100 uppercase tracking-wider flex items-center gap-2 border-b border-navy-800 pb-3">
+                            <GitCompare className="text-cyan-700 dark:text-cyan-400" size={16} aria-hidden="true" />
+                            <span>Comparar Antes vs Después</span>
+                        </h3>
+                        <p className="text-xs text-slate-400 leading-relaxed">
+                            Sube dos versiones (.xlsx) para emparejar celdas padre y listar diferencias o celdas faltantes.
+                        </p>
+
+                        <form onSubmit={handleCompareSubmit} className="space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <AuditDropzone
+                                    label="Antes (referencia)"
+                                    helperText="Haz clic o arrastra .xlsx"
+                                    accept=".xlsx"
+                                    size="md"
+                                    file={fileAntes}
+                                    onFileSelect={(f) => handlePickCompare(f, 'antes')}
+                                    required
+                                    disabled={compareLoading}
+                                />
+                                <AuditDropzone
+                                    label="Después (nueva)"
+                                    helperText="Haz clic o arrastra .xlsx"
+                                    accept=".xlsx"
+                                    size="md"
+                                    file={fileDespues}
+                                    onFileSelect={(f) => handlePickCompare(f, 'despues')}
+                                    required
+                                    disabled={compareLoading}
+                                />
+                            </div>
+
+                            {compareError && (
+                                <AuditStatusBanner
+                                    tone="danger"
+                                    icon={<AlertCircle size={15} className="shrink-0" aria-hidden="true" />}
+                                    message={compareError}
+                                    onDismiss={() => setCompareError(null)}
+                                />
+                            )}
+
+                            {compareSuccess && (
+                                <AuditStatusBanner
+                                    tone="success"
+                                    icon={<CheckCircle2 size={15} className="shrink-0" aria-hidden="true" />}
+                                    message="Reporte comparativo generado y descargado."
+                                    onDismiss={() => setCompareSuccess(false)}
+                                />
+                            )}
+
+                            <AuditButton
+                                type="submit"
+                                variant="primary"
+                                disabled={!fileAntes || !fileDespues || compareLoading}
+                                className="w-full py-2.5"
+                            >
+                                {compareLoading ? (
+                                    <>
+                                        <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+                                        <span>Comparando...</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Download size={14} aria-hidden="true" />
+                                        <span>Comparar y descargar reporte</span>
+                                    </>
+                                )}
+                            </AuditButton>
+                        </form>
+                    </div>
+                </AuditCard>
+            </div>
         </div>
-      </div>
-
-      {/* Reglas e Información de Campañas (Rich UI Card) */}
-      <div className="bg-navy-950/40 border border-indigo-500/10 p-5 rounded-xl text-xs text-slate-300 grid grid-cols-1 md:grid-cols-2 gap-6 relative overflow-hidden">
-        <div className="space-y-3">
-          <span className="font-black text-[10px] uppercase text-violet-400 tracking-wider flex items-center gap-1.5">
-            <Shield size={14} className="text-violet-400" />
-            Lógica de Resistencia por Campaña
-          </span>
-          <ul className="list-disc pl-4 space-y-1.5 text-slate-400">
-            <li><strong className="text-slate-300">Resistencia '76 (Todos los años):</strong> Tabla Discreta original Bieniawski 76 (0, 1, 2, 4, 7, 12, 15).</li>
-            <li><strong className="text-slate-300">Resistencia '89 (2021-2023):</strong> Ábaco Continuo mediante función monótona PCHIP UCS (MPa).</li>
-            <li><strong className="text-slate-300">Resistencia '89 (2024+):</strong> Tabla Discreta original Bieniawski 89 (0, 1, 2, 4, 7, 12, 15).</li>
-          </ul>
-        </div>
-        <div className="space-y-3">
-          <span className="font-black text-[10px] uppercase text-cyan-400 tracking-wider flex items-center gap-1.5">
-            <Sliders size={14} className="text-cyan-400" />
-            Lógica de RQD por Campaña
-          </span>
-          <ul className="list-disc pl-4 space-y-1.5 text-slate-400">
-            <li><strong className="text-slate-300">RQD '76 (Todos los años):</strong> Tabla Discreta original (redondeado a entero) Bieniawski 76.</li>
-            <li><strong className="text-slate-300">RQD '89 (Campaña 2021):</strong> Tabla Discreta original (redondeado a entero) Bieniawski 89.</li>
-            <li><strong className="text-slate-300">RQD '89 (Campaña 2022+):</strong> Ábaco Continuo mediante spline cúbica RQD (%) con tolerancia ±0.2.</li>
-          </ul>
-        </div>
-      </div>
-
-      {/* Grid de Operaciones */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        
-        {/* Panel Izquierdo: Revisión Individual */}
-        <div className="glass-panel border border-navy-800 bg-navy-950/20 p-6 rounded-2xl flex flex-col justify-between space-y-6">
-          <div className="space-y-4">
-            <h3 className="text-sm font-black text-slate-100 uppercase tracking-wider flex items-center gap-2 border-b border-navy-850 pb-3">
-              <FileSpreadsheet className="text-indigo-400" size={16} />
-              <span>Revisión de Congruencia Individual</span>
-            </h3>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Sube una planilla de Excel de mapeo. El sistema revisará la consistencia de cada celda padre y generará un reporte de 4 hojas indicando desviaciones y el valor esperado por catálogo.
-            </p>
-
-            <form onSubmit={handleAuditSubmit} className="space-y-4">
-              <div className="border-2 border-dashed border-navy-800 hover:border-indigo-500/50 focus-within:ring-2 focus-within:ring-indigo-500 rounded-xl p-6 transition-all bg-navy-950/40 relative flex flex-col items-center justify-center text-center cursor-pointer group">
-                <input
-                  type="file"
-                  aria-label="Seleccionar planilla Excel para revisión de congruencia (.xlsx)"
-                  accept=".xlsx"
-                  onChange={(e) => {
-                    const f = e.target.files && e.target.files[0];
-                    if (f) {
-                      if (!f.name.toLowerCase().endsWith('.xlsx')) {
-                        setFileAudit(null);
-                        setAuditError('Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+).');
-                        return;
-                      }
-                      setFileAudit(f);
-                      setAuditSuccess(false);
-                      setAuditError(null);
-                    }
-                  }}
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                />
-                <Upload className="text-slate-400 group-hover:text-indigo-400 transition-colors mb-2" size={32} />
-                <span className="text-xs font-bold text-slate-300 block max-w-[280px] truncate">
-                  {fileAudit ? fileAudit.name : "Selecciona o arrastra el archivo Excel"}
-                </span>
-                <span className="text-[10px] text-slate-400 block mt-1">Soporta formato .xlsx (Excel 2007+)</span>
-              </div>
-
-              {auditError && (
-                <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-lg flex items-start gap-2 text-xs">
-                  <AlertCircle className="shrink-0 mt-0.5" size={14} />
-                  <span>{auditError}</span>
-                </div>
-              )}
-
-              {auditSuccess && (
-                <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-3 rounded-lg flex items-start gap-2 text-xs">
-                  <CheckCircle className="shrink-0 mt-0.5" size={14} />
-                  <span>¡Reporte de revisión generado y descargado con éxito!</span>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={!fileAudit || auditLoading}
-                className={`w-full py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 border active:scale-95 ${
-                  fileAudit && !auditLoading
-                    ? "bg-indigo-600/10 hover:bg-indigo-600/20 text-indigo-400 border-indigo-500/40 cursor-pointer shadow-[0_0_12px_rgba(99,102,241,0.12)]"
-                    : "bg-navy-900 border-navy-850 text-slate-400 cursor-not-allowed"
-                }`}
-              >
-                {auditLoading ? (
-                  <>
-                    <span className="w-3.5 h-3.5 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin"></span>
-                    <span>Procesando Revisión...</span>
-                  </>
-                ) : (
-                  <>
-                    <Download size={14} />
-                    <span>Revisar y Descargar Reporte</span>
-                  </>
-                )}
-              </button>
-            </form>
-          </div>
-        </div>
-
-        {/* Panel Derecho: Comparación Antes/Después */}
-        <div className="glass-panel border border-navy-800 bg-navy-950/20 p-6 rounded-2xl flex flex-col justify-between space-y-6">
-          <div className="space-y-4">
-            <h3 className="text-sm font-black text-slate-100 uppercase tracking-wider flex items-center gap-2 border-b border-navy-850 pb-3">
-              <GitCompare className="text-cyan-400" size={16} />
-              <span>Comparación de Celdas Padre</span>
-            </h3>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Sube dos versiones de planilla de Excel (Antes vs Después). El sistema emparejará las celdas padre comunes, comparará sus propiedades geomecánicas y listará celdas discrepantes o faltantes.
-            </p>
-
-            <form onSubmit={handleCompareSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Archivo Antes */}
-                <div className="border border-dashed border-navy-800 hover:border-cyan-500/40 focus-within:ring-2 focus-within:ring-cyan-500 rounded-xl p-4 transition-all bg-navy-950/30 relative flex flex-col items-center justify-center text-center cursor-pointer group h-36">
-                  <input
-                    type="file"
-                    aria-label="Seleccionar archivo Excel Antes (origen)"
-                    accept=".xlsx"
-                    onChange={(e) => {
-                      const f = e.target.files && e.target.files[0];
-                      if (f) {
-                        if (!f.name.toLowerCase().endsWith('.xlsx')) {
-                          setFileAntes(null);
-                          setCompareError('Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+).');
-                          return;
-                        }
-                        setFileAntes(f);
-                        setCompareSuccess(false);
-                        setCompareError(null);
-                      }
-                    }}
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                  />
-                  <Upload className="text-slate-400 group-hover:text-cyan-400 transition-colors mb-1.5" size={24} aria-hidden="true" />
-                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block mb-1">
-                    Archivo Antes (Origen)
-                  </span>
-                  <span className="text-[11px] font-bold text-slate-300 block max-w-[130px] truncate">
-                    {fileAntes ? fileAntes.name : "Seleccionar"}
-                  </span>
-                </div>
-
-                {/* Archivo Después */}
-                <div className="border border-dashed border-navy-800 hover:border-cyan-500/40 focus-within:ring-2 focus-within:ring-cyan-500 rounded-xl p-4 transition-all bg-navy-950/30 relative flex flex-col items-center justify-center text-center cursor-pointer group h-36">
-                  <input
-                    type="file"
-                    aria-label="Seleccionar archivo Excel Después (nueva)"
-                    accept=".xlsx"
-                    onChange={(e) => {
-                      const f = e.target.files && e.target.files[0];
-                      if (f) {
-                        if (!f.name.toLowerCase().endsWith('.xlsx')) {
-                          setFileDespues(null);
-                          setCompareError('Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+).');
-                          return;
-                        }
-                        setFileDespues(f);
-                        setCompareSuccess(false);
-                        setCompareError(null);
-                      }
-                    }}
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                  />
-                  <Upload className="text-slate-400 group-hover:text-cyan-400 transition-colors mb-1.5" size={24} aria-hidden="true" />
-                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block mb-1">
-                    Archivo Después (Nueva)
-                  </span>
-                  <span className="text-[11px] font-bold text-slate-300 block max-w-[130px] truncate">
-                    {fileDespues ? fileDespues.name : "Seleccionar"}
-                  </span>
-                </div>
-              </div>
-
-              {compareError && (
-                <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-lg flex items-start gap-2 text-xs">
-                  <AlertCircle className="shrink-0 mt-0.5" size={14} />
-                  <span>{compareError}</span>
-                </div>
-              )}
-
-              {compareSuccess && (
-                <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-3 rounded-lg flex items-start gap-2 text-xs">
-                  <CheckCircle className="shrink-0 mt-0.5" size={14} />
-                  <span>¡Reporte de comparación y desajustes generado con éxito!</span>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={!fileAntes || !fileDespues || compareLoading}
-                className={`w-full py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 border active:scale-95 ${
-                  fileAntes && fileDespues && !compareLoading
-                    ? "bg-cyan-600/10 hover:bg-cyan-600/20 text-cyan-400 border-cyan-500/40 cursor-pointer shadow-[0_0_12px_rgba(6,182,212,0.12)]"
-                    : "bg-navy-900 border-navy-850 text-slate-400 cursor-not-allowed"
-                }`}
-              >
-                {compareLoading ? (
-                  <>
-                    <span className="w-3.5 h-3.5 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></span>
-                    <span>Procesando Comparativo...</span>
-                  </>
-                ) : (
-                  <>
-                    <Download size={14} />
-                    <span>Comparar y Descargar Reporte</span>
-                  </>
-                )}
-              </button>
-            </form>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  );
+        </AuditThemeProvider>
+    );
 }

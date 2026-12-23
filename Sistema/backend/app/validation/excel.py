@@ -203,7 +203,7 @@ class _ExcelRow(dict):
     __slots__ = ("_norm_lookup",)
 
 
-def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = None, project: str = "ferrobamba"):
+def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = None, project: str = "ferrobamba", column_config: dict = None):
     from app.validation.service import evaluate_excel_extensions, ruleset_version
     from app.validation.adapters import resolve_excel_keys
 
@@ -221,13 +221,30 @@ def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = Non
             if is_report:
                 raise ValueError("El archivo cargado es un reporte de revisión generado por el sistema. Por favor, cargue la base de datos geomecánica original con sus celdas de mapeo.")
 
-            ws = wb[sheet_names[0]]
+            req_sheet = (column_config or {}).get("sheet") if isinstance(column_config, dict) else None
+            ws = wb[req_sheet] if (req_sheet and req_sheet in sheet_names) else wb[sheet_names[0]]
             row_iter = ws.iter_rows(values_only=True)
 
+            hdr_skip = 0
+            if isinstance(column_config, dict) and isinstance(column_config.get("header_row_idx"), int):
+                hdr_skip = max(0, min(20, column_config["header_row_idx"]))
+
             try:
-                raw_headers = next(row_iter)
+                for _ in range(hdr_skip):
+                    next(row_iter)
+                raw_headers = list(next(row_iter))
             except StopIteration:
                 raise ValueError("El archivo Excel está vacío.")
+
+            col_map_cfg = (column_config or {}).get("column_map") if isinstance(column_config, dict) else None
+            if isinstance(col_map_cfg, dict):
+                for idx_str, canon_name in col_map_cfg.items():
+                    try:
+                        ci = int(idx_str)
+                        if 0 <= ci < len(raw_headers) and isinstance(canon_name, str) and canon_name.strip():
+                            raw_headers[ci] = canon_name
+                    except (ValueError, TypeError):
+                        pass
 
             clean_headers = _clean_rename_col_list(dedup_pandas_headers(raw_headers))
             print(f"    [+] [QA/QC] Encabezados cargados en streaming. Columnas detectadas: {len(clean_headers)}")

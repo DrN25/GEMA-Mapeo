@@ -1,0 +1,420 @@
+/*
+ * auditTheme.css — Tema canónico compartido (Mapeo y Logueo, idéntico byte a byte).
+ * - Por defecto (Logueo): paleta Cyan/Blue (#0e7490 claro / #22d3ee oscuro).
+ * - Mapeo ([data-audit-theme="mapeo"]): paleta Violet/Purple (#6d28d9 claro / #a78bfa oscuro),
+ *   alineada con el sidebar y el login de Mapeo Ventanas 2.0.
+ */
+
+.audit-scope,
+.view-modal {
+  /* === Logueo (Cyan) — Light === */
+  --audit-accent: #0e7490;
+  --audit-accent-hover: #155e75;
+  --audit-accent-ink: #0e7490;
+  --audit-accent-ink-strong: #164e63;
+  --audit-accent-soft: #ecfeff;
+  --audit-accent-soft-strong: #cffafe;
+  --audit-accent-border: rgba(8, 145, 178, 0.38);
+  --audit-accent-border-strong: rgba(14, 116, 144, 0.65);
+  --audit-accent-glow: rgba(6, 182, 212, 0.16);
+  --audit-accent-ring: #0891b2;
+  --audit-btn-bg: #0e7490;
+  --audit-btn-bg-hover: #155e75;
+  --audit-btn-fg: #ffffff;
+  --audit-btn-border: rgba(21, 94, 117, 0.45);
+  --audit-bar-bg: #0891b2;
+  --audit-panel-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --audit-panel-border: rgba(15, 23, 42, 0.13);
+}
+
+.dark .audit-scope,
+.dark .view-modal {
+  /* === Logueo (Cyan) — Dark === */
+  --audit-accent: #22d3ee;
+  --audit-accent-hover: #67e8f9;
+  --audit-accent-ink: #67e8f9;
+  --audit-accent-ink-strong: #a5f3fc;
+  --audit-accent-soft: rgba(6, 182, 212, 0.09);
+  --audit-accent-soft-strong: rgba(6, 182, 212, 0.18);
+  --audit-accent-border: rgba(34, 211, 238, 0.32);
+  --audit-accent-border-strong: rgba(34, 211, 238, 0.62);
+  --audit-accent-glow: rgba(34, 211, 238, 0.18);
+  --audit-accent-ring: #22d3ee;
+  --audit-btn-bg: #22d3ee;
+  --audit-btn-bg-hover: #67e8f9;
+  --audit-btn-fg: #020617;
+  --audit-btn-border: rgba(103, 232, 249, 0.45);
+  --audit-bar-bg: #22d3ee;
+  --audit-panel-shadow: 0 4px 24px rgba(0, 0, 0, 0.32);
+  --audit-panel-border: rgba(148, 163, 184, 0.16);
+}
+
+/* === Mapeo (Violet / Purple) — Light === */
+.audit-scope[data-audit-theme="mapeo"],
+.view-modal[data-audit-theme="mapeo"] {
+  --audit-accent: #6d28d9;
+  --audit-accent-hover: #5b21b6;
+  --audit-accent-ink: #6d28d9;
+  --audit-accent-ink-strong: #4c1d95;
+  --audit-accent-soft: #f5f3ff;
+  --audit-accent-soft-strong: #ede9fe;
+  --audit-accent-border: rgba(124, 58, 237, 0.36);
+  --audit-accent-border-strong: rgba(109, 40, 217, 0.68);
+  --audit-accent-glow: rgba(124, 58, 237, 0.18);
+  --audit-accent-ring: #7c3aed;
+  --audit-btn-bg: #6d28d9;
+  --audit-btn-bg-hover: #5b21b6;
+  --audit-btn-fg: #ffffff;
+  --audit-btn-border: rgba(91, 33, 182, 0.45);
+  --audit-bar-bg: #7c3aed;
+}
+
+/* === Mapeo (Violet / Purple) — Dark === */
+.dark .audit-scope[data-audit-theme="mapeo"],
+.dark .view-modal[data-audit-theme="mapeo"] {
+  --audit-accent: #a78bfa;
+  --audit-accent-hover: #c4b5fd;
+  --audit-accent-ink: #c4b5fd;
+  --audit-accent-ink-strong: #ddd6fe;
+  --audit-accent-soft: rgba(139, 92, 246, 0.11);
+  --audit-accent-soft-strong: rgba(139, 92, 246, 0.22);
+  --audit-accent-border: rgba(167, 139, 250, 0.34);
+  --audit-accent-border-strong: rgba(167, 139, 250, 0.68);
+  --audit-accent-glow: rgba(139, 92, 246, 0.22);
+  --audit-accent-ring: #a78bfa;
+  --audit-btn-bg: #a78bfa;
+  --audit-btn-bg-hover: #c4b5fd;
+  --audit-btn-fg: #0f0720;
+  --audit-btn-border: rgba(196, 181, 253, 0.5);
+  --audit-bar-bg: #a78bfa;
+}
+
+@keyframes audit-scale-up {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-scale-up {
+  animation: audit-scale-up 0.16s ease-out both;
+}
+
+/* === Superficies con profundidad y carácter visual === */
+.audit-panel {
+  background: linear-gradient(180deg, rgba(13, 21, 39, 0.88) 0%, rgba(8, 14, 28, 0.82) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--audit-panel-border);
+  box-shadow: var(--audit-panel-shadow);
+}
+
+.audit-scope[data-audit-theme="mapeo"] .audit-panel {
+  background: linear-gradient(180deg, rgba(18, 15, 36, 0.90) 0%, rgba(11, 10, 24, 0.86) 100%);
+}
+
+.light .audit-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--audit-panel-border) !important;
+  box-shadow: var(--audit-panel-shadow) !important;
+}
+
+.audit-panel-accent {
+  border-color: var(--audit-accent-border) !important;
+  box-shadow: 0 6px 28px var(--audit-accent-glow), var(--audit-panel-shadow) !important;
+}
+
+/* === Botones y utilidades temáticas === */
+.audit-btn-primary {
+  background-color: var(--audit-btn-bg);
+  color: var(--audit-btn-fg);
+  border: 1px solid var(--audit-btn-border);
+  box-shadow: 0 2px 10px var(--audit-accent-glow);
+}
+
+.audit-btn-primary:hover:not(:disabled) {
+  background-color: var(--audit-btn-bg-hover);
+}
+
+.audit-btn-primary * {
+  color: inherit;
+}
+
+.audit-btn-outline {
+  background-color: var(--audit-accent-soft-strong);
+  color: var(--audit-accent-ink-strong);
+  border: 1px solid var(--audit-accent-border);
+}
+
+.audit-btn-outline:hover:not(:disabled) {
+  border-color: var(--audit-accent-border-strong);
+  box-shadow: 0 0 12px var(--audit-accent-glow);
+}
+
+.audit-accent-text {
+  color: var(--audit-accent-ink);
+}
+
+.audit-accent-text-strong {
+  color: var(--audit-accent-ink-strong);
+}
+
+.audit-accent-bg-soft {
+  background-color: var(--audit-accent-soft);
+}
+
+.audit-accent-chip {
+  background-color: var(--audit-accent-soft-strong);
+  color: var(--audit-accent-ink-strong);
+  border: 1px solid var(--audit-accent-border);
+}
+
+.audit-accent-icon-box {
+  background-color: var(--audit-accent-soft-strong);
+  color: var(--audit-accent-ink);
+  border: 1px solid var(--audit-accent-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.audit-accent-ring:focus-visible,
+.audit-accent-focus:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--audit-accent-ring);
+}
+
+.audit-progress-bar {
+  background-color: var(--audit-bar-bg);
+}
+
+/* === Dropzone grande y destacada === */
+.audit-dropzone-idle {
+  border-color: var(--audit-accent-border);
+  background-color: var(--audit-accent-soft);
+}
+
+.audit-dropzone-idle:hover {
+  border-color: var(--audit-accent-border-strong);
+  background-color: var(--audit-accent-soft-strong);
+  box-shadow: 0 0 20px var(--audit-accent-glow);
+}
+
+.audit-dropzone-drag {
+  border-color: var(--audit-accent-border-strong);
+  background-color: var(--audit-accent-soft-strong);
+  box-shadow: 0 0 26px var(--audit-accent-glow);
+}
+
+.audit-step-active {
+  border-bottom-color: var(--audit-accent);
+  color: var(--audit-accent-ink-strong);
+  background-color: var(--audit-accent-soft-strong);
+}
+
+.audit-confirm-hero {
+  background: radial-gradient(circle at center, var(--audit-accent-soft-strong) 0%, var(--audit-accent-soft) 70%);
+  border: 1px solid var(--audit-accent-border);
+  box-shadow: 0 0 32px var(--audit-accent-glow);
+  color: var(--audit-accent-ink);
+}
+
+.audit-empty-cta {
+  border: 2px dashed var(--audit-accent-border);
+  background-color: var(--audit-accent-soft);
+}
+
+.audit-empty-cta:hover {
+  border-color: var(--audit-accent-border-strong);
+  background-color: var(--audit-accent-soft-strong);
+  box-shadow: 0 8px 28px var(--audit-accent-glow);
+}
+
+/* === Pastel overrides unificados en modo claro === */
+.light .audit-scope [class~="bg-cyan-500/10"],
+.light .audit-scope [class~="bg-cyan-500/15"],
+.light .view-modal [class~="bg-cyan-500/10"],
+.light .view-modal [class~="bg-cyan-500/15"] {
+  background-color: #cffafe !important;
+}
+
+.light .audit-scope [class~="bg-cyan-500/5"],
+.light .view-modal [class~="bg-cyan-500/5"] {
+  background-color: #ecfeff !important;
+}
+
+.light .audit-scope [class~="bg-emerald-500/10"],
+.light .audit-scope [class~="bg-emerald-500/15"],
+.light .view-modal [class~="bg-emerald-500/10"],
+.light .view-modal [class~="bg-emerald-500/15"] {
+  background-color: #d1fae5 !important;
+}
+
+.light .audit-scope [class~="bg-rose-500/10"],
+.light .audit-scope [class~="bg-rose-500/15"],
+.light .view-modal [class~="bg-rose-500/10"],
+.light .view-modal [class~="bg-rose-500/15"] {
+  background-color: #ffe4e6 !important;
+}
+
+.light .audit-scope [class~="bg-amber-500/10"],
+.light .audit-scope [class~="bg-amber-500/15"],
+.light .view-modal [class~="bg-amber-500/10"],
+.light .view-modal [class~="bg-amber-500/15"] {
+  background-color: #fef3c7 !important;
+}
+
+.light .audit-scope [class~="bg-orange-500/10"],
+.light .audit-scope [class~="bg-orange-500/15"],
+.light .view-modal [class~="bg-orange-500/10"],
+.light .view-modal [class~="bg-orange-500/15"] {
+  background-color: #ffedd5 !important;
+}
+
+.light .audit-scope [class~="bg-sky-500/10"],
+.light .audit-scope [class~="bg-sky-500/15"],
+.light .view-modal [class~="bg-sky-500/10"],
+.light .view-modal [class~="bg-sky-500/15"] {
+  background-color: #e0f2fe !important;
+}
+
+.light .audit-scope [class~="bg-indigo-500/10"],
+.light .audit-scope [class~="bg-indigo-500/15"],
+.light .view-modal [class~="bg-indigo-500/10"],
+.light .view-modal [class~="bg-indigo-500/15"] {
+  background-color: #e0e7ff !important;
+}
+
+.light .audit-scope [class~="bg-violet-500/10"],
+.light .audit-scope [class~="bg-violet-500/15"],
+.light .view-modal [class~="bg-violet-500/10"],
+.light .view-modal [class~="bg-violet-500/15"] {
+  background-color: #ede9fe !important;
+}
+
+.light .audit-scope [class~="bg-yellow-500/10"],
+.light .audit-scope [class~="bg-yellow-500/15"],
+.light .view-modal [class~="bg-yellow-500/10"],
+.light .view-modal [class~="bg-yellow-500/15"] {
+  background-color: #fef9c3 !important;
+}
+
+.light .audit-scope [class~="bg-red-500/10"],
+.light .audit-scope [class~="bg-red-500/15"],
+.light .view-modal [class~="bg-red-500/10"],
+.light .view-modal [class~="bg-red-500/15"] {
+  background-color: #fee2e2 !important;
+}
+
+.light .audit-scope [class~="bg-navy-900/50"],
+.light .audit-scope [class~="bg-navy-900/70"] {
+  background-color: rgba(255, 255, 255, 0.96);
+}
+
+.light .audit-scope thead[class*="bg-navy-900"] {
+  background-color: #f1f5f9;
+}
+
+.light .view-modal [role="dialog"] {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.light .audit-scope .text-slate-400,
+.light .view-modal .text-slate-400 {
+  color: #475569;
+}
+
+.audit-scope .gema-kpi-label,
+.audit-scope .gema-kpi-accent {
+  font-size: 0.75rem;
+}
+
+/* Re-tintear clases de interacción cyan dentro de Mapeo a violeta (claro y oscuro) */
+.audit-scope[data-audit-theme="mapeo"] [class*="border-cyan-500"],
+.audit-scope[data-audit-theme="mapeo"] [class*="border-cyan-600"],
+.view-modal[data-audit-theme="mapeo"] [class*="border-cyan-500"],
+.view-modal[data-audit-theme="mapeo"] [class*="border-cyan-600"] {
+  border-color: var(--audit-accent-border) !important;
+}
+
+.audit-scope[data-audit-theme="mapeo"] [class*="text-cyan-"],
+.view-modal[data-audit-theme="mapeo"] [class*="text-cyan-"] {
+  color: var(--audit-accent-ink) !important;
+}
+
+.audit-scope[data-audit-theme="mapeo"] [class*="bg-cyan-500/1"],
+.view-modal[data-audit-theme="mapeo"] [class*="bg-cyan-500/1"] {
+  background-color: var(--audit-accent-soft-strong) !important;
+}
+
+.audit-scope[data-audit-theme="mapeo"] [class*="bg-cyan-500/5"],
+.view-modal[data-audit-theme="mapeo"] [class*="bg-cyan-500/5"] {
+  background-color: var(--audit-accent-soft) !important;
+}
+
+/* Botón primario activo dentro de tabs/chips conserva siempre texto de alto contraste */
+.audit-scope .audit-btn-primary,
+.audit-scope .audit-btn-primary *,
+.view-modal .audit-btn-primary,
+.view-modal .audit-btn-primary * {
+  color: var(--audit-btn-fg) !important;
+}
+
+.audit-scope[data-audit-theme="mapeo"] .accent-cyan-600,
+.view-modal[data-audit-theme="mapeo"] .accent-cyan-600 {
+  accent-color: var(--audit-accent);
+}
+
+.audit-scope[data-audit-theme="mapeo"] [class*="ring-cyan-500"],
+.view-modal[data-audit-theme="mapeo"] [class*="ring-cyan-500"] {
+  --tw-ring-color: var(--audit-accent-ring) !important;
+}
+
+/* Re-tintear el KPI cyan principal dentro de Mapeo a violeta */
+.audit-scope[data-audit-theme="mapeo"] .gema-kpi-card[data-tone="cyan"] {
+  --kpi-accent: #7c3aed;
+  --kpi-ink: #5b21b6;
+  --kpi-title: #4c1d95;
+  --kpi-border: rgba(124, 58, 237, 0.34);
+  --kpi-bg-a: rgba(245, 243, 255, 0.98);
+  --kpi-bg-b: rgba(237, 233, 254, 0.85);
+  --kpi-icon-bg: rgba(124, 58, 237, 0.14);
+}
+
+.dark .audit-scope[data-audit-theme="mapeo"] .gema-kpi-card[data-tone="cyan"] {
+  --kpi-accent: #a78bfa;
+  --kpi-ink: #c4b5fd;
+  --kpi-title: #ede9fe;
+  --kpi-border: rgba(167, 139, 250, 0.36);
+  --kpi-bg-a: rgba(46, 16, 101, 0.42);
+  --kpi-bg-b: rgba(17, 12, 34, 0.78);
+  --kpi-icon-bg: rgba(139, 92, 246, 0.22);
+}
+
+/* En modo claro evita que Tailwind dark:text-cyan-* o bg-navy-* choquen dentro de modales portaleados */
+.light .view-modal [class*="bg-navy-900"] {
+  background-color: #f8fafc;
+}
+
+.light .view-modal [class*="bg-navy-950"] {
+  background-color: #ffffff;
+}
+
+.light .view-modal [class*="border-navy-800"] {
+  border-color: #cbd5e1;
+}
+
+.light .view-modal [role="dialog"] .text-slate-100 {
+  color: #0f172a;
+}
+
+.light .view-modal [role="dialog"] .text-slate-200 {
+  color: #1e293b;
+}
+
+.light .view-modal [role="dialog"] .text-slate-300 {
+  color: #334155;
+}

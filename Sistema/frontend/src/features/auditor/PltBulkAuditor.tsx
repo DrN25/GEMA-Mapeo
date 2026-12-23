@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
-import {
-    FileSpreadsheet, Database, ShieldCheck, Download,
-    Loader2, RefreshCw, Trash2, X
-} from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Database, ShieldCheck, Loader2 } from 'lucide-react';
+import { AuditActiveBar } from './ui/AuditActiveBar';
+import { AuditProgressCard } from './ui/AuditProgressCard';
+import { AuditButton, AuditEmptyState, AuditStatusBanner } from './ui/AuditPrimitives';
 import { confirmConnection, getAuthHeaders, isConnectionFailureStatus } from '../../utils/apiClient';
 import AuditErrorCard, { type AuditErrorKind } from './components/AuditErrorCard';
 import { uploadFormDataWithProgress, validateExcelFile } from './auditUpload';
@@ -399,6 +399,7 @@ export default function PltBulkAuditor({ apiBase, onNavigateToRules }: PltBulkAu
             return;
         }
         setIsWizardOpen(false);
+        setSelectedYears(Array.isArray(payload.campaigns) ? payload.campaigns : []);
         setStatus('uploading');
         setUploadProgress(0);
         setErrorKind(null);
@@ -408,6 +409,9 @@ export default function PltBulkAuditor({ apiBase, onNavigateToRules }: PltBulkAu
         formData.append('file', payload.file);
         if (payload.proyecto) {
             formData.append('proyecto', payload.proyecto);
+        }
+        if (payload.config) {
+            formData.append('config_json', JSON.stringify(payload.config));
         }
 
         const cleanBase = apiBase ? apiBase.replace(/\/+$/, '') : '';
@@ -522,17 +526,20 @@ export default function PltBulkAuditor({ apiBase, onNavigateToRules }: PltBulkAu
             const res = await fetch(`${apiBase}/api/auditoria/plt/reporte-excel?${params.toString()}`, { headers: getAuthHeaders() });
             if (!res.ok) throw new Error('Error al generar el reporte Excel.');
 
+            const cd = res.headers.get('content-disposition') || '';
+            const match = /filename="?([^";]+)"?/i.exec(cd);
+            const fallbackName = `reporte_revision_qaqc_plt_${new Date().toISOString().slice(0, 10)}.xlsx`;
             const blob = await res.blob();
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `reporte_revision_qaqc_plt_${new Date().toISOString().slice(0, 10)}.xlsx`;
+            a.download = match?.[1] || fallbackName;
             document.body.appendChild(a);
             a.click();
             a.remove();
             window.URL.revokeObjectURL(url);
-        } catch (e) {
-            setShowProgressToast('Error al descargar el reporte Excel PLT. Por favor verifique la conexión.');
+        } catch {
+            setShowProgressToast('Error al descargar el reporte Excel PLT. Verifica la conexión.');
         } finally {
             setIsExporting(false);
         }
@@ -542,14 +549,12 @@ export default function PltBulkAuditor({ apiBase, onNavigateToRules }: PltBulkAu
 
     return (
         <div className="space-y-5 text-left animate-fade-in p-4 sm:p-6">
-            {/* Modal de Importación */}
             <PltImportWizard
                 isOpen={isWizardOpen}
                 onClose={() => setIsWizardOpen(false)}
                 onConfirm={handleWizardConfirm}
             />
 
-            {/* Historial de Revisiones (Arriba, visible en todo momento salvo durante subida) */}
             {status !== 'uploading' && (
                 <PltAuditHistory
                     history={history}
@@ -559,84 +564,52 @@ export default function PltBulkAuditor({ apiBase, onNavigateToRules }: PltBulkAu
                 />
             )}
 
-            {/* Banner de Notificación / Toast */}
             {showProgressToast && (
-                <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3.5 flex items-center justify-between text-xs text-emerald-400 font-semibold animate-fade-in shadow-lg">
-                    <div className="flex items-center gap-2">
-                        <ShieldCheck size={16} className="text-emerald-400" />
-                        <span>{showProgressToast}</span>
-                    </div>
-                    <button onClick={() => setShowProgressToast('')} className="text-slate-400 hover:text-slate-200">
-                        <X size={14} />
-                    </button>
-                </div>
+                <AuditStatusBanner
+                    tone={showProgressToast.toLowerCase().includes('error') ? 'danger' : 'success'}
+                    icon={<ShieldCheck size={16} aria-hidden="true" />}
+                    message={showProgressToast}
+                    onDismiss={() => setShowProgressToast('')}
+                />
             )}
 
-            {/* Banner de Proceso en Segundo Plano */}
             {processingAuditId && (status === 'loaded' || status === 'idle') && (
-                <div role="status" className="bg-cyan-500/15 border border-cyan-500/35 rounded-xl p-3.5 flex flex-wrap gap-2 items-center justify-between text-xs text-cyan-900 dark:text-cyan-200 font-semibold shadow-sm animate-fade-in">
-                    <div className="flex items-center gap-2">
-                        <Loader2 size={14} className="animate-spin text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
-                        <span>Generando otra revisión PLT en segundo plano{processingFileName ? `: ${processingFileName}` : ''}...</span>
-                    </div>
-                    <div className="flex gap-2">
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setSelectedAuditId(processingAuditId);
-                                setStatus('processing');
-                            }}
-                            className="audit-btn-primary bg-cyan-700 hover:bg-cyan-800 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] px-2.5 py-1 rounded text-xs font-bold transition-colors cursor-pointer shadow-sm"
-                        >
-                            Ver Progreso
-                        </button>
-                        <button
-                            type="button"
-                            onClick={handleCancelProcessing}
-                            className="bg-rose-500/15 hover:bg-rose-600 border border-rose-500/40 text-rose-800 dark:text-rose-200 hover:text-white px-2.5 py-1 rounded text-xs font-bold transition-colors cursor-pointer"
-                        >
-                            Cancelar
-                        </button>
-                    </div>
-                </div>
+                <AuditStatusBanner
+                    tone="info"
+                    icon={<Loader2 size={14} className="animate-spin shrink-0" aria-hidden="true" />}
+                    message={`Procesando otra revisión PLT en segundo plano${processingFileName ? `: ${processingFileName}` : ''}...`}
+                    actions={
+                        <>
+                            <AuditButton
+                                variant="primary"
+                                size="sm"
+                                onClick={() => {
+                                    setSelectedAuditId(processingAuditId);
+                                    setStatus('processing');
+                                }}
+                            >
+                                Ver progreso
+                            </AuditButton>
+                            <AuditButton variant="danger" size="sm" onClick={handleCancelProcessing}>
+                                Cancelar
+                            </AuditButton>
+                        </>
+                    }
+                />
             )}
 
-            {/* ESTADO IDLE / VACÍO: Tarjeta de Carga Central */}
             {status === 'idle' && !selectedAuditId && (
-                <div className="glass-panel rounded-2xl border border-cyan-600/25 dark:border-cyan-500/20 p-6 sm:p-10 space-y-6 max-w-xl mx-auto shadow-lg mt-6 sm:mt-10">
-                    <div className="text-center space-y-3">
-                        <div className="p-3 bg-cyan-500/15 border border-cyan-600/30 text-cyan-800 dark:text-cyan-300 rounded-full w-14 h-14 flex items-center justify-center mx-auto">
-                            <Database size={24} aria-hidden="true" />
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-100">
-                                Nueva Revisión PLT Irregular
-                            </h3>
-                            <p className="text-xs sm:text-sm text-slate-400 max-w-sm mx-auto mt-2 leading-relaxed">
-                                Sube una planilla de Ensayos de Carga Puntual (PLT) para evaluar 34 columnas obligatorias, fórmulas con tolerancia e integridad de secuencias A-B-C-D.
-                            </p>
-                        </div>
-                    </div>
-
-                    <button
-                        type="button"
-                        onClick={() => setIsWizardOpen(true)}
-                        className="w-full border-2 border-dashed border-cyan-600/40 hover:border-cyan-600 bg-cyan-500/5 hover:bg-cyan-500/10 rounded-2xl p-6 sm:p-8 text-center transition-colors cursor-pointer group flex flex-col items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                    >
-                        <FileSpreadsheet size={34} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
-                        <div>
-                            <span className="text-sm font-extrabold text-slate-100 block">
-                                Iniciar Asistente de Carga PLT
-                            </span>
-                            <span className="text-xs text-slate-400 block mt-1">
-                                Carga un libro Excel (.xlsx / .xlsm) de ensayos PLT o formato de campo compacto.
-                            </span>
-                        </div>
-                    </button>
-                </div>
+                <AuditEmptyState
+                    icon={<Database size={24} aria-hidden="true" />}
+                    title="Revisión PLT irregulares"
+                    description="Carga una planilla PLT para validar columnas, fórmulas con tolerancia y secuencias A-B-C-D."
+                    actionLabel="Importar Excel"
+                    actionHint="Libro Excel (.xlsx, .xlsm, .xls) de ensayos PLT."
+                    onAction={() => setIsWizardOpen(true)}
+                    onOpenRules={onNavigateToRules}
+                />
             )}
 
-            {/* ESTADO ERROR: Tarjeta Unificada con Acciones Claras */}
             {status === 'error' && (
                 <AuditErrorCard
                     kind={errorKind || 'processing'}
@@ -646,155 +619,35 @@ export default function PltBulkAuditor({ apiBase, onNavigateToRules }: PltBulkAu
                 />
             )}
 
-            {/* ESTADO CARGANDO / PROCESANDO: Spinner con Progreso y Cancelación */}
             {(status === 'uploading' || status === 'processing') && (
-                <div className="glass-panel rounded-2xl border border-cyan-600/25 dark:border-cyan-500/20 text-center space-y-5 max-w-lg mx-auto p-6 sm:p-10 shadow-xl mt-6 sm:mt-10 animate-fade-in">
-                    <div className="relative w-16 h-16 mx-auto">
-                        <div className="absolute inset-0 border-4 border-cyan-500/20 rounded-full"></div>
-                        <div className="absolute inset-0 border-4 border-t-cyan-400 border-r-cyan-400 rounded-full animate-spin"></div>
-                    </div>
-                    <div className="space-y-2">
-                        <p className="text-xs font-black uppercase tracking-widest text-cyan-400 flex items-center justify-center gap-1.5">
-                            <RefreshCw size={14} className="animate-spin" />
-                            <span>
-                                {status === 'uploading'
-                                    ? `Subiendo archivo... ${uploadProgress}%`
-                                    : (processingFileName ? `Procesando: ${processingFileName}` : 'Procesando Reglas de Consistencia PLT')}
-                            </span>
-                        </p>
-                        {status === 'uploading' && (
-                            <div className="w-full h-2 bg-navy-850 rounded-full overflow-hidden border border-navy-800">
-                                <div
-                                    className="h-full bg-cyan-500 transition-all duration-200"
-                                    style={{ width: `${uploadProgress}%` }}
-                                />
-                            </div>
-                        )}
-                        <p className="text-xs text-slate-400 leading-relaxed font-semibold">
-                            Evaluando consistencia geométrica, resolviendo cascada litológica, verificando tolerancias en fórmulas y revisando secuencias canónicas A-B-C-D.
-                        </p>
-                    </div>
-                    <div className="pt-2">
-                        <button
-                            type="button"
-                            onClick={handleCancelProcessing}
-                            className="w-full flex items-center justify-center gap-2 bg-rose-500/15 hover:bg-rose-600 border border-rose-500/40 text-rose-800 dark:text-rose-200 hover:text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-                        >
-                            <Trash2 size={14} aria-hidden="true" />
-                            <span>Cancelar Proceso</span>
-                        </button>
-                    </div>
-                </div>
+                <AuditProgressCard
+                    phase={status}
+                    uploadProgress={uploadProgress}
+                    fileName={processingFileName || undefined}
+                    excelReady={excelReady}
+                    validationLabel="Validando 34 columnas, fórmulas y secuencias A-B-C-D"
+                    onCancel={handleCancelProcessing}
+                    cancelLabel="Cancelar proceso"
+                />
             )}
 
-            {/* DASHBOARD PRINCIPAL (VERTICAL INTEGRATED) */}
             {(status === 'loaded' || selectedAuditId) && kpis && status !== 'uploading' && status !== 'processing' && status !== 'error' && (
-                <div className="space-y-6 animate-fade-in">
-                    {/* Barra de Cabecera Activa */}
-                    <div className="glass-panel flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 border border-navy-800 rounded-xl gap-4">
-                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto min-w-0">
-                            <div className="flex items-center gap-3 min-w-0">
-                                <div className="p-2 bg-cyan-500/15 border border-cyan-600/30 text-cyan-800 dark:text-cyan-300 rounded-lg shrink-0">
-                                    <ShieldCheck size={18} aria-hidden="true" />
-                                </div>
-                                <div className="min-w-0">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <h1 className="text-xs font-extrabold uppercase tracking-wider text-slate-100">
-                                            Revisión QA/QC Ensayos PLT
-                                        </h1>
-                                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-600/30 text-cyan-800 dark:text-cyan-300 font-bold uppercase">
-                                            {kpis?.proyecto?.toUpperCase() || 'FERROBAMBA'}
-                                        </span>
-                                    </div>
-                                    <p className="text-xs text-slate-400 mt-0.5 truncate">
-                                        Planilla Activa: <span className="font-bold text-slate-100">{kpis?.nombre_archivo || selectedAuditId || 'Ensayos PLT'}</span>
-                                    </p>
-                                </div>
-                            </div>
+                <div className="space-y-5 animate-fade-in">
+                    <AuditActiveBar
+                        icon={<ShieldCheck size={18} aria-hidden="true" />}
+                        title="Revisión PLT irregulares"
+                        fileName={kpis?.nombre_archivo || selectedAuditId || 'Ensayos PLT'}
+                        badge={(kpis?.proyecto || 'FERROBAMBA').toUpperCase()}
+                        years={uniqueYears}
+                        selectedYears={selectedYears}
+                        onYearsChange={setSelectedYears}
+                        onClose={handleCloseView}
+                        onNewAudit={() => setIsWizardOpen(true)}
+                        onExportExcel={handleExportExcel}
+                        excelReady={excelReady}
+                        isExporting={isExporting}
+                    />
 
-                            {uniqueYears.length > 0 && (
-                                <div className="flex flex-wrap items-center gap-1.5 bg-navy-900 border border-navy-800 rounded-xl p-1">
-                                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider px-2">Campañas:</span>
-                                    <button
-                                        type="button"
-                                        onClick={() => setSelectedYears([])}
-                                        aria-pressed={selectedYears.length === 0}
-                                        className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                                            selectedYears.length === 0 ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] shadow-sm' : 'text-slate-300 hover:bg-navy-850'
-                                        }`}
-                                    >
-                                        Todas
-                                    </button>
-                                    {uniqueYears.map((yr: string) => {
-                                        const isSelected = selectedYears.includes(yr);
-                                        return (
-                                            <button
-                                                type="button"
-                                                key={yr}
-                                                aria-pressed={isSelected}
-                                                onClick={() => {
-                                                    setSelectedYears(prev =>
-                                                        isSelected ? prev.filter(y => y !== yr) : [...prev, yr]
-                                                    );
-                                                }}
-                                                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                                                    isSelected ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] shadow-sm' : 'text-slate-300 hover:bg-navy-850'
-                                                }`}
-                                            >
-                                                {yr}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
-
-                        <div className="flex flex-wrap gap-2 w-full sm:w-auto shrink-0 justify-end items-center">
-                            <button
-                                type="button"
-                                onClick={handleCloseView}
-                                className="flex items-center gap-1.5 bg-navy-850 hover:bg-navy-800 border border-navy-800 text-slate-100 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                            >
-                                <Trash2 size={14} className="text-rose-700 dark:text-rose-400" aria-hidden="true" />
-                                <span>Cerrar</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                onClick={() => setIsWizardOpen(true)}
-                                className="flex items-center gap-1.5 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-600/35 text-cyan-800 dark:text-cyan-300 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                                title="Procesar otro archivo Excel PLT"
-                            >
-                                <FileSpreadsheet size={14} aria-hidden="true" />
-                                <span>Procesar otro Excel</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                disabled={!excelReady || isExporting}
-                                onClick={handleExportExcel}
-                                className={`flex items-center gap-1.5 border px-4 py-2 rounded-lg text-xs font-bold transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                                    excelReady && !isExporting
-                                        ? 'audit-btn-primary bg-cyan-700 hover:bg-cyan-800 border-cyan-800/40 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] cursor-pointer'
-                                        : 'bg-navy-850 border-navy-800 text-slate-400 cursor-not-allowed opacity-70'
-                                }`}
-                            >
-                                {(!excelReady || isExporting) ? (
-                                    <>
-                                        <Loader2 size={14} className="animate-spin text-cyan-400" />
-                                        <span>{isExporting ? 'Exportando...' : 'Cargando...'}</span>
-                                    </>
-                                ) : (
-                                    <>
-                                        <Download size={14} />
-                                        <span>Reporte Excel</span>
-                                    </>
-                                )}
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* 1. Tarjetas KPI Métricas */}
                     <PltKpiMetrics
                         kpis={kpis}
                         filterTipo={filterTipo}
@@ -803,7 +656,6 @@ export default function PltBulkAuditor({ apiBase, onNavigateToRules }: PltBulkAu
                         onFilterSecuencia={(sec) => setFilterSecuencia(prev => prev === sec ? '' : sec)}
                     />
 
-                    {/* 2. Consolidado de Desviaciones */}
                     <PltConsolidatedDeviations
                         kpis={kpis}
                         selectedObservation={selectedObservation}
@@ -812,7 +664,6 @@ export default function PltBulkAuditor({ apiBase, onNavigateToRules }: PltBulkAu
                         setIsConsolidatedExpanded={setIsConsolidatedExpanded}
                     />
 
-                    {/* 3. Distribución por Campaña, Worst Cells y Litología */}
                     <PltDistributionBreakdown
                         kpis={kpis}
                         filterCampania={filterCampania}
@@ -823,16 +674,15 @@ export default function PltBulkAuditor({ apiBase, onNavigateToRules }: PltBulkAu
                         onFilterLitologia={(lito) => setFilterLitologia(prev => prev === lito ? '' : lito)}
                     />
 
-                    {/* 4. Tabla de Integridad de Secuencias ABCD por Celda */}
                     <PltCellIntegrityTable
                         resumenPorCelda={kpis?.resumen_por_celda || {}}
                         filterSecuencia={filterSecuencia}
+                        selectedCelda={filterCelda}
                         onSelectCell={(celda) => {
                             setFilterCelda(prev => prev === celda ? '' : celda);
                         }}
                     />
 
-                    {/* 5. Monitor de Anomalías Paginado */}
                     <PltAnomaliesViewer
                         incidencias={incidencias}
                         totalRecords={totalRecords}

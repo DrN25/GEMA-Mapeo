@@ -179,6 +179,7 @@ def worker_run_bulk_pipeline(
     original_filename: Optional[str],
     proyecto: str,
     uploads_dir: str,
+    column_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     from app.core.audit_helpers import aggregate_audit_metrics, safe_replace
     from app.services.audit_excel_exporter import generar_excel_reporte_core
@@ -202,7 +203,7 @@ def worker_run_bulk_pipeline(
 
     try:
         print(f"[*] [AUDITORÍA {audit_id}] Paso 1/5: Ejecutando motor de validación QA/QC geomecánica...")
-        diag = validate_bulk_excel(file_path, raw_json_out, cancel_flag_path=cancel_flag, project=proyecto)
+        diag = validate_bulk_excel(file_path, raw_json_out, cancel_flag_path=cancel_flag, project=proyecto, column_config=column_config)
         if _cancelled():
             _cleanup_mapeo_files(history_dir, audit_id)
             return {"status": "cancelled"}
@@ -394,6 +395,7 @@ def worker_run_plt_audit(
     tolerance: float,
     plt_history_dir: str,
     uploads_dir: str,
+    column_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     from app.core.audit_helpers import safe_replace
     from app.core.audit_plt_helpers import aggregate_plt_audit_metrics
@@ -407,7 +409,7 @@ def worker_run_plt_audit(
 
     try:
         start_time = datetime.now()
-        diag = validate_plt_excel(saved_excel_path, tolerance=tolerance, project=proyecto)
+        diag = validate_plt_excel(saved_excel_path, tolerance=tolerance, project=proyecto, column_config=column_config)
         elapsed_sec = (datetime.now() - start_time).total_seconds()
 
         if os.path.exists(cancel_flag):

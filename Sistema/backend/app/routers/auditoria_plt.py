@@ -118,12 +118,21 @@ async def upload_plt_audit_file(
     tolerance: float = Query(0.1, description="Tolerancia numérica para fórmulas (default: 0.1)"),
     proyecto: Optional[str] = Form(None),
     proyecto_query: Optional[str] = Query(None, alias="proyecto"),
+    config_json: Optional[str] = Form(None),
 ):
     """
     Recibe un archivo Excel de Ensayos PLT, ejecuta la validación integral,
     guarda el diagnóstico, métricas compactas y pre-genera el reporte Excel (.xlsx) en uploads/.
     """
     resolved_proyecto = proyecto or proyecto_query or "ferrobamba"
+    column_config = None
+    if config_json:
+        try:
+            parsed_cfg = json.loads(config_json)
+            if isinstance(parsed_cfg, dict):
+                column_config = parsed_cfg
+        except Exception:
+            column_config = None
     if not file.filename.lower().endswith(('.xlsx', '.xlsm', '.xls')):
         raise HTTPException(
             status_code=400,
@@ -157,6 +166,7 @@ async def upload_plt_audit_file(
             tolerance,
             plt_history_dir,
             uploads_dir,
+            column_config,
         )
 
         st = res.get("status")

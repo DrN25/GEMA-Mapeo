@@ -4,6 +4,8 @@ import BulkAuditor from './BulkAuditor';
 import PltBulkAuditor from './PltBulkAuditor';
 import ReglasCatalogoView from './components/ReglasCatalogoView';
 import { readAuditStorage, writeAuditStorage } from './hooks/useAuditStorage';
+import { AuditThemeProvider } from './ui/AuditThemeContext';
+import './ui/auditTheme.css';
 
 interface AuditoriaHubProps {
     apiBase: string;
@@ -14,7 +16,7 @@ type AuditMode = 'mapeo' | 'plt' | 'reglas';
 const TABS: Array<{ id: AuditMode; label: string; shortLabel: string; badge?: string; icon: typeof Layers }> = [
     { id: 'mapeo', label: 'Mapeo Geomecánico (Ventanas)', shortLabel: 'Ventanas', icon: Layers },
     { id: 'plt', label: 'Ensayos PLT Irregulares', shortLabel: 'PLT Irregulares', badge: 'QA/QC', icon: Activity },
-    { id: 'reglas', label: 'Diccionario de Reglas', shortLabel: 'Reglas', badge: 'SSOT', icon: BookOpen },
+    { id: 'reglas', label: 'Catálogo de Reglas', shortLabel: 'Reglas', badge: 'SSOT', icon: BookOpen },
 ];
 
 export default function AuditoriaHub({ apiBase }: AuditoriaHubProps) {
@@ -28,7 +30,8 @@ export default function AuditoriaHub({ apiBase }: AuditoriaHubProps) {
     }, [auditMode]);
 
     return (
-        <div className="flex-1 flex flex-col min-w-0 bg-navy-950 overflow-hidden font-sans">
+        <AuditThemeProvider theme="mapeo">
+        <div data-audit-theme="mapeo" className="audit-scope flex-1 flex flex-col min-w-0 bg-navy-950 overflow-hidden font-sans">
             {/* Barra de selector superior responsiva y accesible */}
             <div className="glass-panel border-b border-navy-800 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
                 <div className="flex flex-wrap items-center gap-2.5 min-w-0 max-w-full">
@@ -51,7 +54,7 @@ export default function AuditoriaHub({ apiBase }: AuditoriaHubProps) {
                                     onClick={() => setAuditMode(id)}
                                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                                         active
-                                            ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] shadow-sm'
+                                            ? 'audit-btn-primary shadow-sm'
                                             : 'text-slate-300 hover:text-slate-100 hover:bg-navy-850'
                                     }`}
                                 >
@@ -62,7 +65,7 @@ export default function AuditoriaHub({ apiBase }: AuditoriaHubProps) {
                                         <span
                                             className={`text-xs font-bold uppercase px-1.5 py-0.5 rounded ${
                                                 active
-                                                    ? 'bg-white/20 text-white dark:bg-black/15 dark:text-[#020617]'
+                                                    ? 'bg-black/25 text-white dark:bg-black/20 dark:text-[#020617]'
                                                     : 'bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-600/25'
                                             }`}
                                         >
@@ -76,7 +79,7 @@ export default function AuditoriaHub({ apiBase }: AuditoriaHubProps) {
                 </div>
 
                 <div className="hidden lg:flex items-center gap-2 text-xs text-slate-400 font-semibold shrink-0">
-                    <ShieldCheck size={14} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
+                    <ShieldCheck size={14} className="audit-accent-text" aria-hidden="true" />
                     <span>Control de Calidad Geotécnica SSOT</span>
                 </div>
             </div>
@@ -92,5 +95,6 @@ export default function AuditoriaHub({ apiBase }: AuditoriaHubProps) {
                 )}
             </div>
         </div>
+        </AuditThemeProvider>
     );
 }

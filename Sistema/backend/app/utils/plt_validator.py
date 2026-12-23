@@ -475,6 +475,7 @@ def validate_plt_standard_34(
     header_row_idx: int = 1,
     tolerance: float = 0.1,
     project: str = "ferrobamba",
+    column_config: Optional[dict] = None,
 ) -> dict:
     """
     Audita un archivo Excel de Ensayos PLT en formato estándar de 34 columnas.
@@ -485,8 +486,17 @@ def validate_plt_standard_34(
     rows_compact: List[Tuple[Any, ...]] = []
 
     try:
-        ws, detected_idx, _ = _select_plt_sheet_and_header(wb, max_check=12, max_col=120)
-        effective_hdr_idx = header_row_idx if header_row_idx is not None else detected_idx
+        req_sheet = (column_config or {}).get("sheet") if isinstance(column_config, dict) else None
+        if req_sheet and req_sheet in wb.sheetnames:
+            ws = wb[req_sheet]
+            detected_idx = header_row_idx
+        else:
+            ws, detected_idx, _ = _select_plt_sheet_and_header(wb, max_check=12, max_col=120)
+        cfg_hdr_idx = (column_config or {}).get("header_row_idx") if isinstance(column_config, dict) else None
+        if isinstance(cfg_hdr_idx, int) and 0 <= cfg_hdr_idx <= 20:
+            effective_hdr_idx = cfg_hdr_idx
+        else:
+            effective_hdr_idx = header_row_idx if header_row_idx is not None else detected_idx
         hdr_rows = list(ws.iter_rows(
             min_row=effective_hdr_idx + 1,
             max_row=effective_hdr_idx + 1,
@@ -500,7 +510,17 @@ def validate_plt_standard_34(
             )
 
         header_row_idx = effective_hdr_idx
-        columns = dedup_pandas_headers(hdr_rows[0])
+        raw_hdr_list = list(hdr_rows[0])
+        col_map_cfg = (column_config or {}).get("column_map") if isinstance(column_config, dict) else None
+        if isinstance(col_map_cfg, dict):
+            for idx_str, canon_name in col_map_cfg.items():
+                try:
+                    ci = int(idx_str)
+                    if 0 <= ci < len(raw_hdr_list) and isinstance(canon_name, str) and canon_name.strip():
+                        raw_hdr_list[ci] = canon_name
+                except (ValueError, TypeError):
+                    pass
+        columns = dedup_pandas_headers(raw_hdr_list)
         col_idx_map: Dict[str, int] = {}
         used_indices = set()
 
@@ -1690,6 +1710,7 @@ def validate_plt_excel(
     output_json_path: Optional[str] = None,
     tolerance: float = 0.1,
     project: str = "ferrobamba",
+    column_config: Optional[dict] = None,
 ) -> dict:
     """
     Audita un archivo Excel de Ensayos PLT (.xlsx / .xlsm) contra las reglas QAQC oficiales.
@@ -1701,10 +1722,10 @@ def validate_plt_excel(
 
     formato_tipo, header_row_idx = detect_plt_file_format(file_path)
 
-    if "COMPACT" in str(formato_tipo):
+    if "COMPACT" in str(formato_tipo) and not (isinstance(column_config, dict) and column_config.get("column_map")):
         diag = validate_plt_compact_field(file_path, header_row_idx=header_row_idx, tolerance=tolerance, project=project)
     else:
-        diag = validate_plt_standard_34(file_path, header_row_idx=header_row_idx, tolerance=tolerance, project=project)
+        diag = validate_plt_standard_34(file_path, header_row_idx=header_row_idx, tolerance=tolerance, project=project, column_config=column_config)
 
     elapsed_sec = time.time() - t_start
     total_filas = diag.get("total_filas_procesadas", 0)

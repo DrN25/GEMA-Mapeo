@@ -1,12 +1,12 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
-    Search, BookOpen, AlertTriangle, AlertCircle, Info,
-    CheckCircle2, XCircle, Copy, Check, X,
-    ArrowRight, Tag, RefreshCw, Layers, ShieldCheck,
-    Compass, Sparkles
+    BookOpen, Copy, Check, X, ArrowRight, Tag, RefreshCw,
+    Layers, ShieldCheck, Compass, CheckCircle2, XCircle, AlertCircle,
 } from 'lucide-react';
 import { getAuthHeaders } from '../../../utils/apiClient';
-
+import { readAuditStorage, writeAuditStorage } from '../hooks/useAuditStorage';
+import { AuditModal } from '../ui/AuditModal';
+import { AuditButton, AuditCard, AuditSearchInput, SeverityBadge } from '../ui/AuditPrimitives';
 
 export interface ReglaCatalogo {
     code: string;
@@ -16,7 +16,7 @@ export interface ReglaCatalogo {
     category_code: string;
     category_name: string;
     columns: string[];
-    severity: 'ALERTA' | 'ADVERTENCIA' | 'VACIO' | string;
+    severity: 'ALERTA' | 'ADVERTENCIA' | 'VACIO' | 'INFORMATIVA' | string;
     description: string;
     technical_formula?: string;
     example_ok?: string;
@@ -31,25 +31,25 @@ interface ReglasCatalogoViewProps {
     onBackToAudit?: () => void;
 }
 
+const CACHE_KEY = 'gema_rules_catalog_v1';
+
 export default function ReglasCatalogoView({
     apiBase,
     initialSelectedRule = null,
-    onBackToAudit
+    onBackToAudit,
 }: ReglasCatalogoViewProps) {
     const [reglas, setReglas] = useState<ReglaCatalogo[]>([]);
-    const [catalogState, setCatalogState] = useState<string>('Cargando reglas activas…');
+    const [catalogState, setCatalogState] = useState<string>('Cargando catálogo de reglas...');
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRule, setSelectedRule] = useState<ReglaCatalogo | null>(null);
     const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
-    // Filtros
     const [searchTerm, setSearchTerm] = useState<string>('');
     const [selectedColumn, setSelectedColumn] = useState<string>('TODAS');
     const [selectedSeverity, setSelectedSeverity] = useState<string>('TODAS');
     const [selectedScope, setSelectedScope] = useState<string>('TODOS');
     const [sortBy, setSortBy] = useState<'code' | 'severity' | 'category'>('code');
 
-    // Cargar reglas desde la API (con fallback inmediato)
     useEffect(() => {
         let isMounted = true;
         const fetchReglas = async () => {
@@ -57,24 +57,29 @@ export default function ReglasCatalogoView({
                 setLoading(true);
                 const res = await fetch(`${apiBase}/api/validation/rules`, {
                     headers: getAuthHeaders(),
-                    cache: 'no-store'
+                    cache: 'no-store',
                 });
-                if (res.ok) {
-                    const payload = await res.json();
-                    const data = payload.rules?.map((r: ReglaCatalogo) => ({ ...r, severity: r.severity === "CRITICA" ? "ALERTA" : r.severity }));
-                    if (Array.isArray(data) && data.length > 0 && isMounted) {
-                        setReglas(data);
-                        setCatalogState(`Reglas activas · ${payload.ruleset_version}`);
-                        try { localStorage.setItem("gema_rules_catalog_v1", JSON.stringify({ rules: data, version: payload.ruleset_version })); } catch { /* Storage may be full; catalog remains usable. */ }
-                    }
-                } else { throw new Error(`HTTP ${res.status}`); }
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const payload = await res.json();
+                const data = (payload.rules || []).map((r: ReglaCatalogo) => ({
+                    ...r,
+                    severity: r.severity === 'CRITICA' ? 'ALERTA' : r.severity,
+                }));
+                if (Array.isArray(data) && data.length > 0 && isMounted) {
+                    setReglas(data);
+                    setCatalogState(`Reglas activas · ${payload.ruleset_version || 'SSOT'} · ${data.length} reglas`);
+                    writeAuditStorage(CACHE_KEY, JSON.stringify({ rules: data, version: payload.ruleset_version }));
+                }
             } catch (err) {
                 if (isMounted) {
-                    setCatalogState('Sin conexión: el catálogo puede estar desactualizado.');
+                    setCatalogState('Sin conexión: mostrando último catálogo guardado en caché.');
                     try {
-                        const cached = JSON.parse(localStorage.getItem('gema_rules_catalog_v1') || 'null');
+                        const raw = readAuditStorage(CACHE_KEY);
+                        const cached = raw ? JSON.parse(raw) : null;
                         if (Array.isArray(cached?.rules)) setReglas(cached.rules);
-                    } catch { /* No valid cached catalog. */ }
+                    } catch {
+                        // Sin caché válido
+                    }
                 }
                 console.warn('Catálogo no disponible:', err);
             } finally {
@@ -88,111 +93,88 @@ export default function ReglasCatalogoView({
         };
     }, [apiBase]);
 
-    // Seleccionar regla inicial si viene como prop
     useEffect(() => {
         if (initialSelectedRule && reglas.length > 0) {
-            const found = reglas.find(r => r.code === initialSelectedRule);
+            const found = reglas.find((r) => r.code === initialSelectedRule);
             if (found) setSelectedRule(found);
         }
     }, [initialSelectedRule, reglas]);
 
-    // Cerrar modal con tecla Escape
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape' && selectedRule) {
-                setSelectedRule(null);
-            }
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [selectedRule]);
-
-    // Listado ordenado de columnas únicas con su conteo de ocurrencias
     const columnStats = useMemo(() => {
         const counts: Record<string, number> = {};
-        reglas.forEach(r => {
-            (r.columns || []).forEach(col => {
+        reglas.forEach((r) => {
+            (r.columns || []).forEach((col) => {
                 const trimmed = col.trim();
-                if (trimmed) {
-                    counts[trimmed] = (counts[trimmed] || 0) + 1;
-                }
+                if (trimmed) counts[trimmed] = (counts[trimmed] || 0) + 1;
             });
         });
         return Object.entries(counts).sort((a, b) => b[1] - a[1]);
     }, [reglas]);
 
-    // Columnas destacadas para acceso rápido
     const topQuickColumns = useMemo(() => {
         const priorityList = [
             'Nivel', 'Dist.Celda', 'Dist. de estr.', 'TIPO', 'DIP',
             'DIP DIRECTION', 'ESTE_FROM', 'NORTE_FROM', 'COTA_FROM',
             'x', 'y', 'z', 'JRC', 'ABERTURA mm.', 'ESPESOR mm.',
-            'Lito 1', 'RQD', 'CELDA'
+            'Lito 1', 'RQD', 'CELDA',
         ];
-        return priorityList.filter(col => columnStats.some(([c]) => c === col));
+        return priorityList.filter((col) => columnStats.some(([c]) => c === col));
     }, [columnStats]);
 
-    // Métricas globales para badges superiores
     const metrics = useMemo(() => {
         const total = reglas.length;
-        const alertas = reglas.filter(r => r.severity === 'ALERTA').length;
-        const advertencias = reglas.filter(r => r.severity === 'ADVERTENCIA').length;
-        const vacios = reglas.filter(r => r.severity === 'VACIO').length;
-        const celdas = reglas.filter(r => r.tipo_mapeo?.toLowerCase().includes('celda')).length;
-        const estructuras = reglas.filter(r => r.tipo_mapeo?.toLowerCase().includes('estructura')).length;
-        return { total, alertas, advertencias, vacios, celdas, estructuras };
+        const alertas = reglas.filter((r) => r.severity === 'ALERTA').length;
+        const advertencias = reglas.filter((r) => r.severity === 'ADVERTENCIA').length;
+        const vacios = reglas.filter((r) => r.severity === 'VACIO').length;
+        const informativas = reglas.filter((r) => r.severity === 'INFORMATIVA').length;
+        const celdas = reglas.filter((r) => r.tipo_mapeo?.toLowerCase().includes('celda')).length;
+        const estructuras = reglas.filter((r) => r.tipo_mapeo?.toLowerCase().includes('estructura')).length;
+        return { total, alertas, advertencias, vacios, informativas, celdas, estructuras };
     }, [reglas]);
 
-    // Filtrado interactivo
     const filteredReglas = useMemo(() => {
         const q = searchTerm.trim().toLowerCase();
-
-        return reglas.filter(r => {
-            // Filtro por Severidad
-            if (selectedSeverity !== 'TODAS' && r.severity !== selectedSeverity) {
-                return false;
-            }
-
-            // Filtro por Ámbito
-            if (selectedScope !== 'TODOS') {
-                const isCelda = r.tipo_mapeo?.toLowerCase().includes('celda');
-                if (selectedScope === 'CELDAS' && !isCelda) return false;
-                if (selectedScope === 'ESTRUCTURAS' && isCelda) return false;
-            }
-
-            // Filtro por Columna
-            if (selectedColumn !== 'TODAS') {
-                const hasCol = (r.columns || []).some(
-                    col => col.toLowerCase() === selectedColumn.toLowerCase()
-                );
-                if (!hasCol) return false;
-            }
-
-            // Filtro por texto de búsqueda
-            if (q) {
-                const matchCode = r.code?.toLowerCase().includes(q);
-                const matchCat = r.category_name?.toLowerCase().includes(q);
-                const matchDesc = r.description?.toLowerCase().includes(q);
-                const matchForm = r.technical_formula?.toLowerCase().includes(q);
-                const matchCols = (r.columns || []).some(col => col.toLowerCase().includes(q));
-                if (!matchCode && !matchCat && !matchDesc && !matchForm && !matchCols) {
-                    return false;
+        return reglas
+            .filter((r) => {
+                if (selectedSeverity !== 'TODAS' && r.severity !== selectedSeverity) return false;
+                if (selectedScope !== 'TODOS') {
+                    const isCelda = r.tipo_mapeo?.toLowerCase().includes('celda');
+                    if (selectedScope === 'CELDAS' && !isCelda) return false;
+                    if (selectedScope === 'ESTRUCTURAS' && isCelda) return false;
                 }
-            }
-
-            return true;
-        }).sort((a, b) => {
-            if (sortBy === 'severity') {
-                const weight = (s: string) => (s === 'ALERTA' ? 3 : s === 'ADVERTENCIA' ? 2 : 1);
-                const diff = weight(b.severity) - weight(a.severity);
-                if (diff !== 0) return diff;
+                if (selectedColumn !== 'TODAS') {
+                    const hasCol = (r.columns || []).some(
+                        (col) => col.toLowerCase() === selectedColumn.toLowerCase(),
+                    );
+                    if (!hasCol) return false;
+                }
+                if (q) {
+                    const haystack = [
+                        r.code,
+                        r.category_name,
+                        r.description,
+                        r.technical_formula || '',
+                        ...(r.columns || []),
+                    ]
+                        .join(' ')
+                        .toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            })
+            .sort((a, b) => {
+                if (sortBy === 'severity') {
+                    const weight = (s: string) =>
+                        s === 'ALERTA' ? 4 : s === 'VACIO' ? 3 : s === 'ADVERTENCIA' ? 2 : 1;
+                    const diff = weight(b.severity) - weight(a.severity);
+                    if (diff !== 0) return diff;
+                    return a.code.localeCompare(b.code);
+                }
+                if (sortBy === 'category') {
+                    return (a.category_name || '').localeCompare(b.category_name || '');
+                }
                 return a.code.localeCompare(b.code);
-            }
-            if (sortBy === 'category') {
-                return (a.category_name || '').localeCompare(b.category_name || '');
-            }
-            return a.code.localeCompare(b.code);
-        });
+            });
     }, [reglas, searchTerm, selectedSeverity, selectedScope, selectedColumn, sortBy]);
 
     const handleCopyCode = async (code: string, e?: React.MouseEvent) => {
@@ -200,14 +182,14 @@ export default function ReglasCatalogoView({
         try {
             await navigator.clipboard.writeText(code);
             setCopiedCode(code);
-            setTimeout(() => setCopiedCode(null), 2000);
+            setTimeout(() => setCopiedCode(null), 1800);
         } catch {
-            // Clipboard unavailable (non-HTTPS or permission denied)
+            // Portapapeles no disponible
         }
     };
 
     const handleSelectColumnFilter = (col: string) => {
-        setSelectedColumn(prev => (prev === col ? 'TODAS' : col));
+        setSelectedColumn((prev) => (prev === col ? 'TODAS' : col));
     };
 
     const handleResetFilters = () => {
@@ -218,576 +200,426 @@ export default function ReglasCatalogoView({
         setSortBy('code');
     };
 
-    const hasActiveFilters = searchTerm !== '' || selectedColumn !== 'TODAS' || selectedSeverity !== 'TODAS' || selectedScope !== 'TODOS';
+    const hasActiveFilters =
+        searchTerm !== '' ||
+        selectedColumn !== 'TODAS' ||
+        selectedSeverity !== 'TODAS' ||
+        selectedScope !== 'TODOS';
 
     return (
-        <div className="flex-1 flex flex-col h-full bg-navy-950 text-slate-100 overflow-hidden font-sans">
-            <p className="px-4 py-2 text-xs text-slate-400" role="status">{catalogState}</p>
-            {/* Encabezado Principal */}
-            <div className="bg-navy-900 border-b border-navy-800 px-6 py-4 shrink-0 shadow-sm dark:shadow-lg">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex-1 flex flex-col min-h-0 overflow-y-auto lg:overflow-hidden bg-navy-950 text-slate-100 font-sans">
+            <div className="px-4 sm:px-6 py-1.5 bg-navy-950 border-b border-navy-800 flex items-center justify-between text-xs text-slate-400 shrink-0">
+                <span role="status">{catalogState}</span>
+                {loading && (
+                    <span className="flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400 font-semibold">
+                        <RefreshCw size={12} className="animate-spin" aria-hidden="true" />
+                        <span>Sincronizando...</span>
+                    </span>
+                )}
+            </div>
+
+            <div className="bg-navy-900 border-b border-navy-800 px-4 sm:px-6 py-4 shrink-0 space-y-3">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-cyan-500/10 border border-cyan-500/30 rounded-xl text-cyan-600 dark:text-cyan-400 shadow-inner">
-                            <BookOpen size={22} />
+                        <div className="p-2.5 bg-cyan-500/15 border border-cyan-600/30 rounded-xl text-cyan-800 dark:text-cyan-300 shrink-0">
+                            <BookOpen size={20} aria-hidden="true" />
                         </div>
                         <div>
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-lg font-black tracking-tight text-slate-100">
-                                    Diccionario de Reglas Geomecánicas
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-slate-100">
+                                    Catálogo de Reglas Geomecánicas
                                 </h1>
-                                <span className="bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 text-[11px] font-black px-2 py-0.5 rounded-full">
-                                    {metrics.total} Reglas
+                                <span className="bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-600/30 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                                    {metrics.total} reglas
                                 </span>
-                                {loading && (
-                                    <span className="flex items-center gap-1 text-[11px] text-slate-400">
-                                        <RefreshCw size={12} className="animate-spin text-cyan-500" />
-                                        Sincronizando...
-                                    </span>
-                                )}
                             </div>
-                            <p className="text-xs text-slate-400 mt-0.5 font-medium">
-                                Catálogo de validación y control de calidad QA/QC para mapeo de celdas y estructuras geomecánicas.
+                            <p className="text-xs text-slate-400 mt-0.5">
+                                Reglas de validación para celdas y estructuras de mapeo.
                             </p>
                         </div>
                     </div>
 
-                    {/* Botones de acción / métricas en píldoras */}
                     <div className="flex items-center gap-2 flex-wrap">
-                        <div className="hidden lg:flex items-center gap-1.5 bg-navy-950 p-1.5 rounded-xl border border-navy-800 text-[11px]">
-                            <span className="px-2 py-0.5 bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30 rounded-lg font-black flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                                {metrics.alertas} Alertas
-                            </span>
-                            <span className="px-2 py-0.5 bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/30 rounded-lg font-black flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                {metrics.advertencias} Advertencias
-                            </span>
-                            <span className="px-2 py-0.5 bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 rounded-lg font-black flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
-                                {metrics.vacios} Obligatorios
-                            </span>
+                        <div className="hidden xl:flex items-center gap-1.5 bg-navy-950 p-1.5 rounded-xl border border-navy-800 text-xs">
+                            <SeverityBadge severity="ALERTA" label={`${metrics.alertas} Alertas`} />
+                            <SeverityBadge severity="ADVERTENCIA" label={`${metrics.advertencias} Advs.`} />
+                            <SeverityBadge severity="VACIO" label={`${metrics.vacios} Vacíos`} />
+                            {metrics.informativas > 0 && (
+                                <SeverityBadge severity="INFORMATIVA" label={`${metrics.informativas} Info`} />
+                            )}
                         </div>
 
                         {onBackToAudit && (
-                            <button
-                                type="button"
-                                onClick={onBackToAudit}
-                                className="audit-btn-primary flex items-center gap-1.5 px-3 py-1.5 bg-cyan-700 hover:bg-cyan-800 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] font-black text-xs rounded-xl shadow-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                            >
+                            <AuditButton variant="primary" size="sm" onClick={onBackToAudit}>
                                 <Layers size={14} aria-hidden="true" />
-                                <span>Volver a Revisión</span>
-                            </button>
+                                <span>Volver a revisión</span>
+                            </AuditButton>
                         )}
                     </div>
                 </div>
 
-                {/* Barra de Filtros y Búsqueda */}
-                <div className="mt-4 flex flex-wrap gap-3 items-stretch md:items-center">
-                    {/* Input de Búsqueda Rápida */}
-                    <div className="relative flex-1 min-w-[220px]">
-                        <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-                        <input
-                            type="text"
-                            aria-label="Buscar regla por código, columna, fórmula o descripción"
-                            placeholder="Buscar regla por código, columna (ej: Nivel, Dist.Celda), fórmula o descripción..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full bg-navy-950 border border-navy-800 focus-visible:border-cyan-500 focus-visible:ring-2 focus-visible:ring-cyan-500 text-slate-100 placeholder:text-slate-400 text-xs rounded-xl pl-10 pr-9 py-2 transition-all outline-none shadow-inner"
-                        />
-                        {searchTerm && (
+                <div className="flex flex-col xl:flex-row gap-2.5 items-stretch xl:items-center">
+                    <AuditSearchInput
+                        value={searchTerm}
+                        onChange={setSearchTerm}
+                        ariaLabel="Buscar regla por código, columna, fórmula o descripción"
+                        placeholder="Buscar por código, columna, fórmula o descripción..."
+                        className="flex-1 min-w-0"
+                    />
+
+                    <div className="inline-flex flex-wrap p-0.5 bg-navy-950 rounded-xl border border-navy-800 shrink-0 gap-0.5">
+                        {[
+                            { id: 'TODOS', label: 'Todos' },
+                            { id: 'CELDAS', label: `Celdas (${metrics.celdas})` },
+                            { id: 'ESTRUCTURAS', label: `Estructuras (${metrics.estructuras})` },
+                        ].map((s) => (
                             <button
+                                key={s.id}
                                 type="button"
-                                aria-label="Limpiar búsqueda de reglas"
-                                onClick={() => setSearchTerm('')}
-                                className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-6 h-6 rounded text-slate-400 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 cursor-pointer"
+                                aria-pressed={selectedScope === s.id}
+                                onClick={() => setSelectedScope(s.id)}
+                                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                                    selectedScope === s.id
+                                        ? 'audit-btn-primary'
+                                        : 'text-slate-300 hover:text-slate-100 hover:bg-navy-850'
+                                }`}
                             >
-                                <X size={14} aria-hidden="true" />
+                                {s.label}
                             </button>
-                        )}
+                        ))}
                     </div>
 
-                    {/* Filtro por Ámbito */}
-                    <div className="inline-flex flex-wrap p-0.5 bg-navy-950 rounded-xl border border-navy-800 shrink-0">
-                        <button
-                            onClick={() => setSelectedScope('TODOS')}
-                            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                selectedScope === 'TODOS'
-                                    ? 'bg-navy-800 text-slate-100 shadow-sm'
-                                    : 'text-slate-400 hover:text-slate-100'
-                            }`}
-                        >
-                            Todos
-                        </button>
-                        <button
-                            onClick={() => setSelectedScope('CELDAS')}
-                            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                selectedScope === 'CELDAS'
-                                    ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40 shadow-sm'
-                                    : 'text-slate-400 hover:text-slate-100'
-                            }`}
-                        >
-                            Celdas ({metrics.celdas})
-                        </button>
-                        <button
-                            onClick={() => setSelectedScope('ESTRUCTURAS')}
-                            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                selectedScope === 'ESTRUCTURAS'
-                                    ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40 shadow-sm'
-                                    : 'text-slate-400 hover:text-slate-100'
-                            }`}
-                        >
-                            Estructuras ({metrics.estructuras})
-                        </button>
+                    <div className="inline-flex flex-wrap p-0.5 bg-navy-950 rounded-xl border border-navy-800 shrink-0 gap-0.5">
+                        {[
+                            { id: 'TODAS', label: 'Todas' },
+                            { id: 'ALERTA', label: 'Alertas' },
+                            { id: 'ADVERTENCIA', label: 'Advs.' },
+                            { id: 'VACIO', label: 'Vacíos' },
+                            ...(metrics.informativas > 0 ? [{ id: 'INFORMATIVA', label: 'Info' }] : []),
+                        ].map((s) => (
+                            <button
+                                key={s.id}
+                                type="button"
+                                aria-pressed={selectedSeverity === s.id}
+                                onClick={() => setSelectedSeverity(s.id)}
+                                className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                                    selectedSeverity === s.id
+                                        ? 'audit-btn-primary'
+                                        : 'text-slate-300 hover:text-slate-100 hover:bg-navy-850'
+                                }`}
+                            >
+                                {s.label}
+                            </button>
+                        ))}
                     </div>
 
-                    {/* Filtro por Severidad */}
-                    <div className="inline-flex flex-wrap p-0.5 bg-navy-950 rounded-xl border border-navy-800 shrink-0">
-                        <button
-                            onClick={() => setSelectedSeverity('TODAS')}
-                            className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                selectedSeverity === 'TODAS'
-                                    ? 'bg-navy-800 text-slate-100 shadow-sm'
-                                    : 'text-slate-400 hover:text-slate-100'
-                            }`}
-                        >
-                            Todas
-                        </button>
-                        <button
-                            onClick={() => setSelectedSeverity('ALERTA')}
-                            className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                selectedSeverity === 'ALERTA'
-                                    ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/40'
-                                    : 'text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300'
-                            }`}
-                        >
-                            Alertas
-                        </button>
-                        <button
-                            onClick={() => setSelectedSeverity('ADVERTENCIA')}
-                            className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                selectedSeverity === 'ADVERTENCIA'
-                                    ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/40'
-                                    : 'text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300'
-                            }`}
-                        >
-                            Advertencias
-                        </button>
-                        <button
-                            onClick={() => setSelectedSeverity('VACIO')}
-                            className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                selectedSeverity === 'VACIO'
-                                    ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/40'
-                                    : 'text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300'
-                            }`}
-                        >
-                            Obligatorios
-                        </button>
-                    </div>
-
-                    {/* Ordenar por */}
                     <select
+                        aria-label="Ordenar reglas"
                         value={sortBy}
-                        onChange={(e) => setSortBy(e.target.value as any)}
-                        className="bg-navy-950 border border-navy-800 text-slate-200 text-xs rounded-xl px-3 py-2 outline-none focus:border-cyan-500 font-bold shrink-0"
+                        onChange={(e) => setSortBy(e.target.value as 'code' | 'severity' | 'category')}
+                        className="bg-navy-950 border border-navy-800 text-slate-100 text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cyan-500 font-bold shrink-0"
                     >
-                        <option value="code">Ordenar: Código A-Z</option>
-                        <option value="severity">Ordenar: Severidad (Alertas primero)</option>
+                        <option value="code">Ordenar: Código A–Z</option>
+                        <option value="severity">Ordenar: Severidad</option>
                         <option value="category">Ordenar: Categoría</option>
                     </select>
                 </div>
 
-                {/* Filtro de Columnas Rápidas (Chips interactivos tipo carrusel/flex) */}
-                <div className="mt-3 pt-3 border-t border-navy-800 flex items-center gap-2 overflow-x-auto scrollbar-none pb-1">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 flex items-center gap-1 shrink-0">
-                        <Tag size={12} className="text-cyan-500" />
-                        Filtrar por Columna:
+                <div className="pt-2.5 border-t border-navy-800 flex items-center gap-2 overflow-x-auto scrollbar-none pb-0.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1 shrink-0">
+                        <Tag size={12} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
+                        <span>Columna:</span>
                     </span>
 
                     <button
                         type="button"
+                        aria-pressed={selectedColumn === 'TODAS'}
                         onClick={() => setSelectedColumn('TODAS')}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                             selectedColumn === 'TODAS'
-                                ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] font-black shadow-sm'
+                                ? 'audit-btn-primary'
                                 : 'bg-navy-950 text-slate-300 hover:text-slate-100 border border-navy-800'
                         }`}
                     >
-                        Todas ({reglas.length})
+                        Todas
                     </button>
 
-                    {topQuickColumns.map(col => {
+                    {topQuickColumns.map((col) => {
                         const count = columnStats.find(([c]) => c === col)?.[1] || 0;
                         const isSelected = selectedColumn.toLowerCase() === col.toLowerCase();
                         return (
                             <button
                                 key={col}
                                 type="button"
+                                aria-pressed={isSelected}
                                 onClick={() => handleSelectColumnFilter(col)}
-                                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold shrink-0 transition-all flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold shrink-0 transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                                     isSelected
-                                        ? 'audit-btn-primary bg-cyan-700 text-white dark:bg-cyan-400 dark:text-[#020617] font-black shadow-sm'
-                                        : 'bg-navy-950 text-slate-300 hover:text-slate-100 border border-navy-800 hover:border-slate-500'
+                                        ? 'audit-btn-primary'
+                                        : 'bg-navy-950 text-slate-300 hover:text-slate-100 border border-navy-800 hover:border-cyan-500/40'
                                 }`}
                             >
                                 <span>{col}</span>
-                                <span className={`text-[10px] px-1 rounded font-sans ${
-                                    isSelected ? 'bg-black/15 text-inherit font-bold' : 'bg-navy-800 text-slate-400'
-                                }`}>
+                                <span className={`text-xs px-1 rounded font-sans ${isSelected ? 'bg-black/15 text-inherit' : 'bg-navy-850 text-slate-400'}`}>
                                     {count}
                                 </span>
                             </button>
                         );
                     })}
 
-                    {/* Selector de columna adicional si hay más */}
-                    <select
-                        value={topQuickColumns.includes(selectedColumn) ? '' : selectedColumn}
-                        onChange={(e) => e.target.value && setSelectedColumn(e.target.value)}
-                        className="bg-navy-950 border border-navy-800 text-slate-300 text-xs rounded-lg px-2 py-1 font-mono outline-none shrink-0"
-                    >
-                        <option value="">Otras columnas ({columnStats.length - topQuickColumns.length})...</option>
-                        {columnStats
-                            .filter(([col]) => !topQuickColumns.includes(col))
-                            .map(([col, count]) => (
-                                <option key={col} value={col}>
-                                    {col} ({count})
-                                </option>
-                            ))}
-                    </select>
+                    {columnStats.length > topQuickColumns.length && (
+                        <select
+                            aria-label="Filtrar por otra columna"
+                            value={topQuickColumns.includes(selectedColumn) || selectedColumn === 'TODAS' ? '' : selectedColumn}
+                            onChange={(e) => setSelectedColumn(e.target.value || 'TODAS')}
+                            className="bg-navy-950 border border-navy-800 text-slate-200 text-xs rounded-lg px-2.5 py-1 font-mono focus:outline-none focus:ring-2 focus:ring-cyan-500 shrink-0"
+                        >
+                            <option value="">Otras ({columnStats.length - topQuickColumns.length})...</option>
+                            {columnStats
+                                .filter(([col]) => !topQuickColumns.includes(col))
+                                .map(([col, count]) => (
+                                    <option key={col} value={col}>
+                                        {col} ({count})
+                                    </option>
+                                ))}
+                        </select>
+                    )}
 
                     {hasActiveFilters && (
                         <button
+                            type="button"
                             onClick={handleResetFilters}
-                            className="ml-auto text-xs font-bold text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20 shrink-0 cursor-pointer"
+                            className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-rose-800 dark:text-rose-300 bg-rose-500/15 border border-rose-500/35 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                         >
-                            <X size={12} />
-                            <span>Limpiar filtros</span>
+                            <X size={12} aria-hidden="true" />
+                            <span>Limpiar</span>
                         </button>
                     )}
                 </div>
             </div>
 
-            {/* Contenido Principal: Grid de Reglas */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
-                {/* Resumen de resultados */}
-                <div className="flex items-center justify-between text-xs text-slate-400 px-1">
+            <div className="flex-1 lg:overflow-y-auto p-4 sm:p-6 space-y-4 scrollbar-thin">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
                     <span>
-                        Mostrando <strong className="text-slate-100 font-black">{filteredReglas.length}</strong> de {reglas.length} reglas
+                        Mostrando <strong className="text-slate-100">{filteredReglas.length}</strong> de {reglas.length} reglas
                         {selectedColumn !== 'TODAS' && (
-                            <span className="ml-1 text-cyan-600 dark:text-cyan-300 font-semibold">
-                                para columna <code className="bg-navy-900 px-1 py-0.5 rounded border border-cyan-500/30 font-mono text-cyan-700 dark:text-cyan-300 font-bold">{selectedColumn}</code>
+                            <span className="ml-1.5 text-cyan-800 dark:text-cyan-300 font-semibold">
+                                · columna <code className="bg-navy-900 px-1.5 py-0.5 rounded border border-cyan-600/30 font-mono">{selectedColumn}</code>
                             </span>
                         )}
-                    </span>
-                    <span className="text-[11px] text-slate-400">
-                        Haz clic en una regla para ver su formulación técnica y ejemplos prácticos
                     </span>
                 </div>
 
                 {filteredReglas.length === 0 ? (
-                    <div className="bg-navy-900 border border-dashed border-navy-800 rounded-2xl p-12 text-center max-w-lg mx-auto my-8">
-                        <AlertCircle size={40} className="mx-auto text-slate-400 mb-3" />
-                        <h3 className="text-base font-bold text-slate-100 mb-1">No se encontraron reglas coincidentes</h3>
-                        <p className="text-xs text-slate-400 mb-4">
-                            No hay reglas que coincidan con los criterios de búsqueda o filtros seleccionados.
-                        </p>
-                        <button
-                            onClick={handleResetFilters}
-                            className="px-4 py-2 bg-navy-800 hover:bg-navy-700 text-cyan-600 dark:text-cyan-400 rounded-xl text-xs font-bold transition-all border border-navy-800 cursor-pointer"
-                        >
-                            Restablecer todos los filtros
-                        </button>
-                    </div>
+                    <AuditCard className="p-10 text-center max-w-md mx-auto space-y-3 border-dashed">
+                        <AlertCircle size={32} className="mx-auto text-slate-400" aria-hidden="true" />
+                        <h3 className="text-sm font-bold text-slate-100">Sin coincidencias</h3>
+                        <p className="text-xs text-slate-400">No hay reglas para los filtros activos.</p>
+                        <AuditButton variant="outline" size="sm" onClick={handleResetFilters}>
+                            Restablecer filtros
+                        </AuditButton>
+                    </AuditCard>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {filteredReglas.map((regla) => {
-                            const isAlert = regla.severity === 'ALERTA';
-                            const isWarning = regla.severity === 'ADVERTENCIA';
-                            const isVacio = regla.severity === 'VACIO';
                             const isCelda = regla.tipo_mapeo?.toLowerCase().includes('celda');
-
                             return (
-                                <div
+                                <article
                                     key={regla.code}
-                                    onClick={() => setSelectedRule(regla)}
-                                    className="group relative bg-navy-900 hover:bg-navy-850 dark:hover:bg-navy-900/90 border border-navy-800 hover:border-cyan-500/50 rounded-2xl p-4 transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md flex flex-col justify-between"
+                                    className="group bg-navy-900 border border-navy-800 hover:border-cyan-500/50 rounded-xl p-4 transition-colors flex flex-col justify-between gap-3"
                                 >
-                                    <div>
-                                        {/* Cabecera de la Tarjeta */}
-                                        <div className="flex items-start justify-between gap-2 mb-2">
+                                    <div className="space-y-2">
+                                        <div className="flex items-start justify-between gap-2">
                                             <div className="flex items-center gap-1.5 flex-wrap">
-                                                {/* Badge de Severidad */}
-                                                <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md flex items-center gap-1 ${
-                                                    isAlert
-                                                        ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30'
-                                                        : isWarning
-                                                        ? 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/30'
-                                                        : 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30'
-                                                }`}>
-                                                    {isAlert && <AlertCircle size={11} />}
-                                                    {isWarning && <AlertTriangle size={11} />}
-                                                    {isVacio && <Info size={11} />}
-                                                    {regla.severity}
-                                                </span>
-
-                                                {/* Badge de Ámbito */}
-                                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-navy-950 text-slate-400 border border-navy-800">
+                                                <SeverityBadge severity={regla.severity} />
+                                                <span className="text-xs font-bold px-2 py-0.5 rounded bg-navy-950 text-slate-300 border border-navy-800">
                                                     {isCelda ? 'Celdas' : 'Estructuras'}
                                                 </span>
                                             </div>
-
-                                            {/* Botón rápido de copiar código */}
                                             <button
                                                 type="button"
-                                                aria-label={`Copiar código de regla ${regla.code}`}
+                                                aria-label={`Copiar código ${regla.code}`}
                                                 onClick={(e) => handleCopyCode(regla.code, e)}
-                                                title="Copiar código de regla"
-                                                className="text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 p-1.5 rounded-lg hover:bg-navy-950 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                                                className="text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-400 p-1.5 rounded-lg hover:bg-navy-950 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                                             >
                                                 {copiedCode === regla.code ? (
-                                                    <Check size={14} className="text-emerald-500" />
+                                                    <Check size={14} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                                                 ) : (
-                                                    <Copy size={14} />
+                                                    <Copy size={14} aria-hidden="true" />
                                                 )}
                                             </button>
                                         </div>
 
-                                        {/* Código de la Regla */}
-                                        <div className="font-mono text-xs font-bold text-cyan-700 dark:text-cyan-300 tracking-tight group-hover:text-cyan-600 dark:group-hover:text-cyan-200 break-all mb-1.5">
-                                            {regla.code}
-                                        </div>
-
-                                        {/* Nombre / Título */}
-                                        <h3 className="text-xs font-bold text-slate-100 line-clamp-2 leading-relaxed mb-2">
-                                            {regla.category_name}
-                                        </h3>
-
-                                        {/* Descripción Breve */}
-                                        <p className="text-[11px] text-slate-400 line-clamp-2 leading-normal mb-3 font-medium">
-                                            {regla.description || 'Validación de integridad geomecánica sobre registros Excel.'}
-                                        </p>
+                                        <button
+                                            type="button"
+                                            onClick={() => setSelectedRule(regla)}
+                                            className="w-full text-left space-y-1.5 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                                        >
+                                            <div className="font-mono text-xs font-bold text-cyan-800 dark:text-cyan-300 break-all">
+                                                {regla.code}
+                                            </div>
+                                            <h3 className="text-sm font-bold text-slate-100 line-clamp-2 leading-snug">
+                                                {regla.category_name}
+                                            </h3>
+                                            <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                                                {regla.description || 'Validación geomecánica.'}
+                                            </p>
+                                        </button>
                                     </div>
 
-                                    <div>
-                                        {/* Fórmula técnica previa (si existe) */}
+                                    <div className="space-y-2.5">
                                         {regla.technical_formula && (
-                                            <div className="mb-3 px-2.5 py-1.5 rounded-lg bg-amber-500/5 dark:bg-navy-950 border border-amber-500/20 dark:border-navy-800 font-mono text-[10px] text-amber-800 dark:text-amber-300 truncate">
+                                            <div className="px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 font-mono text-xs text-amber-900 dark:text-amber-200 truncate">
                                                 {regla.technical_formula}
                                             </div>
                                         )}
 
-                                        {/* Columnas involucradas (Tags interactivos) */}
-                                        <div className="flex flex-wrap gap-1 items-center mb-3">
+                                        <div className="flex flex-wrap gap-1 items-center">
                                             {(regla.columns || []).slice(0, 4).map((col) => (
                                                 <button
                                                     key={col}
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        handleSelectColumnFilter(col);
-                                                    }}
-                                                    title={`Filtrar por columna ${col}`}
-                                                    className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-navy-950 text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-300 border border-navy-800 hover:border-cyan-500/40 transition-all cursor-pointer"
+                                                    type="button"
+                                                    onClick={() => handleSelectColumnFilter(col)}
+                                                    className="font-mono text-xs px-2 py-0.5 rounded bg-navy-950 text-slate-300 hover:text-cyan-800 dark:hover:text-cyan-300 border border-navy-800 hover:border-cyan-500/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                                                 >
                                                     {col}
                                                 </button>
                                             ))}
                                             {(regla.columns || []).length > 4 && (
-                                                <span className="text-[10px] text-slate-400 px-1 font-mono">
-                                                    +{(regla.columns || []).length - 4} más
+                                                <span className="text-xs text-slate-400 px-1 font-mono">
+                                                    +{(regla.columns || []).length - 4}
                                                 </span>
                                             )}
                                         </div>
 
-                                        {/* Botón Ver Detalle */}
-                                        <div className="pt-2 border-t border-navy-800 flex items-center justify-between text-[11px] text-slate-400 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 font-bold transition-all">
-                                            <span>Examinar regla y ejemplos</span>
-                                            <ArrowRight size={13} className="transform group-hover:translate-x-1 transition-transform" />
-                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => setSelectedRule(regla)}
+                                            className="w-full pt-2 border-t border-navy-800 flex items-center justify-between text-xs text-cyan-800 dark:text-cyan-300 font-bold cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                                        >
+                                            <span>Ver detalle y ejemplos</span>
+                                            <ArrowRight size={13} aria-hidden="true" />
+                                        </button>
                                     </div>
-                                </div>
+                                </article>
                             );
                         })}
                     </div>
                 )}
             </div>
 
-            {/* Modal / Slide-over Drawer de Detalle Exhaustivo */}
-            {selectedRule && (
-                <div
-                    className="fixed inset-0 view-modal z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
-                    onClick={() => setSelectedRule(null)}
-                >
-                    <div
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="mapeo-rule-detail-title"
-                        className="bg-navy-950 border border-navy-800 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-scale-up text-left"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        {/* Cabecera del Modal */}
-                        <div className="px-6 py-4 bg-navy-900 border-b border-navy-800 flex items-start justify-between gap-4 shrink-0">
-                            <div>
-                                <div className="flex items-center gap-2 flex-wrap mb-1.5">
-                                    <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md flex items-center gap-1 ${
-                                        selectedRule.severity === 'ALERTA'
-                                            ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30'
-                                            : selectedRule.severity === 'ADVERTENCIA'
-                                            ? 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/30'
-                                            : 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30'
-                                    }`}>
-                                        {selectedRule.severity === 'ALERTA' && <AlertCircle size={12} />}
-                                        {selectedRule.severity === 'ADVERTENCIA' && <AlertTriangle size={12} />}
-                                        {selectedRule.severity === 'VACIO' && <Info size={12} />}
-                                        {selectedRule.severity}
-                                    </span>
-                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-navy-950 text-slate-300 border border-navy-800">
-                                        {selectedRule.tipo_mapeo}
-                                    </span>
-                                    <span className="text-[10px] font-mono text-slate-400">
-                                        Cat: {selectedRule.category_code}
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <h2 id="mapeo-rule-detail-title" className="font-mono text-base font-black text-cyan-700 dark:text-cyan-300 tracking-tight break-all">
-                                        {selectedRule.code}
-                                    </h2>
-                                    <button
-                                        type="button"
-                                        aria-label="Copiar código de regla"
-                                        onClick={() => handleCopyCode(selectedRule.code)}
-                                        className="text-slate-400 hover:text-slate-100 p-1.5 rounded hover:bg-navy-950 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                                        title="Copiar código"
-                                    >
-                                        {copiedCode === selectedRule.code ? (
-                                            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                                                <Check size={12} /> ¡Copiado!
-                                            </span>
-                                        ) : (
-                                            <Copy size={13} />
-                                        )}
-                                    </button>
-                                </div>
-                                <div className="text-xs font-semibold text-slate-200 mt-1">
-                                    {selectedRule.category_name}
-                                </div>
-                            </div>
-
+            <AuditModal
+                isOpen={Boolean(selectedRule)}
+                onClose={() => setSelectedRule(null)}
+                title={selectedRule?.code || ''}
+                subtitle={selectedRule?.category_name}
+                maxWidthClass="max-w-2xl"
+                footer={
+                    <div className="w-full flex items-center justify-between gap-2">
+                        <span className="text-xs text-slate-400">
+                            <kbd className="px-1.5 py-0.5 bg-navy-950 border border-navy-800 rounded text-slate-200 font-mono">Esc</kbd> para cerrar
+                        </span>
+                        <AuditButton variant="primary" size="sm" onClick={() => setSelectedRule(null)}>
+                            Cerrar
+                        </AuditButton>
+                    </div>
+                }
+            >
+                {selectedRule && (
+                    <div className="space-y-4 text-xs">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <SeverityBadge severity={selectedRule.severity} />
+                            <span className="font-bold px-2 py-0.5 rounded bg-navy-900 text-slate-200 border border-navy-800">
+                                {selectedRule.tipo_mapeo}
+                            </span>
+                            <span className="font-mono text-slate-400">Cat: {selectedRule.category_code}</span>
                             <button
                                 type="button"
-                                aria-label="Cerrar detalle de regla"
-                                onClick={() => setSelectedRule(null)}
-                                className="text-slate-400 hover:text-slate-100 p-2 rounded-xl hover:bg-navy-950 transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                                title="Cerrar (Esc)"
+                                onClick={() => handleCopyCode(selectedRule.code)}
+                                className="ml-auto inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-navy-900 border border-navy-800 text-slate-200 hover:border-cyan-500/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                             >
-                                <X size={18} />
+                                {copiedCode === selectedRule.code ? (
+                                    <>
+                                        <Check size={12} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                                        <span>Copiado</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Copy size={12} aria-hidden="true" />
+                                        <span>Copiar código</span>
+                                    </>
+                                )}
                             </button>
                         </div>
 
-                        {/* Cuerpo Desplazable del Modal */}
-                        <div className="p-6 overflow-y-auto space-y-5 text-slate-200 text-xs">
-                            {/* Descripción Geomecánica */}
-                            <div>
-                                <h4 className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                                    <ShieldCheck size={14} className="text-cyan-500" />
-                                    Fundamento Geomecánico y Control de Calidad
-                                </h4>
-                                <div className="p-3.5 bg-navy-950 border border-navy-800 rounded-xl leading-relaxed text-slate-200 font-medium">
-                                    {selectedRule.description || selectedRule.category_name}
-                                </div>
-                            </div>
-
-                            {/* Columnas Involucradas */}
-                            <div>
-                                <h4 className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                                    <Tag size={14} className="text-cyan-500" />
-                                    Columnas Involucradas en el Libro Excel
-                                </h4>
-                                <div className="flex flex-wrap gap-2">
-                                    {(selectedRule.columns || []).map((col) => (
-                                        <div
-                                            key={col}
-                                            className="font-mono text-xs px-2.5 py-1 rounded-lg bg-navy-950 border border-navy-800 text-cyan-700 dark:text-cyan-300 font-bold flex items-center gap-1.5"
-                                        >
-                                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
-                                            {col}
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* Criterio Técnico y Fórmula Matemática */}
-                            {selectedRule.technical_formula && (
-                                <div>
-                                    <h4 className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                                        <Compass size={14} className="text-amber-500" />
-                                        Fórmula Técnica / Condición de Activación
-                                    </h4>
-                                    <div className="p-3 bg-amber-500/5 dark:bg-navy-950 border border-amber-500/30 rounded-xl font-mono text-amber-900 dark:text-amber-300 text-xs leading-relaxed overflow-x-auto">
-                                        {selectedRule.technical_formula}
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Casos Prácticos: Válido vs Error */}
-                            <div>
-                                <h4 className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                                    <Sparkles size={14} className="text-cyan-500" />
-                                    Casos de Evaluación Práctica
-                                </h4>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                    {/* Caso Válido */}
-                                    <div className="p-3.5 bg-emerald-500/10 dark:bg-emerald-950/20 border border-emerald-500/30 rounded-xl">
-                                        <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-black text-xs mb-2">
-                                            <CheckCircle2 size={15} />
-                                            <span>Caso Válido (Pasa Revisión)</span>
-                                        </div>
-                                        <div className="text-[11px] text-slate-200 leading-relaxed font-mono whitespace-pre-wrap">
-                                            {selectedRule.example_ok || 'Valores dentro de los rangos tolerados y coherencia matemática estricta.'}
-                                        </div>
-                                    </div>
-
-                                    {/* Caso con Error */}
-                                    <div className="p-3.5 bg-rose-500/10 dark:bg-rose-950/20 border border-rose-500/30 rounded-xl">
-                                        <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-black text-xs mb-2">
-                                            <XCircle size={15} />
-                                            <span>Caso con Incidencia (Dispara Error)</span>
-                                        </div>
-                                        <div className="text-[11px] text-slate-200 leading-relaxed font-mono whitespace-pre-wrap">
-                                            {selectedRule.example_error || 'Valor anómalo o fuera de tolerancias de medición geotécnica.'}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Mensaje de Revisión */}
-                            {selectedRule.message_template && (
-                                <div>
-                                    <h4 className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                                        <AlertTriangle size={14} className="text-slate-400" />
-                                        Plantilla del Mensaje Generado en Reporte
-                                    </h4>
-                                    <div className="p-3 bg-navy-950 border border-navy-800 rounded-xl text-slate-200 font-mono text-xs">
-                                        "{selectedRule.message_template}"
-                                    </div>
-                                </div>
-                            )}
+                        <div className="space-y-1.5">
+                            <h4 className="font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <ShieldCheck size={14} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
+                                <span>Descripción</span>
+                            </h4>
+                            <p className="p-3.5 bg-navy-900 border border-navy-800 rounded-xl leading-relaxed text-slate-100">
+                                {selectedRule.description || selectedRule.category_name}
+                            </p>
                         </div>
 
-                        {/* Pie del Modal */}
-                        <div className="px-6 py-3.5 bg-navy-900 border-t border-navy-800 flex items-center justify-between shrink-0">
-                            <span className="text-[11px] text-slate-400">
-                                Presiona <kbd className="px-1.5 py-0.5 bg-navy-950 border border-navy-800 rounded text-slate-300 font-mono">Esc</kbd> para salir
-                            </span>
-                            <button
-                                onClick={() => setSelectedRule(null)}
-                                className="px-4 py-1.5 bg-navy-800 hover:bg-navy-700 text-slate-100 text-xs font-bold rounded-xl transition-all cursor-pointer"
-                            >
-                                Entendido
-                            </button>
+                        <div className="space-y-1.5">
+                            <h4 className="font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <Tag size={14} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
+                                <span>Columnas involucradas</span>
+                            </h4>
+                            <div className="flex flex-wrap gap-1.5">
+                                {(selectedRule.columns || []).map((col) => (
+                                    <span key={col} className="font-mono px-2.5 py-1 rounded-lg bg-navy-900 border border-navy-800 text-cyan-800 dark:text-cyan-300 font-bold">
+                                        {col}
+                                    </span>
+                                ))}
+                            </div>
                         </div>
+
+                        {selectedRule.technical_formula && (
+                            <div className="space-y-1.5">
+                                <h4 className="font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                    <Compass size={14} className="text-amber-700 dark:text-amber-400" aria-hidden="true" />
+                                    <span>Condición técnica</span>
+                                </h4>
+                                <div className="p-3 bg-amber-500/10 border border-amber-500/35 rounded-xl font-mono text-amber-900 dark:text-amber-200 overflow-x-auto">
+                                    {selectedRule.technical_formula}
+                                </div>
+                            </div>
+                        )}
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/35 rounded-xl space-y-1.5">
+                                <div className="flex items-center gap-1.5 text-emerald-800 dark:text-emerald-300 font-bold">
+                                    <CheckCircle2 size={14} aria-hidden="true" />
+                                    <span>Caso válido</span>
+                                </div>
+                                <pre className="text-xs text-slate-100 leading-relaxed font-mono whitespace-pre-wrap">
+                                    {selectedRule.example_ok || 'Valores dentro de tolerancia.'}
+                                </pre>
+                            </div>
+                            <div className="p-3.5 bg-rose-500/10 border border-rose-500/35 rounded-xl space-y-1.5">
+                                <div className="flex items-center gap-1.5 text-rose-800 dark:text-rose-300 font-bold">
+                                    <XCircle size={14} aria-hidden="true" />
+                                    <span>Caso con incidencia</span>
+                                </div>
+                                <pre className="text-xs text-slate-100 leading-relaxed font-mono whitespace-pre-wrap">
+                                    {selectedRule.example_error || 'Valor fuera de tolerancia.'}
+                                </pre>
+                            </div>
+                        </div>
+
+                        {selectedRule.message_template && (
+                            <div className="space-y-1.5">
+                                <h4 className="font-bold uppercase tracking-wider text-slate-400">Mensaje en reporte</h4>
+                                <div className="p-3 bg-navy-900 border border-navy-800 rounded-xl font-mono text-slate-200">
+                                    "{selectedRule.message_template}"
+                                </div>
+                            </div>
+                        )}
                     </div>
-                </div>
-            )}
+                )}
+            </AuditModal>
         </div>
     );
 }

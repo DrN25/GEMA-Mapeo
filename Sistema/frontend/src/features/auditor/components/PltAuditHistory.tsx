@@ -44,7 +44,7 @@ export default function PltAuditHistory({
                 onOpenRules ? (
                     <AuditButton variant="outline" size="sm" onClick={onOpenRules}>
                         <BookOpen size={13} aria-hidden="true" />
-                        <span>Diccionario</span>
+                        <span>Catálogo de reglas</span>
                     </AuditButton>
                 ) : undefined
             }

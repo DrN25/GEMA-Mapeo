@@ -1,216 +1,283 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { X, UploadCloud, FileSpreadsheet, CheckCircle2, Layers } from 'lucide-react';
+import { useState, useEffect, useMemo } from 'react';
+import { Calendar, FileSpreadsheet, Layers, RefreshCw, AlertCircle } from 'lucide-react';
+import { AuditWizardModal } from './ui/AuditWizardModal';
+import { AuditDropzone } from './ui/AuditDropzone';
+import { AuditProjectPicker } from './ui/AuditProjectPicker';
+import { AuditCampaignChips } from './ui/AuditCampaignChips';
+import { AuditColumnMapper } from './ui/AuditColumnMapper';
+import { AuditConfirmSummary, type ConfirmSummaryItem } from './ui/AuditConfirmSummary';
+import {
+    buildBackendColumnConfig,
+    buildMappingState,
+    readWorkbookHeaderPreview,
+    scoreSheetAndHeader,
+    type ColumnMappingState,
+    type SimpleMappingField,
+    type SimpleWorkbookPreview,
+} from './ui/workbookPreview';
 
 export type ProjectType = 'ferrobamba' | 'chalco';
+
+export interface VentanasColumnConfig {
+    sheet: string;
+    header_row_idx: number;
+    column_map: Record<string, string>;
+}
+
+const VENTANAS_FIELDS: SimpleMappingField[] = [
+    { key: 'celda', label: 'CELDA', canonicalHeader: 'CELDA', synonyms: ['CELDA', 'CELDA PADRE', 'ESTACION'], required: true },
+    { key: 'nivel', label: 'Nivel', canonicalHeader: 'Nivel', synonyms: ['NIVEL'] },
+    { key: 'dist_celda', label: 'Dist.Celda', canonicalHeader: 'Dist.Celda', synonyms: ['DIST CELDA', 'DISTANCIA CELDA', 'LONGITUD CELDA'] },
+    { key: 'fecha', label: 'FECHA', canonicalHeader: 'FECHA', synonyms: ['FECHA', 'FECHA MAPEO'] },
+    { key: 'geotecnico', label: 'GEOTECNICO', canonicalHeader: 'GEOTECNICO', synonyms: ['GEOTECNICO', 'MAPEADOR', 'GEOLOGO'] },
+    { key: 'lito1', label: 'Lito 1', canonicalHeader: 'Lito 1', synonyms: ['LITO 1', 'LITOLOGIA 1'] },
+    { key: 'lito2', label: 'Lito 2', canonicalHeader: 'Lito 2', synonyms: ['LITO 2', 'LITOLOGIA 2'] },
+    { key: 'lito3', label: 'Lito 3', canonicalHeader: 'Lito 3', synonyms: ['LITO 3', 'LITOLOGIA 3'] },
+    { key: 'unidad_lito', label: 'Unidad Litologica', canonicalHeader: 'Unidad Litologica', synonyms: ['UNIDAD LITOLOGICA', 'TIPO LITOLOGICO'] },
+    { key: 'rqd76', label: "RQD '76", canonicalHeader: "RQD  '76", synonyms: ['RQD 76'] },
+    { key: 'rqd89', label: "RQD '89", canonicalHeader: "RQD '89", synonyms: ['RQD 89'] },
+    { key: 'rmr76', label: "RMR '76", canonicalHeader: "RMR '76", synonyms: ['RMR 76'] },
+    { key: 'rmr89', label: "RMR '89", canonicalHeader: "RMR '89", synonyms: ['RMR 89'] },
+    { key: 'gsi76', label: "GSI VISUAL '76", canonicalHeader: "GSI VISUAL  '76", synonyms: ['GSI VISUAL 76', 'GSI 76'] },
+    { key: 'gsi89', label: "GSI VISUAL '89", canonicalHeader: "GSI VISUAL '89", synonyms: ['GSI VISUAL 89', 'GSI 89'] },
+    { key: 'dist_estr', label: 'Dist. de estr.', canonicalHeader: 'Dist. de estr.', synonyms: ['DIST DE ESTR', 'DISTANCIA ESTRUCTURA'] },
+    { key: 'tipo', label: 'TIPO', canonicalHeader: 'TIPO', synonyms: ['TIPO', 'TIPO ESTRUCTURA'] },
+    { key: 'dip', label: 'DIP', canonicalHeader: 'DIP', synonyms: ['DIP', 'BUZAMIENTO'] },
+    { key: 'dip_dir', label: 'DIP DIRECTION', canonicalHeader: 'DIP DIRECTION', synonyms: ['DIP DIRECTION', 'DIP DIR', 'DIR BUZAMIENTO'] },
+    { key: 'jrc', label: 'JRC', canonicalHeader: 'JRC', synonyms: ['JRC'] },
+    { key: 'abertura', label: 'ABERTURA mm.', canonicalHeader: 'ABERTURA mm.', synonyms: ['ABERTURA MM', 'ABERTURA'] },
+    { key: 'espesor', label: 'ESPESOR mm.', canonicalHeader: 'ESPESOR mm.', synonyms: ['ESPESOR MM', 'ESPESOR'] },
+];
 
 interface BulkImportWizardProps {
     isOpen: boolean;
     onClose: () => void;
-    onConfirm: (payload: { file: File; proyecto: ProjectType }) => void;
+    onConfirm: (payload: {
+        file: File;
+        proyecto: ProjectType;
+        campaigns: string[];
+        config?: VentanasColumnConfig;
+    }) => void;
+}
+
+function buildDefaultYears(): string[] {
+    const cur = new Date().getFullYear();
+    const out: string[] = [];
+    for (let y = 2019; y <= cur; y += 1) out.push(String(y));
+    return out;
+}
+
+function fmtSize(file: File | null): string | undefined {
+    if (!file) return undefined;
+    return file.size >= 1024 * 1024
+        ? `${(file.size / (1024 * 1024)).toFixed(2)} MB`
+        : `${Math.max(1, Math.round(file.size / 1024))} KB`;
 }
 
 export default function BulkImportWizard({ isOpen, onClose, onConfirm }: BulkImportWizardProps) {
+    const [step, setStep] = useState<1 | 2 | 3>(1);
     const [file, setFile] = useState<File | null>(null);
     const [proyecto, setProyecto] = useState<ProjectType>('ferrobamba');
-    const [errorMsg, setErrorMsg] = useState<string>('');
-    const inputRef = useRef<HTMLInputElement>(null);
+    const [campaigns, setCampaigns] = useState<string[]>([]);
+    const [errorMsg, setErrorMsg] = useState<string | null>(null);
+    const [preview, setPreview] = useState<SimpleWorkbookPreview | null>(null);
+    const [loadingPreview, setLoadingPreview] = useState<boolean>(false);
+    const [mapState, setMapState] = useState<ColumnMappingState | null>(null);
+    const yearOptions = useMemo(() => buildDefaultYears(), []);
 
     useEffect(() => {
         if (!isOpen) {
+            setStep(1);
             setFile(null);
             setProyecto('ferrobamba');
-            setErrorMsg('');
+            setCampaigns([]);
+            setErrorMsg(null);
+            setPreview(null);
+            setLoadingPreview(false);
+            setMapState(null);
         }
     }, [isOpen]);
 
-    useEffect(() => {
-        if (!isOpen) return;
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
-        };
-        window.addEventListener('keydown', onKeyDown);
-        return () => window.removeEventListener('keydown', onKeyDown);
-    }, [isOpen, onClose]);
-
-    if (!isOpen) return null;
-
-    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const selectedFile = e.target.files?.[0];
-        if (selectedFile) {
-            if (!selectedFile.name.toLowerCase().endsWith('.xlsx')) {
-                setFile(null);
-                setErrorMsg('Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+).');
-                return;
-            }
-            setErrorMsg('');
-            setFile(selectedFile);
+    const handleFileSelect = async (picked: File | null) => {
+        if (!picked) {
+            setFile(null);
+            setErrorMsg(null);
+            setPreview(null);
+            setMapState(null);
+            return;
+        }
+        if (!picked.name.toLowerCase().endsWith('.xlsx')) {
+            setFile(null);
+            setPreview(null);
+            setMapState(null);
+            setErrorMsg('Solo se admiten archivos .xlsx (Excel 2007+).');
+            return;
+        }
+        setErrorMsg(null);
+        setFile(picked);
+        setLoadingPreview(true);
+        try {
+            const p = await readWorkbookHeaderPreview(picked, 10);
+            setPreview(p);
+            const best = scoreSheetAndHeader(p, VENTANAS_FIELDS, /mapeo|celda|geomec|bd/i);
+            setMapState(buildMappingState(p, best.sheetName, VENTANAS_FIELDS, best.headerRowIdx));
+        } catch {
+            setPreview(null);
+            setMapState(null);
+            setErrorMsg('No se pudieron leer las hojas del archivo Excel.');
+        } finally {
+            setLoadingPreview(false);
         }
     };
 
-    const handleConfirmClick = () => {
-        if (file) {
-            onConfirm({ file, proyecto });
+    const missingReq = mapState
+        ? VENTANAS_FIELDS.filter((f) => f.required && mapState.mappings[f.key] === undefined).length
+        : 0;
+    const mappedCount = mapState
+        ? VENTANAS_FIELDS.filter((f) => mapState.mappings[f.key] !== undefined).length
+        : 0;
+
+    const handleNext = () => {
+        if (step < 3) {
+            setStep((step + 1) as 2 | 3);
+        } else if (file) {
+            onConfirm({
+                file,
+                proyecto,
+                campaigns,
+                config: mapState ? buildBackendColumnConfig(mapState, VENTANAS_FIELDS) : undefined,
+            });
         }
     };
+
+    const summaryItems: ConfirmSummaryItem[] = [
+        {
+            label: 'Planilla Excel',
+            value: file?.name || '—',
+            badge: fmtSize(file),
+            tone: 'emerald',
+            fullWidth: true,
+        },
+        {
+            label: 'Proyecto',
+            value: proyecto === 'ferrobamba' ? 'Ferrobamba' : 'Chalcobamba',
+            icon: <Layers size={16} aria-hidden="true" />,
+            tone: 'accent',
+        },
+        {
+            label: 'Hoja y columnas',
+            value: mapState ? mapState.sheetName : 'Autodetección',
+            badge: mapState ? `${mappedCount}/${VENTANAS_FIELDS.length} col` : undefined,
+            tone: 'accent',
+        },
+        {
+            label: 'Campañas a visualizar',
+            value: campaigns.length === 0 ? 'Todas las campañas' : campaigns.join(', '),
+            icon: <Calendar size={16} aria-hidden="true" />,
+            tone: 'accent',
+            fullWidth: true,
+        },
+    ];
 
     return (
-        <div
-            className="fixed inset-0 view-modal z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in text-left"
-            onClick={onClose}
+        <AuditWizardModal
+            isOpen={isOpen}
+            onClose={onClose}
+            title="Importar Ventanas de Mapeo"
+            subtitle="Carga la planilla, verifica el mapeo de columnas y confirma."
+            icon={<FileSpreadsheet size={18} aria-hidden="true" />}
+            step={step}
+            maxWidthClass="max-w-4xl"
+            isBusy={loadingPreview}
+            canNext={!loadingPreview && (step === 1 ? Boolean(file) : step === 2 ? missingReq === 0 : Boolean(file))}
+            nextHint={step === 2 && missingReq > 0 ? `Faltan ${missingReq} columna(s) obligatoria(s).` : null}
+            onBack={() => setStep((step - 1) as 1 | 2)}
+            onNext={handleNext}
         >
-            <div
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="mapeo-bulk-import-title"
-                onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-lg max-h-[90vh] bg-navy-950 border border-navy-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100"
-            >
+            {step === 1 && (
+                <div className="space-y-4">
+                    <AuditProjectPicker
+                        label="Proyecto geológico (catálogo litológico)"
+                        value={proyecto}
+                        onChange={(v) => setProyecto(v as ProjectType)}
+                    />
 
-                {/* Cabecera */}
-                <div className="shrink-0 border-b border-navy-800 bg-navy-900 p-5 flex justify-between items-center gap-3">
-                    <div>
-                        <h2 id="mapeo-bulk-import-title" className="text-base font-black text-slate-100 uppercase tracking-wider">Cargar Planilla Geomecánica</h2>
-                        <p className="text-xs text-slate-400 mt-1">Sube el archivo Excel de mapeo para iniciar el análisis masivo.</p>
-                    </div>
-                    <button
-                        type="button"
-                        aria-label="Cerrar asistente de carga"
-                        onClick={onClose}
-                        className="p-2 rounded-lg text-slate-400 hover:bg-navy-850 hover:text-slate-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 shrink-0"
-                    >
-                        <X size={18} aria-hidden="true" />
-                    </button>
-                </div>
+                    <AuditCampaignChips
+                        label="Campañas a visualizar"
+                        years={yearOptions}
+                        selectedYears={campaigns}
+                        onChange={setCampaigns}
+                    />
 
-                {/* Cuerpo del Asistente */}
-                <div className="flex-1 overflow-y-auto p-6 space-y-5">
-                    {/* Selector de Proyecto Geológico */}
-                    <div>
-                        <label className="flex items-center gap-1.5 text-xs font-bold text-slate-200 uppercase tracking-wider mb-2">
-                            <Layers size={14} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
-                            <span>Proyecto Geológico (Catálogo Litológico)</span>
-                        </label>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <button
-                                type="button"
-                                aria-pressed={proyecto === 'ferrobamba'}
-                                onClick={() => setProyecto('ferrobamba')}
-                                className={`flex flex-col items-start p-3 rounded-xl border text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                                    proyecto === 'ferrobamba'
-                                        ? 'bg-cyan-500/15 border-cyan-600 dark:border-cyan-500 text-cyan-900 dark:text-cyan-300 shadow-sm'
-                                        : 'bg-navy-900 border-navy-800 text-slate-300 hover:border-cyan-500/50'
-                                }`}
-                            >
-                                <div className="flex items-center justify-between w-full">
-                                    <span className="text-xs font-black uppercase">Ferrobamba</span>
-                                    {proyecto === 'ferrobamba' && <CheckCircle2 size={14} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />}
-                                </div>
-                                <span className="text-[11px] text-slate-400 mt-1">Tajo Ferrobamba (Reglas Oficiales)</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                aria-pressed={proyecto === 'chalco'}
-                                onClick={() => setProyecto('chalco')}
-                                className={`flex flex-col items-start p-3 rounded-xl border text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                                    proyecto === 'chalco'
-                                        ? 'bg-cyan-500/15 border-cyan-600 dark:border-cyan-500 text-cyan-900 dark:text-cyan-300 shadow-sm'
-                                        : 'bg-navy-900 border-navy-800 text-slate-300 hover:border-cyan-500/50'
-                                }`}
-                            >
-                                <div className="flex items-center justify-between w-full">
-                                    <span className="text-xs font-black uppercase">Chalcobamba</span>
-                                    {proyecto === 'chalco' && <CheckCircle2 size={14} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />}
-                                </div>
-                                <span className="text-[11px] text-slate-400 mt-1">Tajo Chalco (Reglas Chalco)</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="bg-cyan-500/10 border border-cyan-500/30 p-3.5 rounded-xl text-xs text-slate-200 leading-relaxed font-normal">
-                        Las reglas de correlación litológica (Lito 1, 2, 3 y factor K) se ajustarán dinámicamente según el proyecto seleccionado ({proyecto === 'ferrobamba' ? 'Ferrobamba' : 'Chalcobamba'}).
-                    </div>
-
-                    <div
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                inputRef.current?.click();
-                            }
-                        }}
-                        onDragOver={(e) => e.preventDefault()}
-                        onDrop={(e) => {
-                            e.preventDefault();
-                            const dropped = e.dataTransfer.files?.[0];
-                            if (!dropped) return;
-                            if (!dropped.name.toLowerCase().endsWith('.xlsx')) {
-                                setFile(null);
-                                setErrorMsg('Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+).');
-                                return;
-                            }
-                            setErrorMsg('');
-                            setFile(dropped);
-                        }}
-                        className={`border-2 border-dashed rounded-xl p-7 flex flex-col items-center justify-center text-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${file ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-cyan-500/40 hover:border-cyan-500 bg-navy-900'
-                            }`}
-                        onClick={() => inputRef.current?.click()}
-                    >
-                        <input
-                            type="file"
-                            aria-label="Seleccionar archivo Excel de celdas (.xlsx)"
-                            className="hidden"
+                    <div className="space-y-1.5">
+                        <AuditDropzone
+                            label="Archivo Excel de Celdas (.xlsx)"
+                            size="lg"
                             accept=".xlsx"
-                            ref={inputRef}
-                            onChange={handleFileChange}
+                            file={file}
+                            onFileSelect={handleFileSelect}
+                            required
+                            error={errorMsg}
+                            disabled={loadingPreview}
                         />
-                        <FileSpreadsheet size={36} className={file ? 'text-emerald-700 dark:text-emerald-400 mb-2' : 'text-cyan-700 dark:text-cyan-400 mb-2'} aria-hidden="true" />
-                        <h3 className="text-sm font-bold text-slate-100">Archivo Excel de Celdas (.xlsx)</h3>
-                        <p className="text-xs text-slate-400 mt-1 break-all">
-                            {file ? file.name : 'Haz clic aquí o arrastra tu archivo para explorar'}
-                        </p>
-                        {file && (
-                            <span className="text-[11px] bg-emerald-500/15 border border-emerald-500/35 text-emerald-900 dark:text-emerald-300 font-mono px-2 py-0.5 rounded mt-2">
-                                {(file.size / 1024).toFixed(1)} KB
-                            </span>
+                        {loadingPreview && (
+                            <p role="status" className="text-xs audit-accent-text font-semibold flex items-center justify-center gap-1.5">
+                                <RefreshCw size={12} className="animate-spin" aria-hidden="true" />
+                                Leyendo hojas y encabezados...
+                            </p>
                         )}
                     </div>
+                </div>
+            )}
 
-                    {errorMsg && (
-                        <div role="alert" className="p-3 rounded-lg bg-red-500/15 border border-red-500/35 text-red-900 dark:text-red-300 text-xs font-semibold animate-fade-in">
-                            {errorMsg}
+            {step === 2 && (
+                <div className="space-y-4">
+                    {!mapState || !preview ? (
+                        <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2 font-semibold">
+                            <AlertCircle size={16} className="shrink-0" aria-hidden="true" />
+                            <span>No se pudo previsualizar la hoja. El servidor leerá la primera hoja automáticamente al iniciar.</span>
                         </div>
-                    )}
-
-                    {file && (
-                        <div className="flex gap-2.5 p-3 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-900 dark:text-emerald-300 text-xs font-semibold animate-fade-in">
-                            <CheckCircle2 size={16} className="shrink-0 mt-0.5" aria-hidden="true" />
-                            <span>Archivo listo para procesar bajo perfil <strong>{proyecto.toUpperCase()}</strong>. Presione "Iniciar Revisión Masiva".</span>
-                        </div>
+                    ) : (
+                        <>
+                            <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200 font-semibold">
+                                Verifica la hoja y el mapeo de columnas principales detectadas antes de iniciar la revisión.
+                            </div>
+                            <AuditColumnMapper
+                                title="Mapeo Geomecánico (Ventanas)"
+                                fileName={file?.name || ''}
+                                icon={<FileSpreadsheet size={18} aria-hidden="true" />}
+                                sheets={preview.sheets}
+                                fields={VENTANAS_FIELDS}
+                                state={mapState}
+                                defaultExpanded
+                                onSheetChange={(sname) =>
+                                    setMapState(buildMappingState(preview, sname, VENTANAS_FIELDS))
+                                }
+                                onHeaderRowChange={(rowIdx) =>
+                                    setMapState(buildMappingState(preview, mapState.sheetName, VENTANAS_FIELDS, rowIdx))
+                                }
+                                onMappingChange={(fieldKey, colIdx) => {
+                                    setMapState((prev) => {
+                                        if (!prev) return prev;
+                                        const next = { ...prev.mappings };
+                                        if (colIdx === null) delete next[fieldKey];
+                                        else next[fieldKey] = colIdx;
+                                        return { ...prev, mappings: next };
+                                    });
+                                }}
+                            />
+                        </>
                     )}
                 </div>
+            )}
 
-                {/* Controles del Pie */}
-                <div className="shrink-0 p-4 border-t border-navy-800 bg-navy-900 flex flex-wrap gap-2 justify-between items-center">
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        className="px-4 py-2 rounded-lg font-bold text-xs bg-navy-850 hover:bg-navy-800 border border-navy-800 text-slate-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                    >
-                        Cancelar
-                    </button>
-                    <button
-                        type="button"
-                        disabled={!file}
-                        onClick={handleConfirmClick}
-                        className="audit-btn-primary flex items-center gap-2 px-5 py-2.5 rounded-lg font-black text-xs bg-cyan-700 hover:bg-cyan-800 text-white dark:bg-cyan-400 dark:hover:bg-cyan-300 dark:text-[#020617] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                    >
-                        <span>Iniciar Revisión Masiva</span>
-                        <UploadCloud size={14} aria-hidden="true" />
-                    </button>
-                </div>
-            </div>
-        </div>
+            {step === 3 && (
+                <AuditConfirmSummary
+                    title="Listo para iniciar revisión de ventanas"
+                    subtitle="La planilla y las asignaciones de columnas se procesarán en segundo plano."
+                    items={summaryItems}
+                />
+            )}
+        </AuditWizardModal>
     );
 }
