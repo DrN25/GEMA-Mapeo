@@ -57,6 +57,7 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
             document.body.appendChild(a);
             a.click();
             a.remove();
+            window.URL.revokeObjectURL(downloadUrl);
             onClose();
         } catch (err: any) {
             setError(err.message || 'Error de conexión con el servidor.');
@@ -101,6 +102,7 @@ export default function ComparativoModal({ isOpen, onClose, history, apiBase }: 
             document.body.appendChild(a);
             a.click();
             a.remove();
+            window.URL.revokeObjectURL(downloadUrl);
             onClose();
         } catch (err: any) {
             setError(err.message || 'Error de procesamiento. Asegúrese de que ambos archivos tengan el formato correcto.');

@@ -278,9 +278,14 @@ def _compare_audits(diag_a, compact_a, diag_b, compact_b, excel_path_a=None, exc
         celdas_a  = len({i.get("celda_padre") for i in inc_a_filtered if i.get("celda_padre")})
         celdas_b  = len({i.get("celda_padre") for i in inc_b_filtered if i.get("celda_padre")})
         
-        # Estimar cantidad de discontinuidades/filas de campañas comunes
-        total_filas_a = len({i.get("fila_excel") for i in inc_a_filtered if i.get("fila_excel")})
-        total_filas_b = len({i.get("fila_excel") for i in inc_b_filtered if i.get("fila_excel")})
+        dist_a = compact_a.get("distribucion_filas_campana") or {}
+        dist_b = compact_b.get("distribucion_filas_campana") or {}
+        total_filas_a = sum(_safe_int(v) for k, v in dist_a.items() if str(k).strip() in common_campaigns)
+        total_filas_b = sum(_safe_int(v) for k, v in dist_b.items() if str(k).strip() in common_campaigns)
+        if total_filas_a == 0:
+            total_filas_a = len({i.get("fila_excel") for i in inc_a_filtered if i.get("fila_excel")})
+        if total_filas_b == 0:
+            total_filas_b = len({i.get("fila_excel") for i in inc_b_filtered if i.get("fila_excel")})
     else:
         alertas_a = _safe_int(fam2_a.get("total_alertas", 0))
         alertas_b = _safe_int(fam2_b.get("total_alertas", 0))
@@ -1108,26 +1113,32 @@ async def reporte_comparativo_importar(file_a: UploadFile = File(...), file_b: U
         path_a = await save_upload_to_temp(file_a, suffix=".xlsx")
         path_b = await save_upload_to_temp(file_b, suffix=".xlsx")
 
-        diag_a = validate_bulk_excel(path_a, raw_a, project=proyecto)
-        diag_a["nombre_archivo"] = file_a.filename
-        diag_a["proyecto"] = proyecto
-
-        diag_b = validate_bulk_excel(path_b, raw_b, project=proyecto)
-        diag_b["nombre_archivo"] = file_b.filename
-        diag_b["proyecto"] = proyecto
-
+        from fastapi.concurrency import run_in_threadpool
         from app.routers.auditoria import aggregate_audit_metrics
-        compact_a = aggregate_audit_metrics(diag_a)
-        compact_a["fecha_auditoria"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        compact_b = aggregate_audit_metrics(diag_b)
-        compact_b["fecha_auditoria"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-        datos = _compare_audits(diag_a, compact_a, diag_b, compact_b, excel_path_a=path_a, excel_path_b=path_b)
-        del diag_a, compact_a, diag_b, compact_b
-        gc.collect()
-        wb = generar_excel_comparativo_core(datos)
-        del datos
-        gc.collect()
+        def _build_comparativo_sync():
+            diag_a = validate_bulk_excel(path_a, None, project=proyecto)
+            diag_a["nombre_archivo"] = file_a.filename
+            diag_a["proyecto"] = proyecto
+
+            diag_b = validate_bulk_excel(path_b, None, project=proyecto)
+            diag_b["nombre_archivo"] = file_b.filename
+            diag_b["proyecto"] = proyecto
+
+            compact_a = aggregate_audit_metrics(diag_a)
+            compact_a["fecha_auditoria"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            compact_b = aggregate_audit_metrics(diag_b)
+            compact_b["fecha_auditoria"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+            datos = _compare_audits(diag_a, compact_a, diag_b, compact_b, excel_path_a=path_a, excel_path_b=path_b)
+            del diag_a, compact_a, diag_b, compact_b
+            gc.collect()
+            wb_res = generar_excel_comparativo_core(datos)
+            del datos
+            gc.collect()
+            return wb_res
+
+        wb = await run_in_threadpool(_build_comparativo_sync)
         return _stream_wb(wb, f"comparativo_{ts}.xlsx")
     finally:
         for p in (path_a, path_b):

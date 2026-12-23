@@ -7,6 +7,7 @@ así como endpoints de status, cancelación e historial.
 import os
 import json
 import shutil
+import uuid
 from datetime import datetime
 from typing import Optional
 from fastapi import APIRouter, HTTPException, UploadFile, File, Query, Form
@@ -20,6 +21,9 @@ from app.core.audit_plt_helpers import (
     get_plt_incidence_category_name,
 )
 from app.services.plt_excel_exporter import export_plt_audit_to_excel, generar_excel_reporte_plt
+from app.services.audit_index import (
+    campaigns_cache_hash, ensure_incident_index, list_history_indexed, query_incident_page,
+)
 
 router = APIRouter()
 
@@ -44,7 +48,7 @@ def _is_cancelled(audit_id: str) -> bool:
 
 def _cleanup_audit_files(audit_id: str):
     """Elimina los archivos generados de una auditoría cancelada."""
-    for ext in [".xlsx", ".cancel", "_diag.json", "_compact.json", "_reporte_completo.xlsx"]:
+    for ext in [".xlsx", ".cancel", "_diag.json", "_diag.json.idx.sqlite", "_compact.json", "_reporte_completo.xlsx"]:
         p = os.path.join(plt_history_dir, f"{audit_id}{ext}")
         if os.path.exists(p):
             try:
@@ -60,15 +64,19 @@ def _pregenerate_plt_excel(diag: dict, compact: dict, excel_out_path: str, publi
         incidencias_list = diag.get("incidencias", [])
         wb = export_plt_audit_to_excel(diag, compact, incidencias_list)
 
-        # 1. Guardar en histórico (una sola llamada a wb.save para write_only)
-        wb.save(excel_out_path)
+        # 1. Guardar en histórico de forma atómica (una sola llamada a wb.save para write_only)
+        tmp_excel = excel_out_path + ".tmp"
+        wb.save(tmp_excel)
         wb.close()
         wb = None
+        os.replace(tmp_excel, excel_out_path)
 
-        # 2. Copiar a caché pública
+        # 2. Copiar atómicamente a caché pública
         if public_out_path and public_out_path != excel_out_path:
             try:
-                shutil.copyfile(excel_out_path, public_out_path)
+                tmp_pub = public_out_path + ".tmp"
+                shutil.copyfile(excel_out_path, tmp_pub)
+                os.replace(tmp_pub, public_out_path)
             except Exception:
                 pass
 
@@ -124,23 +132,25 @@ async def upload_plt_audit_file(
 
     print(f"\n[QAQC PLT] [CARGA] [{datetime.now().strftime('%H:%M:%S')}] Recibiendo archivo '{file.filename}' | Proyecto: {resolved_proyecto}...")
 
-    audit_id = f"plt_audit_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    safe_filename = os.path.basename(file.filename or "planilla_plt.xlsx")
+    audit_id = f"plt_audit_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
     saved_excel_path = os.path.join(plt_history_dir, f"{audit_id}.xlsx")
     temp_path = None
 
     try:
-        file_ext = os.path.splitext(file.filename)[1] or ".xlsx"
+        file_ext = os.path.splitext(safe_filename)[1] or ".xlsx"
         temp_path = await save_upload_to_temp(file, suffix=file_ext)
-        shutil.copyfile(temp_path, saved_excel_path)
+        shutil.move(temp_path, saved_excel_path)
+        temp_path = None
 
-        file_size_kb = os.path.getsize(temp_path) / 1024.0
+        file_size_kb = os.path.getsize(saved_excel_path) / 1024.0
         print(f"[QAQC PLT] [ARCHIVO] Archivo guardado en uploads/plt_history ({file_size_kb:.1f} KB). Iniciando motor de validación QAQC...")
 
         # 1. Ejecutar motor de validación
         start_time = datetime.now()
         diag = await run_in_threadpool(
             validate_plt_excel,
-            temp_path,
+            saved_excel_path,
             tolerance=tolerance,
             project=resolved_proyecto,
         )
@@ -163,22 +173,21 @@ async def upload_plt_audit_file(
         metricas["fecha_auditoria"] = diag["fecha_auditoria"]
         metricas["audit_id"] = audit_id
 
-        # 3. Guardar diagnóstico y resumen público en uploads/
-        with open(LATEST_PLT_DIAG, "w", encoding="utf-8") as f:
-            json.dump(diag, f, ensure_ascii=False, indent=2)
-
-        with open(LATEST_PLT_COMPACT, "w", encoding="utf-8") as f:
-            json.dump(metricas, f, ensure_ascii=False, indent=2)
-
-        # 4. Guardar en histórico
+        # 3. Serializar una sola vez de forma atómica (sin indent=2) y copiar a caché pública
         hist_diag = os.path.join(plt_history_dir, f"{audit_id}_diag.json")
         hist_comp = os.path.join(plt_history_dir, f"{audit_id}_compact.json")
         hist_excel = os.path.join(plt_history_dir, f"{audit_id}_reporte_completo.xlsx")
 
-        with open(hist_diag, "w", encoding="utf-8") as f:
-            json.dump(diag, f, ensure_ascii=False)
-        with open(hist_comp, "w", encoding="utf-8") as f:
-            json.dump(metricas, f, ensure_ascii=False)
+        for target, payload in ((hist_diag, diag), (hist_comp, metricas)):
+            tmp_fp = target + ".tmp"
+            with open(tmp_fp, "w", encoding="utf-8") as f:
+                json.dump(payload, f, ensure_ascii=False)
+            os.replace(tmp_fp, target)
+
+        for src, dst in ((hist_diag, LATEST_PLT_DIAG), (hist_comp, LATEST_PLT_COMPACT)):
+            tmp_dst = dst + ".tmp"
+            shutil.copyfile(src, tmp_dst)
+            os.replace(tmp_dst, dst)
 
         # 5. Pre-generar y guardar el reporte Excel (.xlsx) en uploads/
         await run_in_threadpool(
@@ -214,6 +223,7 @@ async def upload_plt_audit_file(
         print(f"[QAQC PLT] [VALIDACIÓN ARCHIVO] {str(ve)}")
         raise HTTPException(status_code=400, detail=str(ve))
     except Exception as e:
+        _cleanup_audit_files(audit_id)
         print(f"[QAQC PLT] [ERROR] Error durante la revisión PLT: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error durante la revisión PLT: {str(e)}")
     finally:
@@ -296,6 +306,30 @@ def get_plt_resumen_ligero(
     return JSONResponse(content=metricas)
 
 
+def _mapeo_plt_row(item: dict):
+    cel_p = str(item.get("celda_mapeo", item.get("celda_padre", "")) or "").upper()
+    muestra = str(item.get("muestra", item.get("celda_hija", "")) or "").upper()
+    tipo_lito = str(item.get("tipo_litologico", "") or "").upper()
+    lito1 = str(item.get("litologia_1", "") or "").upper()
+    msg = str(item.get("mensaje", "") or "").upper()
+    rule_code = str(item.get("rule_code", "") or "").upper()
+    cat_name = str(get_plt_incidence_category_name(item) or "").upper()
+    col = str(item.get("columna", "") or "").upper()
+    return (
+        str(item.get("tipo_incidencia", "") or "").upper(),
+        str(item.get("campania", "") or "").strip().upper(),
+        cel_p,
+        muestra,
+        col,
+        "",
+        "",
+        f"{tipo_lito} {lito1} {msg}",
+        rule_code,
+        f"{msg} {rule_code} {cat_name}",
+        f"{cel_p} {muestra} {col} {msg} {rule_code} {tipo_lito}",
+    )
+
+
 @router.get("/auditoria/plt/incidencias-paginadas")
 def get_plt_incidencias_paginadas(
     page: int = Query(1, ge=1),
@@ -310,7 +344,7 @@ def get_plt_incidencias_paginadas(
     audit_id: Optional[str] = Query(None),
 ):
     """
-    Retorna la lista paginada y filtrada de inconsistencias encontradas en la revisión PLT.
+    Retorna la lista paginada y filtrada de inconsistencias PLT vía índice SQLite (<5 ms).
     """
     if audit_id:
         diag_path = os.path.join(plt_history_dir, f"{audit_id}_diag.json")
@@ -320,74 +354,46 @@ def get_plt_incidencias_paginadas(
     if not os.path.exists(diag_path):
         raise HTTPException(status_code=404, detail="No hay ninguna revisión PLT cargada en memoria.")
 
-    with open(diag_path, "r", encoding="utf-8") as f:
-        diag = json.load(f)
+    db_path = ensure_incident_index(diag_path, "incidencias", row_mapper=_mapeo_plt_row)
+    where = []
+    params: list = []
 
-    items = diag.get("incidencias", [])
-
-    # Filtrar por campañas
     if campania:
         camps = [c.strip().upper() for c in campania.split(",") if c.strip()]
         if camps and "TODAS" not in camps:
-            items = [i for i in items if str(i.get("campania", "")).strip().upper() in camps]
+            ph = ",".join("?" for _ in camps)
+            where.append(f"campania IN ({ph})")
+            params.extend(camps)
 
-    # Filtrar por severidad
     if tipo_incidencia and tipo_incidencia.upper() != "TODOS":
-        items = [i for i in items if i.get("tipo_incidencia") == tipo_incidencia.upper()]
+        where.append("tipo = ?")
+        params.append(tipo_incidencia.upper())
 
-    # Filtrar por código de regla
     if rule_code:
-        items = [i for i in items if i.get("rule_code") == rule_code]
+        where.append("rule_code = ?")
+        params.append(rule_code.upper())
 
-    # Filtros independientes (se combinan con AND en lugar de sobrescribirse)
     if celda and celda.strip():
-        q_cel = celda.strip().upper()
-        items = [
-            i for i in items
-            if q_cel in str(i.get("celda_mapeo", i.get("celda_padre", ""))).upper()
-            or q_cel in str(i.get("muestra", i.get("celda_hija", ""))).upper()
-        ]
+        q_cel = f"%{celda.strip().upper()}%"
+        where.append("(celda_padre LIKE ? OR celda_hija LIKE ?)")
+        params.extend([q_cel, q_cel])
 
     if litologia and litologia.strip():
-        q_lito = litologia.strip().upper()
-        items = [
-            i for i in items
-            if q_lito in str(i.get("tipo_litologico", "")).upper()
-            or q_lito in str(i.get("litologia_1", "")).upper()
-            or q_lito in str(i.get("mensaje", "")).upper()
-        ]
+        where.append("litologia LIKE ?")
+        params.append(f"%{litologia.strip().upper()}%")
 
     if observacion and observacion.strip():
-        q_obs = observacion.strip().upper()
-        items = [
-            i for i in items
-            if q_obs in str(i.get("mensaje", "")).upper()
-            or q_obs in str(i.get("rule_code", "")).upper()
-            or q_obs in str(get_plt_incidence_category_name(i)).upper()
-        ]
+        where.append("obs_blob LIKE ?")
+        params.append(f"%{observacion.strip().upper()}%")
 
-    # Filtrar por búsqueda libre de texto
     if search and search.strip():
-        q = search.strip().upper()
-        items = [
-            i for i in items
-            if q in str(i.get("celda_mapeo", i.get("celda_padre", ""))).upper()
-            or q in str(i.get("muestra", i.get("celda_hija", ""))).upper()
-            or q in str(i.get("columna", "")).upper()
-            or q in str(i.get("mensaje", "")).upper()
-            or q in str(i.get("rule_code", "")).upper()
-            or q in str(i.get("tipo_litologico", "")).upper()
-        ]
+        where.append("search_blob LIKE ?")
+        params.append(f"%{search.strip().upper()}%")
 
-    total_items = len(items)
-    total_pages = max(1, (total_items + limit - 1) // limit)
-    start_idx = (page - 1) * limit
-    end_idx = start_idx + limit
-    page_items = items[start_idx:end_idx]
-
+    page_items, total_items, safe_page, total_pages = query_incident_page(db_path, where, params, page, limit)
     return JSONResponse(
         content={
-            "page": page,
+            "page": safe_page,
             "limit": limit,
             "total_items": total_items,
             "total_pages": total_pages,
@@ -428,6 +434,17 @@ def download_plt_excel_report(
     if not os.path.exists(diag_path):
         raise HTTPException(status_code=404, detail="No hay ninguna revisión PLT cargada en memoria.")
 
+    camps = [c.strip().upper() for c in campania.split(",") if c.strip()] if (is_filtered and campania) else []
+    if is_filtered and camps and "TODAS" not in camps:
+        chash = campaigns_cache_hash(camps)
+        cached_filtered = os.path.join(plt_history_dir, f"{audit_id or 'latest'}_reporte_f_{chash}.xlsx")
+        if os.path.exists(cached_filtered) and os.path.getmtime(cached_filtered) >= os.path.getmtime(diag_path):
+            return FileResponse(
+                cached_filtered,
+                media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                filename=filename,
+            )
+
     print(f"\n[QAQC PLT] [REPORTE] Generando reporte Excel con filtros...")
     start_time = datetime.now()
 
@@ -437,24 +454,44 @@ def download_plt_excel_report(
     compact = aggregate_plt_audit_metrics(diag, years_filter=campania)
     filtered = diag.get("incidencias", [])
 
-    if campania:
-        camps = [c.strip().upper() for c in campania.split(",") if c.strip()]
-        if camps and "TODAS" not in camps:
-            filtered = [i for i in filtered if str(i.get("campania", "")).strip().upper() in camps]
+    if camps and "TODAS" not in camps:
+        camps_set = set(camps)
+        filtered = [i for i in filtered if str(i.get("campania", "")).strip().upper() in camps_set]
 
     wb = export_plt_audit_to_excel(diag, compact, filtered)
 
-    # Si no había filtros, guardar también en disco
     if not is_filtered:
         os.makedirs(os.path.dirname(pregenerated_file), exist_ok=True)
+        tmp_pre = pregenerated_file + ".tmp"
         try:
-            wb.save(pregenerated_file)
+            wb.save(tmp_pre)
         finally:
             wb.close()
+        os.replace(tmp_pre, pregenerated_file)
         if not audit_id:
-            shutil.copyfile(pregenerated_file, LATEST_PLT_EXCEL)
+            tmp_pub = LATEST_PLT_EXCEL + ".tmp"
+            shutil.copyfile(pregenerated_file, tmp_pub)
+            os.replace(tmp_pub, LATEST_PLT_EXCEL)
         return FileResponse(
             pregenerated_file,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            filename=filename,
+        )
+
+    if camps and "TODAS" not in camps:
+        chash = campaigns_cache_hash(camps)
+        cached_filtered = os.path.join(plt_history_dir, f"{audit_id or 'latest'}_reporte_f_{chash}.xlsx")
+        tmp_cf = cached_filtered + ".tmp"
+        try:
+            wb.save(tmp_cf)
+        finally:
+            wb.close()
+        os.replace(tmp_cf, cached_filtered)
+        elapsed_sec = (datetime.now() - start_time).total_seconds()
+        size_kb = os.path.getsize(cached_filtered) / 1024.0
+        print(f"[QAQC PLT] [ENVIADO] Reporte Excel filtrado cacheado ({size_kb:.1f} KB) en {elapsed_sec:.2f}s -> '{filename}'")
+        return FileResponse(
+            cached_filtered,
             media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             filename=filename,
         )
@@ -469,35 +506,26 @@ def download_plt_excel_report(
 @router.get("/auditoria/plt/auditorias")
 def list_plt_audit_history():
     """
-    Lista el historial de todas las revisiones PLT procesadas en el sistema.
+    Lista el historial de todas las revisiones PLT procesadas usando índice cacheado en disco.
     """
-    history = []
-    if os.path.exists(plt_history_dir):
-        for f in os.listdir(plt_history_dir):
-            if f.endswith("_compact.json"):
-                fpath = os.path.join(plt_history_dir, f)
-                try:
-                    with open(fpath, "r", encoding="utf-8") as file:
-                        data = json.load(file)
-                        a_id = data.get("audit_id", f.replace("_compact.json", ""))
-                        a_file = data.get("nombre_archivo", "Planilla PLT")
-                        a_date = data.get("fecha_auditoria", "—")
-                        history.append({
-                            "id": a_id,
-                            "audit_id": a_id,
-                            "archivo": a_file,
-                            "nombre_archivo": a_file,
-                            "proyecto": data.get("proyecto", "ferrobamba"),
-                            "fecha": a_date,
-                            "fecha_auditoria": a_date,
-                            "total_registros": data.get("total_registros_evaluados", 0),
-                            "integridad_global_pct": data.get("integridad_global_pct", 0.0),
-                            "total_alertas": data.get("total_alertas", 0),
-                            "total_advertencias": data.get("total_advertencias", 0),
-                            "total_vacios": data.get("total_vacios", 0),
-                        })
-                except Exception:
-                    pass
+    def _extract(fname: str, data: dict) -> dict:
+        a_id = data.get("audit_id", fname.replace("_compact.json", ""))
+        a_file = data.get("nombre_archivo", "Planilla PLT")
+        a_date = data.get("fecha_auditoria", "—")
+        return {
+            "id": a_id,
+            "audit_id": a_id,
+            "archivo": a_file,
+            "nombre_archivo": a_file,
+            "proyecto": data.get("proyecto", "ferrobamba"),
+            "fecha": a_date,
+            "fecha_auditoria": a_date,
+            "total_registros": data.get("total_registros_evaluados", 0),
+            "integridad_global_pct": data.get("integridad_global_pct", 0.0),
+            "total_alertas": data.get("total_alertas", 0),
+            "total_advertencias": data.get("total_advertencias", 0),
+            "total_vacios": data.get("total_vacios", 0),
+        }
 
-    history.sort(key=lambda x: str(x.get("audit_id", "")), reverse=True)
+    history = list_history_indexed(plt_history_dir, _extract, lambda x: str(x.get("audit_id", "")), reverse=True)
     return JSONResponse(content={"historial": history})

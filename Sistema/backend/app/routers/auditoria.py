@@ -7,9 +7,11 @@ import openpyxl
 import gc
 import time
 import traceback
+import uuid
 from datetime import datetime
 from collections import Counter, defaultdict
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, BackgroundTasks, Form
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, BackgroundTasks, Form, Query
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse, JSONResponse, FileResponse
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.chart import BarChart, Reference
@@ -22,6 +24,7 @@ from app.auth.dependencies import get_optional_current_user
 from app.database import get_db
 from app.utils.validator import validate_bulk_excel, AuditCancelledError
 from app.core.catalogs import MANDATORY_COLS_COUNT
+from app.services.audit_index import ensure_incident_index, list_history_indexed, query_incident_page
 
 router = APIRouter()
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -289,14 +292,18 @@ def generar_excel_reporte_core(diag: dict, compact: dict, filtered: list, es_adm
     headers_cat = ["ID", "Gravedad", "Regla de Consistencia Evaluada", "Total (N)"] + [f"Año {c}" for c in all_campaigns] + ["Enlace Directo"]
 
     incidencias_por_error = defaultdict(list)
+    camp_counts_by_err = defaultdict(Counter)
     for inc in filtered:
-        incidencias_por_error[_resolve_cat_name(inc)].append(inc)
+        cat_k = _resolve_cat_name(inc)
+        incidencias_por_error[cat_k].append(inc)
+        camp_counts_by_err[cat_k][str(inc.get("campania", "N/A"))] += 1
 
     catalog_frequencies = []
     for cat in CATEGORIES_REGISTRY.values():
         rule_msg = cat.get_name(es_admin)
         matches = incidencias_por_error[rule_msg]
-        camp_counts = {c: sum(1 for m in matches if str(m.get("campania", "N/A")) == c) for c in all_campaigns}
+        cc = camp_counts_by_err.get(rule_msg, {})
+        camp_counts = {c: cc.get(c, 0) for c in all_campaigns}
         catalog_frequencies.append({
             "msg": rule_msg,
             "severity": cat.severity,
@@ -544,7 +551,7 @@ def generar_excel_reporte_core(diag: dict, compact: dict, filtered: list, es_adm
         start_data_row = indiv_start + 2
         curr_row = start_data_row
         for inc_item in err_records:
-            row_zebra = fill_zebra if curr_row % 2 == 0 else None
+            row_zebra = fill_zebra if (curr_row - start_data_row < 150 and curr_row % 2 == 0) else None
             row_vals = [
                 safe_int(inc_item.get("fila_excel")),
                 inc_item.get("celda_padre"),
@@ -611,7 +618,7 @@ def _is_cancelled(audit_id: str) -> bool:
 
 def _cleanup_audit_files(audit_id: str) -> None:
     history_dir = os.path.join(uploads_dir, "history")
-    for suffix in [".xlsx", "_diagnostico.json", "_compact.json", "_reporte_completo.xlsx", ".cancel"]:
+    for suffix in [".xlsx", "_diagnostico.json", "_diagnostico.json.idx.sqlite", "_compact.json", "_reporte_completo.xlsx", "_reporte_admin.xlsx", "_reporte_standard.xlsx", ".cancel"]:
         p = os.path.join(history_dir, f"{audit_id}{suffix}")
         for attempt in range(3):
             try:
@@ -654,9 +661,13 @@ def _acquire_lock(audit_id: str) -> bool:
                 os.remove(lock_path)
         except OSError:
             pass
-    with open(lock_path, "w", encoding="utf-8") as f:
-        json.dump({"audit_id": audit_id, "started_at": time.time()}, f)
-    return True
+    try:
+        fd = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump({"audit_id": audit_id, "started_at": time.time()}, f)
+        return True
+    except FileExistsError:
+        return False
 
 def _release_lock(audit_id: str = None) -> None:
     lock_path = _lock_file_path()
@@ -845,9 +856,8 @@ def cancelar_auditoria(audit_id: str = None):
 
     with open(_cancel_flag_path(audit_id), "w", encoding="utf-8") as f:
         f.write("1")
-    _cleanup_audit_files(audit_id)
-    _release_lock(audit_id)
-    return {"status": "cancelado", "audit_id": audit_id}
+    # No borrar el flag .cancel aquí: el worker lo leerá en su siguiente checkpoint y limpiará sus archivos.
+    return {"status": "cancelando", "audit_id": audit_id}
 
 @router.post("/geomecanica/importar-excel-bulk")
 async def importar_excel_bulk(
@@ -855,14 +865,13 @@ async def importar_excel_bulk(
     file: UploadFile = File(...),
     proyecto: str = Form("ferrobamba")
 ):
-    if not file.filename.lower().endswith(".xlsx"):
+    safe_name = os.path.basename(file.filename or "")
+    if not safe_name.lower().endswith(".xlsx"):
         raise HTTPException(status_code=400, detail="Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+).")
-    audit_id = f"audit_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    audit_id = f"audit_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
     history_dir = os.path.join(uploads_dir, "history")
     os.makedirs(history_dir, exist_ok=True)
 
-    # Guard de concurrencia: una sola revisión pesada a la vez (evita OOM por
-    # dos pipelines simultáneos de archivos grandes en instancias pequeñas).
     if not _acquire_lock(audit_id):
         raise HTTPException(
             status_code=409,
@@ -872,20 +881,22 @@ async def importar_excel_bulk(
     try:
         file_path = os.path.join(history_dir, f"{audit_id}.xlsx")
 
-        with open(file_path, "wb") as buffer:
-            shutil.copyfileobj(file.file, buffer)
-
-        # Validar de forma síncrona si es un reporte generado por el sistema (modo read_only sin cargar data)
-        try:
+        def _save_and_check():
+            with open(file_path, "wb") as buffer:
+                shutil.copyfileobj(file.file, buffer)
             wb_check = openpyxl.load_workbook(file_path, read_only=True)
-            sheet_names = wb_check.sheetnames
-            wb_check.close()
-            del wb_check
+            try:
+                return wb_check.sheetnames
+            finally:
+                wb_check.close()
+
+        try:
+            sheet_names = await run_in_threadpool(_save_and_check)
             is_report = any("DASHBOARD" in s.upper() or "ERRORES" in s.upper() or "INCIDENCIAS" in s.upper() for s in sheet_names)
             if is_report:
                 try:
                     os.remove(file_path)
-                except:
+                except OSError:
                     pass
                 raise HTTPException(
                     status_code=400,
@@ -896,44 +907,36 @@ async def importar_excel_bulk(
         except Exception as e:
             try:
                 os.remove(file_path)
-            except:
+            except OSError:
                 pass
             raise HTTPException(
                 status_code=400,
                 detail=f"No se pudo leer el archivo Excel. Verifique que no esté corrupto o posea un formato inválido. Detalle: {str(e)}"
             )
 
-        background_tasks.add_task(run_bulk_pipeline_with_id, file_path, audit_id, file.filename, proyecto)
-        return {"status": "procesando", "audit_id": audit_id, "filename": file.filename, "proyecto": proyecto}
+        background_tasks.add_task(run_bulk_pipeline_with_id, file_path, audit_id, safe_name, proyecto)
+        return {"status": "procesando", "audit_id": audit_id, "filename": safe_name, "proyecto": proyecto}
     except BaseException:
-        # Cualquier fallo (desconexión del cliente, error de disco, fallo al agendar)
-        # debe liberar el lock para no bloquear futuras auditorías hasta el timeout.
         _release_lock(audit_id)
         raise
 
 @router.get("/geomecanica/auditorias")
 def listar_auditorias():
     history_dir = os.path.join(uploads_dir, "history")
-    if not os.path.exists(history_dir): return []
-    audits = []
-    for f in os.listdir(history_dir):
-        if f.endswith("_compact.json"):
-            audit_id = f.replace("_compact.json", "")
-            compact_file = os.path.join(history_dir, f)
-            try:
-                with open(compact_file, "r", encoding="utf-8") as file_content:
-                    meta = json.load(file_content)
-                    audits.append({
-                        "audit_id": audit_id, "fecha": meta.get("fecha_auditoria", "Desconocida"),
-                        "archivo": meta.get("nombre_archivo", "Desconocido.xlsx"),
-                        "proyecto": meta.get("proyecto", "ferrobamba"),
-                        "total_filas": meta.get("familia1", {}).get("total_discontinuidades", 0),
-                        "total_vacios": meta.get("familia2", {}).get("total_vacios", 0),
-                        "total_advertencias": meta.get("familia2", {}).get("total_advertencias", 0),
-                        "total_alertas": meta.get("familia2", {}).get("total_alertas", 0)
-                    })
-            except: pass
-    return sorted(audits, key=lambda x: x["fecha"], reverse=True)
+
+    def _extract(fname: str, meta: dict) -> dict:
+        return {
+            "audit_id": fname.replace("_compact.json", ""),
+            "fecha": meta.get("fecha_auditoria", "Desconocida"),
+            "archivo": meta.get("nombre_archivo", "Desconocido.xlsx"),
+            "proyecto": meta.get("proyecto", "ferrobamba"),
+            "total_filas": meta.get("familia1", {}).get("total_discontinuidades", 0),
+            "total_vacios": meta.get("familia2", {}).get("total_vacios", 0),
+            "total_advertencias": meta.get("familia2", {}).get("total_advertencias", 0),
+            "total_alertas": meta.get("familia2", {}).get("total_alertas", 0),
+        }
+
+    return list_history_indexed(history_dir, _extract, lambda x: x["fecha"], reverse=True)
 
 @router.get("/geomecanica/status")
 def obtener_status_auditoria(audit_id: str = None):
@@ -1053,62 +1056,97 @@ def obtener_resumen_ligero(audit_id: str = None, years: str = None):
     # 3. BAJO DEMANDA / FILTRADO: Procesar dinámicamente si se especificaron años o falla la caché
     with open(raw_file, "r", encoding="utf-8") as f:
         diag = json.load(f)
-        
-    diag["nombre_archivo"] = os.path.basename(raw_file)
+
+    meta_nombre = None
+    meta_proyecto = diag.get("proyecto")
+    if os.path.exists(compact_file):
+        try:
+            with open(compact_file, "r", encoding="utf-8") as cf:
+                cmeta = json.load(cf)
+            meta_nombre = cmeta.get("nombre_archivo")
+            if not meta_proyecto:
+                meta_proyecto = cmeta.get("proyecto")
+        except Exception:
+            pass
+
     compact = aggregate_audit_metrics(diag, years_filter=years)
     compact["audit_id"] = audit_id or "default"
-    
+    compact["nombre_archivo"] = meta_nombre or os.path.basename(raw_file)
+    if meta_proyecto:
+        compact["proyecto"] = meta_proyecto
+
     return compact
+
+def _mapeo_incident_row(item: dict):
+    msg = str(item.get("mensaje", "") or "")
+    cat_name = get_incidence_category_name(item)
+    search_blob = " ".join((
+        msg,
+        cat_name,
+        str(item.get("columna", "") or ""),
+        str(item.get("celda_padre", "") or ""),
+    )).lower()
+    return (
+        str(item.get("tipo_incidencia", "") or "").upper(),
+        str(item.get("campania", "") or "").strip(),
+        str(item.get("celda_padre", "") or "").upper(),
+        str(item.get("celda_hija", "") or "").upper(),
+        str(item.get("columna", "") or "").upper(),
+        str(item.get("geotecnico", "") or "").upper(),
+        str(item.get("sector_geotecnico", "") or "").upper(),
+        "",
+        str(item.get("rule_code", "") or ""),
+        cat_name.lower(),
+        search_blob,
+    )
+
 
 @router.get("/geomecanica/incidencias-paginadas")
 def obtener_incidencias_paginadas(
-    page: int = 1, limit: int = 50, tipo: str = None, celda: str = None, columna: str = None,
+    page: int = Query(1, ge=1), limit: int = Query(50, ge=1, le=500), tipo: str = None, celda: str = None, columna: str = None,
     campania: str = None, geotecnico: str = None, sector_geotecnico: str = None, search: str = None, audit_id: str = None
 ):
-    if audit_id: 
+    if audit_id:
         raw_file = os.path.join(uploads_dir, "history", f"{audit_id}_diagnostico.json")
         if not os.path.exists(raw_file):
             return {"data": [], "page": 1, "total_pages": 1, "total_records": 0}
-    else: 
+    else:
         raw_file = os.path.join(uploads_dir, "diagnostico_geomecanico.json")
-        
-    if not os.path.exists(raw_file): 
+
+    if not os.path.exists(raw_file):
         return {"data": [], "page": 1, "total_pages": 1, "total_records": 0}
-        
-    with open(raw_file, "r", encoding="utf-8") as f:
-        diag_data = json.load(f)
-        
-    incidencias = diag_data.get("incidencias", [])
-    filtered = incidencias
-    if tipo: filtered = [i for i in filtered if i.get("tipo_incidencia") == tipo.upper()]
+
+    db_path = ensure_incident_index(raw_file, "incidencias", row_mapper=_mapeo_incident_row)
+    where = []
+    params: list = []
+    if tipo:
+        where.append("tipo = ?")
+        params.append(tipo.upper())
     if celda:
-        celda_up = celda.upper()
-        filtered = [i for i in filtered if i.get("celda_padre") == celda_up or i.get("celda_hija") == celda_up]
-    if columna: filtered = [i for i in filtered if i.get("columna", "").upper() == columna.upper()]
+        cel_up = celda.upper()
+        where.append("(celda_padre = ? OR celda_hija = ?)")
+        params.extend([cel_up, cel_up])
+    if columna:
+        where.append("columna = ?")
+        params.append(columna.upper())
     if campania:
         years_list = [y.strip() for y in campania.split(",") if y.strip()]
-        if len(years_list) > 0 and "TODOS" not in years_list:
-            filtered = [i for i in filtered if str(i.get("campania")) in years_list]
+        if years_list and "TODOS" not in years_list:
+            ph = ",".join("?" for _ in years_list)
+            where.append(f"campania IN ({ph})")
+            params.extend(years_list)
     if geotecnico:
-        geo_up = geotecnico.upper()
-        filtered = [i for i in filtered if i.get("geotecnico", "").upper() == geo_up]
+        where.append("geotecnico = ?")
+        params.append(geotecnico.upper())
     if sector_geotecnico:
-        sect_up = sector_geotecnico.upper()
-        filtered = [i for i in filtered if i.get("sector_geotecnico", "").upper() == sect_up]
-    
+        where.append("sector = ?")
+        params.append(sector_geotecnico.upper())
     if search:
-        search_lower = search.lower()
-        filtered = [
-            i for i in filtered 
-            if search_lower in i.get("mensaje", "").lower() 
-            or search_lower in get_incidence_category_name(i).lower()
-            or search_lower in i.get("columna", "").lower()
-            or search_lower in i.get("celda_padre", "").lower()
-        ]
-        
-    total_records = len(filtered)
-    start_idx = (page - 1) * limit
-    return {"page": page, "limit": limit, "total_records": total_records, "total_pages": math.ceil(total_records / limit), "data": filtered[start_idx:start_idx+limit]}
+        where.append("search_blob LIKE ?")
+        params.append(f"%{search.lower()}%")
+
+    data, total_records, safe_page, total_pages = query_incident_page(db_path, where, params, page, limit)
+    return {"page": safe_page, "limit": limit, "total_records": total_records, "total_pages": total_pages, "data": data}
 
 @router.get("/geomecanica/reporte-excel")
 def descargar_reporte_excel(

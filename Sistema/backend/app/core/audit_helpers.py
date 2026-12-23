@@ -207,9 +207,15 @@ def aggregate_audit_metrics(diag: dict, years_filter: str = None) -> dict:
 
     if years_filter and years_filter not in ("TODOS", ""):
         years_list = [y.strip() for y in years_filter.split(",") if y.strip()]
-        incidencias = [i for i in incidencias if str(i.get("campania")) in years_list]
-        resumen_celdas = {k: v for k, v in resumen_celdas_raw.items() if str(v.get("campania")) in years_list}
-        total_filas = len(incidencias)
+        years_set = set(years_list)
+        incidencias = [i for i in incidencias if str(i.get("campania")) in years_set]
+        resumen_celdas = {k: v for k, v in resumen_celdas_raw.items() if str(v.get("campania")) in years_set}
+        dist_filas = diag.get("distribucion_filas_campana") or {}
+        total_filas = sum(safe_int(v) for k, v in dist_filas.items() if str(k).strip() in years_set)
+        if total_filas == 0 and resumen_celdas:
+            total_filas = sum(safe_int(x.get("total_hijas", 0)) for x in resumen_celdas.values())
+        if total_filas == 0 and incidencias:
+            total_filas = len({i.get("fila_excel") for i in incidencias if i.get("fila_excel") is not None})
     else:
         resumen_celdas = resumen_celdas_raw
         total_filas = total_filas_original
@@ -222,7 +228,7 @@ def aggregate_audit_metrics(diag: dict, years_filter: str = None) -> dict:
     total_vacios = sum(1 for i in incidencias if i.get("tipo_incidencia") == "VACIO")
     total_advertencias = sum(1 for i in incidencias if i.get("tipo_incidencia") == "ADVERTENCIA")
     total_alertas = sum(1 for i in incidencias if i.get("tipo_incidencia") == "ALERTA")
-    total_correctos = total_fields - (total_vacios + total_advertencias + total_alertas)
+    total_correctos = max(0, total_fields - (total_vacios + total_advertencias + total_alertas))
 
     row_errors: dict = defaultdict(set)
     for i in incidencias:
@@ -364,6 +370,7 @@ def aggregate_audit_metrics(diag: dict, years_filter: str = None) -> dict:
             "discontinuidades_correctas": discs_correctas,
         },
         "distribucion_campania": distribucion_campania,
+        "distribucion_filas_campana": diag.get("distribucion_filas_campana", {}),
         "distribucion_sector": distribucion_sector,
         "distribucion_geotecnico": distribucion_geotecnico,
         "top_5_alertas": top_5_alertas,

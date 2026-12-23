@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { ShieldCheck, Search, X, CheckCircle2, AlertTriangle, AlertOctagon, Shuffle } from 'lucide-react';
 
 interface PltCellIntegrityTableProps {
@@ -14,6 +14,10 @@ export default function PltCellIntegrityTable({
 }: PltCellIntegrityTableProps) {
     const [search, setSearch] = useState<string>('');
     const [stateFilter, setStateFilter] = useState<string>(filterSecuencia || 'ALL');
+
+    useEffect(() => {
+        setStateFilter(filterSecuencia || 'ALL');
+    }, [filterSecuencia]);
 
     const cellList = useMemo(() => {
         if (!resumenPorCelda) return [];

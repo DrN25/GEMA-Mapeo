@@ -34,6 +34,7 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
     });
 
     const [excelReady, setExcelReady] = useState<boolean>(false);
+    const [isExporting, setIsExporting] = useState<boolean>(false);
     const [uploadProgress, setUploadProgress] = useState<number>(0);
     const [errorKind, setErrorKind] = useState<AuditErrorKind | null>(() => {
         return (localStorage.getItem('gema_plt_bulk_auditor_error_kind') as AuditErrorKind) || null;
@@ -73,6 +74,8 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
     const [loadingTable, setLoadingTable] = useState<boolean>(false);
 
     const pollingRef = useRef<any>(null);
+    const tableAbortRef = useRef<AbortController | null>(null);
+    const skipNextKpiFetchRef = useRef<boolean>(false);
     const selectedAuditIdRef = useRef(selectedAuditId);
 
     useEffect(() => {
@@ -145,21 +148,28 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
         }
     }, [processingAuditId]);
 
-    useEffect(() => () => { stopStatusPolling(); }, []);
+    useEffect(() => () => { stopStatusPolling(); tableAbortRef.current?.abort(); }, []);
 
-    // Carga de KPIs cuando el dashboard está verificado
+    // Carga de KPIs cuando el dashboard está verificado (se omite una vez si acabamos de recibir kpis del upload)
     useEffect(() => {
         if (status === 'loaded' && selectedAuditId && auditVerified) {
+            if (skipNextKpiFetchRef.current) {
+                skipNextKpiFetchRef.current = false;
+                return;
+            }
             fetchKpis(selectedYears, selectedAuditId);
         }
     }, [status, selectedAuditId, selectedYears, auditVerified]);
 
-    // Recargar incidencias paginadas
+    // Recargar incidencias paginadas (debounce 300ms en búsqueda)
     useEffect(() => {
-        if (status === 'loaded' && selectedAuditId && auditVerified) {
+        if (status !== 'loaded' || !selectedAuditId || !auditVerified) return;
+        const delay = filterSearch ? 300 : 0;
+        const timer = window.setTimeout(() => {
             setPage(1);
             fetchPaginatedIncidencias(1);
-        }
+        }, delay);
+        return () => window.clearTimeout(timer);
     }, [status, selectedAuditId, selectedYears, filterTipo, filterCelda, filterCampania, filterLitologia, filterSearch, selectedObservation, auditVerified]);
 
     // --- POLLER DE ESTADO (GET /status) ---
@@ -333,6 +343,9 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
     };
 
     const fetchPaginatedIncidencias = async (currentPage = 1) => {
+        tableAbortRef.current?.abort();
+        const controller = new AbortController();
+        tableAbortRef.current = controller;
         setLoadingTable(true);
         try {
             const params = new URLSearchParams();
@@ -353,17 +366,24 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
             if (selectedObservation) params.set('observacion', selectedObservation);
             if (filterSearch) params.set('search', filterSearch);
 
-            const res = await fetch(`${apiBase}/api/auditoria/plt/incidencias-paginadas?${params.toString()}`, { headers: getAuthHeaders() });
+            const res = await fetch(`${apiBase}/api/auditoria/plt/incidencias-paginadas?${params.toString()}`, {
+                headers: getAuthHeaders(),
+                signal: controller.signal,
+            });
             if (res.ok) {
                 const data = await res.json();
                 setIncidencias(data.items || []);
                 setTotalPages(data.total_pages || 1);
                 setTotalRecords(data.total_items || 0);
             }
-        } catch (e) {
-            console.error("Fallo obteniendo incidencias PLT paginadas:", e);
+        } catch (e: any) {
+            if (e?.name !== 'AbortError') {
+                console.error("Fallo obteniendo incidencias PLT paginadas:", e);
+            }
         } finally {
-            setLoadingTable(false);
+            if (tableAbortRef.current === controller) {
+                setLoadingTable(false);
+            }
         }
     };
 
@@ -414,6 +434,7 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
             setProcessingFileName('');
             setKpis(data.metricas);
             setExcelReady(true);
+            skipNextKpiFetchRef.current = true;
             setAuditVerified(true);
             setStatus('loaded');
             fetchHistory();
@@ -485,7 +506,8 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
 
     // Descargar Reporte Excel
     const handleExportExcel = async () => {
-        if (!excelReady || !selectedAuditId) return;
+        if (!excelReady || !selectedAuditId || isExporting) return;
+        setIsExporting(true);
         try {
             const params = new URLSearchParams();
             if (selectedYears.length > 0) {
@@ -509,6 +531,8 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
             window.URL.revokeObjectURL(url);
         } catch (e) {
             console.error('Error al exportar Excel PLT:', e);
+        } finally {
+            setIsExporting(false);
         }
     };
 
@@ -726,18 +750,18 @@ export default function PltBulkAuditor({ apiBase }: PltBulkAuditorProps) {
                             </button>
 
                             <button
-                                disabled={!excelReady}
+                                disabled={!excelReady || isExporting}
                                 onClick={handleExportExcel}
                                 className={`flex items-center gap-1.5 border px-4 py-2 rounded-lg text-xs font-black transition-all shadow-md active:scale-95 ${
-                                    excelReady
+                                    excelReady && !isExporting
                                         ? 'bg-cyan-500 hover:bg-cyan-600 border-cyan-400/30 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.2)]'
                                         : 'bg-[#0f172a]/50 border-navy-850 text-slate-500 cursor-not-allowed opacity-60'
                                 }`}
                             >
-                                {!excelReady ? (
+                                {(!excelReady || isExporting) ? (
                                     <>
                                         <Loader2 size={14} className="animate-spin text-cyan-400" />
-                                        <span>Cargando...</span>
+                                        <span>{isExporting ? 'Exportando...' : 'Cargando...'}</span>
                                     </>
                                 ) : (
                                     <>

@@ -21,6 +21,21 @@ uploads_dir = os.path.join(BASE_DIR, "uploads")
 os.makedirs(uploads_dir, exist_ok=True)
 os.makedirs(os.path.join(uploads_dir, "history"), exist_ok=True)
 
+from fastapi.responses import JSONResponse
+
+_BLOCKED_UPLOAD_PREFIXES = ("/api/uploads/history", "/api/uploads/plt_history")
+_BLOCKED_UPLOAD_EXTS = (".json", ".xlsx", ".xlsm", ".xls", ".sqlite", ".tmp", ".cancel", ".lock", ".db")
+
+
+@app.middleware("http")
+async def block_sensitive_audit_uploads(request, call_next):
+    path_low = request.url.path.lower()
+    if path_low.startswith("/api/uploads/"):
+        if any(path_low.startswith(p) for p in _BLOCKED_UPLOAD_PREFIXES) or path_low.endswith(_BLOCKED_UPLOAD_EXTS):
+            return JSONResponse(status_code=403, content={"detail": "Acceso restringido. Use los endpoints autenticados de revisión."})
+    return await call_next(request)
+
+
 app.mount("/api/uploads", StaticFiles(directory=uploads_dir), name="uploads")
 
 app.add_middleware(

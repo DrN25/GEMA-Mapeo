@@ -67,10 +67,12 @@ export default function PltConsolidatedDeviations({
 
             {/* Listado de Barras de Incidencias */}
             <div className="space-y-3">
-                {displayedItems.map((item, idx) => {
+                {(() => {
+                    const alertSet = new Set((alertas || []).map((a: any) => a.mensaje));
+                    return displayedItems.map((item, idx) => {
                     const isSelected = selectedObservation === item.mensaje;
                     const pctGlobal = ((item.cantidad || 0) / totalObs * 100).toFixed(1);
-                    const isAlert = alertas.some((a: any) => a.mensaje === item.mensaje);
+                    const isAlert = alertSet.has(item.mensaje);
 
                     return (
                         <div
@@ -110,7 +112,8 @@ export default function PltConsolidatedDeviations({
                             </div>
                         </div>
                     );
-                })}
+                });
+                })()}
             </div>
         </div>
     );

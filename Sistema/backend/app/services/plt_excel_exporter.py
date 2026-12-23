@@ -370,9 +370,11 @@ def export_plt_audit_to_excel(diag: dict, compact: dict, filtered: list) -> open
     headers_cat.append("Enlace Directo")
 
     incidencias_por_error = defaultdict(list)
+    camp_counts_by_err = defaultdict(Counter)
     for inc in filtered:
         msg_simplificado = get_plt_incidence_category_name(inc)
         incidencias_por_error[msg_simplificado].append(inc)
+        camp_counts_by_err[msg_simplificado][str(inc.get("campania", "N/A"))] += 1
 
     if "COMPACT" in str(formato_tipo):
         applicable_categories = [cat for code, cat in CATEGORIES_REGISTRY_PLT.items() if code in COMPACT_FIELD_CATEGORIES]
@@ -383,7 +385,8 @@ def export_plt_audit_to_excel(diag: dict, compact: dict, filtered: list) -> open
     for cat in applicable_categories:
         rule_msg = cat.name
         matches = incidencias_por_error[rule_msg]
-        camp_counts = {c: sum(1 for m in matches if str(m.get("campania", "N/A")) == c) for c in all_campaigns}
+        cc = camp_counts_by_err.get(rule_msg, {})
+        camp_counts = {c: cc.get(c, 0) for c in all_campaigns}
         catalog_frequencies.append({
             "msg": rule_msg,
             "severity": cat.severity,

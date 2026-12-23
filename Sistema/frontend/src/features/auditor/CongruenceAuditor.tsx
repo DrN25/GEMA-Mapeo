@@ -57,6 +57,7 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
 
       setAuditSuccess(true);
     } catch (err: any) {
@@ -100,6 +101,7 @@ export default function CongruenceAuditor({ apiBase }: CongruenceAuditorProps) {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
 
       setCompareSuccess(true);
     } catch (err: any) {

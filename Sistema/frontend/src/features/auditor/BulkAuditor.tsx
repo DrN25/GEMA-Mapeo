@@ -78,6 +78,7 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
     const [loadingTable, setLoadingTable] = useState<boolean>(false);
 
     const pollingRef = useRef<any>(null);
+    const tableAbortRef = useRef<AbortController | null>(null);
     const selectedAuditIdRef = useRef(selectedAuditId);
 
     useEffect(() => {
@@ -171,13 +172,17 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [status, selectedAuditId, selectedYears, auditVerified]);
 
-    // Incidencias paginadas: el filtrado es server-side, dependen de todos los filtros.
+    // Incidencias paginadas: el filtrado es server-side. No consultar en modo simplified (la tabla no se renderiza).
     useEffect(() => {
-        if (status === 'loaded' && selectedAuditId && auditVerified) {
+        if (variant !== 'full') return;
+        if (status !== 'loaded' || !selectedAuditId || !auditVerified) return;
+        const delay = filterSearch ? 300 : 0;
+        const timer = window.setTimeout(() => {
             fetchPaginatedIncidencias(1);
-        }
+        }, delay);
+        return () => window.clearTimeout(timer);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [status, selectedAuditId, selectedYears, filterTipo, filterCelda, filterCampania, filterGeotecnico, filterSearch, auditVerified]);
+    }, [variant, status, selectedAuditId, selectedYears, filterTipo, filterCelda, filterCampania, filterGeotecnico, filterSearch, auditVerified]);
 
     // --- POLLER ÚNICO DE ESTADO (GET /status) ---
     // Mientras procesa: respuestas de ~200 bytes. El resumen completo (1.1 MB) solo se
@@ -349,6 +354,9 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
     };
 
     const fetchPaginatedIncidencias = async (currentPage: number) => {
+        tableAbortRef.current?.abort();
+        const controller = new AbortController();
+        tableAbortRef.current = controller;
         setLoadingTable(true);
         try {
             const queryParams = new URLSearchParams();
@@ -367,7 +375,10 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
             if (filterGeotecnico) queryParams.append('geotecnico', filterGeotecnico);
             if (filterSearch) queryParams.append('search', filterSearch);
 
-            const res = await fetch(`${apiBase}/api/geomecanica/incidencias-paginadas?${queryParams.toString()}`, { headers: getAuthHeaders() });
+            const res = await fetch(`${apiBase}/api/geomecanica/incidencias-paginadas?${queryParams.toString()}`, {
+                headers: getAuthHeaders(),
+                signal: controller.signal,
+            });
             if (res.ok) {
                 const data = await res.json();
                 setIncidencias(data.data);
@@ -375,10 +386,14 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
                 setTotalPages(data.total_pages);
                 setTotalRecords(data.total_records);
             }
-        } catch (e) {
-            console.error("Fallo obteniendo las incidencias paginadas:", e);
+        } catch (e: any) {
+            if (e?.name !== 'AbortError') {
+                console.error("Fallo obteniendo las incidencias paginadas:", e);
+            }
         } finally {
-            setLoadingTable(false);
+            if (tableAbortRef.current === controller) {
+                setLoadingTable(false);
+            }
         }
     };
 
@@ -503,11 +518,12 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
             params.append('audit_id', selectedAuditId);
             if (filterTipo) params.append('tipo', filterTipo);
             if (filterCelda) params.append('celda', filterCelda);
-            if (filterCampania) params.append('campania', filterCampania);
-            if (filterGeotecnico) params.append('geotecnico', filterGeotecnico);
-            if (filterSearch) params.append('search', filterSearch);
+            if (filterGeotecnico) params.set('geotecnico', filterGeotecnico);
+            if (filterSearch) params.set('search', filterSearch);
             if (selectedYears && selectedYears.length > 0) {
-                params.append('campania', selectedYears.join(','));
+                params.set('campania', selectedYears.join(','));
+            } else if (filterCampania) {
+                params.set('campania', filterCampania);
             }
 
             const headers: Record<string, string> = {};

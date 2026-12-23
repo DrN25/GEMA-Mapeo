@@ -9,7 +9,7 @@ Soporta múltiples formatos:
 """
 
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 import math
 import os
@@ -166,7 +166,7 @@ def sanitize_date(val: Any) -> Tuple[Optional[datetime], Optional[str]]:
 
     if isinstance(val, (int, float)):
         try:
-            dt_val = pd.to_datetime(val, unit='D', origin='1899-12-30').to_pydatetime()
+            dt_val = datetime(1899, 12, 30) + timedelta(days=float(val))
             return dt_val, dt_val.strftime("%Y-%m-%d")
         except Exception:
             return None, None
@@ -231,6 +231,49 @@ def is_blank(val: Any) -> bool:
     return s == "" or s.upper() in ("NONE", "NAN", "NULL", "N/A", "-")
 
 
+_NORM_GROUP_SYNONYMS_CACHE: Optional[Dict[str, str]] = None
+_PROJECT_CATALOG_INDEX_CACHE: Dict[str, Tuple[List[Tuple[str, str, str, Optional[str], Optional[float]]], Dict[Tuple[str, str, str], Tuple[Optional[str], Optional[float]]], frozenset]] = {}
+
+
+def _get_norm_group_synonyms() -> Dict[str, str]:
+    global _NORM_GROUP_SYNONYMS_CACHE
+    if _NORM_GROUP_SYNONYMS_CACHE is None:
+        table: Dict[str, str] = {}
+        for k, v in LITHOLOGY_GROUP_SYNONYMS.items():
+            nk = _norm_str(k)
+            if isinstance(v, str):
+                table[nk] = v
+            elif isinstance(v, (list, tuple, set)):
+                for syn in v:
+                    table[_norm_str(syn)] = k
+        _NORM_GROUP_SYNONYMS_CACHE = table
+    return _NORM_GROUP_SYNONYMS_CACHE
+
+
+def _get_project_catalog_index(project: str):
+    proj_norm = normalize_project_name(project) if project else "ferrobamba"
+    cached = _PROJECT_CATALOG_INDEX_CACHE.get(proj_norm)
+    if cached is not None:
+        return cached
+    cfg = PROJECT_GEOLOGY_CONFIG.get(proj_norm, {})
+    catalog = cfg.get("catalog") or cfg.get("lithology_catalog") or LITHOLOGY_FULL_CATALOG
+    intrusive_litos = frozenset(cfg.get("intrusive_codes") or cfg.get("intrusive_litos") or INTRUSIVE_LITOS)
+    exact_map: Dict[Tuple[str, str, str], Tuple[Optional[str], Optional[float]]] = {}
+    fallback_entries: List[Tuple[str, str, str, Optional[str], Optional[float]]] = []
+    for item in catalog:
+        cl1 = _norm_str(item.get("lito1"))
+        cl2 = _norm_str(item.get("lito2"))
+        cl3 = _norm_str(item.get("lito3"))
+        val = (item.get("grupo") or item.get("tipo_litologico"), item.get("k") or item.get("factor_k"))
+        if cl1 in ("INTRUSIVO", "INTRUSIVOS", "INTRUSIVA", "INTRUSIVAS") or not cl1 or not cl2 or not cl3:
+            fallback_entries.append((cl1, cl2, cl3, val[0], val[1]))
+        else:
+            exact_map.setdefault((cl1, cl2, cl3), val)
+    cached = (fallback_entries, exact_map, intrusive_litos)
+    _PROJECT_CATALOG_INDEX_CACHE[proj_norm] = cached
+    return cached
+
+
 def normalize_lithology_group(group_val: Any) -> str:
     """
     Normaliza el tipo/grupo litológico según los 5 grupos geológicos oficiales:
@@ -240,24 +283,20 @@ def normalize_lithology_group(group_val: Any) -> str:
     norm = _norm_str(group_val)
     if not norm:
         return ""
-    
-    # 1. Match directo contra el diccionario de sinónimos
+
     if norm in LITHOLOGY_GROUP_SYNONYMS:
         return LITHOLOGY_GROUP_SYNONYMS[norm]
 
-    # 2. Match iterando sobre canonical / synonyms
-    for k, v in LITHOLOGY_GROUP_SYNONYMS.items():
-        if norm == _norm_str(k):
-            return v if isinstance(v, str) else k
-        if isinstance(v, (list, tuple, set)) and any(norm == _norm_str(syn) for syn in v):
-            return k
+    norm_map = _get_norm_group_synonyms()
+    if norm in norm_map:
+        return norm_map[norm]
 
-    # 3. Limpieza de prefijos comunes como 'ROCA ', 'ROCAS ', 'TIPO ', 'GRUPO '
     clean_norm = re.sub(r"^(ROCA|ROCAS|TIPO|GRUPO)\s+", "", norm).strip()
     if clean_norm in LITHOLOGY_GROUP_SYNONYMS:
         return LITHOLOGY_GROUP_SYNONYMS[clean_norm]
+    if clean_norm in norm_map:
+        return norm_map[clean_norm]
 
-    # 4. Fallback directo al texto limpio en mayúsculas
     return norm
 
 
@@ -271,16 +310,12 @@ def resolve_expected_lithology(l1: str, l2: str, l3: str, project: str = "ferrob
     l2_norm = _norm_str(l2)
     l3_norm = _norm_str(l3)
 
-    proj_norm = normalize_project_name(project) if project else "ferrobamba"
-    cfg = PROJECT_GEOLOGY_CONFIG.get(proj_norm, {})
-    catalog = cfg.get("catalog") or cfg.get("lithology_catalog") or LITHOLOGY_FULL_CATALOG
-    intrusive_litos = cfg.get("intrusive_codes") or cfg.get("intrusive_litos") or INTRUSIVE_LITOS
+    fallback_entries, exact_map, intrusive_litos = _get_project_catalog_index(project)
+    hit = exact_map.get((l1_norm, l2_norm, l3_norm))
+    if hit is not None:
+        return hit
 
-    for item in catalog:
-        cat_l1 = _norm_str(item.get("lito1"))
-        cat_l2 = _norm_str(item.get("lito2"))
-        cat_l3 = _norm_str(item.get("lito3"))
-
+    for cat_l1, cat_l2, cat_l3, tipo_lito, k_val in fallback_entries:
         if cat_l1 in ("INTRUSIVO", "INTRUSIVOS", "INTRUSIVA", "INTRUSIVAS"):
             m1 = (l1_norm in intrusive_litos) or (l1_norm == cat_l1)
         elif cat_l1:
@@ -292,8 +327,6 @@ def resolve_expected_lithology(l1: str, l2: str, l3: str, project: str = "ferrob
         m3 = (l3_norm == cat_l3) if cat_l3 else True
 
         if m1 and m2 and m3:
-            tipo_lito = item.get("grupo") or item.get("tipo_litologico")
-            k_val = item.get("k") or item.get("factor_k")
             return tipo_lito, k_val
     return None, None
 
