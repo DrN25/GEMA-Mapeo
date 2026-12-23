@@ -72,40 +72,40 @@ ISRM_TABLE_PLT = [
 
 # Sinónimos canónicos para mapear columnas de ambos formatos de Excel
 PLT_CANONICAL_COLUMNS = {
-    "campania": ["CAMPANA SRK", "CAMPANA", "CAMPANIA"],
-    "fecha_ensayo": ["FECHA DE ENSAYO2", "FECHA DE ENSAYO", "FECHAENSAYO", "FECHA_ENSAYO", "FECHA"],
-    "tipo_ensayo": ["TIPO DE ENSAYO", "TIPO_ENSAYO", "TIPO ENSAYO"],
-    "ejecutado_por": ["EJECUTADO POR", "EJECUCION DE ENSAYO", "EJECUTADOPOR"],
-    "zona_muestreo": ["ZONA DE MUESTREO", "ZONADEMUESTREO", "ZONA DE MAPEO", "ZONA_MAPEO", "ZONA"],
-    "nivel": ["NIVEL"],
-    "celda_mapeo": ["CELDA DE MAPEO", "CELDAMAPEO", "CELDA_MAPEO", "CELDA"],
-    "muestra": ["MUESTRA"],
-    "codigo_muestra": ["CODIGO DE MUESTRA", "CODIGO MUESTRA", "CODIGO_MUESTRA"],
-    "litologia_1": ["LITOLOGIA 1", "LITOLOGIA_1", "LITO 1", "LITO1"],
-    "litologia_2": ["LITOLOGIA 2", "LITOLOGIA_2", "LITO 2", "LITO2"],
-    "litologia_3": ["LITOLOGIA 3", "LITOLOGIA_3", "LITO 3", "LITO3"],
-    "tipo_litologico": ["TIPO LITOLOGICO", "TIPO_LITOLOGICO", "TIPO LITOLICO", "TIPOLITOLOGICO"],
-    "este": ["ESTE (M)", "ESTE(M)", "ESTE", "EAST"],
-    "norte": ["NORTE (M)", "NORTE(M)", "NORTE", "NORTH"],
-    "elevacion": ["ELEVACION (MSNM)", "ELEVACION(MSNM)", "ELEVACION", "COTA", "Z"],
-    "espesor_d": ["ESPESOR D (CM)", "ESPESOR D", "ESPESORD(CM)", "ESPESORD", "ESPESOR"],
-    "longitud_l": ["LONGITUD L (CM)", "LONGITUD L", "LONGITUDL(CM)", "LONGITUDL", "LONGITUD"],
-    "ancho_w1": ["ANCHO W1 (CM)", "ANCHO W1", "ANCHOW1(CM)", "ANCHOW1"],
-    "ancho_w2": ["ANCHO W2 (CM)", "ANCHO W2", "ANCHOW2(CM)", "ANCHOW2"],
-    "ancho_w": ["ANCHO W (CM)", "ANCHO W", "ANCHOW(CM)", "ANCHOW"],
-    "muestra_valida_long": ["MUESTRA VALIDA - LONGITUD", "MUESTRA VALIDA LONGITUD", "VALIDA LONGITUD"],
-    "muestra_valida_ancho": ["MUESTRA VALIDA - ANCHO", "MUESTRA VALIDA ANCHO", "VALIDA ANCHO"],
-    "fuerza_p": ["FUERZA P (KN)", "FUERZA P", "FUERZAP(KN)", "FUERZAP", "FUERZA"],
-    "direccion_rotura": ["DIRECCION DE ROTURA", "DIRECCION DE RUPTURA", "DIRECCION_ROTURA", "DIRECCION ROTURA"],
-    "tipo_fractura": ["TIPO DE FRACTURA", "TIPO FRACTURA", "TIPO_FRACTURA"],
-    "diametro_equiv": ["DIAMETRO EQUIVALENTE (CM)", "DIAMETRO EQUIVALENTE", "DIAMETROEQUIVALENTE"],
-    "f": ["F", "FACTOR F", "FACTOR_F"],
-    "is_mpa": ["IS (MPA)", "IS(MPA)", "IS"],
-    "is50_mpa": ["IS(50) (MPA)", "IS50 (MPA)", "IS(50)", "IS50"],
-    "factor_k": ["FACTOR DE CONVERSION K", "FACTOR DE CONVERSION", "FACTOR K", "FACTOR_K", "K"],
-    "ucs_mpa": ["RCS/UCS (MPA)", "RCS (MPA)", "UCS (MPA)", "RCS", "UCS"],
-    "resistencia_isrm": ["RESISTENCIA ISRM", "RESISTENCIA_ISRM", "ISRM"],
-    "observaciones": ["OBSERVACIONES", "OBSERVACION", "COMENTARIOS", "COMENTARIO"],
+    "campania": ["CAMPANA SRK", "CAMPANA", "CAMPANIA", "ANO", "CAMPAIGN", "YEAR"],
+    "fecha_ensayo": ["FECHA DE ENSAYO2", "FECHA DE ENSAYO", "FECHAENSAYO", "FECHA_ENSAYO", "FECHA", "DATE"],
+    "tipo_ensayo": ["TIPO DE ENSAYO", "TIPO_ENSAYO", "TIPO ENSAYO", "TEST TYPE"],
+    "ejecutado_por": ["EJECUTADO POR", "EJECUCION DE ENSAYO", "EJECUTADOPOR", "TESTED BY"],
+    "zona_muestreo": ["ZONA DE MUESTREO", "ZONA MUESTREO", "ZONADEMUESTREO", "ZONA DE MAPEO", "ZONA MAPEO", "ZONA"],
+    "nivel": ["NIVEL", "LEVEL"],
+    "celda_mapeo": ["CELDA DE MAPEO", "CELDAMAPEO", "CELDA_MAPEO", "CELDA", "ESTACION"],
+    "muestra": ["MUESTRA", "LETRA MUESTRA", "SAMPLE"],
+    "codigo_muestra": ["CODIGO DE MUESTRA", "CODIGO MUESTRA", "CODIGO_MUESTRA", "COD MUESTRA", "ID MUESTRA", "SAMPLE CODE"],
+    "litologia_1": ["LITOLOGIA 1", "LITOLOGIA_1", "LITOLOGIA1", "LITO 1", "LITO1", "LITHO 1", "LITHO1"],
+    "litologia_2": ["LITOLOGIA 2", "LITOLOGIA_2", "LITOLOGIA2", "LITO 2", "LITO2", "LITHO 2", "LITHO2"],
+    "litologia_3": ["LITOLOGIA 3", "LITOLOGIA_3", "LITOLOGIA3", "LITO 3", "LITO3", "LITHO 3", "LITHO3"],
+    "tipo_litologico": ["TIPO LITOLOGICO", "TIPO_LITOLOGICO", "TIPO LITOLICO", "TIPOLITOLOGICO", "GRUPO LITOLOGICO", "UNIDAD LITOLOGICA"],
+    "este": ["ESTE (M)", "ESTE(M)", "ESTE", "EAST", "EASTING"],
+    "norte": ["NORTE (M)", "NORTE(M)", "NORTE", "NORTH", "NORTHING"],
+    "elevacion": ["ELEVACION (MSNM)", "ELEVACION(MSNM)", "ELEVACION", "ELEVATION", "COTA", "RL", "MSNM", "Z"],
+    "espesor_d": ["ESPESOR D (CM)", "ESPESOR D", "ESPESORD(CM)", "ESPESORD", "ESPESOR", "D (CM)", "D CM"],
+    "longitud_l": ["LONGITUD L (CM)", "LONGITUD L", "LONGITUDL(CM)", "LONGITUDL", "LONGITUD", "L (CM)", "L CM"],
+    "ancho_w1": ["ANCHO W1 (CM)", "ANCHO W1", "ANCHOW1(CM)", "ANCHOW1", "W1 (CM)", "W1"],
+    "ancho_w2": ["ANCHO W2 (CM)", "ANCHO W2", "ANCHOW2(CM)", "ANCHOW2", "W2 (CM)", "W2"],
+    "ancho_w": ["ANCHO W (CM)", "ANCHO W", "ANCHOW(CM)", "ANCHOW", "W (CM)", "W"],
+    "muestra_valida_long": ["MUESTRA VALIDA - LONGITUD", "MUESTRA VALIDA LONGITUD", "VALIDA LONGITUD", "VERIF LONGITUD", "VERIF DE LONGITUD"],
+    "muestra_valida_ancho": ["MUESTRA VALIDA - ANCHO", "MUESTRA VALIDA ANCHO", "MUESTRA VALIDA ANCHP", "VALIDA ANCHO", "VERIF ANCHO"],
+    "fuerza_p": ["FUERZA P (KN)", "FUERZA P", "FUERZAP(KN)", "FUERZAP", "FUERZA", "CARGA P (KN)", "CARGA P", "P INSTR (KN)", "P (KN)"],
+    "direccion_rotura": ["DIRECCION DE ROTURA", "DIRECCION DE RUPTURA", "DIRECCION_ROTURA", "DIRECCION ROTURA", "DIR ROTURA"],
+    "tipo_fractura": ["TIPO DE FRACTURA", "TIPO FRACTURA", "TIPO_FRACTURA", "TIPO DE ROTURA", "TIPO ROTURA"],
+    "diametro_equiv": ["DIAMETRO EQUIVALENTE (CM)", "DIAMETRO EQUIVALENTE", "DIAMETROEQUIVALENTE", "DIAM EQUIV", "DE (CM)"],
+    "f": ["F", "FACTOR F", "FACTOR_F", "FACT CORR", "FACTOR DE CORRECCION"],
+    "is_mpa": ["IS (MPA)", "IS(MPA)", "IS MPA", "IS"],
+    "is50_mpa": ["IS(50) (MPA)", "IS 50 (MPA)", "IS50 (MPA)", "IS50 MPA", "IS(50)", "IS50", "IS 50"],
+    "factor_k": ["FACTOR DE CONVERSION K", "FACTOR CONVERSION K", "FACTOR DE CONVERSION", "FACTOR CONVERSION", "FACTOR K", "FACTOR_K", "K"],
+    "ucs_mpa": ["RCS/UCS (MPA)", "RCS UCS (MPA)", "RCS (MPA)", "UCS (MPA)", "RCU (MPA)", "RCS", "UCS", "RCU"],
+    "resistencia_isrm": ["RESISTENCIA ISRM", "RESISTENCIA_ISRM", "ISRM INDICE R", "INDICE ISRM", "ISRM"],
+    "observaciones": ["OBSERVACIONES", "OBSERVACION", "COMENTARIOS", "COMENTARIO", "OBS"],
 }
 
 
@@ -124,6 +124,38 @@ def _norm_str(val: Any) -> str:
     s = _strip_accents(str(val)).strip().replace("\r", " ").replace("\n", " ")
     s = re.sub(r"\s+", " ", s).upper()
     return s
+
+
+def _norm_header_spaced(val: Any) -> str:
+    """Normaliza encabezado separando tokens por un único espacio (sin tildes ni puntuación)."""
+    s = _norm_str(val)
+    if not s:
+        return ""
+    return re.sub(r"[^A-Z0-9]+", " ", s).strip()
+
+
+def _compact_header(val: Any) -> str:
+    """Normaliza encabezado colapsando espacios y signos (ej. 'Lito 1' == 'Lito1' == 'LITO_1')."""
+    s = _norm_str(val)
+    if not s:
+        return ""
+    return re.sub(r"[^A-Z0-9]+", "", s)
+
+
+def _digit_sig(val: str) -> str:
+    return re.sub(r"[^0-9]+", "", val)
+
+
+def _has_safe_header_inclusion(norm_header: str, norm_syn: str) -> bool:
+    comp_h = norm_header.replace(" ", "")
+    comp_s = norm_syn.replace(" ", "")
+    if len(comp_s) < 4 or len(comp_h) < 4:
+        return False
+    if _digit_sig(norm_header) != _digit_sig(norm_syn):
+        return False
+    if f" {norm_syn} " in f" {norm_header} ":
+        return True
+    return len(comp_s) >= 5 and comp_s in comp_h
 
 
 def sanitize_number(val: Any) -> Optional[float]:
@@ -380,17 +412,20 @@ def extract_cell_and_sample(codigo_muestra_raw: Any, celda_raw: Any) -> Tuple[st
 
 def _score_plt_header_row(row_vals) -> Tuple[int, int]:
     """Puntúa una fila candidata a encabezado PLT: (coincidencias_exactas, coincidencias_totales)."""
-    norm_cells = [_norm_str(v) for v in row_vals if v is not None and str(v).strip() != ""]
+    norm_cells = [_norm_header_spaced(v) for v in row_vals if v is not None and str(v).strip() != ""]
     if not norm_cells:
         return 0, 0
     cell_set = set(norm_cells)
+    compact_set = {c.replace(" ", "") for c in norm_cells if c}
     exact = 0
     total = 0
     for synonyms in PLT_CANONICAL_COLUMNS.values():
-        if any(s in cell_set for s in synonyms):
+        spaced_syns = [_norm_header_spaced(s) for s in synonyms if s]
+        comp_syns = {s.replace(" ", "") for s in spaced_syns if s}
+        if any(s in cell_set for s in spaced_syns) or any(cs in compact_set for cs in comp_syns):
             exact += 1
             total += 1
-        elif any(s in c for c in norm_cells for s in synonyms if len(s) > 3):
+        elif any(_has_safe_header_inclusion(c, s) for c in norm_cells for s in spaced_syns):
             total += 1
     return exact, total
 
@@ -521,29 +556,46 @@ def validate_plt_standard_34(
                 except (ValueError, TypeError):
                     pass
         columns = dedup_pandas_headers(raw_hdr_list)
+        col_spaced = [_norm_header_spaced(c) for c in columns]
+        col_compact = [c.replace(" ", "") for c in col_spaced]
         col_idx_map: Dict[str, int] = {}
         used_indices = set()
 
-        # Pasada 1: coincidencias exactas (evita colisiones entre columnas similares)
+        # Pasada 1: coincidencias exactas normalizadas con espacios
         for canon_key, synonyms in PLT_CANONICAL_COLUMNS.items():
+            syn_spaced = {_norm_header_spaced(s) for s in synonyms if s}
             for c_i, raw_col in enumerate(columns):
                 if c_i in used_indices:
                     continue
-                if _norm_str(raw_col) in synonyms:
+                if col_spaced[c_i] and col_spaced[c_i] in syn_spaced:
                     col_map[canon_key] = raw_col
                     col_idx_map[canon_key] = c_i
                     used_indices.add(c_i)
                     break
 
-        # Pasada 2: coincidencias por subcadena solo para claves faltantes
+        # Pasada 2: coincidencias exactas compactas ('Lito 1' == 'Lito1' == 'LITO_1')
         for canon_key, synonyms in PLT_CANONICAL_COLUMNS.items():
             if canon_key in col_idx_map:
                 continue
+            syn_compact = {_compact_header(s) for s in synonyms if s}
             for c_i, raw_col in enumerate(columns):
                 if c_i in used_indices:
                     continue
-                raw_norm = _norm_str(raw_col)
-                if any(s in raw_norm for s in synonyms if len(s) > 3):
+                if col_compact[c_i] and col_compact[c_i] in syn_compact:
+                    col_map[canon_key] = raw_col
+                    col_idx_map[canon_key] = c_i
+                    used_indices.add(c_i)
+                    break
+
+        # Pasada 3: inclusión segura por tokens y firma numérica
+        for canon_key, synonyms in PLT_CANONICAL_COLUMNS.items():
+            if canon_key in col_idx_map:
+                continue
+            syn_spaced = [_norm_header_spaced(s) for s in synonyms if s]
+            for c_i, raw_col in enumerate(columns):
+                if c_i in used_indices or not col_spaced[c_i]:
+                    continue
+                if any(_has_safe_header_inclusion(col_spaced[c_i], s) for s in syn_spaced):
                     col_map[canon_key] = raw_col
                     col_idx_map[canon_key] = c_i
                     used_indices.add(c_i)
@@ -1431,13 +1483,12 @@ def validate_plt_compact_field(
         if not celda_act:
             reg_err_comp("Celda de mapeo", None, "ERR_PLT_CAMPO_OBLIGATORIO_VACIO", col_name="Celda de mapeo")
 
-        if not muestra_act:
+        if is_blank(cod_muestra_act):
+            reg_err_comp("Código de muestra", None, "ERR_PLT_CAMPO_OBLIGATORIO_VACIO", col_name="Código de muestra")
+        elif not muestra_act:
             reg_err_comp("Código de muestra", cod_muestra_act, "ERR_PLT_MUESTRA_LETRA_INVALIDA", value=str(cod_muestra_act))
         elif muestra_act not in ["A", "B", "C", "D"]:
             reg_err_comp("Código de muestra", muestra_act, "ERR_PLT_MUESTRA_LETRA_INVALIDA", value=muestra_act)
-
-        if not cod_muestra_act:
-            reg_err_comp("Código de muestra", None, "ERR_PLT_CAMPO_OBLIGATORIO_VACIO", col_name="Código de muestra")
         elif celda_act and muestra_act:
             if not are_sample_codes_compatible(str(cod_muestra_act), celda_act, muestra_act):
                 reg_err_comp("Código de muestra", cod_muestra_act, "ERR_PLT_CODIGO_MUESTRA_INCONGRUENTE",

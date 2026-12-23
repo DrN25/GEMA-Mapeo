@@ -22,13 +22,16 @@ from app.utils.interpolation import rating_continuo_rqd, rating_continuo_r1
 
 
 from functools import lru_cache
+import unicodedata
 
 _MISSING = object()
 
 
 @lru_cache(maxsize=4096)
 def _clean_k(s):
-    return "".join(str(s).split()).replace(".", "").replace("(", "").replace(")", "").replace("_", "").replace("-", "").upper()
+    txt = unicodedata.normalize("NFD", str(s))
+    txt = "".join(ch for ch in txt if unicodedata.category(ch) != "Mn")
+    return "".join(txt.split()).replace(".", "").replace("'", "").replace('"', "").replace("(", "").replace(")", "").replace("_", "").replace("-", "").replace("/", "").replace(":", "").upper()
 
 
 def get_row_val(row_dict, key):

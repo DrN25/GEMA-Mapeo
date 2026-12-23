@@ -43,8 +43,12 @@ _MAPEO_ESTRUCTURAL_COLS = {
     "Nivel", "Lito 1", "Lito 2", "Lito 3", "Unidad Litologica"
 }
 
+import unicodedata
+
 def _norm_col(c: str) -> str:
-    return "".join(c.upper().split()).replace(".", "").replace("'", "").replace('"', "").replace("(", "").replace(")", "").replace("-", "").replace("_", "")
+    s = unicodedata.normalize("NFD", str(c))
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    return "".join(s.upper().split()).replace(".", "").replace("'", "").replace('"', "").replace("(", "").replace(")", "").replace("-", "").replace("_", "").replace("/", "").replace(":", "")
 
 _MAPEO_ESTRUCTURAL_NORM = frozenset(_norm_col(x) for x in _MAPEO_ESTRUCTURAL_COLS)
 
@@ -171,7 +175,9 @@ _STRUCTURAL_MANDATORY_COLS = (
 
 
 def _clean_col_name(s) -> str:
-    return "".join(str(s).split()).replace(".", "").replace("(", "").replace(")", "").replace("_", "").replace("-", "").upper()
+    txt = unicodedata.normalize("NFD", str(s))
+    txt = "".join(ch for ch in txt if unicodedata.category(ch) != "Mn")
+    return "".join(txt.split()).replace(".", "").replace("'", "").replace('"', "").replace("(", "").replace(")", "").replace("_", "").replace("-", "").replace("/", "").replace(":", "").upper()
 
 
 _STRUCTURAL_MANDATORY_CLEAN = frozenset(_clean_col_name(c) for c in _STRUCTURAL_MANDATORY_COLS)
@@ -344,15 +350,22 @@ def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = Non
             if not celda_padre:
                 association_rule = RULES_REGISTRY['ERR_CELDA_PADRE_MISSING']
                 if association_rule.enabled and 'backend' in association_rule.scope and 'excel_review' in association_rule.operations:
+                    assoc_cat = CATEGORIES_REGISTRY.get(association_rule.category_code)
+                    assoc_sev = assoc_cat.severity if assoc_cat else "VACIO"
                     incidencias.append({
                         "fila_excel": fila_excel, "celda_padre": "N/A", "celda_hija": "N/A",
                         "columna": "CELDA_PADRE", "valor_actual": None,
                         "rule_code": "ERR_CELDA_PADRE_MISSING",
-                        "tipo_incidencia": "ALERTA",
+                        "tipo_incidencia": assoc_sev,
                         "mensaje": "La fila no posee una estación de mapeo válida asociada.",
                         "tipo_mapeo": "Mapeo de Celdas"
                     })
-                    total_alertas += 1
+                    if assoc_sev == "VACIO":
+                        total_vacios += 1
+                    elif assoc_sev == "ADVERTENCIA":
+                        total_advertencias += 1
+                    else:
+                        total_alertas += 1
                 idx += 1
                 return
 

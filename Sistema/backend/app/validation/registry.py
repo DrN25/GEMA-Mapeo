@@ -214,7 +214,7 @@ CATEGORIES_REGISTRY = {
     "CAT_CELDA_PADRE_MISSING": RuleCategory(
         "CAT_CELDA_PADRE_MISSING", 
         "La fila no tiene una celda de mapeo asociada en CELDA.", 
-        "ALERTA"
+        "VACIO"
     ),
 
     # Advertencias de Consistencia y Formato
