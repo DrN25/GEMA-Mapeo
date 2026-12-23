@@ -63,7 +63,7 @@ export function AuditActiveBar({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 shrink-0 lg:justify-end">
-                    <AuditButton variant="secondary" onClick={onClose}>
+                    <AuditButton variant="danger" onClick={onClose}>
                         <X size={14} aria-hidden="true" />
                         <span>Cerrar revisión</span>
                     </AuditButton>
