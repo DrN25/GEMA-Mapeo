@@ -1,7 +1,28 @@
 import os
 import urllib.parse
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, event, text
 from sqlalchemy.orm import sessionmaker, declarative_base
+
+
+def _configure_sqlite_wal(sqlite_engine) -> None:
+    @event.listens_for(sqlite_engine, "connect")
+    def _set_sqlite_pragmas(dbapi_conn, _connection_record):
+        try:
+            cur = dbapi_conn.cursor()
+            cur.execute("PRAGMA journal_mode=WAL")
+            cur.execute("PRAGMA busy_timeout=30000")
+            cur.close()
+        except Exception:
+            pass
+
+
+def _configure_mssql_timeout(mssql_engine, query_timeout_s: int = 60) -> None:
+    @event.listens_for(mssql_engine, "connect")
+    def _set_pyodbc_timeout(dbapi_conn, _connection_record):
+        try:
+            dbapi_conn.timeout = query_timeout_s
+        except Exception:
+            pass
 
 def load_dotenv():
     for path in [".env", "../.env", "app/.env"]:
@@ -30,8 +51,22 @@ connect_args = {}
 if DATABASE_URL:
     try:
         if "sqlite" in DATABASE_URL:
-            connect_args = {"check_same_thread": False}
-        engine = create_engine(DATABASE_URL, connect_args=connect_args, pool_pre_ping=True)
+            connect_args = {"check_same_thread": False, "timeout": 30}
+            engine = create_engine(DATABASE_URL, connect_args=connect_args, pool_pre_ping=True)
+            _configure_sqlite_wal(engine)
+        else:
+            if "mssql" in DATABASE_URL:
+                connect_args = {"timeout": 10}
+            engine = create_engine(
+                DATABASE_URL,
+                connect_args=connect_args,
+                pool_pre_ping=True,
+                pool_size=10,
+                max_overflow=15,
+                pool_timeout=10,
+            )
+            if "mssql" in DATABASE_URL:
+                _configure_mssql_timeout(engine, query_timeout_s=60)
         # Verificar conexión
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
@@ -65,11 +100,21 @@ if not engine:
             # En el Driver 18 es necesario confiar en el certificado de servidor auto-firmado
             if "Driver 18" in driver:
                 conn_str += "TrustServerCertificate=yes;"
-                
+            if "Connection Timeout=" not in conn_str:
+                conn_str += "Connection Timeout=10;"
+
             params = urllib.parse.quote_plus(conn_str)
             url = f"mssql+pyodbc:///?odbc_connect={params}"
-            
-            temp_engine = create_engine(url, pool_pre_ping=True)
+
+            temp_engine = create_engine(
+                url,
+                connect_args={"timeout": 10},
+                pool_pre_ping=True,
+                pool_size=10,
+                max_overflow=15,
+                pool_timeout=10,
+            )
+            _configure_mssql_timeout(temp_engine, query_timeout_s=60)
             # Validar con consulta simple, parámetros vinculados y reflexión de metadatos (para detectar error de driver en SQLBindParameter)
             with temp_engine.connect() as conn:
                 conn.execute(text("SELECT 1 WHERE :x = :y"), {"x": "test", "y": "test"})
@@ -88,8 +133,9 @@ if not engine:
 if not engine:
     sqlite_path = os.path.join(os.path.dirname(__file__), "ventanas.db")
     DATABASE_URL = f"sqlite:///{sqlite_path}"
-    connect_args = {"check_same_thread": False}
+    connect_args = {"check_same_thread": False, "timeout": 30}
     engine = create_engine(DATABASE_URL, connect_args=connect_args, pool_pre_ping=True)
+    _configure_sqlite_wal(engine)
     print(f"ADVERTENCIA: Fallaron las conexiones a SQL Server. Cayendo en base de datos SQLite local: '{sqlite_path}'")
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

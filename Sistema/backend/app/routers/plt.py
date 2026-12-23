@@ -1164,6 +1164,7 @@ def export_ensayos_plt_excel(
         .all()
     )
     items = _serialize_plt_rows(rows_orm, db)
+    db.close()
 
     from app.services.plt_irregular_exporter import export_plt_irregulares_to_excel
 

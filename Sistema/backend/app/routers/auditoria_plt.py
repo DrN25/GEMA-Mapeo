@@ -138,75 +138,34 @@ async def upload_plt_audit_file(
     temp_path = None
 
     try:
+        from app.core.audit_executor import run_heavy_async, worker_run_plt_audit
+
         file_ext = os.path.splitext(safe_filename)[1] or ".xlsx"
         temp_path = await save_upload_to_temp(file, suffix=file_ext)
-        shutil.move(temp_path, saved_excel_path)
+        await run_in_threadpool(shutil.move, temp_path, saved_excel_path)
         temp_path = None
 
         file_size_kb = os.path.getsize(saved_excel_path) / 1024.0
-        print(f"[QAQC PLT] [ARCHIVO] Archivo guardado en uploads/plt_history ({file_size_kb:.1f} KB). Iniciando motor de validación QAQC...")
+        print(f"[QAQC PLT] [ARCHIVO] Archivo guardado en uploads/plt_history ({file_size_kb:.1f} KB). Iniciando motor aislado QAQC...")
 
-        # 1. Ejecutar motor de validación
-        start_time = datetime.now()
-        diag = await run_in_threadpool(
-            validate_plt_excel,
+        res = await run_heavy_async(
+            worker_run_plt_audit,
             saved_excel_path,
-            tolerance=tolerance,
-            project=resolved_proyecto,
+            audit_id,
+            file.filename,
+            resolved_proyecto,
+            tolerance,
+            plt_history_dir,
+            uploads_dir,
         )
-        elapsed_sec = (datetime.now() - start_time).total_seconds()
 
-        if _is_cancelled(audit_id):
-            _cleanup_audit_files(audit_id)
-            print(f"[x] [QAQC PLT] Revisión '{audit_id}' cancelada durante la validación.")
+        st = res.get("status")
+        if st == "cancelled":
             return JSONResponse(content={"status": "cancelled", "message": "Revisión cancelada por el usuario."})
-
-        diag["nombre_archivo"] = file.filename
-        diag["proyecto"] = resolved_proyecto
-        diag["fecha_auditoria"] = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
-        diag["audit_id"] = audit_id
-
-        # 2. Generar métricas y KPIs
-        metricas = aggregate_plt_audit_metrics(diag)
-        metricas["nombre_archivo"] = file.filename
-        metricas["proyecto"] = resolved_proyecto
-        metricas["fecha_auditoria"] = diag["fecha_auditoria"]
-        metricas["audit_id"] = audit_id
-
-        # 3. Serializar una sola vez de forma atómica (sin indent=2) y copiar a caché pública
-        hist_diag = os.path.join(plt_history_dir, f"{audit_id}_diag.json")
-        hist_comp = os.path.join(plt_history_dir, f"{audit_id}_compact.json")
-        hist_excel = os.path.join(plt_history_dir, f"{audit_id}_reporte_completo.xlsx")
-
-        for target, payload in ((hist_diag, diag), (hist_comp, metricas)):
-            tmp_fp = target + ".tmp"
-            with open(tmp_fp, "w", encoding="utf-8") as f:
-                json.dump(payload, f, ensure_ascii=False)
-            os.replace(tmp_fp, target)
-
-        for src, dst in ((hist_diag, LATEST_PLT_DIAG), (hist_comp, LATEST_PLT_COMPACT)):
-            tmp_dst = dst + ".tmp"
-            shutil.copyfile(src, tmp_dst)
-            os.replace(tmp_dst, dst)
-
-        # 5. Pre-generar y guardar el reporte Excel (.xlsx) en uploads/
-        await run_in_threadpool(
-            _pregenerate_plt_excel,
-            diag,
-            metricas,
-            hist_excel,
-            LATEST_PLT_EXCEL,
-        )
-
-        integ = metricas.get("integridad_celdas", {})
-        print(
-            f"[QAQC PLT] [ÉXITO] Validación finalizada con éxito en {elapsed_sec:.2f}s:\n"
-            f"           - Registros procesados: {diag.get('total_filas_procesadas', 0)} | Celdas: {len(diag.get('resumen_por_celda', {}))}\n"
-            f"           - Integridad global: {metricas.get('integridad_global_pct', 0.0):.2f}%\n"
-            f"           - Alertas: {metricas.get('total_alertas', 0)} | Advertencias: {metricas.get('total_advertencias', 0)} | Vacíos: {metricas.get('total_vacios', 0)}\n"
-            f"           - Celdas ABCD: {integ.get('correctas_abcd', 0)} OK | {integ.get('desorden_abcd', 0)} desorden | {integ.get('incompletas_abcd', 0)} incompletas | {integ.get('excedentes_abcd', 0)} excedentes\n"
-            f"           - Reporte Excel pre-generado en: {hist_excel}"
-        )
+        if st == "bad_request":
+            raise HTTPException(status_code=400, detail=res.get("detail", "Archivo PLT inválido."))
+        if st != "success":
+            raise HTTPException(status_code=500, detail=f"Error durante la revisión PLT: {res.get('detail', 'Error desconocido')}")
 
         return JSONResponse(
             content={
@@ -214,10 +173,12 @@ async def upload_plt_audit_file(
                 "message": "Revisión PLT ejecutada correctamente",
                 "audit_id": audit_id,
                 "filename": file.filename,
-                "metricas": metricas,
+                "metricas": res["metricas"],
             }
         )
 
+    except HTTPException:
+        raise
     except ValueError as ve:
         _cleanup_audit_files(audit_id)
         print(f"[QAQC PLT] [VALIDACIÓN ARCHIVO] {str(ve)}")
@@ -445,62 +406,53 @@ def download_plt_excel_report(
                 filename=filename,
             )
 
-    print(f"\n[QAQC PLT] [REPORTE] Generando reporte Excel con filtros...")
-    start_time = datetime.now()
+    import tempfile
+    from starlette.background import BackgroundTask
+    from app.core.audit_executor import submit_heavy_sync, worker_generate_plt_excel
 
-    with open(diag_path, "r", encoding="utf-8") as f:
-        diag = json.load(f)
-
-    compact = aggregate_plt_audit_metrics(diag, years_filter=campania)
-    filtered = diag.get("incidencias", [])
-
-    if camps and "TODAS" not in camps:
-        camps_set = set(camps)
-        filtered = [i for i in filtered if str(i.get("campania", "")).strip().upper() in camps_set]
-
-    wb = export_plt_audit_to_excel(diag, compact, filtered)
-
-    if not is_filtered:
-        os.makedirs(os.path.dirname(pregenerated_file), exist_ok=True)
-        tmp_pre = pregenerated_file + ".tmp"
-        try:
-            wb.save(tmp_pre)
-        finally:
-            wb.close()
-        os.replace(tmp_pre, pregenerated_file)
-        if not audit_id:
-            tmp_pub = LATEST_PLT_EXCEL + ".tmp"
-            shutil.copyfile(pregenerated_file, tmp_pub)
-            os.replace(tmp_pub, LATEST_PLT_EXCEL)
-        return FileResponse(
-            pregenerated_file,
-            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            filename=filename,
-        )
-
+    cached_filtered = None
     if camps and "TODAS" not in camps:
         chash = campaigns_cache_hash(camps)
         cached_filtered = os.path.join(plt_history_dir, f"{audit_id or 'latest'}_reporte_f_{chash}.xlsx")
-        tmp_cf = cached_filtered + ".tmp"
-        try:
-            wb.save(tmp_cf)
-        finally:
-            wb.close()
-        os.replace(tmp_cf, cached_filtered)
-        elapsed_sec = (datetime.now() - start_time).total_seconds()
-        size_kb = os.path.getsize(cached_filtered) / 1024.0
-        print(f"[QAQC PLT] [ENVIADO] Reporte Excel filtrado cacheado ({size_kb:.1f} KB) en {elapsed_sec:.2f}s -> '{filename}'")
-        return FileResponse(
-            cached_filtered,
-            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            filename=filename,
-        )
 
-    response = wb_to_temp_file_response(wb, filename)
+    out_tmp_path = None
+    if is_filtered and not cached_filtered:
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".xlsx") as tmp:
+            out_tmp_path = tmp.name
+
+    print(f"\n[QAQC PLT] [REPORTE] Generando reporte Excel en proceso aislado...")
+    start_time = datetime.now()
+    try:
+        result_path = submit_heavy_sync(
+            worker_generate_plt_excel,
+            diag_path,
+            campania,
+            is_filtered,
+            pregenerated_file,
+            cached_filtered,
+            audit_id,
+            LATEST_PLT_EXCEL,
+            out_tmp_path or "",
+        )
+    except Exception as exc:
+        if out_tmp_path and os.path.exists(out_tmp_path):
+            try:
+                os.remove(out_tmp_path)
+            except OSError:
+                pass
+        raise HTTPException(status_code=500, detail=f"Error generando reporte Excel PLT: {exc}")
+
     elapsed_sec = (datetime.now() - start_time).total_seconds()
-    size_kb = os.path.getsize(response.path) / 1024.0
-    print(f"[QAQC PLT] [ENVIADO] Reporte Excel generado ({size_kb:.1f} KB) en {elapsed_sec:.2f}s -> '{filename}'")
-    return response
+    size_kb = os.path.getsize(result_path) / 1024.0
+    print(f"[QAQC PLT] [ENVIADO] Reporte Excel listo ({size_kb:.1f} KB) en {elapsed_sec:.2f}s -> '{filename}'")
+
+    bg_task = BackgroundTask(os.remove, result_path) if (out_tmp_path and result_path == out_tmp_path) else None
+    return FileResponse(
+        result_path,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        filename=filename,
+        background=bg_task,
+    )
 
 
 @router.get("/auditoria/plt/auditorias")

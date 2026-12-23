@@ -1427,6 +1427,7 @@ def exportar_ventana_excel(codigo: str, db: Session = Depends(get_db)):
     if not v:
         raise HTTPException(status_code=404, detail=f"Ventana {code_up} no encontrada")
     data = serialize_ventana(v, db)
+    db.close()
 
     try:
         from app.services.excel_exporter import export_ventanas_to_excel
@@ -1604,26 +1605,47 @@ async def upload_foto(
     file: UploadFile = File(...),
     current_user: models.Usuario = Depends(require_role(["admin", "mapeador"])),
 ):
+    from fastapi.concurrency import run_in_threadpool
+
     code_up = codigo.strip().upper()
     dir_path = _safe_ventana_dir(code_up)
     if index < 0 or index > 3:
         raise HTTPException(status_code=400, detail="Índice de fotografía inválido (0-3).")
-    os.makedirs(dir_path, exist_ok=True)
-    contents = await file.read()
-    if len(contents) > 5 * 1024 * 1024:
-        raise HTTPException(status_code=400, detail="La fotografía excede los 5MB")
     ext = file.filename.split(".")[-1].lower() if file.filename and "." in file.filename else ""
     if ext not in _ALLOWED_PHOTO_EXTS:
         raise HTTPException(status_code=400, detail="Formato no soportado.")
+
+    max_bytes = 5 * 1024 * 1024
+    chunks = []
+    total_read = 0
+    while True:
+        chunk = await file.read(256 * 1024)
+        if not chunk:
+            break
+        total_read += len(chunk)
+        if total_read > max_bytes:
+            raise HTTPException(status_code=400, detail="La fotografía excede los 5MB")
+        chunks.append(chunk)
+    contents = b"".join(chunks)
+
     new_filename = f"{code_up}-VENTANA-{index + 1}.{ext}"
-    for e in _ALLOWED_PHOTO_EXTS:
-        old_path = os.path.join(dir_path, f"foto_{index}.{e}")
-        if os.path.exists(old_path): os.remove(old_path)
-        new_path_diff_ext = os.path.join(dir_path, f"{code_up}-VENTANA-{index + 1}.{e}")
-        if os.path.exists(new_path_diff_ext) and e != ext: os.remove(new_path_diff_ext)
-    file_path = os.path.join(dir_path, new_filename)
-    with open(file_path, "wb") as f:
-        f.write(contents)
+
+    def _write_foto():
+        os.makedirs(dir_path, exist_ok=True)
+        for e in _ALLOWED_PHOTO_EXTS:
+            old_path = os.path.join(dir_path, f"foto_{index}.{e}")
+            if os.path.exists(old_path):
+                os.remove(old_path)
+            new_path_diff_ext = os.path.join(dir_path, f"{code_up}-VENTANA-{index + 1}.{e}")
+            if os.path.exists(new_path_diff_ext) and e != ext:
+                os.remove(new_path_diff_ext)
+        file_path = os.path.join(dir_path, new_filename)
+        tmp_path = file_path + ".tmp"
+        with open(tmp_path, "wb") as f:
+            f.write(contents)
+        os.replace(tmp_path, file_path)
+
+    await run_in_threadpool(_write_foto)
     return {"status": "success", "url": f"/api/uploads/{code_up}/{new_filename}"}
 
 

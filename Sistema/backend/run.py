@@ -39,4 +39,5 @@ if __name__ == "__main__":
 
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8001"))
-    uvicorn.run("app.main:app", host=host, port=port, reload=True)
+    reload_enabled = os.environ.get("UVICORN_RELOAD", "1").strip().lower() not in ("0", "false", "no")
+    uvicorn.run("app.main:app", host=host, port=port, reload=reload_enabled)

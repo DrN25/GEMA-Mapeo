@@ -1,19 +1,33 @@
 # app/main.py
 import os
 import sys
-from fastapi import FastAPI, HTTPException
+import threading
+import time
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from app.database import engine
+from app.core.audit_executor import get_executor_status, shutdown_audit_executor
+from app.core.gzip_middleware import SelectiveGZipMiddleware
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    try:
+        yield
+    finally:
+        shutdown_audit_executor()
+
 
 app = FastAPI(
     title="Geomechanical Window Mapping API",
     description="Backend alineado a base GEMA (SQL Server) con persistencia directa en [plt].[EnsayoPLT]",
-    version="3.2"
+    version="3.2",
+    lifespan=lifespan,
 )
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,7 +60,7 @@ app.add_middleware(
     allow_headers=["*"],
     expose_headers=["Content-Disposition"],
 )
-app.add_middleware(GZipMiddleware, minimum_size=1024)
+app.add_middleware(SelectiveGZipMiddleware, minimum_size=1024, compresslevel=4)
 
 from app.routers.validation import router as validation_router
 from app.routers.ventanas import router as ventanas_router
@@ -78,11 +92,26 @@ app.include_router(scan_router, prefix="/api", tags=["Agente de Escaneo IA"])
 def read_root():
     return {"status": "online", "service": "Geomechanical Mapping Engine API", "bd": "GEMA + SQLite PLT"}
 
+_HEALTH_CACHE_LOCK = threading.Lock()
+_HEALTH_LAST_OK_AT = 0.0
+_HEALTH_OK_TTL_S = 10.0
+
+
 @app.get("/api/health")
-def health_check():
+def health_check(fresh: bool = Query(False)):
+    global _HEALTH_LAST_OK_AT
+    now = time.monotonic()
+    if not fresh:
+        with _HEALTH_CACHE_LOCK:
+            if _HEALTH_LAST_OK_AT > 0 and (now - _HEALTH_LAST_OK_AT) < _HEALTH_OK_TTL_S:
+                return {"status": "online", "bd": "ok", "cached": True, "audit_executor": get_executor_status()}
     try:
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
-        return {"status": "online", "bd": "ok"}
+        with _HEALTH_CACHE_LOCK:
+            _HEALTH_LAST_OK_AT = time.monotonic()
+        return {"status": "online", "bd": "ok", "audit_executor": get_executor_status()}
     except Exception:
+        with _HEALTH_CACHE_LOCK:
+            _HEALTH_LAST_OK_AT = 0.0
         raise HTTPException(status_code=503, detail="Base de datos no disponible")

@@ -651,11 +651,16 @@ def validate_bulk_excel(file_path, output_json_path, cancel_flag_path: str = Non
     output_json["incidencias"] = incidencias
     output_json["resumen_por_celda_padre"] = resumen_celdas
 
-    tmp_path = output_json_path + ".tmp"
-    with open(tmp_path, 'w', encoding='utf-8') as f:
-        json.dump(output_json, f, ensure_ascii=False)
+    if output_json_path:
+        from app.core.audit_helpers import safe_replace
+        out_dir = os.path.dirname(os.path.abspath(output_json_path))
+        if out_dir:
+            os.makedirs(out_dir, exist_ok=True)
+        tmp_path = output_json_path + ".tmp"
+        with open(tmp_path, 'w', encoding='utf-8') as f:
+            json.dump(output_json, f, ensure_ascii=False)
 
-    os.replace(tmp_path, output_json_path)
+        safe_replace(tmp_path, output_json_path)
 
     elapsed = time.time() - t_start
     print(f"    [+] [QA/QC] Validación geomecánica en streaming finalizada en {elapsed:.2f}s. Alertas: {total_alertas} | Vacíos: {total_vacios} | Advertencias: {total_advertencias}")

@@ -1075,71 +1075,90 @@ def _stream_wb(wb, fname):
 
 @router.get("/geomecanica/comparativo/reporte")
 def reporte_comparativo_historial(audit_id_a: str, audit_id_b: str):
-    """Genera Excel comparativo entre dos revisiones ya procesadas en el historial."""
+    """Genera Excel comparativo entre dos revisiones ya procesadas en el historial (en proceso aislado)."""
     if not audit_id_a or not audit_id_b:
         raise HTTPException(status_code=400, detail="Se requieren audit_id_a y audit_id_b.")
     if audit_id_a == audit_id_b:
         raise HTTPException(status_code=400, detail="Los dos audit_id no pueden ser iguales.")
-    diag_a, compact_a = _load_audit_files(audit_id_a)
-    diag_b, compact_b = _load_audit_files(audit_id_b)
-    excel_path_a = os.path.join(uploads_dir, "history", f"{audit_id_a}.xlsx")
-    excel_path_b = os.path.join(uploads_dir, "history", f"{audit_id_b}.xlsx")
-    datos = _compare_audits(diag_a, compact_a, diag_b, compact_b, excel_path_a=excel_path_a, excel_path_b=excel_path_b)
-    del diag_a, compact_a, diag_b, compact_b
-    gc.collect()
-    wb    = generar_excel_comparativo_core(datos)
-    del datos
-    gc.collect()
+
+    from fastapi.responses import FileResponse
+    from starlette.background import BackgroundTask
+    from app.core.audit_executor import submit_heavy_sync, worker_comparativo_from_history
+
+    with tempfile.NamedTemporaryFile(delete=False, suffix=".xlsx") as tmp:
+        out_tmp_path = tmp.name
+
+    try:
+        res = submit_heavy_sync(
+            worker_comparativo_from_history,
+            audit_id_a,
+            audit_id_b,
+            uploads_dir,
+            out_tmp_path,
+        )
+    except Exception as exc:
+        if os.path.exists(out_tmp_path):
+            try:
+                os.remove(out_tmp_path)
+            except OSError:
+                pass
+        raise HTTPException(status_code=500, detail=str(exc))
+
+    if res.get("status") == "http_error":
+        if os.path.exists(out_tmp_path):
+            try:
+                os.remove(out_tmp_path)
+            except OSError:
+                pass
+        raise HTTPException(status_code=res["status_code"], detail=res["detail"])
+
     fname = f"comparativo_{audit_id_a}_vs_{audit_id_b}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
-    return _stream_wb(wb, fname)
+    return FileResponse(
+        out_tmp_path,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        filename=fname,
+        background=BackgroundTask(os.remove, out_tmp_path),
+    )
 
 @router.post("/geomecanica/comparativo/importar-y-comparar")
 async def reporte_comparativo_importar(file_a: UploadFile = File(...), file_b: UploadFile = File(...), proyecto: str = Form("ferrobamba")):
     """
-    Sube dos Excel crudos, los audita secuencialmente y genera el comparativo.
-    Puede tardar varios minutos dependiendo del tamano de los archivos.
+    Sube dos Excel crudos, los audita secuencialmente en un proceso aislado y genera el comparativo.
     """
     for f in [file_a, file_b]:
         if not f.filename.lower().endswith(".xlsx"):
             raise HTTPException(status_code=400, detail=f"Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+): {f.filename}")
-    ts      = datetime.now().strftime("%Y%m%d_%H%M%S")
-    tmp_dir = tempfile.mkdtemp(dir=uploads_dir)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     path_a = None
     path_b = None
+    out_tmp_path = None
+    keep_out = False
     try:
-        raw_a  = os.path.join(tmp_dir, "diag_a.json")
-        raw_b  = os.path.join(tmp_dir, "diag_b.json")
+        from fastapi.responses import FileResponse
+        from starlette.background import BackgroundTask
+        from app.core.audit_executor import run_heavy_async, worker_comparativo_import
 
         path_a = await save_upload_to_temp(file_a, suffix=".xlsx")
         path_b = await save_upload_to_temp(file_b, suffix=".xlsx")
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".xlsx") as tmp:
+            out_tmp_path = tmp.name
 
-        from fastapi.concurrency import run_in_threadpool
-        from app.routers.auditoria import aggregate_audit_metrics
-
-        def _build_comparativo_sync():
-            diag_a = validate_bulk_excel(path_a, None, project=proyecto)
-            diag_a["nombre_archivo"] = file_a.filename
-            diag_a["proyecto"] = proyecto
-
-            diag_b = validate_bulk_excel(path_b, None, project=proyecto)
-            diag_b["nombre_archivo"] = file_b.filename
-            diag_b["proyecto"] = proyecto
-
-            compact_a = aggregate_audit_metrics(diag_a)
-            compact_a["fecha_auditoria"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            compact_b = aggregate_audit_metrics(diag_b)
-            compact_b["fecha_auditoria"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
-            datos = _compare_audits(diag_a, compact_a, diag_b, compact_b, excel_path_a=path_a, excel_path_b=path_b)
-            del diag_a, compact_a, diag_b, compact_b
-            gc.collect()
-            wb_res = generar_excel_comparativo_core(datos)
-            del datos
-            gc.collect()
-            return wb_res
-
-        wb = await run_in_threadpool(_build_comparativo_sync)
-        return _stream_wb(wb, f"comparativo_{ts}.xlsx")
+        await run_heavy_async(
+            worker_comparativo_import,
+            path_a,
+            path_b,
+            file_a.filename,
+            file_b.filename,
+            proyecto,
+            out_tmp_path,
+        )
+        keep_out = True
+        return FileResponse(
+            out_tmp_path,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            filename=f"comparativo_{ts}.xlsx",
+            background=BackgroundTask(os.remove, out_tmp_path),
+        )
     finally:
         for p in (path_a, path_b):
             if p and os.path.exists(p):
@@ -1147,4 +1166,8 @@ async def reporte_comparativo_importar(file_a: UploadFile = File(...), file_b: U
                     os.remove(p)
                 except OSError:
                     pass
-        shutil.rmtree(tmp_dir, ignore_errors=True)
+        if not keep_out and out_tmp_path and os.path.exists(out_tmp_path):
+            try:
+                os.remove(out_tmp_path)
+            except OSError:
+                pass

@@ -428,12 +428,7 @@ def _write_wo_cong_sheet(wb, title: str, headers: list, max_lens: list, styled_r
         ws.auto_filter.ref = f"A1:{get_column_letter(len(headers))}{row_count + 1}"
 
 
-@router.post("/congruencia/auditar")
-async def auditar_congruencia(file: UploadFile = File(...)):
-    # 0. Gate de formato: solo .xlsx (openpyxl no lee .xls)
-    if not file.filename.lower().endswith(".xlsx"):
-        raise HTTPException(status_code=400, detail=f"Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+): {file.filename}")
-
+def build_congruencia_auditar_workbook(temp_path: str):
     headers_res_76 = ["Número de Fila", "ID", "Celda", "Campaña", "Dureza 76", "Resistencia Estimada Valor 76", "Correcto (Si/No)", "Valor Esperado"]
     headers_rqd_76 = ["Número de Fila", "ID", "Celda", "Campaña", "RQD 76", "RQD Valor 76", "Correcto (Si/No)", "Valor Esperado"]
     headers_res_89 = ["Número de Fila", "ID", "Celda", "Campaña", "Dureza 89", "UCS (MPa)", "Resistencia Estimada Valor 89", "Correcto (Si/No)", "Valor Esperado"]
@@ -452,87 +447,77 @@ async def auditar_congruencia(file: UploadFile = File(...)):
             if v_len > max_lens[ci]:
                 max_lens[ci] = v_len
 
-    ext = os.path.splitext(file.filename)[1] or ".xlsx"
-    temp_path = None
     try:
-        temp_path = await save_upload_to_temp(file, suffix=ext)
-        try:
-            for fila_excel, row_dict in _iter_parent_rows_streaming(temp_path):
-                celda = sanitize_value(get_row_val_robust(row_dict, "CELDA_PADRE"), str)
-                id_val = sanitize_value(get_row_val_robust(row_dict, "ID"), str) or f"F{fila_excel}"
-                camp = get_resolved_campaign(row_dict)
-                camp_str = str(camp) if camp else "N/A"
+        for fila_excel, row_dict in _iter_parent_rows_streaming(temp_path):
+            celda = sanitize_value(get_row_val_robust(row_dict, "CELDA_PADRE"), str)
+            id_val = sanitize_value(get_row_val_robust(row_dict, "ID"), str) or f"F{fila_excel}"
+            camp = get_resolved_campaign(row_dict)
+            camp_str = str(camp) if camp else "N/A"
 
-                # 1. Evaluar Resistencia 76
-                res_76_res = evaluate_resistencia_76(row_dict)
-                if res_76_res is not None:
-                    correct, expected, msg = res_76_res
-                    val_esp = "" if correct else expected
-                    corr_str = "Si" if correct else f"No: {msg}"
-                    dureza_76 = sanitize_value(get_row_val_robust(row_dict, ["DUREZA '76", "DUREZA  '76", "DUREZA 76"]), str) or ""
-                    dureza_val_76 = sanitize_value(get_row_val_robust(row_dict, ["RESISTENCIA ESTIMADA VALOR '76", "RESISTENCIA ESTIMADA VALOR  '76", "RESISTENCIA ESTIMADA VALOR 76"]), float)
-                    dureza_val_76_str = f"{dureza_val_76:.1f}" if dureza_val_76 is not None else ""
-                    vals = (fila_excel, id_val, celda, camp_str, dureza_76, dureza_val_76_str, corr_str, val_esp)
-                    _track_ml(ml_res_76, vals)
-                    rows_res_76.append((vals, correct))
+            # 1. Evaluar Resistencia 76
+            res_76_res = evaluate_resistencia_76(row_dict)
+            if res_76_res is not None:
+                correct, expected, msg = res_76_res
+                val_esp = "" if correct else expected
+                corr_str = "Si" if correct else f"No: {msg}"
+                dureza_76 = sanitize_value(get_row_val_robust(row_dict, ["DUREZA '76", "DUREZA  '76", "DUREZA 76"]), str) or ""
+                dureza_val_76 = sanitize_value(get_row_val_robust(row_dict, ["RESISTENCIA ESTIMADA VALOR '76", "RESISTENCIA ESTIMADA VALOR  '76", "RESISTENCIA ESTIMADA VALOR 76"]), float)
+                dureza_val_76_str = f"{dureza_val_76:.1f}" if dureza_val_76 is not None else ""
+                vals = (fila_excel, id_val, celda, camp_str, dureza_76, dureza_val_76_str, corr_str, val_esp)
+                _track_ml(ml_res_76, vals)
+                rows_res_76.append((vals, correct))
 
-                # 2. Evaluar RQD 76
-                rqd_76_res = evaluate_rqd_76(row_dict)
-                if rqd_76_res is not None:
-                    correct, expected, msg = rqd_76_res
-                    val_esp = "" if correct else expected
-                    corr_str = "Si" if correct else f"No: {msg}"
-                    rqd_76 = sanitize_value(get_row_val_robust(row_dict, ["RQD '76", "RQD  '76", "RQD 76"]), float)
-                    rqd_76_str = f"{rqd_76:.2f}" if rqd_76 is not None else ""
-                    rqd_val_76 = sanitize_value(get_row_val_robust(row_dict, ["RQD - VALOR '76", "RQD - VALOR  '76", "RQD VALOR 76"]), float)
-                    rqd_val_76_str = f"{rqd_val_76:.1f}" if rqd_val_76 is not None else ""
-                    vals = (fila_excel, id_val, celda, camp_str, rqd_76_str, rqd_val_76_str, corr_str, val_esp)
-                    _track_ml(ml_rqd_76, vals)
-                    rows_rqd_76.append((vals, correct))
+            # 2. Evaluar RQD 76
+            rqd_76_res = evaluate_rqd_76(row_dict)
+            if rqd_76_res is not None:
+                correct, expected, msg = rqd_76_res
+                val_esp = "" if correct else expected
+                corr_str = "Si" if correct else f"No: {msg}"
+                rqd_76 = sanitize_value(get_row_val_robust(row_dict, ["RQD '76", "RQD  '76", "RQD 76"]), float)
+                rqd_76_str = f"{rqd_76:.2f}" if rqd_76 is not None else ""
+                rqd_val_76 = sanitize_value(get_row_val_robust(row_dict, ["RQD - VALOR '76", "RQD - VALOR  '76", "RQD VALOR 76"]), float)
+                rqd_val_76_str = f"{rqd_val_76:.1f}" if rqd_val_76 is not None else ""
+                vals = (fila_excel, id_val, celda, camp_str, rqd_76_str, rqd_val_76_str, corr_str, val_esp)
+                _track_ml(ml_rqd_76, vals)
+                rows_rqd_76.append((vals, correct))
 
-                # 3. Evaluar Resistencia 89 (Con columna UCS incorporada)
-                res_89_res = evaluate_resistencia_89(row_dict, camp)
-                if res_89_res is not None:
-                    correct, expected, msg = res_89_res
-                    val_esp = "" if correct else expected
-                    corr_str = "Si" if correct else f"No: {msg}"
-                    dureza_89 = sanitize_value(get_row_val_robust(row_dict, ["DUREZA '89", "DUREZA  '89", "DUREZA 89"]), str) or ""
-                    ucs = sanitize_value(get_row_val_robust(row_dict, ["( UCS ) (Mpa)", "( UCS )  (Mpa)", "UCS (MPA)", "UCS", "UCS_MPA"]), float)
-                    ucs_str = f"{ucs:.2f}" if ucs is not None else ""
-                    dureza_val_89 = sanitize_value(get_row_val_robust(row_dict, ["RESISTENCIA ESTIMADA VALOR '89", "RESISTENCIA ESTIMADA VALOR  '89", "RESISTENCIA ESTIMADA VALOR 89"]), float)
-                    dureza_val_89_str = f"{dureza_val_89:.2f}" if dureza_val_89 is not None else ""
-                    vals = (fila_excel, id_val, celda, camp_str, dureza_89, ucs_str, dureza_val_89_str, corr_str, val_esp)
-                    _track_ml(ml_res_89, vals)
-                    rows_res_89.append((vals, correct))
+            # 3. Evaluar Resistencia 89 (Con columna UCS incorporada)
+            res_89_res = evaluate_resistencia_89(row_dict, camp)
+            if res_89_res is not None:
+                correct, expected, msg = res_89_res
+                val_esp = "" if correct else expected
+                corr_str = "Si" if correct else f"No: {msg}"
+                dureza_89 = sanitize_value(get_row_val_robust(row_dict, ["DUREZA '89", "DUREZA  '89", "DUREZA 89"]), str) or ""
+                ucs = sanitize_value(get_row_val_robust(row_dict, ["( UCS ) (Mpa)", "( UCS )  (Mpa)", "UCS (MPA)", "UCS", "UCS_MPA"]), float)
+                ucs_str = f"{ucs:.2f}" if ucs is not None else ""
+                dureza_val_89 = sanitize_value(get_row_val_robust(row_dict, ["RESISTENCIA ESTIMADA VALOR '89", "RESISTENCIA ESTIMADA VALOR  '89", "RESISTENCIA ESTIMADA VALOR 89"]), float)
+                dureza_val_89_str = f"{dureza_val_89:.2f}" if dureza_val_89 is not None else ""
+                vals = (fila_excel, id_val, celda, camp_str, dureza_89, ucs_str, dureza_val_89_str, corr_str, val_esp)
+                _track_ml(ml_res_89, vals)
+                rows_res_89.append((vals, correct))
 
-                # 4. Evaluar RQD 89 (Con columna UCS removida)
-                rqd_89_res = evaluate_rqd_89(row_dict, camp)
-                if rqd_89_res is not None:
-                    correct, expected, msg = rqd_89_res
-                    val_esp = "" if correct else expected
-                    corr_str = "Si" if correct else f"No: {msg}"
-                    rqd_89 = sanitize_value(get_row_val_robust(row_dict, ["RQD '89", "RQD  '89", "RQD 89"]), float)
-                    rqd_89_str = f"{rqd_89:.2f}" if rqd_89 is not None else ""
-                    rqd_val_89 = sanitize_value(get_row_val_robust(row_dict, ["RQD - VALOR '89", "RQD - VALOR  '89", "RQD VALOR 89"]), float)
-                    rqd_val_89_str = f"{rqd_val_89:.2f}" if rqd_val_89 is not None else ""
-                    vals = (fila_excel, id_val, celda, camp_str, rqd_89_str, rqd_val_89_str, corr_str, val_esp)
-                    _track_ml(ml_rqd_89, vals)
-                    rows_rqd_89.append((vals, correct))
-        except ValueError as ve:
-            msg = str(ve)
-            if "CELDA" in msg:
-                raise HTTPException(status_code=400, detail="No se encontró la columna 'CELDA' o 'CELDA_PADRE' en el archivo Excel.")
-            raise HTTPException(status_code=400, detail=f"No se pudo leer el archivo Excel: {ve}")
-        except HTTPException:
-            raise
-        except Exception as e:
-            raise HTTPException(status_code=400, detail=f"No se pudo leer el archivo Excel: {e}")
-    finally:
-        if temp_path and os.path.exists(temp_path):
-            try:
-                os.remove(temp_path)
-            except OSError:
-                pass
+            # 4. Evaluar RQD 89 (Con columna UCS removida)
+            rqd_89_res = evaluate_rqd_89(row_dict, camp)
+            if rqd_89_res is not None:
+                correct, expected, msg = rqd_89_res
+                val_esp = "" if correct else expected
+                corr_str = "Si" if correct else f"No: {msg}"
+                rqd_89 = sanitize_value(get_row_val_robust(row_dict, ["RQD '89", "RQD  '89", "RQD 89"]), float)
+                rqd_89_str = f"{rqd_89:.2f}" if rqd_89 is not None else ""
+                rqd_val_89 = sanitize_value(get_row_val_robust(row_dict, ["RQD - VALOR '89", "RQD - VALOR  '89", "RQD VALOR 89"]), float)
+                rqd_val_89_str = f"{rqd_val_89:.2f}" if rqd_val_89 is not None else ""
+                vals = (fila_excel, id_val, celda, camp_str, rqd_89_str, rqd_val_89_str, corr_str, val_esp)
+                _track_ml(ml_rqd_89, vals)
+                rows_rqd_89.append((vals, correct))
+    except ValueError as ve:
+        msg = str(ve)
+        if "CELDA" in msg:
+            raise HTTPException(status_code=400, detail="No se encontró la columna 'CELDA' o 'CELDA_PADRE' en el archivo Excel.")
+        raise HTTPException(status_code=400, detail=f"No se pudo leer el archivo Excel: {ve}")
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"No se pudo leer el archivo Excel: {e}")
 
     wb = openpyxl.Workbook(write_only=True)
 
@@ -596,8 +581,49 @@ async def auditar_congruencia(file: UploadFile = File(...)):
     _write_wo_cong_sheet(wb, "RQD 89", headers_rqd_89, ml_rqd_89, _iter_rqd_rows(rows_rqd_89), len(rows_rqd_89))
     rows_rqd_89.clear()
     gc.collect()
+    return wb
 
-    return wb_to_temp_file_response(wb, "Revision_Congruencia_Consolidada.xlsx")
+
+@router.post("/congruencia/auditar")
+async def auditar_congruencia(file: UploadFile = File(...)):
+    import tempfile
+    from fastapi.responses import FileResponse
+    from starlette.background import BackgroundTask
+    from app.core.audit_executor import run_heavy_async, worker_congruencia_auditar
+
+    # 0. Gate de formato: solo .xlsx (openpyxl no lee .xls)
+    if not file.filename.lower().endswith(".xlsx"):
+        raise HTTPException(status_code=400, detail=f"Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+): {file.filename}")
+
+    ext = os.path.splitext(file.filename)[1] or ".xlsx"
+    temp_path = None
+    out_tmp_path = None
+    keep_out = False
+    try:
+        temp_path = await save_upload_to_temp(file, suffix=ext)
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".xlsx") as tmp:
+            out_tmp_path = tmp.name
+        res = await run_heavy_async(worker_congruencia_auditar, temp_path, out_tmp_path)
+        if res.get("status") == "http_error":
+            raise HTTPException(status_code=res["status_code"], detail=res["detail"])
+        keep_out = True
+        return FileResponse(
+            out_tmp_path,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            filename="Revision_Congruencia_Consolidada.xlsx",
+            background=BackgroundTask(os.remove, out_tmp_path),
+        )
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            try:
+                os.remove(temp_path)
+            except OSError:
+                pass
+        if not keep_out and out_tmp_path and os.path.exists(out_tmp_path):
+            try:
+                os.remove(out_tmp_path)
+            except OSError:
+                pass
 
 
 def _get_parent_cells_map(contents) -> dict:
@@ -632,34 +658,16 @@ def _get_parent_cells_map(contents) -> dict:
     return cells_map
 
 
-@router.post("/congruencia/comparar")
-async def comparar_congruencia(antes: UploadFile = File(...), despues: UploadFile = File(...)):
-    # 0. Gate de formato: solo .xlsx (openpyxl no lee .xls)
-    for f in [antes, despues]:
-        if not f.filename.lower().endswith(".xlsx"):
-            raise HTTPException(status_code=400, detail=f"Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+): {f.filename}")
-
-    path_antes = None
-    path_despues = None
+def build_congruencia_comparar_workbook(path_antes: str, path_despues: str):
     try:
-        path_antes = await save_upload_to_temp(antes, suffix=os.path.splitext(antes.filename)[1] or ".xlsx")
-        try:
-            map_antes = _get_parent_cells_map(path_antes)
-        except Exception as e:
-            raise HTTPException(status_code=400, detail=f"Error leyendo archivo ANTES: {e}")
+        map_antes = _get_parent_cells_map(path_antes)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Error leyendo archivo ANTES: {e}")
 
-        path_despues = await save_upload_to_temp(despues, suffix=os.path.splitext(despues.filename)[1] or ".xlsx")
-        try:
-            map_despues = _get_parent_cells_map(path_despues)
-        except Exception as e:
-            raise HTTPException(status_code=400, detail=f"Error leyendo archivo DESPUES: {e}")
-    finally:
-        for p in (path_antes, path_despues):
-            if p and os.path.exists(p):
-                try:
-                    os.remove(p)
-                except OSError:
-                    pass
+    try:
+        map_despues = _get_parent_cells_map(path_despues)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Error leyendo archivo DESPUES: {e}")
 
     comp_header = [
         "Celda", "Campaña",
@@ -799,5 +807,48 @@ async def comparar_congruencia(antes: UploadFile = File(...), despues: UploadFil
     _write_wo_cong_sheet(wb, "Celdas Faltantes", miss_header, ml_miss, _iter_miss, len(miss_rows))
     miss_rows.clear()
     gc.collect()
+    return wb
 
-    return wb_to_temp_file_response(wb, "Comparacion_Celdas_Padre.xlsx")
+
+@router.post("/congruencia/comparar")
+async def comparar_congruencia(antes: UploadFile = File(...), despues: UploadFile = File(...)):
+    import tempfile
+    from fastapi.responses import FileResponse
+    from starlette.background import BackgroundTask
+    from app.core.audit_executor import run_heavy_async, worker_congruencia_comparar
+
+    for f in [antes, despues]:
+        if not f.filename.lower().endswith(".xlsx"):
+            raise HTTPException(status_code=400, detail=f"Formato no soportado. Solo se aceptan archivos .xlsx (Excel 2007+): {f.filename}")
+
+    path_antes = None
+    path_despues = None
+    out_tmp_path = None
+    keep_out = False
+    try:
+        path_antes = await save_upload_to_temp(antes, suffix=os.path.splitext(antes.filename)[1] or ".xlsx")
+        path_despues = await save_upload_to_temp(despues, suffix=os.path.splitext(despues.filename)[1] or ".xlsx")
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".xlsx") as tmp:
+            out_tmp_path = tmp.name
+        res = await run_heavy_async(worker_congruencia_comparar, path_antes, path_despues, out_tmp_path)
+        if res.get("status") == "http_error":
+            raise HTTPException(status_code=res["status_code"], detail=res["detail"])
+        keep_out = True
+        return FileResponse(
+            out_tmp_path,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            filename="Comparacion_Celdas_Padre.xlsx",
+            background=BackgroundTask(os.remove, out_tmp_path),
+        )
+    finally:
+        for p in (path_antes, path_despues):
+            if p and os.path.exists(p):
+                try:
+                    os.remove(p)
+                except OSError:
+                    pass
+        if not keep_out and out_tmp_path and os.path.exists(out_tmp_path):
+            try:
+                os.remove(out_tmp_path)
+            except OSError:
+                pass

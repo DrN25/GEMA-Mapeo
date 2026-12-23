@@ -240,13 +240,15 @@ def test_importador_preview_coercion_parity_vs_pandas(tmp_path):
 
     df_pd = pd.read_excel(xlsx_path, engine="openpyxl")
 
+    from unittest.mock import patch
     up_sheets = _DummyUpload(str(xlsx_path))
     up_prev = _DummyUpload(str(xlsx_path))
     db = _make_mock_db()
     try:
         sheets_res = asyncio.run(list_excel_sheets(up_sheets))
         assert sheets_res == {"status": "success", "hojas": ["BD"]}
-        prev_res = asyncio.run(preview_import_excel(up_prev, formato="auto", hoja=None, db=db))
+        with patch("app.routers.importador.SessionLocal", return_value=db):
+            prev_res = asyncio.run(preview_import_excel(up_prev, formato="auto", hoja=None))
     finally:
         up_sheets.close()
         up_prev.close()
