@@ -209,6 +209,10 @@ async def upload_plt_audit_file(
             }
         )
 
+    except ValueError as ve:
+        _cleanup_audit_files(audit_id)
+        print(f"[QAQC PLT] [VALIDACIÓN ARCHIVO] {str(ve)}")
+        raise HTTPException(status_code=400, detail=str(ve))
     except Exception as e:
         print(f"[QAQC PLT] [ERROR] Error durante la revisión PLT: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error durante la revisión PLT: {str(e)}")
@@ -246,7 +250,7 @@ def get_plt_audit_status(audit_id: Optional[str] = Query(None)):
             "audit_id": meta.get("audit_id", audit_id),
         }
 
-    if os.path.exists(LATEST_PLT_DIAG):
+    if not audit_id and os.path.exists(LATEST_PLT_DIAG):
         return {"status": "procesando", "reporte_listo": False}
 
     raise HTTPException(status_code=404, detail="No se encontró ninguna revisión PLT activa.")
@@ -263,8 +267,19 @@ def get_plt_resumen_ligero(
     """
     if audit_id:
         diag_path = os.path.join(plt_history_dir, f"{audit_id}_diag.json")
+        compact_path = os.path.join(plt_history_dir, f"{audit_id}_compact.json")
     else:
         diag_path = LATEST_PLT_DIAG
+        compact_path = LATEST_PLT_COMPACT
+
+    is_unfiltered = not campania or campania.strip().upper() in ("", "TODAS", "ALL", "TODOS", "NONE", "NULL")
+    if is_unfiltered and os.path.exists(compact_path):
+        try:
+            with open(compact_path, "r", encoding="utf-8") as f:
+                cached = json.load(f)
+            return JSONResponse(content=cached)
+        except Exception:
+            pass
 
     if not os.path.exists(diag_path):
         raise HTTPException(status_code=404, detail="No hay ninguna revisión PLT cargada en memoria.")
@@ -288,6 +303,9 @@ def get_plt_incidencias_paginadas(
     tipo_incidencia: Optional[str] = Query(None, description="ALERTA, ADVERTENCIA, VACIO"),
     rule_code: Optional[str] = Query(None, description="Código de regla específica"),
     campania: Optional[str] = Query(None, description="Filtro de campañas separadas por coma"),
+    celda: Optional[str] = Query(None, description="Filtro por código de celda"),
+    litologia: Optional[str] = Query(None, description="Filtro por tipo litológico o litología"),
+    observacion: Optional[str] = Query(None, description="Filtro por texto de observación/categoría"),
     search: Optional[str] = Query(None, description="Búsqueda por texto en celda, columna o mensaje"),
     audit_id: Optional[str] = Query(None),
 ):
@@ -321,8 +339,35 @@ def get_plt_incidencias_paginadas(
     if rule_code:
         items = [i for i in items if i.get("rule_code") == rule_code]
 
-    # Filtrar por búsqueda de texto
-    if search:
+    # Filtros independientes (se combinan con AND en lugar de sobrescribirse)
+    if celda and celda.strip():
+        q_cel = celda.strip().upper()
+        items = [
+            i for i in items
+            if q_cel in str(i.get("celda_mapeo", i.get("celda_padre", ""))).upper()
+            or q_cel in str(i.get("muestra", i.get("celda_hija", ""))).upper()
+        ]
+
+    if litologia and litologia.strip():
+        q_lito = litologia.strip().upper()
+        items = [
+            i for i in items
+            if q_lito in str(i.get("tipo_litologico", "")).upper()
+            or q_lito in str(i.get("litologia_1", "")).upper()
+            or q_lito in str(i.get("mensaje", "")).upper()
+        ]
+
+    if observacion and observacion.strip():
+        q_obs = observacion.strip().upper()
+        items = [
+            i for i in items
+            if q_obs in str(i.get("mensaje", "")).upper()
+            or q_obs in str(i.get("rule_code", "")).upper()
+            or q_obs in str(get_plt_incidence_category_name(i)).upper()
+        ]
+
+    # Filtrar por búsqueda libre de texto
+    if search and search.strip():
         q = search.strip().upper()
         items = [
             i for i in items

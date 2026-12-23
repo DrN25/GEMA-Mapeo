@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { getAuthHeaders, confirmConnection, isConnectionFailureStatus } from '../../utils/apiClient';
 import {
-    FileSpreadsheet, AlertTriangle, Database, ShieldCheck, Download,
-    Loader2, RefreshCw, Trash2, X, WifiOff, BookOpen
+    FileSpreadsheet, Database, ShieldCheck, Download,
+    Loader2, RefreshCw, Trash2, X, BookOpen
 } from 'lucide-react';
 import BulkImportWizard from './BulkImportWizard';
+import AuditErrorCard, { type AuditErrorKind } from './components/AuditErrorCard';
+import { uploadFormDataWithProgress, validateExcelFile } from './auditUpload';
 
 // Subcomponentes del módulo
 import AuditHistory from './components/AuditHistory';
@@ -37,8 +39,9 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
     });
 
     const [excelReady, setExcelReady] = useState<boolean>(false);
-    const [errorKind, setErrorKind] = useState<string | null>(() => {
-        return localStorage.getItem('geomec_bulk_auditor_error_kind') || null;
+    const [uploadProgress, setUploadProgress] = useState<number>(0);
+    const [errorKind, setErrorKind] = useState<AuditErrorKind | null>(() => {
+        return (localStorage.getItem('geomec_bulk_auditor_error_kind') as AuditErrorKind) || null;
     });
     const [auditVerified, setAuditVerified] = useState<boolean>(false);
     const [isWizardOpen, setIsWizardOpen] = useState<boolean>(false);
@@ -380,10 +383,19 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
     };
 
     const handleWizardConfirm = async (payload: any) => {
+        const validationErr = validateExcelFile(payload.file, ['.xlsx']);
+        if (validationErr) {
+            setIsWizardOpen(false);
+            setErrorKind('bad_file');
+            setStatus('error');
+            setMessage(validationErr);
+            return;
+        }
         setIsWizardOpen(false);
-        setStatus('processing');
+        setStatus('uploading');
+        setUploadProgress(0);
         setErrorKind(null);
-        setMessage('Ejecutando cálculos de celdas y revisión geomecánica masiva...');
+        setMessage(`Subiendo ${payload.file.name}...`);
 
         const formData = new FormData();
         formData.append('file', payload.file);
@@ -391,46 +403,36 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
             formData.append('proyecto', payload.proyecto);
         }
 
-        try {
-            const cleanBase = apiBase ? apiBase.replace(/\/+$/, '') : '';
-            const res = await fetch(`${cleanBase}/api/geomecanica/importar-excel-bulk`, {
-                method: 'POST',
+        const cleanBase = apiBase ? apiBase.replace(/\/+$/, '') : '';
+        const resp = await uploadFormDataWithProgress(
+            `${cleanBase}/api/geomecanica/importar-excel-bulk`,
+            formData,
+            {
                 headers: getAuthHeaders(),
-                body: formData
-            });
-            if (res.ok) {
-                const data = await res.json();
-                setSelectedAuditId(data.audit_id);
-                setProcessingAuditId(data.audit_id);
-                setProcessingFileName(data.filename || payload.file.name);
-            } else {
-                if (isConnectionFailureStatus(res.status)) {
-                    void confirmConnection(cleanBase);
-                }
-                let errorMsg = `Error del servidor (HTTP ${res.status})`;
-                if (res.status === 413) {
-                    errorMsg = "El archivo supera el límite de tamaño permitido por el túnel público (máximo 100 MB en Cloudflare). Para archivos mayores a 100 MB, ejecútelo directamente en la red local (localhost).";
-                } else if (res.status === 524 || res.status === 504) {
-                    errorMsg = "Tiempo de espera agotado al transferir el archivo al servidor. Verifique la velocidad de subida de su conexión.";
-                } else {
-                    try {
-                        const err = await res.json();
-                        if (err.detail) errorMsg = err.detail;
-                    } catch {
-                        const textErr = await res.text().catch(() => '');
-                        if (textErr) errorMsg = textErr.slice(0, 200);
+                onProgress: (pct) => {
+                    setUploadProgress(pct);
+                    if (pct >= 100) {
+                        setStatus('processing');
+                        setMessage('Ejecutando cálculos de celdas y revisión geomecánica masiva...');
                     }
-                }
-                setStatus('error');
-                setMessage(errorMsg);
-            }
-        } catch (e: any) {
-            if (e?.name !== 'AbortError') {
-                const cleanBase = apiBase ? apiBase.replace(/\/+$/, '') : '';
+                },
+            },
+        );
+
+        if (resp.ok) {
+            const data = resp.data || {};
+            setSelectedAuditId(data.audit_id);
+            setProcessingAuditId(data.audit_id);
+            setProcessingFileName(data.filename || payload.file.name);
+            setStatus('processing');
+            setMessage('Ejecutando cálculos de celdas y revisión geomecánica masiva...');
+        } else {
+            if (isConnectionFailureStatus(resp.status) || resp.errorKind === 'network') {
                 void confirmConnection(cleanBase);
             }
+            setErrorKind(resp.errorKind || 'processing');
             setStatus('error');
-            setMessage('Error de red al intentar conectar con el servidor: ' + (e.message || 'Sin conexión'));
+            setMessage(resp.errorMessage || `Error del servidor (HTTP ${resp.status})`);
         }
     };
 
@@ -675,41 +677,16 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
             )}
 
             {status === 'error' && (
-                <div className="rounded-2xl border border-red-500/25 p-8 max-w-xl mx-auto bg-[#170d12]/90 shadow-2xl mt-12 relative overflow-hidden backdrop-blur-md">
-                    <div className="text-center space-y-4">
-                        <div className={`p-3 rounded-full w-14 h-14 flex items-center justify-center mx-auto shadow-md ${errorKind === 'network' ? 'bg-amber-500/10 border border-amber-500/25 text-amber-400' : 'bg-red-500/10 border border-red-500/25 text-red-400'}`}>
-                            {errorKind === 'network' ? <WifiOff size={24} /> : <AlertTriangle size={24} />}
-                        </div>
-                        <div className="space-y-2">
-                            <h3 className="text-sm font-black uppercase tracking-widest text-slate-100">
-                                {errorKind === 'network' ? 'Conexión con el servidor perdida'
-                                    : errorKind === 'not_found' ? 'Revisión no encontrada'
-                                    : 'Error de procesamiento'}
-                            </h3>
-                            <p className="text-xs text-slate-400 leading-relaxed font-semibold max-w-md mx-auto">{message}</p>
-                        </div>
-                        <div className="flex gap-2 justify-center pt-2">
-                            {(errorKind === 'network' && (processingAuditId || selectedAuditId)) && (
-                                <button
-                                    onClick={handleRetry}
-                                    className="bg-cyan-500 hover:bg-cyan-600 text-slate-950 px-4 py-2 rounded-lg text-xs font-black transition-all active:scale-95"
-                                >
-                                    Reintentar
-                                </button>
-                            )}
-                            <button
-                                onClick={handleCloseView}
-                                className="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-lg text-xs font-black transition-all active:scale-95"
-                            >
-                                Volver al inicio
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                <AuditErrorCard
+                    kind={errorKind || 'processing'}
+                    message={message}
+                    onRetry={errorKind === 'network' && (processingAuditId || selectedAuditId) ? handleRetry : undefined}
+                    onClose={handleCloseView}
+                />
             )}
 
             {(status === 'uploading' || status === 'processing') && (
-                <div className="rounded-2xl border border-cyan-500/15 text-center space-y-6 max-w-lg mx-auto bg-[#090f1d]/90 p-10 shadow-2xl mt-12 animate-fade-in">
+                <div className="glass-panel rounded-2xl border border-cyan-500/20 text-center space-y-6 max-w-lg mx-auto p-10 shadow-xl mt-12 animate-fade-in">
                     <div className="relative w-16 h-16 mx-auto">
                         <div className="absolute inset-0 border-4 border-cyan-500/20 rounded-full"></div>
                         <div className="absolute inset-0 border-4 border-t-cyan-400 border-r-cyan-400 rounded-full animate-spin"></div>
@@ -717,9 +694,21 @@ export default function BulkAuditor({ apiBase, onNavigateToRules, variant = 'ful
                     <div className="space-y-2">
                         <p className="text-xs font-black uppercase tracking-widest text-cyan-400 flex items-center justify-center gap-1.5">
                             <RefreshCw size={14} className="animate-spin" />
-                            <span>{status === 'uploading' ? 'Transmitiendo datos...' : (processingFileName ? `Procesando: ${processingFileName}` : 'Procesando Reglas de Consistencia')}</span>
+                            <span>
+                                {status === 'uploading'
+                                    ? `Subiendo archivo... ${uploadProgress}%`
+                                    : (processingFileName ? `Procesando: ${processingFileName}` : 'Procesando Reglas de Consistencia')}
+                            </span>
                         </p>
-                        <p className="text-xs text-slate-350 leading-relaxed font-semibold">
+                        {status === 'uploading' && (
+                            <div className="w-full h-2 bg-navy-850 rounded-full overflow-hidden border border-navy-700">
+                                <div
+                                    className="h-full bg-cyan-500 transition-all duration-200"
+                                    style={{ width: `${uploadProgress}%` }}
+                                />
+                            </div>
+                        )}
+                        <p className="text-xs text-slate-400 leading-relaxed font-semibold">
                             Calculando RQD polinómico, espaciamiento R76/R89, saturando variables de rugosidad, forma y JRC, y cruzando correlaciones litológicas.
                         </p>
                     </div>

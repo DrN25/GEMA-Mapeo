@@ -3,6 +3,7 @@ import os
 import sys
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from app.database import engine
@@ -30,6 +31,7 @@ app.add_middleware(
     allow_headers=["*"],
     expose_headers=["Content-Disposition"],
 )
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 from app.routers.validation import router as validation_router
 from app.routers.ventanas import router as ventanas_router

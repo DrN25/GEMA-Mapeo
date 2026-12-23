@@ -345,38 +345,81 @@ def extract_cell_and_sample(codigo_muestra_raw: Any, celda_raw: Any) -> Tuple[st
     return celda_str, ""
 
 
+def _score_plt_header_row(row_vals) -> Tuple[int, int]:
+    """Puntúa una fila candidata a encabezado PLT: (coincidencias_exactas, coincidencias_totales)."""
+    norm_cells = [_norm_str(v) for v in row_vals if v is not None and str(v).strip() != ""]
+    if not norm_cells:
+        return 0, 0
+    cell_set = set(norm_cells)
+    exact = 0
+    total = 0
+    for synonyms in PLT_CANONICAL_COLUMNS.values():
+        if any(s in cell_set for s in synonyms):
+            exact += 1
+            total += 1
+        elif any(s in c for c in norm_cells for s in synonyms if len(s) > 3):
+            total += 1
+    return exact, total
+
+
+def _select_plt_sheet_and_header(wb, max_check: int = 12, max_col: int = 120) -> Tuple[Any, int, str]:
+    """
+    Elige la mejor hoja y fila de encabezado (0-indexed) puntuando cada hoja/fila.
+    Prioriza hojas cuyo nombre contenga PLT / IRREGULAR en caso de empate.
+    """
+    best_score = (-1, -1, -1)  # (exact, total, name_bonus)
+    best_ws = wb.active
+    best_idx = 0
+    best_name = getattr(best_ws, "title", "")
+
+    for ws in wb.worksheets:
+        title_up = _norm_str(getattr(ws, "title", ""))
+        name_bonus = 2 if ("PLT_IR" in title_up or "PLT IR" in title_up or "IRREGULAR" in title_up) else (1 if "PLT" in title_up else 0)
+        for idx, row_vals in enumerate(
+            ws.iter_rows(min_row=1, max_row=max_check, max_col=max_col, values_only=True)
+        ):
+            exact, total = _score_plt_header_row(row_vals)
+            score = (exact, total, name_bonus)
+            if score > best_score:
+                best_score = score
+                best_ws = ws
+                best_idx = idx
+                best_name = getattr(ws, "title", "")
+
+    return best_ws, best_idx, best_name
+
+
 def detect_plt_file_format(file_path: str) -> Tuple[str, int]:
     """
     Autodetecta el formato del archivo Excel de Ensayos PLT.
     Retorna (FORMAT_TYPE, header_row_idx).
-    - 'COMPACT_FIELD': Encabezados en fila 3 (index 2), datos desde fila 6.
-    - 'STANDARD_34': Encabezados en fila 0 o 1, 34 columnas estándar.
+    - 'FORMAT_COMPACT_FIELD': Encabezados compactos (ej. fila 3, datos fila 6).
+    - 'FORMAT_STANDARD_34': Encabezados estándar puntuados en filas 1..12.
     """
     wb = None
     try:
         wb = openpyxl.load_workbook(file_path, read_only=True, data_only=True)
-        ws = wb.active
+        ws, best_idx, _ = _select_plt_sheet_and_header(wb, max_check=12, max_col=120)
 
         sample_rows = [
-            list(r_vals[:29])
-            for r_vals in ws.iter_rows(min_row=1, max_row=8, max_col=29, values_only=True)
+            list(r_vals[:40])
+            for r_vals in ws.iter_rows(min_row=1, max_row=max(best_idx + 1, 8), max_col=40, values_only=True)
         ]
 
-        # Chequear si fila 3 (index 2) tiene 'Código de muestra' o 'Espesor'
+        # Chequear formato compacto de campo (encabezados en fila 3 / idx 2, sin columnas de campaña/fecha estándar)
         if len(sample_rows) >= 3:
             r3_text = " ".join([_norm_str(v) for v in sample_rows[2] if v is not None])
-            if ("CODIGO DE MUESTRA" in r3_text or "MUESTRA VALIDA" in r3_text) and ("ESPESOR" in r3_text or "LITO" in r3_text):
+            if (
+                ("CODIGO DE MUESTRA" in r3_text or "MUESTRA VALIDA" in r3_text)
+                and ("ESPESOR" in r3_text or "LITO" in r3_text)
+                and "FECHA DE ENSAYO" not in r3_text
+                and "CAMPANA" not in r3_text
+            ):
                 return "FORMAT_COMPACT_FIELD", 2
 
-        # Chequear formato estándar
-        for idx in range(min(4, len(sample_rows))):
-            r_text = " ".join([_norm_str(v) for v in sample_rows[idx] if v is not None])
-            if "CAMPANA" in r_text or "FECHA DE ENSAYO" in r_text or "LABORATORIO" in r_text:
-                return "FORMAT_STANDARD_34", idx
-
-        return "FORMAT_STANDARD_34", 1
+        return "FORMAT_STANDARD_34", best_idx
     except Exception:
-        return "STANDARD_34", 1
+        return "FORMAT_STANDARD_34", 1
     finally:
         if wb is not None:
             try:
@@ -409,40 +452,64 @@ def validate_plt_standard_34(
     rows_compact: List[Tuple[Any, ...]] = []
 
     try:
-        ws = wb.worksheets[0]
+        ws, detected_idx, _ = _select_plt_sheet_and_header(wb, max_check=12, max_col=120)
+        effective_hdr_idx = header_row_idx if header_row_idx is not None else detected_idx
         hdr_rows = list(ws.iter_rows(
-            min_row=header_row_idx + 1,
-            max_row=header_row_idx + 1,
+            min_row=effective_hdr_idx + 1,
+            max_row=effective_hdr_idx + 1,
+            max_col=120,
             values_only=True,
         ))
         if not hdr_rows:
-            return {
-                "formato_detectado": "FORMAT_STANDARD_34",
-                "total_filas_procesadas": 0,
-                "incidencias": [],
-                "resumen_por_celda": {},
-                "resumen_fractura": {"M": 0, "E": 0, "C": 0, "otros": 0},
-            }
+            raise ValueError(
+                "No se encontró la fila de encabezados en el archivo PLT. "
+                "Verifica que la hoja contenga las columnas estándar (Celda de mapeo, Muestra, Espesor D, Fuerza P, etc.)."
+            )
 
+        header_row_idx = effective_hdr_idx
         columns = dedup_pandas_headers(hdr_rows[0])
         col_idx_map: Dict[str, int] = {}
+        used_indices = set()
 
+        # Pasada 1: coincidencias exactas (evita colisiones entre columnas similares)
         for canon_key, synonyms in PLT_CANONICAL_COLUMNS.items():
-            found = False
             for c_i, raw_col in enumerate(columns):
-                raw_norm = _norm_str(raw_col)
-                if raw_norm in synonyms:
+                if c_i in used_indices:
+                    continue
+                if _norm_str(raw_col) in synonyms:
                     col_map[canon_key] = raw_col
                     col_idx_map[canon_key] = c_i
-                    found = True
+                    used_indices.add(c_i)
                     break
-            if not found:
-                for c_i, raw_col in enumerate(columns):
-                    raw_norm = _norm_str(raw_col)
-                    if any(s in raw_norm for s in synonyms if len(s) > 3):
-                        col_map[canon_key] = raw_col
-                        col_idx_map[canon_key] = c_i
-                        break
+
+        # Pasada 2: coincidencias por subcadena solo para claves faltantes
+        for canon_key, synonyms in PLT_CANONICAL_COLUMNS.items():
+            if canon_key in col_idx_map:
+                continue
+            for c_i, raw_col in enumerate(columns):
+                if c_i in used_indices:
+                    continue
+                raw_norm = _norm_str(raw_col)
+                if any(s in raw_norm for s in synonyms if len(s) > 3):
+                    col_map[canon_key] = raw_col
+                    col_idx_map[canon_key] = c_i
+                    used_indices.add(c_i)
+                    break
+
+        # Verificar columnas mínimas indispensables para evitar revisiones vacías silenciosas
+        core_required = {
+            "celda_mapeo": "Celda de mapeo",
+            "muestra": "Muestra",
+            "espesor_d": "Espesor D (cm)",
+            "fuerza_p": "Fuerza P (kN)",
+        }
+        missing_core = [label for key, label in core_required.items() if key not in col_idx_map]
+        if len(col_idx_map) < 5 or (missing_core and "codigo_muestra" not in col_idx_map):
+            raise ValueError(
+                "No se reconocieron las columnas mínimas del formato PLT Irregular "
+                f"(fila de encabezados evaluada: {header_row_idx + 1}, hoja: '{ws.title}'). "
+                f"Faltan: {', '.join(missing_core) if missing_core else 'columnas estándar PLT'}."
+            )
 
         mapped_keys = list(col_idx_map.keys())
         col_pos = {k: pos for pos, k in enumerate(mapped_keys)}
