@@ -13,7 +13,8 @@ import {
   ratingContinuoResistencia,
   ratingPromedioResistencia
 } from '../../utils/rmrInterpolation';
-import tablaLitologiasImg from '../../images/catalogs/tabla_litologias.png';
+import tablaLitologiasFerrobambaImg from '../../images/catalogs/tabla_litologias_ferrobamba.png';
+import tablaLitologiasChalcobambaImg from '../../images/catalogs/tabla_litologias_chalcobamba.png';
 import gsiImg from '../../images/catalogs/gsi.png';
 import { getLithologyUnitEntry } from '../../utils/lithologyUnitPalette';
 
@@ -96,7 +97,9 @@ export default function CatalogsView({ mode = 'ventanas' }: CatalogsViewProps) {
         { id: 'rqd', label: 'RQD %', icon: Sliders },
         { id: 'espaciamiento', label: 'Espaciamiento', icon: MoveRight },
         { id: 'agua', label: 'Condición Agua', icon: Droplet },
-        { id: 'alteracion', label: 'Meteorización', icon: Flame }
+        { id: 'alteracion', label: 'Meteorización', icon: Flame },
+        { id: 'control', label: 'Control Estructural', icon: Zap },
+        { id: 'voladura', label: 'Efectos de Voladura', icon: Sparkles }
       ]
     },
     {
@@ -259,12 +262,12 @@ export default function CatalogsView({ mode = 'ventanas' }: CatalogsViewProps) {
               <div className="lg:sticky lg:top-0 space-y-3">
                 <h3 className="text-xs md:text-sm font-bold text-slate-200 border-b border-navy-800 pb-2 flex items-center gap-2">
                   <Layers size={14} className="text-emerald-400 animate-pulse" />
-                  <span>Tabla de Litologías</span>
+                  <span>Tabla de Litologías ({selectedProject === 'chalco' ? 'Chalcobamba' : 'Ferrobamba'})</span>
                 </h3>
                 <div className="rounded-lg border border-navy-900 overflow-hidden bg-navy-950/40">
                   <img
-                    src={tablaLitologiasImg}
-                    alt="Tabla de Litologías"
+                    src={selectedProject === 'chalco' ? tablaLitologiasChalcobambaImg : tablaLitologiasFerrobambaImg}
+                    alt={`Tabla de Litologías — ${selectedProject === 'chalco' ? 'Chalcobamba' : 'Ferrobamba'}`}
                     className="w-full h-auto object-contain"
                   />
                 </div>
