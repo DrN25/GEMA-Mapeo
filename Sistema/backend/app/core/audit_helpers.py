@@ -3,13 +3,57 @@ app/core/audit_helpers.py
 Funciones puras de utilidad compartidas entre auditoria.py y comparativo.py.
 Sin dependencias de FastAPI — solo lógica de negocio y datos.
 """
+import math
 import os
 import shutil
 import time
 from collections import Counter, defaultdict
+from datetime import date, datetime, time as dt_time, timedelta
+from decimal import Decimal
 
 from app.core.catalogs import MANDATORY_COLS_COUNT
 from app.core.rules import RULES_REGISTRY, CATEGORIES_REGISTRY
+
+
+# ---------------------------------------------------------------------------
+# Serialización JSON segura frente a tipos de Excel / pandas / numpy
+# ---------------------------------------------------------------------------
+
+def to_json_scalar(val):
+    """Convierte tipos Excel/pandas/numpy (datetime, date, time, NaN, etc.) a primitivos JSON."""
+    if val is None:
+        return None
+    if getattr(type(val), "__name__", "") in ("NaTType", "NAType"):
+        return None
+    if isinstance(val, datetime):
+        if val.hour == 0 and val.minute == 0 and val.second == 0 and val.microsecond == 0:
+            return val.strftime("%Y-%m-%d")
+        return val.strftime("%Y-%m-%d %H:%M:%S")
+    if isinstance(val, date):
+        return val.strftime("%Y-%m-%d")
+    if isinstance(val, dt_time):
+        return val.strftime("%H:%M:%S")
+    if isinstance(val, timedelta):
+        return str(val)
+    if isinstance(val, float):
+        return val if math.isfinite(val) else None
+    if isinstance(val, (str, int, bool)):
+        return val
+    if isinstance(val, Decimal):
+        return float(val) if val.is_finite() else None
+    if isinstance(val, (bytes, bytearray)):
+        return val.decode("utf-8", errors="replace")
+    if hasattr(val, "item") and callable(val.item):
+        try:
+            return to_json_scalar(val.item())
+        except Exception:
+            pass
+    return str(val)
+
+
+def json_dump_default(obj):
+    """Fallback para json.dump/json.dumps ante objetos datetime u otros no serializables."""
+    return to_json_scalar(obj)
 
 
 # ---------------------------------------------------------------------------

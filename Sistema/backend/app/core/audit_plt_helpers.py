@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from typing import Dict, List, Optional
 
-from app.core.audit_helpers import safe_float, safe_int
+from app.core.audit_helpers import safe_float, safe_int, to_json_scalar
 from app.core.rules_plt import CATEGORIES_REGISTRY_PLT, RULES_REGISTRY_PLT, COMPACT_FIELD_CATEGORIES
 
 
@@ -103,7 +103,7 @@ def aggregate_plt_audit_metrics(diag: dict, years_filter: Optional[str] = None) 
     # 5. Distribución por Campaña
     campanias_data = defaultdict(lambda: {"registros": 0, "celdas": set(), "alertas": 0, "advertencias": 0, "vacios": 0})
     for c_key, c_val in resumen_celdas.items():
-        c_name = str(c_val.get("campania", "Sin Campaña"))
+        c_name = str(to_json_scalar(c_val.get("campania", "Sin Campaña")))
         campanias_data[c_name]["registros"] += c_val.get("total_muestras", 0)
         campanias_data[c_name]["celdas"].add(c_key)
         campanias_data[c_name]["alertas"] += c_val.get("alertas", 0)
@@ -158,9 +158,9 @@ def aggregate_plt_audit_metrics(diag: dict, years_filter: Optional[str] = None) 
         worst_cells.append({
             "celda": c_key,
             "total_muestras": c_val.get("total_muestras", 0),
-            "campania": c_val.get("campania", "—"),
+            "campania": to_json_scalar(c_val.get("campania", "—")),
             "tipo_litologico": c_val.get("tipo_litologico", "—"),
-            "nivel": c_val.get("nivel", "—"),
+            "nivel": to_json_scalar(c_val.get("nivel", "—")),
             "secuencia": c_val.get("secuencia", "—"),
             "estado_secuencia": c_val.get("estado_secuencia", "—"),
             "alertas": c_val.get("alertas", 0),

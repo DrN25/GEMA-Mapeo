@@ -11,7 +11,7 @@ import sqlite3
 import threading
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from app.core.audit_helpers import safe_replace
+from app.core.audit_helpers import json_dump_default, safe_replace
 
 _INDEX_LOCKS_GUARD = threading.Lock()
 _INDEX_LOCKS: Dict[str, threading.Lock] = {}
@@ -99,7 +99,7 @@ def list_history_indexed(
             tmp_path = f"{index_path}.{os.getpid()}.{threading.get_ident()}.tmp"
             try:
                 with open(tmp_path, "w", encoding="utf-8") as f:
-                    json.dump(cached, f, ensure_ascii=False)
+                    json.dump(cached, f, ensure_ascii=False, default=json_dump_default)
                 safe_replace(tmp_path, index_path)
             except Exception:
                 try:
@@ -197,7 +197,7 @@ def ensure_incident_index(
             batch = []
             for idx, item in enumerate(_iter_json_array(diag_path, json_key)):
                 cols = row_mapper(item)
-                batch.append((idx, *cols, json.dumps(item, ensure_ascii=False, separators=(",", ":"))))
+                batch.append((idx, *cols, json.dumps(item, ensure_ascii=False, separators=(",", ":"), default=json_dump_default)))
                 if len(batch) >= 2000:
                     conn.executemany(
                         "INSERT INTO incidents VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",

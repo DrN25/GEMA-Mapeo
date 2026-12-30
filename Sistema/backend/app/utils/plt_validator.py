@@ -9,7 +9,7 @@ Soporta múltiples formatos:
 """
 
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 import json
 import math
 import os
@@ -20,6 +20,8 @@ from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 import openpyxl
 import pandas as pd
+
+from app.core.audit_helpers import json_dump_default, to_json_scalar
 
 from app.core.catalogs import (
     LITHOLOGY_FULL_CATALOG,
@@ -166,9 +168,22 @@ def sanitize_number(val: Any) -> Optional[float]:
     if s == "" or s.upper() in ("NONE", "NAN", "NULL", "N/A", "-", "#VALUE!", "#REF!", "#DIV/0!", "#NAME?", "#N/A"):
         return None
     try:
-        return float(s)
+        num = float(s)
+        return num if math.isfinite(num) else None
     except (ValueError, TypeError):
         return None
+
+
+def _sanitize_plt_scalar(val: Any) -> Any:
+    """Normaliza celdas crudas de Excel para que siempre sean serializables en JSON."""
+    if val is None:
+        return None
+    try:
+        if pd.isna(val):
+            return None
+    except (TypeError, ValueError):
+        pass
+    return to_json_scalar(val)
 
 
 MONTH_MAP = {
@@ -194,6 +209,10 @@ def sanitize_date(val: Any) -> Tuple[Optional[datetime], Optional[str]]:
 
     if isinstance(val, (datetime, pd.Timestamp)):
         dt_val = val.to_pydatetime() if hasattr(val, "to_pydatetime") else val
+        return dt_val, dt_val.strftime("%Y-%m-%d")
+
+    if isinstance(val, date):
+        dt_val = datetime(val.year, val.month, val.day)
         return dt_val, dt_val.strftime("%Y-%m-%d")
 
     if isinstance(val, (int, float)):
@@ -568,7 +587,7 @@ def validate_plt_standard_34(
                 if c_i in used_indices:
                     continue
                 if col_spaced[c_i] and col_spaced[c_i] in syn_spaced:
-                    col_map[canon_key] = raw_col
+                    col_map[canon_key] = str(to_json_scalar(raw_col))
                     col_idx_map[canon_key] = c_i
                     used_indices.add(c_i)
                     break
@@ -582,7 +601,7 @@ def validate_plt_standard_34(
                 if c_i in used_indices:
                     continue
                 if col_compact[c_i] and col_compact[c_i] in syn_compact:
-                    col_map[canon_key] = raw_col
+                    col_map[canon_key] = str(to_json_scalar(raw_col))
                     col_idx_map[canon_key] = c_i
                     used_indices.add(c_i)
                     break
@@ -596,7 +615,7 @@ def validate_plt_standard_34(
                 if c_i in used_indices or not col_spaced[c_i]:
                     continue
                 if any(_has_safe_header_inclusion(col_spaced[c_i], s) for s in syn_spaced):
-                    col_map[canon_key] = raw_col
+                    col_map[canon_key] = str(to_json_scalar(raw_col))
                     col_idx_map[canon_key] = c_i
                     used_indices.add(c_i)
                     break
@@ -672,7 +691,7 @@ def validate_plt_standard_34(
         filas_nums = [r[0] for r in group_rows]
 
         first_row = rows_compact[group_rows[0][2]]
-        camp_val = first_row[pos_campania] if pos_campania is not None else None
+        camp_val = _sanitize_plt_scalar(first_row[pos_campania]) if pos_campania is not None else None
         lito_val = normalize_lithology_group(first_row[pos_tipo_lito] if pos_tipo_lito is not None else None)
         nivel_val = sanitize_number(first_row[pos_nivel] if pos_nivel is not None else None)
 
@@ -842,7 +861,7 @@ def validate_plt_standard_34(
             return None
 
         celda_raw = str(get_val("celda_mapeo") or "").strip().upper()
-        camp_raw = get_val("campania")
+        camp_raw = _sanitize_plt_scalar(get_val("campania"))
         fecha_dt, fecha_str = sanitize_date(get_val("fecha_ensayo"))
         cell_key = f"{celda_raw} ({fecha_str})" if fecha_str else celda_raw
 
@@ -1806,7 +1825,7 @@ def validate_plt_excel(
         os.makedirs(os.path.dirname(output_json_path), exist_ok=True)
         tmp_path = output_json_path + ".tmp"
         with open(tmp_path, "w", encoding="utf-8") as f:
-            json.dump(output_json, f, ensure_ascii=False, indent=2)
+            json.dump(output_json, f, ensure_ascii=False, indent=2, default=json_dump_default)
         os.replace(tmp_path, output_json_path)
 
     print(

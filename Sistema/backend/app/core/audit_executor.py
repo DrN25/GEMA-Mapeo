@@ -181,7 +181,7 @@ def worker_run_bulk_pipeline(
     uploads_dir: str,
     column_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    from app.core.audit_helpers import aggregate_audit_metrics, safe_replace
+    from app.core.audit_helpers import aggregate_audit_metrics, json_dump_default, safe_replace
     from app.services.audit_excel_exporter import generar_excel_reporte_core
     from app.utils.validator import AuditCancelledError, validate_bulk_excel
 
@@ -235,7 +235,7 @@ def worker_run_bulk_pipeline(
             return {"status": "cancelled"}
         compact_json_tmp = compact_json_out + ".tmp"
         with open(compact_json_tmp, "w", encoding="utf-8") as f:
-            json.dump(compact, f, ensure_ascii=False)
+            json.dump(compact, f, ensure_ascii=False, default=json_dump_default)
         safe_replace(compact_json_tmp, compact_json_out)
 
         _atomic_copy(compact_json_out, os.path.join(uploads_dir, "resumen_geomecanico_ligero.json"), safe_replace)
@@ -299,7 +299,7 @@ def worker_run_bulk_pipeline(
         try:
             err_tmp = compact_json_out + ".tmp"
             with open(err_tmp, "w", encoding="utf-8") as f:
-                json.dump(error_data, f, ensure_ascii=False)
+                json.dump(error_data, f, ensure_ascii=False, default=json_dump_default)
             safe_replace(err_tmp, compact_json_out)
             _atomic_copy(compact_json_out, os.path.join(uploads_dir, "resumen_geomecanico_ligero.json"), safe_replace)
         except Exception as write_err:
@@ -397,7 +397,7 @@ def worker_run_plt_audit(
     uploads_dir: str,
     column_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    from app.core.audit_helpers import safe_replace
+    from app.core.audit_helpers import json_dump_default, safe_replace
     from app.core.audit_plt_helpers import aggregate_plt_audit_metrics
     from app.services.plt_excel_exporter import export_plt_audit_to_excel
     from app.utils.plt_validator import validate_plt_excel
@@ -434,7 +434,7 @@ def worker_run_plt_audit(
         for target, payload in ((hist_diag, diag), (hist_comp, metricas)):
             tmp_fp = target + ".tmp"
             with open(tmp_fp, "w", encoding="utf-8") as f:
-                json.dump(payload, f, ensure_ascii=False)
+                json.dump(payload, f, ensure_ascii=False, default=json_dump_default)
             safe_replace(tmp_fp, target)
 
         _atomic_copy(hist_diag, latest_diag, safe_replace)

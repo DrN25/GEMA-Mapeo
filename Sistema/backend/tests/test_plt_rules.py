@@ -3,15 +3,23 @@ tests/test_plt_rules.py — Pruebas unitarias de reglas geomecánicas PLT Irregu
 para Revisión de Excels (Estándar 34 columnas y Campo Compacto), exportador y router PLT.
 """
 
+from datetime import date, datetime, time as dt_time, timedelta
+from decimal import Decimal
+import json
 import math
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import openpyxl
+import pandas as pd
 import pytest
+from fastapi.responses import JSONResponse
 
+from app.core.audit_executor import worker_run_plt_audit
+from app.core.audit_helpers import json_dump_default, to_json_scalar
 from app.core.audit_plt_helpers import aggregate_plt_audit_metrics
 from app.core.rules_plt import CATEGORIES_REGISTRY_PLT, COMPACT_FIELD_CATEGORIES, RULES_REGISTRY_PLT
+from app.routers.auditoria_plt import _mapeo_plt_row
 from app.routers.plt import (
     _resolve_direccion_id,
     _resolve_tipo_fractura_id,
@@ -19,6 +27,7 @@ from app.routers.plt import (
     save_ensayos_plt,
 )
 from app.schemas import EnsayoPLTSaveSchema
+from app.services.audit_index import ensure_incident_index, query_incident_page
 from app.services.plt_excel_exporter import export_plt_audit_to_excel
 from app.utils.plt_validator import compute_plt_f, validate_plt_excel
 
@@ -527,3 +536,88 @@ def test_router_helpers_and_codigo_muestra_concat_without_underscore():
     assert res_list[0].celda_mapeo == "AG57"
     assert res_list[0].codigo_muestra == "AG57A"
     assert res_list[0].tipo_fractura == "E"
+
+
+def test_plt_validator_and_worker_serialize_datetime_campaign(tmp_path):
+    """Celdas de Campaña/fecha leídas como datetime por openpyxl se serializan sin TypeError."""
+    xlsx = tmp_path / "plt_datetime_campaign.xlsx"
+    rows = [
+        _make_std_row(muestra="A", este=793150.1, norte=8440000.1, elev=3900.1),
+        _make_std_row(muestra="B", este=793151.1, norte=8440001.1, elev=3900.2),
+        _make_std_row(muestra="C", este=793152.1, norte=8440002.1, elev=3900.3),
+        _make_std_row(muestra="D", este=793153.1, norte=8440003.1, elev=3900.4),
+    ]
+    # Simular celdas reales de Excel donde openpyxl devuelve datetime/date
+    rows[0][0] = 2026  # será formateada como fecha Excel -> datetime(1905, 7, 18)
+    rows[1][0] = datetime(2026, 9, 1, 14, 30, 0)
+    rows[2][0] = date(2026, 9, 2)
+    rows[3][0] = 2026
+    rows[0][1] = datetime(2026, 9, 1, 0, 0)
+    rows[1][1] = date(2026, 9, 1)
+
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["REPORTE ENSAYOS PLT"])
+    ws.append(STD_HEADERS)
+    for r in rows:
+        ws.append(r)
+    # Aplicar formato de fecha al valor entero 2026 en fila 3 col A (reproduce el caso real)
+    ws.cell(row=3, column=1).number_format = "[$-409]d\\-mmm\\-yy;@"
+    wb.save(xlsx)
+    wb.close()
+
+    json_out = tmp_path / "diag_out.json"
+    diag = validate_plt_excel(str(xlsx), output_json_path=str(json_out), project="ferrobamba")
+    assert json_out.exists()
+    # Verificar que ni diag ni metricas contengan objetos no serializables o NaN
+    json.dumps(diag, ensure_ascii=False, allow_nan=False)
+    metricas = aggregate_plt_audit_metrics(diag)
+    json.dumps(metricas, ensure_ascii=False, allow_nan=False)
+
+    camp_errs = [i for i in diag["incidencias"] if i["rule_code"] == "ERR_PLT_CAMPANIA_RANGO"]
+    assert len(camp_errs) == 3
+    assert {e["campania"] for e in camp_errs} == {"1905-07-18", "2026-09-01 14:30:00", "2026-09-02"}
+
+    # Simular worker aislado completo + indexación SQLite + JSONResponse
+    uploads_dir = tmp_path / "uploads"
+    hist_dir = uploads_dir / "plt_history"
+    hist_dir.mkdir(parents=True)
+    res = worker_run_plt_audit(
+        str(xlsx),
+        "plt_audit_dt_test",
+        "plt_datetime_campaign.xlsx",
+        "ferrobamba",
+        0.1,
+        str(hist_dir),
+        str(uploads_dir),
+    )
+    assert res["status"] == "success"
+    resp = JSONResponse(content={"status": "success", "metricas": res["metricas"]})
+    assert len(resp.body) > 0
+    assert (hist_dir / "plt_audit_dt_test_reporte_completo.xlsx").exists()
+
+    db_path = ensure_incident_index(str(hist_dir / "plt_audit_dt_test_diag.json"), "incidencias", row_mapper=_mapeo_plt_row)
+    items, total, _, _ = query_incident_page(db_path, ["campania IN (?)"], ["1905-07-18"], 1, 10)
+    assert total >= 1
+    assert items[0]["campania"] == "1905-07-18"
+
+
+def test_json_safe_scalar_and_default_helpers():
+    """to_json_scalar y json_dump_default convierten tipos temporales, NaN y Decimal."""
+    assert to_json_scalar(datetime(1905, 7, 18, 0, 0)) == "1905-07-18"
+    assert to_json_scalar(datetime(2026, 9, 1, 8, 5, 9)) == "2026-09-01 08:05:09"
+    assert to_json_scalar(date(2026, 9, 2)) == "2026-09-02"
+    assert to_json_scalar(dt_time(8, 5, 9)) == "08:05:09"
+    assert to_json_scalar(timedelta(days=2)) == "2 days, 0:00:00"
+    assert to_json_scalar(pd.Timestamp("2026-09-01")) == "2026-09-01"
+    assert to_json_scalar(pd.NaT) is None
+    assert to_json_scalar(float("nan")) is None
+    assert to_json_scalar(float("inf")) is None
+    assert to_json_scalar(Decimal("12.5")) == 12.5
+
+    dumped = json.dumps(
+        {"dt": datetime(1905, 7, 18, 0, 0), "d": date(2026, 9, 1)},
+        default=json_dump_default,
+        allow_nan=False,
+    )
+    assert json.loads(dumped) == {"dt": "1905-07-18", "d": "2026-09-01"}
