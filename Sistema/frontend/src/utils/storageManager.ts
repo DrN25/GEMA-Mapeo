@@ -68,24 +68,33 @@ export function getPendingPltCells(): string[] {
   return getPltPendingList();
 }
 
-/** Registra una celda como pendiente de PLT (idempotente). */
+/** Registra una celda como pendiente de PLT (idempotente, case-insensitive). */
 export function addPendingPltCell(celda: string): void {
+  const clean = celda.trim().toUpperCase();
+  if (!clean) return;
   const list = getPltPendingList();
-  if (!list.includes(celda)) {
+  if (!list.some(c => c.trim().toUpperCase() === clean)) {
     try {
-      localStorage.setItem(KEY_PLT_PENDING, JSON.stringify([...list, celda]));
+      localStorage.setItem(KEY_PLT_PENDING, JSON.stringify([...list, clean]));
     } catch {
       // ignorar: nunca debe romper el flujo principal
     }
   }
 }
 
-/** Quita una celda de la lista de pendientes PLT (idempotente). */
+/** Quita una celda de la lista de pendientes PLT (idempotente, case-insensitive). */
 export function removePendingPltCell(celda: string): void {
+  const clean = celda.trim().toUpperCase();
+  if (!clean) return;
   const list = getPltPendingList();
-  if (list.includes(celda)) {
+  const next = list.filter(c => c.trim().toUpperCase() !== clean);
+  if (next.length !== list.length) {
     try {
-      localStorage.setItem(KEY_PLT_PENDING, JSON.stringify(list.filter(c => c !== celda)));
+      if (next.length === 0) {
+        localStorage.removeItem(KEY_PLT_PENDING);
+      } else {
+        localStorage.setItem(KEY_PLT_PENDING, JSON.stringify(next));
+      }
     } catch {
       // ignorar
     }
@@ -215,24 +224,33 @@ export function getUnsavedCeldas(): string[] {
   return getUnsavedList();
 }
 
-/** Registra una celda como pendiente (idempotente). */
+/** Registra una celda como pendiente (idempotente, case-insensitive). */
 export function addPendingCell(celda: string): void {
+  const clean = celda.trim().toUpperCase();
+  if (!clean) return;
   const list = getUnsavedList();
-  if (!list.includes(celda)) {
+  if (!list.some(c => c.trim().toUpperCase() === clean)) {
     try {
-      localStorage.setItem(KEY_UNSAVED, JSON.stringify([...list, celda]));
+      localStorage.setItem(KEY_UNSAVED, JSON.stringify([...list, clean]));
     } catch {
       // ignorar: la lista de pendientes nunca debe romper el flujo principal
     }
   }
 }
 
-/** Quita una celda de la lista de pendientes (idempotente). */
+/** Quita una celda de la lista de pendientes (idempotente, case-insensitive). */
 export function removePendingCell(celda: string): void {
+  const clean = celda.trim().toUpperCase();
+  if (!clean) return;
   const list = getUnsavedList();
-  if (list.includes(celda)) {
+  const next = list.filter(c => c.trim().toUpperCase() !== clean);
+  if (next.length !== list.length) {
     try {
-      localStorage.setItem(KEY_UNSAVED, JSON.stringify(list.filter(c => c !== celda)));
+      if (next.length === 0) {
+        localStorage.removeItem(KEY_UNSAVED);
+      } else {
+        localStorage.setItem(KEY_UNSAVED, JSON.stringify(next));
+      }
     } catch {
       // ignorar
     }
@@ -299,9 +317,10 @@ export function clearAllCellValidations(): void {
 
 /** ¿La celda está protegida de evicción? */
 export function isCeldaProtegida(celda: string, ctx: EvictionContext = {}): boolean {
-  if (celda === ctx.activeCelda) return true;
-  if (ctx.pendingImports && ctx.pendingImports.includes(celda)) return true;
-  return getUnsavedList().includes(celda);
+  const clean = celda.trim().toUpperCase();
+  if (ctx.activeCelda && ctx.activeCelda.trim().toUpperCase() === clean) return true;
+  if (ctx.pendingImports && ctx.pendingImports.some(p => p.trim().toUpperCase() === clean)) return true;
+  return getUnsavedList().some(n => n.trim().toUpperCase() === clean);
 }
 
 // ---------------------------------------------------------------------------

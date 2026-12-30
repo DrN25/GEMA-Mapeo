@@ -24,6 +24,24 @@ import {
 } from '../src/utils/diffUtils';
 import { buildMapeoSaveAuditReport } from '../src/persistence/saveReport';
 import { arePltRowsEqual } from '../src/utils/geomecColumns';
+import {
+  addPendingCell,
+  removePendingCell,
+  addPendingPltCell,
+  removePendingPltCell,
+  getUnsavedCeldas,
+  getPendingPltCells,
+  isCeldaProtegida,
+  savePltDelta,
+  getPltDelta,
+} from '../src/utils/storageManager';
+import {
+  getPendingCellNames,
+  getPendingCoreCellNames,
+  isCellPending,
+  isCoreCellPending,
+  discardLocalCell,
+} from '../src/utils/cellRegistry';
 import type { JointRow, WindowHeader } from '../src/utils/rmrCalculator';
 
 function installMemoryStorage() {
@@ -353,5 +371,67 @@ describe('GEMA-Mapeo persistence contracts, separation & immutability', () => {
     assert.equal(pltReport.entities[0].sections.length, 1);
     assert.equal(pltReport.entities[0].sections[0].added, 1);
     assert.equal(pltReport.entities[0].sections[0].rowDeltas?.length, 2);
+  });
+
+  it('prevents sticky origin="new" false dirty when a matching DB baseline is provided', () => {
+    const win = makeBaseWindow();
+    const res = mapeoDraftStore.syncDraft({
+      entityId: win.header.celda,
+      scope: 'core',
+      origin: 'new',
+      baseline: win,
+      draft: structuredClone(win),
+      canonicalize: canonicalizeWindowCore,
+    });
+    assert.equal(res.isDirty, false);
+    assert.deepEqual(mapeoDraftStore.getPendingIds('core'), []);
+    assert.equal(mapeoDraftStore.getDraft('core', win.header.celda), null);
+  });
+
+  it('keeps legacy pending lists case-insensitive, isolates core from PLT, and cleans fully on discard', () => {
+    // Mixed-case legacy entries must match/remove cleanly regardless of casing
+    localStorage.setItem('geolog_unsaved_windows', JSON.stringify(['rtf_001']));
+    localStorage.setItem('geolog_plt_pending', JSON.stringify(['plt_002']));
+    assert.equal(isCeldaProtegida('RTF_001'), true);
+    addPendingCell('RTF_001');
+    assert.deepEqual(getUnsavedCeldas(), ['rtf_001']);
+    removePendingCell('RTF_001');
+    assert.deepEqual(getUnsavedCeldas(), []);
+    assert.equal(localStorage.getItem('geolog_unsaved_windows'), null);
+
+    // PLT pending cell must NOT leak into getPendingCoreCellNames / isCoreCellPending
+    assert.equal(isCoreCellPending('PLT_002'), false);
+    assert.equal(isCellPending('PLT_002'), true);
+    assert.deepEqual(getPendingCoreCellNames(), []);
+    assert.deepEqual(getPendingCellNames(), ['PLT_002']);
+
+    addPendingPltCell('plt_002');
+    assert.deepEqual(getPendingPltCells(), ['plt_002']);
+    removePendingPltCell('PLT_002');
+    assert.deepEqual(getPendingPltCells(), []);
+    assert.equal(localStorage.getItem('geolog_plt_pending'), null);
+
+    // discardLocalCell clears core + plt + delta + legacy keys
+    const win = makeBaseWindow();
+    const edited = structuredClone(win);
+    edited.header.comentario = 'temp';
+    mapeoDraftStore.syncDraft({
+      entityId: win.header.celda,
+      scope: 'core',
+      origin: 'db',
+      baseline: win,
+      draft: edited,
+      canonicalize: canonicalizeWindowCore,
+    });
+    addPendingCell(win.header.celda);
+    addPendingPltCell(win.header.celda);
+    savePltDelta(win.header.celda, [makeBasePltRow()], 'full');
+
+    discardLocalCell(win.header.celda);
+    assert.deepEqual(mapeoDraftStore.getPendingIds('core'), []);
+    assert.deepEqual(mapeoDraftStore.getPendingIds('plt'), []);
+    assert.deepEqual(getUnsavedCeldas(), []);
+    assert.deepEqual(getPendingPltCells(), []);
+    assert.deepEqual(getPltDelta(win.header.celda), []);
   });
 });

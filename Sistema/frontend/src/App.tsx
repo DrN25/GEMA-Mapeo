@@ -64,8 +64,10 @@ import {
   getLocalOnlyPendingCells,
   getLocalOnlyPendingSummaries,
   getPendingCellNames,
+  getPendingCoreCellNames,
   getPendingCellSummaries,
   isCellPending,
+  isCoreCellPending,
   setCellValidation,
   clearCellValidation,
   verifyNameCollisions,
@@ -754,7 +756,11 @@ function AppContent() {
 
     const existingCoreEnv = mapeoDraftStore.getDraft<WindowData>('core', celda);
     const coreBaseline = dbSnapshotData ?? existingCoreEnv?.baseline ?? null;
-    const isNewOrigin = isNewWindowOriginRef.current || existingCoreEnv?.origin === 'new';
+    const isNewOrigin = !dbSnapshotData && (isNewWindowOriginRef.current || existingCoreEnv?.origin === 'new');
+
+    if (!isNewOrigin && !coreBaseline) {
+      return;
+    }
 
     const syncRes = mapeoDraftStore.syncDraft({
       entityId: celda,
@@ -791,15 +797,12 @@ function AppContent() {
   }, [catalogsLoaded, activeWindow?.header?.celda, pltStandaloneCelda]);
 
   const corePendingNames = useMemo(() => {
-    const names = new Set<string>([
-      ...mapeoDraftStore.getPendingIds('core'),
-      ...pendingCellNames,
-    ]);
+    const names = new Set<string>(getPendingCoreCellNames());
     if (activeWindow && workspaceDiff.activeDiff.hasChanges) {
-      names.add(activeWindow.header.celda);
+      names.add(activeWindow.header.celda.trim().toUpperCase());
     }
     return [...names];
-  }, [pendingCellNames, activeWindow, workspaceDiff.activeDiff.hasChanges, pltSyncTick]);
+  }, [activeWindow, workspaceDiff.activeDiff.hasChanges, pltSyncTick]);
 
   const activePltDirty = pltDiffSummary.totalChanges > 0;
   const allPltPendingNames = useMemo(() => {
@@ -1153,7 +1156,15 @@ function AppContent() {
         const delta = getPltDelta(targetCelda);
         const deltaMode = getPltDeltaMode(targetCelda);
         if (deltaMode === 'full') {
-          setPltEnsayos(delta.map((r: any) => applyPltFormulas(r)));
+          const deltaComputed = delta.map((r: any) => applyPltFormulas(r));
+          if (computePltIrregularDiff(computed, deltaComputed).totalChanges === 0) {
+            clearPltDelta(targetCelda);
+            removePendingPltCell(targetCelda);
+            mapeoDraftStore.discardDraft('plt', targetCelda);
+            setPltEnsayos(computed);
+          } else {
+            setPltEnsayos(deltaComputed);
+          }
         } else if (delta.length > 0) {
           const seenIds = new Set(computed.map((r: any) => String(r?.id ?? '')));
           const extras = delta
@@ -1354,10 +1365,10 @@ function AppContent() {
           calculateWindowGeomec(loadedWindow.header, loadedWindow.joints).largo
         );
 
-        // Si la celda tiene una versión local con cambios sin guardar (borrador),
+        // Si la celda tiene una versión local con cambios sin guardar (solo CORE),
         // esa versión es el estado activo y la BD solo es el baseline del diff.
         const cachedLocalRaw = getCachedCellRaw(name);
-        const hasLocalPending = isCellPending(name) && !!cachedLocalRaw;
+        let hasLocalPending = isCoreCellPending(name) && !!cachedLocalRaw;
 
         // Reparación silenciosa de residuos viejos: si el borrador local es
         // IDÉNTICO a la BD (mismos valores, ignorando formato/orden de keys),
@@ -1372,9 +1383,14 @@ function AppContent() {
             };
             if (canonicalEqual(cachedNorm, loadedWindow)) {
               removePendingCell(name);
+              mapeoDraftStore.discardDraft('core', name);
+              hasLocalPending = false;
             }
           } catch {
-            // caché corrupto: se ignora; el flujo normal decide más abajo
+            // caché corrupto: se ignora y se usa la versión fresca de BD
+            removePendingCell(name);
+            mapeoDraftStore.discardDraft('core', name);
+            hasLocalPending = false;
           }
         }
 
@@ -2355,9 +2371,7 @@ function AppContent() {
             setDbSnapshotHash(hash);
           }
 
-          const unsavedRaw = localStorage.getItem('geolog_unsaved_windows');
-          const unsavedList: string[] = unsavedRaw ? JSON.parse(unsavedRaw) : [];
-          safeSetItem('geolog_unsaved_windows', JSON.stringify(unsavedList.filter(c => c !== winData.header.celda)), ctx);
+          removePendingCell(winData.header.celda);
           return { ok: true };
         } else {
           const errData = await res.json().catch(() => ({}));
@@ -2484,6 +2498,10 @@ function AppContent() {
         for (const c of allPltPendingNames) {
           discardPltCell(c);
         }
+        mapeoDraftStore.discardAllDrafts('plt');
+        try {
+          localStorage.removeItem('geolog_plt_pending');
+        } catch { }
         if (activePltCelda) {
           setPltEnsayos(JSON.parse(JSON.stringify(pltSnapshotRef.current)));
           void fetchPltEnsayos(activePltCelda, true);
@@ -2503,7 +2521,8 @@ function AppContent() {
         for (const celda of corePendingNames) {
           discardCoreCell(celda);
         }
-        localStorage.setItem('geolog_unsaved_windows', JSON.stringify([]));
+        mapeoDraftStore.discardAllDrafts('core');
+        localStorage.removeItem('geolog_unsaved_windows');
         clearAllProyectadas();
         setProyectadas(EMPTY_PROYECTADAS);
       } catch (e) { }

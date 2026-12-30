@@ -16,6 +16,7 @@
  */
 
 import {
+  clearPltDelta,
   evictCelda,
   getCachedCellRaw,
   getCachedCeldas,
@@ -23,6 +24,7 @@ import {
   getUnsavedCeldas,
   getPendingPltCells,
   removePendingCell as removeFromPendingList,
+  removePendingPltCell,
   setCellValidation as persistValidation,
   clearCellValidation as clearValidation,
   type CellValidationRecord,
@@ -71,14 +73,24 @@ export const CELL_SOURCE_LABELS: Record<CellSource, string | null> = {
 // Consultas
 // ---------------------------------------------------------------------------
 
+/** ¿La celda tiene cambios locales pendientes únicamente en Mapeo (core)? */
+export function isCoreCellPending(name: string): boolean {
+  const up = name.trim().toUpperCase();
+  if (!up) return false;
+  return (
+    mapeoDraftStore.getPendingIds('core').includes(up) ||
+    getUnsavedCeldas().some(n => n.trim().toUpperCase() === up)
+  );
+}
+
 /** ¿La celda tiene cambios locales pendientes de guardar (Mapeo o PLT)? */
 export function isCellPending(name: string): boolean {
   const up = name.trim().toUpperCase();
   if (!up) return false;
   return (
-    mapeoDraftStore.getPendingIds('core').includes(up) ||
+    isCoreCellPending(up) ||
     mapeoDraftStore.getPendingIds('plt').includes(up) ||
-    getUnsavedCeldas().some(n => n.trim().toUpperCase() === up)
+    getPendingPltCells().some(n => n.trim().toUpperCase() === up)
   );
 }
 
@@ -109,16 +121,25 @@ export function getAllKnownCellNames(knownFromDb: string[]): string[] {
   return getAllKnownCells(knownFromDb).map(c => c.name);
 }
 
+/** Nombres de celdas pendientes ÚNICAMENTE del módulo Mapeo / Estructuras (core). */
+export function getPendingCoreCellNames(): string[] {
+  return [
+    ...new Set([
+      ...mapeoDraftStore.getPendingIds('core'),
+      ...getUnsavedCeldas().map(n => n.trim().toUpperCase()),
+    ]),
+  ].filter(Boolean);
+}
+
 /** Nombres de TODAS las celdas pendientes (Mapeo + PLT) para marcar sus filas en el Dashboard. */
 export function getPendingCellNames(): string[] {
   return [
     ...new Set([
-      ...mapeoDraftStore.getPendingIds('core'),
+      ...getPendingCoreCellNames(),
       ...mapeoDraftStore.getPendingIds('plt'),
-      ...getUnsavedCeldas(),
-      ...getPendingPltCells(),
+      ...getPendingPltCells().map(n => n.trim().toUpperCase()),
     ]),
-  ];
+  ].filter(Boolean);
 }
 
 /**
@@ -194,6 +215,8 @@ export function discardLocalCell(name: string): void {
   mapeoDraftStore.discardDraft('core', name);
   mapeoDraftStore.discardDraft('plt', name);
   removeFromPendingList(name);
+  removePendingPltCell(name);
+  clearPltDelta(name);
   evictCelda(name);
   clearValidation(name);
 }

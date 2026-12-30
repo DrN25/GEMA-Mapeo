@@ -163,7 +163,7 @@ export function createDraftStore(appNamespace: string): DraftStore {
     const baselineHash = canonBase !== null ? computeCanonicalHash(canonBase) : null;
 
     const dataChanged =
-      origin === 'new'
+      origin === 'new' && baselineHash === null
         ? true
         : baselineHash !== null
           ? draftHash !== baselineHash && !canonicalEqual(canonDraft, canonBase)
